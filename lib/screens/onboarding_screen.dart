@@ -1,0 +1,309 @@
+import 'package:flutter/material.dart';
+
+import '../core/strings.dart';
+import '../core/theme.dart';
+import '../data/storage.dart';
+import '../logic/plan_generator.dart';
+import '../models/models.dart';
+
+class OnboardingScreen extends StatefulWidget {
+  final VoidCallback onDone;
+  const OnboardingScreen({super.key, required this.onDone});
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final _page = PageController();
+  int _step = 0;
+
+  // collected values
+  final _height = TextEditingController(text: '170');
+  final _weight = TextEditingController(text: '70');
+  final _age = TextEditingController(text: '30');
+  String _sex = 'm';
+  Goal _goal = Goal.strength;
+  int _daysPerWeek = 3;
+  int _minutes = 30;
+  final Set<Equipment> _equipment = {};
+  final _maxPushups = TextEditingController(text: '10');
+  final _maxSquats = TextEditingController(text: '20');
+
+  static const _stepCount = 6;
+
+  void _next() {
+    if (_step < _stepCount - 1) {
+      _page.nextPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    } else {
+      _finish();
+    }
+  }
+
+  void _back() {
+    if (_step > 0) {
+      _page.previousPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    }
+  }
+
+  Future<void> _finish() async {
+    final profile = UserProfile(
+      heightCm: double.tryParse(_height.text) ?? 170,
+      weightKg: double.tryParse(_weight.text) ?? 70,
+      age: int.tryParse(_age.text) ?? 30,
+      sex: _sex,
+      goal: _goal,
+      daysPerWeek: _daysPerWeek,
+      minutesPerSession: _minutes,
+      equipment: _equipment,
+      maxPushups: int.tryParse(_maxPushups.text) ?? 5,
+      maxSquats: int.tryParse(_maxSquats.text) ?? 10,
+    );
+    await Storage.saveProfile(profile);
+    await Storage.savePlan(PlanGenerator.generate(profile));
+    widget.onDone();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  for (var i = 0; i < _stepCount; i++)
+                    Expanded(
+                      child: Container(
+                        height: 4,
+                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                        decoration: BoxDecoration(
+                          color: i <= _step ? GfColors.neon : GfColors.surfaceHi,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView(
+                controller: _page,
+                physics: const NeverScrollableScrollPhysics(),
+                onPageChanged: (i) => setState(() => _step = i),
+                children: [
+                  _welcome(),
+                  _bodyInfo(),
+                  _goalStep(),
+                  _scheduleStep(),
+                  _equipmentStep(),
+                  _testStep(),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  if (_step > 0)
+                    OutlinedButton(onPressed: _back, child: Text(S.t('back'))),
+                  const Spacer(),
+                  FilledButton(
+                    onPressed: _next,
+                    child: Text(_step == 0
+                        ? S.t('obStart')
+                        : _step == _stepCount - 1
+                            ? S.t('obFinish')
+                            : S.t('next')),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _pad(List<Widget> children) => ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        children: children,
+      );
+
+  Widget _title(String s) => Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: Text(s,
+            style: const TextStyle(
+                fontSize: 26, fontWeight: FontWeight.w800, color: GfColors.text)),
+      );
+
+  Widget _welcome() => _pad([
+        const SizedBox(height: 40),
+        Center(
+          child: Image.asset('assets/icon/icon_fg.png', width: 180, height: 180),
+        ),
+        const SizedBox(height: 24),
+        Center(
+          child: Text(S.t('obWelcomeTitle'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800)),
+        ),
+        const SizedBox(height: 16),
+        Center(
+          child: Text(S.t('obWelcomeBody'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: GfColors.textDim, height: 1.5)),
+        ),
+        const SizedBox(height: 16),
+        Center(
+          child: SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(value: 'ko', label: Text('한국어')),
+              ButtonSegment(value: 'en', label: Text('English')),
+            ],
+            selected: {S.lang.value},
+            onSelectionChanged: (v) {
+              S.lang.value = v.first;
+              Storage.saveLang(v.first);
+              setState(() {});
+            },
+          ),
+        ),
+      ]);
+
+  Widget _numField(String label, TextEditingController c) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: TextField(
+          controller: c,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(labelText: label),
+        ),
+      );
+
+  Widget _bodyInfo() => _pad([
+        _title(S.t('obBodyTitle')),
+        _numField(S.t('obHeight'), _height),
+        _numField(S.t('obWeight'), _weight),
+        _numField(S.t('obAge'), _age),
+        const SizedBox(height: 6),
+        SegmentedButton<String>(
+          segments: [
+            ButtonSegment(value: 'm', label: Text(S.t('obMale'))),
+            ButtonSegment(value: 'f', label: Text(S.t('obFemale'))),
+          ],
+          selected: {_sex},
+          onSelectionChanged: (v) => setState(() => _sex = v.first),
+        ),
+      ]);
+
+  Widget _goalStep() => _pad([
+        _title(S.t('obGoalTitle')),
+        for (final g in Goal.values)
+          Card(
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            color: _goal == g ? GfColors.neon.withValues(alpha: 0.15) : GfColors.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(
+                  color: _goal == g ? GfColors.neon : Colors.transparent, width: 1.4),
+            ),
+            child: ListTile(
+              title: Text(S.t(_goalKey(g))),
+              trailing: _goal == g
+                  ? const Icon(Icons.check_circle, color: GfColors.neon)
+                  : null,
+              onTap: () => setState(() => _goal = g),
+            ),
+          ),
+      ]);
+
+  static String _goalKey(Goal g) => switch (g) {
+        Goal.strength => 'goalStrength',
+        Goal.weightLoss => 'goalWeightLoss',
+        Goal.endurance => 'goalEndurance',
+        Goal.habit => 'goalHabit',
+      };
+
+  Widget _scheduleStep() => _pad([
+        _title(S.t('obScheduleTitle')),
+        Text(S.t('obDaysPerWeek'), style: const TextStyle(color: GfColors.textDim)),
+        Slider(
+          value: _daysPerWeek.toDouble(),
+          min: 1,
+          max: 7,
+          divisions: 6,
+          activeColor: GfColors.neon,
+          label: '$_daysPerWeek',
+          onChanged: (v) => setState(() => _daysPerWeek = v.round()),
+        ),
+        Center(
+            child: Text('$_daysPerWeek',
+                style: const TextStyle(
+                    fontSize: 32, fontWeight: FontWeight.w800, color: GfColors.neon))),
+        const SizedBox(height: 24),
+        Text(S.t('obMinutes'), style: const TextStyle(color: GfColors.textDim)),
+        Slider(
+          value: _minutes.toDouble(),
+          min: 10,
+          max: 90,
+          divisions: 16,
+          activeColor: GfColors.cyan,
+          label: '$_minutes',
+          onChanged: (v) => setState(() => _minutes = v.round()),
+        ),
+        Center(
+            child: Text('$_minutes${S.t('minutes')}',
+                style: const TextStyle(
+                    fontSize: 32, fontWeight: FontWeight.w800, color: GfColors.cyan))),
+      ]);
+
+  Widget _equipmentStep() => _pad([
+        _title(S.t('obEquipTitle')),
+        Text(S.t('obEquipNone'),
+            style: const TextStyle(color: GfColors.textDim, height: 1.4)),
+        const SizedBox(height: 16),
+        for (final (eq, key, icon) in [
+          (Equipment.band, 'equipBand', Icons.linear_scale),
+          (Equipment.dumbbell, 'equipDumbbell', Icons.fitness_center),
+          (Equipment.mat, 'equipMat', Icons.rectangle_outlined),
+          (Equipment.bar, 'equipBar', Icons.horizontal_rule),
+        ])
+          Card(
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            color: _equipment.contains(eq)
+                ? GfColors.neon.withValues(alpha: 0.15)
+                : GfColors.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(
+                  color: _equipment.contains(eq) ? GfColors.neon : Colors.transparent,
+                  width: 1.4),
+            ),
+            child: CheckboxListTile(
+              value: _equipment.contains(eq),
+              secondary: Icon(icon, color: GfColors.cyan),
+              title: Text(S.t(key)),
+              activeColor: GfColors.neon,
+              checkColor: Colors.black,
+              onChanged: (v) => setState(() {
+                if (v == true) {
+                  _equipment.add(eq);
+                } else {
+                  _equipment.remove(eq);
+                }
+              }),
+            ),
+          ),
+      ]);
+
+  Widget _testStep() => _pad([
+        _title(S.t('obTestTitle')),
+        Text(S.t('obTestBody'),
+            style: const TextStyle(color: GfColors.textDim, height: 1.4)),
+        const SizedBox(height: 20),
+        _numField(S.t('obMaxPushups'), _maxPushups),
+        _numField(S.t('obMaxSquats'), _maxSquats),
+      ]);
+}

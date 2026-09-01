@@ -1,0 +1,293 @@
+/// Core data models. Everything serializes to plain JSON for local storage.
+library;
+
+enum Equipment { none, band, dumbbell, mat, bar }
+
+enum Goal { strength, weightLoss, endurance, habit }
+
+enum CountMode { reps, time }
+
+/// Which joint angle drives the rep state machine.
+enum TrackJoint { knee, elbow, hip }
+
+class RepSpec {
+  final TrackJoint joint;
+
+  /// Angle (degrees) below which we consider the "bottom" of the rep.
+  final double downAngle;
+
+  /// Angle above which we consider the "top" (extended) position.
+  final double upAngle;
+
+  const RepSpec({required this.joint, required this.downAngle, required this.upAngle});
+}
+
+class ExerciseDef {
+  final String id;
+  final String nameKo;
+  final String nameEn;
+  final Equipment equipment;
+  final CountMode countMode;
+  final List<String> musclesKo;
+  final List<String> musclesEn;
+  final String guideKo;
+  final String guideEn;
+  final int difficulty; // 1..5
+  final RepSpec? repSpec; // null => no auto counting (manual / timer)
+  final bool lowerBody;
+  final bool core;
+
+  const ExerciseDef({
+    required this.id,
+    required this.nameKo,
+    required this.nameEn,
+    required this.equipment,
+    required this.countMode,
+    required this.musclesKo,
+    required this.musclesEn,
+    required this.guideKo,
+    required this.guideEn,
+    required this.difficulty,
+    this.repSpec,
+    this.lowerBody = false,
+    this.core = false,
+  });
+
+  String name(bool ko) => ko ? nameKo : nameEn;
+  String guide(bool ko) => ko ? guideKo : guideEn;
+  List<String> muscles(bool ko) => ko ? musclesKo : musclesEn;
+}
+
+class UserProfile {
+  double heightCm;
+  double weightKg;
+  int age;
+  String sex; // 'm' | 'f'
+  Goal goal;
+  int daysPerWeek;
+  int minutesPerSession;
+  Set<Equipment> equipment;
+  int maxPushups;
+  int maxSquats;
+
+  UserProfile({
+    required this.heightCm,
+    required this.weightKg,
+    required this.age,
+    required this.sex,
+    required this.goal,
+    required this.daysPerWeek,
+    required this.minutesPerSession,
+    required this.equipment,
+    required this.maxPushups,
+    required this.maxSquats,
+  });
+
+  /// 1..5 rough fitness level from the self test.
+  int get level {
+    final score = maxPushups * 1.5 + maxSquats;
+    if (score < 15) return 1;
+    if (score < 35) return 2;
+    if (score < 60) return 3;
+    if (score < 95) return 4;
+    return 5;
+  }
+
+  Map<String, dynamic> toJson() => {
+        'heightCm': heightCm,
+        'weightKg': weightKg,
+        'age': age,
+        'sex': sex,
+        'goal': goal.name,
+        'daysPerWeek': daysPerWeek,
+        'minutesPerSession': minutesPerSession,
+        'equipment': equipment.map((e) => e.name).toList(),
+        'maxPushups': maxPushups,
+        'maxSquats': maxSquats,
+      };
+
+  factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
+        heightCm: (j['heightCm'] as num).toDouble(),
+        weightKg: (j['weightKg'] as num).toDouble(),
+        age: j['age'] as int,
+        sex: j['sex'] as String,
+        goal: Goal.values.firstWhere((g) => g.name == j['goal']),
+        daysPerWeek: j['daysPerWeek'] as int,
+        minutesPerSession: j['minutesPerSession'] as int,
+        equipment: ((j['equipment'] as List?) ?? [])
+            .map((e) => Equipment.values.firstWhere((v) => v.name == e))
+            .toSet(),
+        maxPushups: j['maxPushups'] as int,
+        maxSquats: j['maxSquats'] as int,
+      );
+}
+
+class PlannedExercise {
+  final String exerciseId;
+  final int sets;
+  final int targetReps; // for CountMode.reps
+  final int targetTimeSec; // for CountMode.time
+
+  const PlannedExercise({
+    required this.exerciseId,
+    required this.sets,
+    this.targetReps = 0,
+    this.targetTimeSec = 0,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'exerciseId': exerciseId,
+        'sets': sets,
+        'targetReps': targetReps,
+        'targetTimeSec': targetTimeSec,
+      };
+
+  factory PlannedExercise.fromJson(Map<String, dynamic> j) => PlannedExercise(
+        exerciseId: j['exerciseId'] as String,
+        sets: j['sets'] as int,
+        targetReps: (j['targetReps'] ?? 0) as int,
+        targetTimeSec: (j['targetTimeSec'] ?? 0) as int,
+      );
+}
+
+class PlanDay {
+  final int weekday; // DateTime.monday..sunday (1..7)
+  final String focusKey; // strings key: focusFullBody etc.
+  final List<PlannedExercise> items;
+
+  const PlanDay({required this.weekday, required this.focusKey, required this.items});
+
+  Map<String, dynamic> toJson() => {
+        'weekday': weekday,
+        'focusKey': focusKey,
+        'items': items.map((e) => e.toJson()).toList(),
+      };
+
+  factory PlanDay.fromJson(Map<String, dynamic> j) => PlanDay(
+        weekday: j['weekday'] as int,
+        focusKey: j['focusKey'] as String,
+        items: (j['items'] as List)
+            .map((e) => PlannedExercise.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+}
+
+class WorkoutPlan {
+  final DateTime created;
+  final int level;
+  final List<PlanDay> days;
+
+  const WorkoutPlan({required this.created, required this.level, required this.days});
+
+  PlanDay? dayFor(DateTime date) {
+    for (final d in days) {
+      if (d.weekday == date.weekday) return d;
+    }
+    return null;
+  }
+
+  Map<String, dynamic> toJson() => {
+        'created': created.toIso8601String(),
+        'level': level,
+        'days': days.map((d) => d.toJson()).toList(),
+      };
+
+  factory WorkoutPlan.fromJson(Map<String, dynamic> j) => WorkoutPlan(
+        created: DateTime.parse(j['created'] as String),
+        level: j['level'] as int,
+        days: (j['days'] as List)
+            .map((d) => PlanDay.fromJson(d as Map<String, dynamic>))
+            .toList(),
+      );
+}
+
+class SetRecord {
+  final int reps; // for time mode, seconds held
+  final double durationSec;
+  final double restAfterSec;
+
+  const SetRecord({required this.reps, required this.durationSec, required this.restAfterSec});
+
+  Map<String, dynamic> toJson() =>
+      {'reps': reps, 'durationSec': durationSec, 'restAfterSec': restAfterSec};
+
+  factory SetRecord.fromJson(Map<String, dynamic> j) => SetRecord(
+        reps: j['reps'] as int,
+        durationSec: (j['durationSec'] as num).toDouble(),
+        restAfterSec: (j['restAfterSec'] as num).toDouble(),
+      );
+}
+
+class ExerciseResult {
+  final String exerciseId;
+  final int targetReps;
+  final List<SetRecord> sets;
+  final String? poseFile; // relative filename of the gzip motion recording
+
+  const ExerciseResult({
+    required this.exerciseId,
+    required this.targetReps,
+    required this.sets,
+    this.poseFile,
+  });
+
+  int get totalReps => sets.fold(0, (a, s) => a + s.reps);
+
+  Map<String, dynamic> toJson() => {
+        'exerciseId': exerciseId,
+        'targetReps': targetReps,
+        'sets': sets.map((s) => s.toJson()).toList(),
+        'poseFile': poseFile,
+      };
+
+  factory ExerciseResult.fromJson(Map<String, dynamic> j) => ExerciseResult(
+        exerciseId: j['exerciseId'] as String,
+        targetReps: (j['targetReps'] ?? 0) as int,
+        sets: (j['sets'] as List)
+            .map((s) => SetRecord.fromJson(s as Map<String, dynamic>))
+            .toList(),
+        poseFile: j['poseFile'] as String?,
+      );
+}
+
+class WorkoutSession {
+  final String id;
+  final DateTime date;
+  final List<ExerciseResult> exercises;
+  final int totalDurationSec;
+
+  const WorkoutSession({
+    required this.id,
+    required this.date,
+    required this.exercises,
+    required this.totalDurationSec,
+  });
+
+  int get totalReps => exercises.fold(0, (a, e) => a + e.totalReps);
+
+  double get avgRestSec {
+    final rests = exercises
+        .expand((e) => e.sets)
+        .map((s) => s.restAfterSec)
+        .where((r) => r > 0)
+        .toList();
+    if (rests.isEmpty) return 0;
+    return rests.reduce((a, b) => a + b) / rests.length;
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'date': date.toIso8601String(),
+        'exercises': exercises.map((e) => e.toJson()).toList(),
+        'totalDurationSec': totalDurationSec,
+      };
+
+  factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession(
+        id: j['id'] as String,
+        date: DateTime.parse(j['date'] as String),
+        exercises: (j['exercises'] as List)
+            .map((e) => ExerciseResult.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        totalDurationSec: j['totalDurationSec'] as int,
+      );
+}
