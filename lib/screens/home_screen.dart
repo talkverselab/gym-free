@@ -5,8 +5,8 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/storage.dart';
 import '../models/models.dart';
+import 'profile_screen.dart';
 import 'session_screen.dart';
-import 'update_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -47,20 +47,14 @@ class HomeScreenState extends State<HomeScreen> {
         title: Text(S.t('appName'),
             style: const TextStyle(fontWeight: FontWeight.w800)),
         actions: [
-          TextButton(
-            onPressed: () {
-              final next = S.isKo ? 'en' : 'ko';
-              S.lang.value = next;
-              Storage.saveLang(next);
-            },
-            child: Text(S.isKo ? 'EN' : '한국어',
-                style: const TextStyle(color: GfColors.textDim)),
-          ),
           IconButton(
-            tooltip: S.t('updateTitle'),
-            icon: const Icon(Icons.system_update_alt, color: GfColors.textDim),
-            onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const UpdateScreen())),
+            tooltip: S.t('profileTitle'),
+            icon: const Icon(Icons.person_outline, color: GfColors.textDim),
+            onPressed: () async {
+              await Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const ProfileScreen()));
+              reload();
+            },
           ),
         ],
       ),

@@ -301,6 +301,49 @@ class S {
     'doneLabel': {'ko': '완료', 'en': 'Done'},
     'cancel': {'ko': '취소', 'en': 'Cancel'},
     'delete': {'ko': '삭제', 'en': 'Delete'},
+    // ---------- profile / settings ----------
+    'profileTitle': {'ko': '프로필 · 설정', 'en': 'Profile & settings'},
+    'sectionSettings': {'ko': '설정', 'en': 'Settings'},
+    'sectionInfo': {'ko': '정보', 'en': 'About'},
+    'profileEdit': {'ko': '프로필 다시 설정', 'en': 'Redo my profile'},
+    'profileEditSub': {
+      'ko': '키·몸무게·목표·도구를 다시 입력하고 계획을 새로 만듭니다',
+      'en': 'Re-enter your body, goal and gear, and rebuild the plan'
+    },
+    'profileEditWarn': {
+      'ko': '프로필과 운동계획이 새로 만들어집니다. 지금까지의 운동 기록은 그대로 남습니다.',
+      'en': 'Your profile and plan will be rebuilt. Past workout records are kept.'
+    },
+    'settingLanguage': {'ko': '언어', 'en': 'Language'},
+    'updateSub': {
+      'ko': 'GitHub 최신 빌드 확인 · 내려받아 설치',
+      'en': 'Check the latest GitHub build and install it'
+    },
+    'infoVersion': {'ko': '앱 버전', 'en': 'App version'},
+    'infoStack': {'ko': '기술 스택', 'en': 'Stack'},
+    'infoStackSub': {
+      'ko': 'Flutter · ML Kit BlazePose · 로컬 저장',
+      'en': 'Flutter · ML Kit BlazePose · local storage'
+    },
+    'infoPrivacy': {'ko': '개인정보', 'en': 'Privacy'},
+    'infoPrivacySub': {
+      'ko': '영상은 저장하지 않습니다',
+      'en': 'No video is ever stored'
+    },
+    'infoPrivacyBody': {
+      'ko': '카메라 화면은 기기 안에서만 처리되고 영상은 어디에도 저장되지 않습니다. '
+          '남는 것은 33개 관절의 좌표뿐이며, 얼굴도 색도 남지 않습니다. '
+          '모든 기록은 이 기기 안에만 있고 서버로 보내지 않습니다.',
+      'en': 'The camera feed is processed on-device and no video is stored anywhere. '
+          'Only 33 joint coordinates remain — no face, no colour. '
+          'Every record stays on this device and is never uploaded.'
+    },
+    'infoData': {'ko': '저장된 기록', 'en': 'Stored records'},
+    'infoDataSub': {
+      'ko': '{s}개 세션 · {l}일치 수행 기록',
+      'en': '{s} sessions · {l} logged days'
+    },
+    'close': {'ko': '닫기', 'en': 'Close'},
     // ---------- in-app update ----------
     'updateTitle': {'ko': '앱 업데이트', 'en': 'App update'},
     'updateInstalled': {'ko': '지금 이 앱', 'en': 'Installed now'},

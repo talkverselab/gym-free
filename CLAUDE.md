@@ -22,7 +22,8 @@
 - `data/` — exercise_catalog.dart(운동 카탈로그), storage.dart(로컬 저장)
 - `logic/` — rep_counter.dart(관절각 상태머신), rest_detector.dart(움직임 에너지), pose_recorder.dart(양자화+gzip), plan_generator.dart(규칙 기반 계획), pose_math.dart
 - `screens/` — onboarding, home, plan, session(카메라), session_review(기록 수정), replay(스틱피겨), guide, history,
-  schedule(ACSM 스케줄 탭), schedule_setup(설정 위저드), schedule_log(수행 기록), schedule_common(공용 라벨), update(앱 업데이트)
+  schedule(ACSM 스케줄 탭), schedule_setup(설정 위저드), schedule_log(수행 기록), schedule_common(공용 라벨),
+  profile(프로필·설정 — 홈 상단 사람 아이콘), update(앱 업데이트)
 - `services/` — update_service.dart(GitHub 릴리스 자체 업데이트)
 - `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
 
@@ -40,8 +41,14 @@
 - 분할 운동은 부위별 주 1회라 ACSM의 "주 2회 이상" 권고와 어긋나는데, 이 사실을 스케줄 화면에 명시(`freqNote`).
 - 분류 필드: `ExerciseDef.pattern`(MovementPattern: 상/하체 × 밀기/당기기 + 코어/유산소), `ExerciseDef.part`(BodyPart).
 
+## 프로필 · 설정
+홈 상단 사람 아이콘 → `profile_screen.dart`. 탭이 이미 5개라 6번째 탭 대신 앱바 진입점으로 뒀다.
+- 프로필 카드(레벨·목표·주당 일수·신체), 설정(프로필 다시 설정 / 언어 / 앱 업데이트),
+  정보(앱 버전·빌드, 기술 스택, 개인정보, 저장된 기록 개수).
+- 홈 앱바에 있던 언어 토글과 업데이트 아이콘을 이 화면으로 옮겼다.
+
 ## 앱 자체 업데이트 (GitHub 릴리스)
-홈 상단 ⟳ 아이콘 → 업데이트 화면. `main` 푸시 → Actions가 서명 APK와 `latest.json`을
+프로필·설정 → 앱 업데이트. `main` 푸시 → Actions가 서명 APK와 `latest.json`을
 `latest` 태그에 올림 → 앱이 자기 `buildNumber`와 비교해 내려받고 시스템 설치 화면을 띄움.
 - 빌드 번호는 `github.run_number`(단조 증가). pubspec의 `+N`은 CI가 `--build-number`로 덮어씀.
 - 채널 `gymfree/installer`, FileProvider authority `${applicationId}.updateprovider`
@@ -60,7 +67,8 @@
 - 각도 임계값은 `lib/data/exercise_catalog.dart`의 `RepSpec`에서 조정.
 
 ## 현재 상태 (2026-09)
-- MVP + ACSM 스케줄 + 자체 업데이트. `flutter analyze` 클린, 테스트 20건 통과.
+- MVP + ACSM 스케줄 + 프로필·설정 + 자체 업데이트. `flutter analyze` 클린, 테스트 22건 통과.
+- 저장소 public 전환, 서명 키(secrets 4개) 등록, CI 첫 릴리스 성공, 실기기 설치까지 확인.
 - 릴리스 APK 빌드 확인(91.9MB, 로컬 빌드는 디버그 키 서명). 삼성 SM-S936N 실기기 설치 완료.
 - 앱 GitHub 저장소: **https://github.com/talkverselab/gym-free** (private). 이 폴더(`C:\Users\Johnjeon\gym-free`)가 앱 루트. (웹 사이트 저장소 `talkverse-site`와 혼동 주의.)
 
