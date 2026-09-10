@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
+import '../data/pose_figures.dart';
 import '../models/models.dart';
+import '../widgets/exercise_figure_view.dart';
 
 class GuideScreen extends StatefulWidget {
   const GuideScreen({super.key});
@@ -101,6 +103,10 @@ class _GuideScreenState extends State<GuideScreen> {
                     childrenPadding:
                         const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     children: [
+                      if (figureFor(e.id) case final fig?) ...[
+                        ExerciseFigureView(figure: fig),
+                        const SizedBox(height: 12),
+                      ],
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Wrap(
