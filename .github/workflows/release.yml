@@ -66,9 +66,15 @@ jobs:
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
           echo "notes=$NOTES" >> "$GITHUB_OUTPUT"
 
+      # This repo is private, so the APK is published to a separate public
+      # repo — the app downloads release assets with no credentials and a
+      # token shipped inside the APK would leak. Needs RELEASE_TOKEN: a
+      # fine-grained PAT with Contents read+write on gym-free-releases only.
       - name: Update rolling "latest" release
         uses: softprops/action-gh-release@v2
         with:
+          repository: talkverselab/gym-free-releases
+          token: ${{ secrets.RELEASE_TOKEN }}
           tag_name: latest
           name: 최신 빌드
           body: |

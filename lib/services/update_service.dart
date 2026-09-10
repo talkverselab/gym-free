@@ -12,8 +12,9 @@ import 'package:path_provider/path_provider.dart';
 /// CI to the workflow run number, so it only ever grows) against the one in
 /// that JSON, downloads the APK, and hands it to the system installer.
 ///
-/// The repository must be public: the app fetches the release asset with no
-/// credentials, and shipping a token inside the APK would leak it.
+/// The source repo is private, so builds are published to a separate public
+/// repo that holds nothing but the artifacts: the app fetches release assets
+/// with no credentials, and shipping a token inside the APK would leak it.
 class UpdateInfo {
   final String version;
 
@@ -56,7 +57,8 @@ class UpdateService {
 
   static final UpdateService instance = UpdateService._();
 
-  static const repo = 'talkverselab/gym-free';
+  /// Artifacts only — the source lives in the private `gym-free` repo.
+  static const repo = 'talkverselab/gym-free-releases';
   static const _base = 'https://github.com/$repo/releases/download/latest';
   static const apkName = 'app-latest.apk';
   static const _channel = MethodChannel('gymfree/installer');
