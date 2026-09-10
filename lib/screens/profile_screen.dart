@@ -130,6 +130,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onTap: _showPrivacy,
             ),
             _tile(
+              icon: Icons.brush_outlined,
+              title: S.t('infoArt'),
+              subtitle: S.t('infoArtSub'),
+              onTap: _showArtLicense,
+            ),
+            _tile(
               icon: Icons.folder_outlined,
               title: S.t('infoData'),
               subtitle: S
@@ -142,6 +148,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
+
+  void _showArtLicense() => showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: GfColors.surface,
+          title: Text(S.t('infoArt')),
+          content: SingleChildScrollView(
+            child: Text(S.t('infoArtBody'),
+                style: const TextStyle(height: 1.6, fontSize: 13)),
+          ),
+          actions: [
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(S.t('close'))),
+          ],
+        ),
+      );
 
   void _showPrivacy() => showDialog<void>(
         context: context,

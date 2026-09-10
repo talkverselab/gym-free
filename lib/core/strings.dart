@@ -338,6 +338,29 @@ class S {
           'Only 33 joint coordinates remain — no face, no colour. '
           'Every record stays on this device and is never uploaded.'
     },
+    'infoArt': {'ko': '일러스트 출처', 'en': 'Illustration credits'},
+    'infoArtSub': {
+      'ko': 'Everkinetic · CC BY-SA 4.0',
+      'en': 'Everkinetic · CC BY-SA 4.0'
+    },
+    'infoArtBody': {
+      'ko': '운동 가이드의 동작 그림은 Everkinetic의 자세 일러스트를 바탕으로 하며, '
+          'Bryl Lim의 workout-guide가 512×512 벡터로 다듬은 것을 사용합니다.\n\n'
+          '· 원작: Everkinetic (github.com/everkinetic/data)\n'
+          '· 가공: Bryl Lim (github.com/bryllim/workout-guide)\n'
+          '· 라이선스: Creative Commons BY-SA 4.0\n'
+          '  (creativecommons.org/licenses/by-sa/4.0)\n\n'
+          '이 그림들은 위 라이선스에 따라 계속 CC BY-SA 4.0으로 제공되며, '
+          '그림을 고쳐 다시 배포할 때에도 같은 라이선스를 따라야 합니다.',
+      'en': 'The movement drawings in the exercise guide are based on Everkinetic\'s '
+          'pose artwork, as redrawn into 512×512 vectors by Bryl Lim\'s workout-guide.\n\n'
+          '· Original art: Everkinetic (github.com/everkinetic/data)\n'
+          '· Vector adaptation: Bryl Lim (github.com/bryllim/workout-guide)\n'
+          '· Licence: Creative Commons BY-SA 4.0\n'
+          '  (creativecommons.org/licenses/by-sa/4.0)\n\n'
+          'The drawings remain under CC BY-SA 4.0, and any adaptation of them must '
+          'be shared under the same licence.'
+    },
     'infoData': {'ko': '저장된 기록', 'en': 'Stored records'},
     'infoDataSub': {
       'ko': '{s}개 세션 · {l}일치 수행 기록',

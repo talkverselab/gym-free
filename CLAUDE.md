@@ -25,7 +25,11 @@
   schedule(ACSM 스케줄 탭), schedule_setup(설정 위저드), schedule_log(수행 기록), schedule_common(공용 라벨),
   profile(프로필·설정 — 홈 상단 사람 아이콘), update(앱 업데이트)
 - `services/` — update_service.dart(GitHub 릴리스 자체 업데이트)
-- `data/pose_figures.dart` — 가이드용 스틱피겨 키 포즈, `widgets/exercise_figure_view.dart`가 보간해 그림
+- `widgets/exercise_illustration.dart` — 가이드 동작 일러스트. 종목마다 3프레임 SVG를
+  `assets/exercises/<id>/frame-{1,2,3}.svg`에서 읽어 1→2→3→2→1로 순환.
+  원작 Everkinetic, 벡터 가공 Bryl Lim(workout-guide), **CC BY-SA 4.0** —
+  앱의 프로필·설정 → 일러스트 출처에 표기 의무를 이행함. 그림은 단일 실루엣
+  패스라 근육별로 색을 나눌 수 없어, 자극 부위는 가이드의 빨간 칩으로 표시.
 - `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
 
 ## ACSM 스케줄 (탭 2번)

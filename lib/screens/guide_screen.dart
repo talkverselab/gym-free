@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
-import '../data/pose_figures.dart';
 import '../models/models.dart';
-import '../widgets/exercise_figure_view.dart';
+import '../widgets/exercise_illustration.dart';
 
 class GuideScreen extends StatefulWidget {
   const GuideScreen({super.key});
@@ -103,10 +102,8 @@ class _GuideScreenState extends State<GuideScreen> {
                     childrenPadding:
                         const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     children: [
-                      if (figureFor(e.id) case final fig?) ...[
-                        ExerciseFigureView(figure: fig),
-                        const SizedBox(height: 12),
-                      ],
+                      ExerciseIllustration(exerciseId: e.id),
+                      const SizedBox(height: 12),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Wrap(
@@ -121,9 +118,21 @@ class _GuideScreenState extends State<GuideScreen> {
                               ),
                               visualDensity: VisualDensity.compact,
                             ),
+                            // the muscles this movement trains, in red
                             for (final m in e.muscles(ko))
                               Chip(
-                                label: Text(m, style: const TextStyle(fontSize: 12)),
+                                label: Text(m,
+                                    style: const TextStyle(
+                                        fontSize: 12,
+                                        color: GfColors.danger,
+                                        fontWeight: FontWeight.w700)),
+                                backgroundColor:
+                                    GfColors.danger.withValues(alpha: 0.14),
+                                side: BorderSide(
+                                    color: GfColors.danger
+                                        .withValues(alpha: 0.45)),
+                                avatar: const Icon(Icons.local_fire_department,
+                                    size: 14, color: GfColors.danger),
                                 visualDensity: VisualDensity.compact,
                               ),
                           ],
