@@ -25,6 +25,7 @@
   schedule(ACSM 스케줄 탭), schedule_setup(설정 위저드), schedule_log(수행 기록), schedule_common(공용 라벨),
   profile(프로필·설정 — 홈 상단 사람 아이콘), update(앱 업데이트)
 - `services/` — update_service.dart(GitHub 릴리스 자체 업데이트)
+- `data/pose_figures.dart` — 가이드용 스틱피겨 키 포즈, `widgets/exercise_figure_view.dart`가 보간해 그림
 - `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
 
 ## ACSM 스케줄 (탭 2번)
@@ -48,14 +49,18 @@
 - 홈 앱바에 있던 언어 토글과 업데이트 아이콘을 이 화면으로 옮겼다.
 
 ## 앱 자체 업데이트 (GitHub 릴리스)
-프로필·설정 → 앱 업데이트. `main` 푸시 → Actions가 서명 APK와 `latest.json`을
+프로필·설정 → 앱 업데이트.
+**소스 저장소는 private이라 릴리스는 별도 public 저장소로 나간다:
+`talkverselab/gym-free-releases` (APK만, 소스 없음).** 앱은 그쪽 주소를 본다. `main` 푸시 → Actions가 서명 APK와 `latest.json`을
 `latest` 태그에 올림 → 앱이 자기 `buildNumber`와 비교해 내려받고 시스템 설치 화면을 띄움.
 - 빌드 번호는 `github.run_number`(단조 증가). pubspec의 `+N`은 CI가 `--build-number`로 덮어씀.
 - 채널 `gymfree/installer`, FileProvider authority `${applicationId}.updateprovider`
   (ML Kit의 `mlkitinitprovider`와 충돌 없음).
-- **미완료 조건 2가지**: ① 저장소가 **public**이어야 앱이 토큰 없이 릴리스를 받음(현재 private).
-  ② 리포 secrets에 `KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_PASSWORD` / `KEY_ALIAS` 등록 필요.
-  키가 없으면 `android/app/build.gradle.kts`가 디버그 키로 폴백함(기존 설치본과 서명이 다르면 덮어쓰기 설치 실패).
+- 서명 secrets(`KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_PASSWORD` / `KEY_ALIAS`)는 등록됨.
+  키가 없으면 `android/app/build.gradle.kts`가 디버그 키로 폴백함(서명이 다르면 덮어쓰기 설치 실패).
+- **남은 조건**: `RELEASE_TOKEN` secret — `gym-free-releases`의 Contents 읽기·쓰기만 가진
+  fine-grained PAT. 없으면 CI 마지막 단계(릴리스 업로드)가 실패한다.
+- CI Flutter 버전은 로컬(3.41.7)과 같게 고정. 안 그러면 로컬 통과가 CI에서 깨진다.
 
 ## 운동 종목
 - 맨몸 24종 — 기본 8종(스쿼트·푸시업·플랭크·런지·버피·윗몸일으키기·레그레이즈·풀업) +
