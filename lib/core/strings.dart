@@ -134,5 +134,209 @@ class S {
     'save': {'ko': '저장', 'en': 'Save'},
     'saved': {'ko': '저장되었습니다', 'en': 'Saved'},
     'edit': {'ko': '수정', 'en': 'Edit'},
+    // ---------- ACSM schedule ----------
+    'tabSchedule': {'ko': '스케줄', 'en': 'Schedule'},
+    'scheduleTitle': {'ko': 'ACSM 스케줄', 'en': 'ACSM schedule'},
+    'acsmBadge': {'ko': 'ACSM 2026 권고 기반', 'en': 'Based on ACSM 2026'},
+    'noScheduleTitle': {'ko': '아직 스케줄이 없습니다', 'en': 'No schedule yet'},
+    'noScheduleBody': {
+      'ko': '운동 방식과 분할을 고르면 ACSM 2026 권고에 맞춰 주간 스케줄을 자동으로 짜드립니다.',
+      'en': 'Pick a training track and a split — we build a weekly schedule that follows the ACSM 2026 guidance.'
+    },
+    'makeSchedule': {'ko': '스케줄 만들기', 'en': 'Build my schedule'},
+    'remakeSchedule': {'ko': '스케줄 다시 짜기', 'en': 'Rebuild schedule'},
+    'scheduleCreated': {'ko': '스케줄이 만들어졌습니다', 'en': 'Schedule created'},
+    // setup: mode
+    'modeTitle': {'ko': '어떤 방식으로 운동하시나요?', 'en': 'How do you train?'},
+    'modeBody': {
+      'ko': '세 가지 중 하나를 고르면 그에 맞는 종목만 추천합니다.',
+      'en': 'Pick one track and we only recommend exercises that fit it.'
+    },
+    'modeBodyweight': {'ko': '맨몸운동', 'en': 'Bodyweight'},
+    'modeBodyweightDesc': {
+      'ko': '도구 없이 몸만으로. 집·야외 어디서나.',
+      'en': 'Nothing but your body — anywhere.'
+    },
+    'modeGear': {'ko': '기구를 이용한 맨몸운동', 'en': 'Bodyweight + home gear'},
+    'modeGearDesc': {
+      'ko': '밴드·덤벨·매트·철봉 등 가진 도구를 고르면 그에 맞는 운동을 추천합니다.',
+      'en': 'Tell us what you own — band, dumbbells, mat, bar — and we pick to match.'
+    },
+    'modeMachine': {'ko': '기구를 이용한 운동', 'en': 'Gym machines'},
+    'modeMachineDesc': {
+      'ko': '헬스장 머신·프리웨이트로 분할 운동을 구성합니다.',
+      'en': 'Build the split around gym machines and free weights.'
+    },
+    // setup: gear
+    'gearTitle': {'ko': '가지고 있는 도구를 골라주세요', 'en': 'Which gear do you own?'},
+    'gearBody': {
+      'ko': '고른 도구로 할 수 있는 운동만 스케줄에 들어갑니다.',
+      'en': 'Only exercises you can do with the selected gear go into the schedule.'
+    },
+    // setup: machines
+    'machineTitle': {'ko': '헬스장에 있는 기구를 확인해주세요', 'en': 'Confirm the machines at your gym'},
+    'machineBody': {
+      'ko': '일반적인 헬스장 기구는 미리 선택해 두었습니다. 없는 기구는 선택을 해제하고, 추가로 있는 기구는 아래에서 골라주세요.',
+      'en': 'The machines most gyms have are pre-selected. Deselect anything your gym lacks, and add extras below.'
+    },
+    'machineCommon': {'ko': '일반 헬스장 기구 (기본 선택)', 'en': 'Standard gym machines (pre-selected)'},
+    'machineExtra': {'ko': '추가 기구', 'en': 'Extra machines'},
+    'selectAll': {'ko': '전체 선택', 'en': 'Select all'},
+    'clearAll': {'ko': '전체 해제', 'en': 'Clear all'},
+    'selectedCount': {'ko': '개 선택됨', 'en': 'selected'},
+    'noMachineSelected': {
+      'ko': '기구를 하나 이상 선택해주세요.',
+      'en': 'Select at least one machine.'
+    },
+    'noGearSelected': {
+      'ko': '도구를 하나 이상 선택해주세요.',
+      'en': 'Select at least one piece of gear.'
+    },
+    // setup: split
+    'splitTitle': {'ko': '몇 분할로 하시겠어요?', 'en': 'Which split?'},
+    'splitBody': {
+      'ko': 'ACSM 권고에 따라 같은 부위는 최소 48시간 쉬도록 요일을 배치합니다.',
+      'en': 'Days are spread so each muscle group gets the 48 h of rest ACSM asks for.'
+    },
+    'split3': {'ko': '3분할', 'en': '3-day split'},
+    'split3Desc': {'ko': '밀기 · 당기기 · 하체 — 월/수/금', 'en': 'Push · Pull · Legs — Mon/Wed/Fri'},
+    'split4': {'ko': '4분할', 'en': '4-day split'},
+    'split4Desc': {
+      'ko': '가슴+삼두 · 등+이두 · 어깨+코어 · 하체 — 월/화/목/금',
+      'en': 'Chest+Tri · Back+Bi · Shoulders+Core · Legs — Mon/Tue/Thu/Fri'
+    },
+    'split5': {'ko': '5분할', 'en': '5-day split'},
+    'split5Desc': {
+      'ko': '가슴 · 등 · 어깨 · 하체 · 팔+코어 — 월~금',
+      'en': 'Chest · Back · Shoulders · Legs · Arms+Core — Mon-Fri'
+    },
+    // setup: options
+    'optionTitle': {'ko': '마지막으로 확인해주세요', 'en': 'One last check'},
+    'sessionMinutes': {'ko': '회당 운동 시간', 'en': 'Minutes per session'},
+    // day titles
+    'dayPush': {'ko': '밀기 (가슴·어깨·삼두)', 'en': 'Push (chest · shoulders · triceps)'},
+    'dayPull': {'ko': '당기기 (등·이두)', 'en': 'Pull (back · biceps)'},
+    'dayLegsCore': {'ko': '하체 · 코어', 'en': 'Legs · Core'},
+    'dayChestTri': {'ko': '가슴 · 삼두', 'en': 'Chest · Triceps'},
+    'dayBackBi': {'ko': '등 · 이두', 'en': 'Back · Biceps'},
+    'dayShoulderCore': {'ko': '어깨 · 코어', 'en': 'Shoulders · Core'},
+    'dayLegs': {'ko': '하체', 'en': 'Legs'},
+    'dayChest': {'ko': '가슴', 'en': 'Chest'},
+    'dayBack': {'ko': '등', 'en': 'Back'},
+    'dayShoulder': {'ko': '어깨', 'en': 'Shoulders'},
+    'dayArmsCore': {'ko': '팔 · 코어', 'en': 'Arms · Core'},
+    // body parts
+    'partChest': {'ko': '가슴', 'en': 'Chest'},
+    'partBack': {'ko': '등', 'en': 'Back'},
+    'partShoulders': {'ko': '어깨', 'en': 'Shoulders'},
+    'partBiceps': {'ko': '이두', 'en': 'Biceps'},
+    'partTriceps': {'ko': '삼두', 'en': 'Triceps'},
+    'partLegs': {'ko': '하체', 'en': 'Legs'},
+    'partGlutes': {'ko': '엉덩이', 'en': 'Glutes'},
+    'partCore': {'ko': '코어', 'en': 'Core'},
+    'partCardio': {'ko': '유산소', 'en': 'Cardio'},
+    // schedule / day detail
+    'warmup': {'ko': '워밍업', 'en': 'Warm-up'},
+    'cardioBlock': {'ko': '유산소', 'en': 'Cardio'},
+    'weeklyCardio': {'ko': '주간 유산소 목표', 'en': 'Weekly cardio target'},
+    'restBetweenSets': {'ko': '세트 간 휴식', 'en': 'Rest between sets'},
+    'todayLabel': {'ko': '오늘', 'en': 'Today'},
+    'acsmTipTitle': {'ko': 'ACSM 2026 요약', 'en': 'ACSM 2026 in short'},
+    'acsmTipBody': {
+      'ko': '• 주요 근육군은 주 2회 이상, 같은 부위는 48시간 이상 휴식\n'
+          '• 근력 목표 6~12회 × 2~4세트, 세트 간 2~3분 휴식\n'
+          '• 체중감량·지구력 목표 12~20회, 세트 간 30~90초 휴식\n'
+          '• 다관절(복합) 운동을 단관절 운동보다 먼저\n'
+          '• 65세 이상은 10~15회 중강도 범위 권장\n'
+          '• 중강도 유산소 주 150분 이상 (체중감량은 250분 이상)\n'
+          '• 목표를 2회 이상 초과해 2회 연속 성공하면 부하를 올리세요 (2-for-2 규칙)',
+      'en': '• Train each major muscle group 2+ times a week, 48 h apart\n'
+          '• Strength: 6-12 reps x 2-4 sets, 2-3 min rest\n'
+          '• Weight loss / endurance: 12-20 reps, 30-90 s rest\n'
+          '• Multi-joint work before single-joint work\n'
+          '• Age 65+: 10-15 reps at moderate intensity\n'
+          '• 150+ min of moderate cardio a week (250+ for weight loss)\n'
+          '• Beat the target by 2 reps twice in a row, then add load (2-for-2 rule)'
+    },
+    'freqNote': {
+      'ko': '분할 운동은 각 부위를 주 1회 자극합니다. ACSM은 부위별 주 2회 이상을 권장하므로, 여력이 되면 같은 사이클을 주 2회 돌리거나 부위별 세트 수를 늘리세요.',
+      'en': 'A split hits each muscle group once a week. ACSM asks for 2+ times, so run the cycle twice a week or add sets per muscle group when you can.'
+    },
+    'cardioSum': {'ko': '스케줄 합계', 'en': 'In this schedule'},
+    'cardioGapNote': {
+      'ko': '남는 유산소 시간은 휴식일에 가볍게 채우세요.',
+      'en': 'Make up the remaining cardio on your rest days.'
+    },
+    'addLoadHint': {
+      'ko': '2회 연속 목표를 넘겼습니다 — 중량이나 난이도를 올릴 때입니다.',
+      'en': 'You beat the target twice in a row — time to add load.'
+    },
+    // performance log
+    'logToday': {'ko': '수행 기록하기', 'en': 'Log what I did'},
+    'editLog': {'ko': '수행 기록 수정', 'en': 'Edit my log'},
+    'logTitle': {'ko': '실제 수행 내역', 'en': 'What I actually did'},
+    'logBody': {
+      'ko': '실제로 한 세트에 체크하고 횟수와 중량을 적어주세요. 다음 스케줄에 반영됩니다.',
+      'en': 'Tick the sets you actually did and enter the real reps and load. It feeds the next schedule.'
+    },
+    'markSkipped': {'ko': '이 날은 건너뜀', 'en': 'Skipped this day'},
+    'setNo': {'ko': '세트', 'en': 'Set'},
+    'weightKg': {'ko': '중량(kg)', 'en': 'Weight (kg)'},
+    'planned': {'ko': '계획', 'en': 'Planned'},
+    'actual': {'ko': '실제', 'en': 'Actual'},
+    'noteHint': {'ko': '메모 (컨디션, 통증, 변경 사항 등)', 'en': 'Notes (condition, pain, changes)'},
+    'cardioDone': {'ko': '유산소 실제 시간 (분)', 'en': 'Cardio actually done (min)'},
+    'saveLog': {'ko': '기록 저장', 'en': 'Save log'},
+    'logSaved': {'ko': '수행 기록이 저장되었습니다', 'en': 'Log saved'},
+    'deleteLog': {'ko': '기록 삭제', 'en': 'Delete log'},
+    'adherence': {'ko': '이행률', 'en': 'Adherence'},
+    'weekAdherence': {'ko': '이번 주 이행률', 'en': 'This week'},
+    'statusDone': {'ko': '완료', 'en': 'Done'},
+    'statusPartial': {'ko': '일부 수행', 'en': 'Partial'},
+    'statusSkipped': {'ko': '건너뜀', 'en': 'Skipped'},
+    'statusNotLogged': {'ko': '미기록', 'en': 'Not logged'},
+    'logHistory': {'ko': '수행 기록', 'en': 'Log history'},
+    'noLogs': {'ko': '아직 수행 기록이 없습니다', 'en': 'Nothing logged yet'},
+    'totalVolume': {'ko': '총 볼륨', 'en': 'Total volume'},
+    'doneLabel': {'ko': '완료', 'en': 'Done'},
+    'cancel': {'ko': '취소', 'en': 'Cancel'},
+    'delete': {'ko': '삭제', 'en': 'Delete'},
+    // ---------- in-app update ----------
+    'updateTitle': {'ko': '앱 업데이트', 'en': 'App update'},
+    'updateInstalled': {'ko': '지금 이 앱', 'en': 'Installed now'},
+    'updateLatest': {'ko': '최신 빌드', 'en': 'Latest build'},
+    'updateCheck': {'ko': '업데이트 확인', 'en': 'Check for updates'},
+    'updateChecking': {'ko': '확인 중…', 'en': 'Checking…'},
+    'updateUpToDate': {'ko': '최신 버전입니다', 'en': 'You are up to date'},
+    'updateAvailable': {'ko': '새 빌드가 있습니다', 'en': 'A new build is available'},
+    'updateDownload': {'ko': '내려받기', 'en': 'Download'},
+    'updateDownloading': {'ko': '내려받는 중', 'en': 'Downloading'},
+    'updateInstall': {'ko': '설치', 'en': 'Install'},
+    'updateRetry': {'ko': '다시 시도', 'en': 'Try again'},
+    'updateBuild': {'ko': '빌드', 'en': 'Build'},
+    'updateCommit': {'ko': '커밋', 'en': 'Commit'},
+    'updateBuiltAt': {'ko': '빌드 시각', 'en': 'Built'},
+    'updateSize': {'ko': '용량', 'en': 'Size'},
+    'updateNotes': {'ko': '변경 내용', 'en': 'Changes'},
+    'updateNeedPermission': {
+      'ko': '「출처를 알 수 없는 앱 설치」를 허용해 주세요. 방금 연 설정에서 이 앱을 켠 뒤 「설치」를 다시 누르면 됩니다.',
+      'en': 'Allow "install unknown apps" for this app in the settings screen that just opened, then tap Install again.'
+    },
+    'updateNoNetwork': {
+      'ko': '네트워크에 연결하지 못했습니다.',
+      'en': 'Could not reach the network.'
+    },
+    'updateFetchFailed': {
+      'ko': '릴리스를 읽지 못했습니다',
+      'en': 'Could not read the release'
+    },
+    'updateMissingFile': {
+      'ko': '내려받은 파일을 찾지 못했습니다.',
+      'en': 'The downloaded file is missing.'
+    },
+    'updateHint': {
+      'ko': 'GitHub 릴리스에서 최신 빌드를 받아 설치합니다. 로컬에서 만든 빌드를 쓰고 있다면 항상 새 빌드가 있다고 표시될 수 있습니다.',
+      'en': 'Installs the latest build from the GitHub release. A locally built APK will usually look out of date here.'
+    },
   };
 }

@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Cloudflare wrangler cache (contains the account id)
+.wrangler/
+
+# ACSM reference material — third-party copyrighted documents, kept local only
+Source/

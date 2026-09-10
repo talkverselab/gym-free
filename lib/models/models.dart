@@ -1,7 +1,7 @@
 /// Core data models. Everything serializes to plain JSON for local storage.
 library;
 
-enum Equipment { none, band, dumbbell, mat, bar }
+enum Equipment { none, band, dumbbell, mat, bar, machine }
 
 enum Goal { strength, weightLoss, endurance, habit }
 
@@ -9,6 +9,13 @@ enum CountMode { reps, time }
 
 /// Which joint angle drives the rep state machine.
 enum TrackJoint { knee, elbow, hip }
+
+/// ACSM 2026 movement frame: every training week should cover upper and lower
+/// body in both the pushing and the pulling direction, plus core work.
+enum MovementPattern { upperPush, upperPull, lowerPush, lowerPull, core, cardio }
+
+/// Finer body-part tag used to build 3/4/5-way splits.
+enum BodyPart { chest, back, shoulders, biceps, triceps, legs, glutes, core, cardio }
 
 class RepSpec {
   final TrackJoint joint;
@@ -28,6 +35,8 @@ class ExerciseDef {
   final String nameEn;
   final Equipment equipment;
   final CountMode countMode;
+  final MovementPattern pattern;
+  final BodyPart part;
   final List<String> musclesKo;
   final List<String> musclesEn;
   final String guideKo;
@@ -37,12 +46,20 @@ class ExerciseDef {
   final bool lowerBody;
   final bool core;
 
+  /// Load is external and worth logging (machines, barbells, dumbbells).
+  final bool weighted;
+
+  /// Part of the "every gym has one" machine list that is pre-selected.
+  final bool commonGym;
+
   const ExerciseDef({
     required this.id,
     required this.nameKo,
     required this.nameEn,
     required this.equipment,
     required this.countMode,
+    required this.pattern,
+    required this.part,
     required this.musclesKo,
     required this.musclesEn,
     required this.guideKo,
@@ -51,6 +68,8 @@ class ExerciseDef {
     this.repSpec,
     this.lowerBody = false,
     this.core = false,
+    this.weighted = false,
+    this.commonGym = false,
   });
 
   String name(bool ko) => ko ? nameKo : nameEn;

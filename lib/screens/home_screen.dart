@@ -6,6 +6,7 @@ import '../data/exercise_catalog.dart';
 import '../data/storage.dart';
 import '../models/models.dart';
 import 'session_screen.dart';
+import 'update_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -54,6 +55,12 @@ class HomeScreenState extends State<HomeScreen> {
             },
             child: Text(S.isKo ? 'EN' : '한국어',
                 style: const TextStyle(color: GfColors.textDim)),
+          ),
+          IconButton(
+            tooltip: S.t('updateTitle'),
+            icon: const Icon(Icons.system_update_alt, color: GfColors.textDim),
+            onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const UpdateScreen())),
           ),
         ],
       ),

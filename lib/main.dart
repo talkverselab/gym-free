@@ -9,6 +9,7 @@ import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/plan_screen.dart';
+import 'screens/schedule_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,6 +59,7 @@ class _MainShellState extends State<MainShell> {
   int _tab = 0;
   final _homeKey = GlobalKey<HomeScreenState>();
   final _historyKey = GlobalKey<HistoryScreenState>();
+  final _scheduleKey = GlobalKey<ScheduleScreenState>();
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +68,7 @@ class _MainShellState extends State<MainShell> {
         index: _tab,
         children: [
           HomeScreen(key: _homeKey),
+          ScheduleScreen(key: _scheduleKey),
           const PlanScreen(),
           const GuideScreen(),
           HistoryScreen(key: _historyKey),
@@ -78,13 +81,19 @@ class _MainShellState extends State<MainShell> {
         onDestinationSelected: (i) {
           setState(() => _tab = i);
           if (i == 0) _homeKey.currentState?.reload();
-          if (i == 3) _historyKey.currentState?.reload();
+          if (i == 1) _scheduleKey.currentState?.reload();
+          if (i == 4) _historyKey.currentState?.reload();
         },
         destinations: [
           NavigationDestination(
               icon: const Icon(Icons.home_outlined),
               selectedIcon: const Icon(Icons.home, color: GfColors.neon),
               label: S.t('tabHome')),
+          NavigationDestination(
+              icon: const Icon(Icons.event_note_outlined),
+              selectedIcon:
+                  const Icon(Icons.event_note, color: GfColors.neon),
+              label: S.t('tabSchedule')),
           NavigationDestination(
               icon: const Icon(Icons.calendar_month_outlined),
               selectedIcon:

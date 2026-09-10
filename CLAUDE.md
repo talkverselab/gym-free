@@ -1,0 +1,88 @@
+# Gym Free — 프로젝트 컨텍스트
+
+맨몸운동 코치 Flutter 앱. 이 방(세션)은 **gym-free 앱 개발 전용**입니다.
+웹 랜딩/가이드(talkverse.uk/gym-free)는 별도 저장소(`talkverse-site`)에서 관리하므로 이 방에서 건드리지 않습니다.
+
+## 무엇을 만드는 앱인가
+- 맨몸·소도구(밴드·덤벨·매트·철봉) 운동을 가르치고, 몸에 맞는 계획을 짜주는 앱.
+- 운동 수행을 **카메라로 촬영하되 영상은 저장하지 않음** — ML Kit BlazePose로 33개 관절 좌표만 추출해 초저용량(15fps 양자화+gzip, 약 2~4MB/시간)으로 기록. 색·얼굴 없음, 몸의 움직임만.
+- 관절 각도로 **횟수 자동 카운팅**, 움직임 정지로 **휴식 자동 감지·타이머**.
+- 기록 데이터로 **다음 운동계획을 자동 조정**(규칙 기반, 추후 AI/트레이너로 교체 가능한 구조).
+- 유료 버전 로드맵: 트레이너 매칭 + 스켈레톤 리플레이 전송.
+
+## 기술 스택
+- **Flutter** (Android 우선, 개발 PC가 Windows라 iOS 빌드 불가), 패키지명 `com.gymfree.gymfree`
+- `google_mlkit_pose_detection`(온디바이스 BlazePose), `camera`, `shared_preferences`, `path_provider`, `intl`
+- **로컬 저장만** (서버 없음). SharedPreferences + JSON/gzip 파일.
+- 디자인: 다크 + 네온 라임(#C6FF4A). 한국어/영어 커스텀 i18n(`lib/core/strings.dart`의 `S` 클래스).
+
+## 코드 구조 (`lib/`)
+- `core/` — theme.dart(디자인 토큰), strings.dart(ko/en)
+- `models/` — models.dart(프로필·운동·계획·세션 기록)
+- `data/` — exercise_catalog.dart(운동 카탈로그), storage.dart(로컬 저장)
+- `logic/` — rep_counter.dart(관절각 상태머신), rest_detector.dart(움직임 에너지), pose_recorder.dart(양자화+gzip), plan_generator.dart(규칙 기반 계획), pose_math.dart
+- `screens/` — onboarding, home, plan, session(카메라), session_review(기록 수정), replay(스틱피겨), guide, history,
+  schedule(ACSM 스케줄 탭), schedule_setup(설정 위저드), schedule_log(수행 기록), schedule_common(공용 라벨), update(앱 업데이트)
+- `services/` — update_service.dart(GitHub 릴리스 자체 업데이트)
+- `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
+
+## ACSM 스케줄 (탭 2번)
+`logic/acsm_scheduler.dart` — ACSM 2026 권고를 코드로 옮긴 분할 스케줄 생성기.
+- **3파트 선택**: 맨몸 / 맨몸+소도구(밴드·덤벨·매트·철봉) / 헬스기구.
+  헬스기구는 `data/gym_catalog.dart`의 `commonGym: true` 항목이 기본 선택으로 뜨고,
+  해제하거나 추가 기구(`kExtraMachines`)를 더 고를 수 있음.
+- **3/4/5분할** 선택 → 부위별 48시간 휴식이 지켜지는 요일 배치(월수금 / 월화목금 / 월~금).
+- 다관절 → 단관절 순서, 목표별 세트·횟수·휴식(근력 6~12회 2~3분 / 감량·지구력 12~20회 30~90초),
+  65세 이상 10~15회, 워밍업 5~10분, 주 150분(감량 250분) 유산소.
+- **2-for-2 규칙**: 목표를 2회 이상 초과해 2회 연속 성공하면 부하 증가를 제안(`shouldAddLoad`).
+- **수행 기록**: 세트별 체크·실제 횟수·중량·유산소 시간·메모를 직접 입력(`schedule_log_screen.dart`).
+  이행률이 계산되고 다음 스케줄 생성 시 `progressionFactor`로 반영됨. 파일 저장 위치는 앱 문서폴더 `schedule_logs/`.
+- 분할 운동은 부위별 주 1회라 ACSM의 "주 2회 이상" 권고와 어긋나는데, 이 사실을 스케줄 화면에 명시(`freqNote`).
+- 분류 필드: `ExerciseDef.pattern`(MovementPattern: 상/하체 × 밀기/당기기 + 코어/유산소), `ExerciseDef.part`(BodyPart).
+
+## 앱 자체 업데이트 (GitHub 릴리스)
+홈 상단 ⟳ 아이콘 → 업데이트 화면. `main` 푸시 → Actions가 서명 APK와 `latest.json`을
+`latest` 태그에 올림 → 앱이 자기 `buildNumber`와 비교해 내려받고 시스템 설치 화면을 띄움.
+- 빌드 번호는 `github.run_number`(단조 증가). pubspec의 `+N`은 CI가 `--build-number`로 덮어씀.
+- 채널 `gymfree/installer`, FileProvider authority `${applicationId}.updateprovider`
+  (ML Kit의 `mlkitinitprovider`와 충돌 없음).
+- **미완료 조건 2가지**: ① 저장소가 **public**이어야 앱이 토큰 없이 릴리스를 받음(현재 private).
+  ② 리포 secrets에 `KEYSTORE_BASE64` / `KEYSTORE_PASSWORD` / `KEY_PASSWORD` / `KEY_ALIAS` 등록 필요.
+  키가 없으면 `android/app/build.gradle.kts`가 디버그 키로 폴백함(기존 설치본과 서명이 다르면 덮어쓰기 설치 실패).
+
+## 운동 종목
+- 맨몸 24종 — 기본 8종(스쿼트·푸시업·플랭크·런지·버피·윗몸일으키기·레그레이즈·풀업) +
+  분할용 16종(인클라인/파이크/다이아몬드 푸시업, 체어 딥스, 인버티드·타월·언더그립 로우,
+  불가리안 스플릿 스쿼트, 월싯, 카프레이즈, 한다리 힙브릿지, 굿모닝, 사이드플랭크,
+  데드버그, 바이시클 크런치, 마운틴 클라이머, 할로우 홀드).
+- 밴드 3종 · 덤벨 4종 · 매트 3종.
+- 헬스기구 30종 (`data/gym_catalog.dart`) — 가슴/등/어깨/팔/하체/코어/유산소.
+- 각도 임계값은 `lib/data/exercise_catalog.dart`의 `RepSpec`에서 조정.
+
+## 현재 상태 (2026-09)
+- MVP + ACSM 스케줄 + 자체 업데이트. `flutter analyze` 클린, 테스트 20건 통과.
+- 릴리스 APK 빌드 확인(91.9MB, 로컬 빌드는 디버그 키 서명). 삼성 SM-S936N 실기기 설치 완료.
+- 앱 GitHub 저장소: **https://github.com/talkverselab/gym-free** (private). 이 폴더(`C:\Users\Johnjeon\gym-free`)가 앱 루트. (웹 사이트 저장소 `talkverse-site`와 혼동 주의.)
+
+## 자주 쓰는 명령
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d <device-id>          # 실기기 실행
+flutter install --release -d <id>   # 릴리즈 APK 설치
+flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
+```
+- 연결 기기 확인: `flutter devices`
+- adb가 PATH에 없으니 설치는 `flutter install` 사용.
+
+## 다음 작업 후보
+- 저장소 public 전환 + 서명 키 secrets 등록 → 자체 업데이트 실제 동작 확인.
+- 실기기에서 포즈 인식/카운팅 각도 임계값 튜닝(`RepSpec`).
+- 스케줄 화면에서 바로 카메라 세션을 시작하도록 `SessionScreen`과 연결(현재는 수동 기록만).
+- APK 용량 축소(`--split-per-abi` 또는 appbundle).
+- 유료 버전(트레이너 매칭) 설계.
+
+## 주의
+- 웹 사이트(talkverse.uk) 작업은 이 방에서 하지 말 것 — `C:\Users\Johnjeon\talkverse-site` 저장소 소관.
+- 커밋은 사용자가 요청할 때만. private 저장소 기준.

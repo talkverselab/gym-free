@@ -19,8 +19,8 @@ class _GuideScreenState extends State<GuideScreen> {
   Widget build(BuildContext context) {
     final ko = S.isKo;
     final list = _filter == null
-        ? kExercises
-        : kExercises.where((e) => e.equipment == _filter).toList();
+        ? kAllExercises
+        : kAllExercises.where((e) => e.equipment == _filter).toList();
     return Scaffold(
       appBar: AppBar(
         title:
@@ -41,6 +41,7 @@ class _GuideScreenState extends State<GuideScreen> {
                   (Equipment.dumbbell, S.t('equipDumbbell')),
                   (Equipment.mat, S.t('equipMat')),
                   (Equipment.bar, S.t('equipBar')),
+                  (Equipment.machine, S.t('modeMachine')),
                 ])
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -161,6 +162,7 @@ class _GuideScreenState extends State<GuideScreen> {
         Equipment.dumbbell => 'equipDumbbell',
         Equipment.mat => 'equipMat',
         Equipment.bar => 'equipBar',
+        Equipment.machine => 'modeMachine',
         Equipment.none => 'bodyweight',
       };
 }
