@@ -225,21 +225,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
       );
 
-  Widget _group(List<Widget> tiles) => Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
+  /// A Material — not a plain DecoratedBox — so the tiles' tap ripples are
+  /// painted on top of the group background instead of behind it.
+  Widget _group(List<Widget> tiles) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Material(
           color: GfColors.surface,
           borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          children: [
-            for (var i = 0; i < tiles.length; i++) ...[
-              if (i > 0)
-                const Divider(
-                    height: 1, thickness: 1, color: GfColors.surfaceHi),
-              tiles[i],
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              for (var i = 0; i < tiles.length; i++) ...[
+                if (i > 0)
+                  const Divider(
+                      height: 1, thickness: 1, color: GfColors.surfaceHi),
+                tiles[i],
+              ],
             ],
-          ],
+          ),
         ),
       );
 

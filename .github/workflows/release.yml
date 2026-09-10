@@ -22,9 +22,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      # Pinned so CI and the dev machine compile against the same framework —
+      # an unpinned "latest stable" already broke a build that passed locally.
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.41.7'
           cache: true
 
       - name: Restore signing key
