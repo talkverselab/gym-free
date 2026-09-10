@@ -49,3 +49,7 @@ app.*.map.json
 
 # ACSM reference material — third-party copyrighted documents, kept local only
 Source/
+
+# Local credential notes — never commit (this repo is public)
+비번.txt
+*.pw
