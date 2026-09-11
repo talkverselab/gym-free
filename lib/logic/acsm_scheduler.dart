@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../data/exercise_catalog.dart';
 import '../data/gym_catalog.dart';
+import '../data/side_activities.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
 
@@ -50,27 +51,48 @@ class AcsmScheduler {
     }
   }
 
-  /// Weekday spread that keeps 48 h between sessions hitting the same group.
-  static List<int> weekdays(SplitType split) => switch (split) {
-        SplitType.split3 => const [
-            DateTime.monday,
-            DateTime.wednesday,
-            DateTime.friday,
-          ],
-        SplitType.split4 => const [
-            DateTime.monday,
-            DateTime.tuesday,
-            DateTime.thursday,
-            DateTime.friday,
-          ],
-        SplitType.split5 => const [
-            DateTime.monday,
-            DateTime.tuesday,
-            DateTime.wednesday,
-            DateTime.thursday,
-            DateTime.friday,
-          ],
-      };
+  /// The days this schedule actually runs on: what the user picked, or the
+  /// default spread when they left it alone.
+  static List<int> weekdaysFor(ScheduleConfig cfg) {
+    final picked = cfg.weekdays.toSet().toList()..sort();
+    if (picked.length == cfg.trainingDays) return picked;
+    return defaultWeekdays(cfg.split, cfg.cyclesPerWeek);
+  }
+
+  /// Default weekday spread. One cycle spreads the days out for recovery; two
+  /// cycles run back to back so every muscle group gets its ACSM-recommended
+  /// second session in the same week.
+  static List<int> defaultWeekdays(SplitType split, int cycles) {
+    if (cycles >= 2) {
+      // 3-way x2 = Mon-Sat, each group repeating three days later
+      return List.generate(split.days * 2, (i) => DateTime.monday + i)
+          .where((d) => d <= DateTime.sunday)
+          .toList();
+    }
+    return switch (split) {
+      SplitType.split3 => const [
+          DateTime.monday,
+          DateTime.wednesday,
+          DateTime.friday,
+        ],
+      SplitType.split4 => const [
+          DateTime.monday,
+          DateTime.tuesday,
+          DateTime.thursday,
+          DateTime.friday,
+        ],
+      SplitType.split5 => const [
+          DateTime.monday,
+          DateTime.tuesday,
+          DateTime.wednesday,
+          DateTime.thursday,
+          DateTime.friday,
+        ],
+    };
+  }
+
+  /// How many cycles of [split] fit in a week at most.
+  static int maxCycles(SplitType split) => 7 ~/ split.days;
 
   /// Exercises the user can actually perform under this config.
   static List<ExerciseDef> pool(ScheduleConfig cfg) {
@@ -83,7 +105,12 @@ class AcsmScheduler {
                 e.equipment == Equipment.none || cfg.gear.contains(e.equipment))
             .toList();
       case TrainingMode.machine:
-        return kMachines.where((m) => cfg.machineIds.contains(m.id)).toList();
+        // A gym has a floor and a bar too, so bodyweight work belongs in a
+        // machine plan; the machines just get picked first.
+        return [
+          ...kMachines.where((m) => cfg.machineIds.contains(m.id)),
+          ..._fallback,
+        ];
     }
   }
 
@@ -97,7 +124,7 @@ class AcsmScheduler {
     List<PerformanceLog> recent = const [],
   }) {
     final tmpl = template(cfg.split);
-    final wds = weekdays(cfg.split);
+    final wds = weekdaysFor(cfg);
     final basePool = pool(cfg);
     final factor = progressionFactor(recent);
 
@@ -107,13 +134,20 @@ class AcsmScheduler {
       Goal.strength => 150,
       Goal.habit => 150,
     };
-    final perDayCardio =
-        ((weeklyCardio / cfg.split.days) / 5).round() * 5;
+    // Side activities already cover part of the weekly aerobic target — ACSM
+    // counts a vigorous minute as two and a light one as half — so only the
+    // remainder needs to hang off the training days.
+    final sideCardio = sideAerobicMinutes(cfg.sideSessions);
+    final remaining = (weeklyCardio - sideCardio).clamp(0, weeklyCardio);
+    final perDayCardio = ((remaining / cfg.trainingDays) / 5).round() * 5;
 
     final used = <String>{};
     final days = <ScheduleDay>[];
-    for (var i = 0; i < tmpl.length; i++) {
-      final t = tmpl[i];
+    for (var i = 0; i < tmpl.length * cfg.cyclesPerWeek && i < wds.length; i++) {
+      final t = tmpl[i % tmpl.length];
+      // `used` is deliberately not reset between cycles: the second pass
+      // prefers exercises the first pass did not take, so a push day in the
+      // back half of the week is a different session rather than a repeat.
       final picks = _pickForDay(cfg, basePool, t.parts, used);
       days.add(ScheduleDay(
         index: i + 1,
@@ -122,7 +156,7 @@ class AcsmScheduler {
         parts: t.parts,
         items: picks.map((e) => prescribe(e, cfg, factor)).toList(),
         warmupMin: cfg.minutesPerSession >= 45 ? 10 : 6,
-        cardioMin: perDayCardio.clamp(10, 40),
+        cardioMin: remaining <= 0 ? 0 : perDayCardio.clamp(10, 40),
       ));
     }
 
@@ -132,6 +166,18 @@ class AcsmScheduler {
       days: days,
       weeklyCardioMin: weeklyCardio,
     );
+  }
+
+  /// Weekly aerobic minutes the side activities are worth, weighted by
+  /// intensity the way ACSM does.
+  static int sideAerobicMinutes(List<SideSession> sessions) {
+    var total = 0.0;
+    for (final s in sessions) {
+      final def = sideActivityById(s.activityId);
+      if (def == null) continue;
+      total += s.minutes * def.aerobicWeight;
+    }
+    return total.round();
   }
 
   /// How many exercises fit in the session.
@@ -261,6 +307,20 @@ class AcsmScheduler {
       take(e);
     }
 
+    // A gym day should still include bodyweight work. If machines filled every
+    // slot, trade the last one for the best bodyweight move for these parts.
+    if (cfg.mode == TrainingMode.machine && picked.length >= _minExercises) {
+      final hasBodyweight =
+          picked.any((e) => e.equipment == Equipment.none);
+      if (!hasBodyweight) {
+        final bw = firstOf(
+            _fallback.where((e) => fits(e) && parts.contains(e.part)).toList()
+              ..sort(_order),
+            (e) => !picked.any((p) => p.id == e.id) && !used.contains(e.id));
+        if (bw != null) picked[picked.length - 1] = bw;
+      }
+    }
+
     for (final e in picked) {
       used.add(e.id);
     }
@@ -268,49 +328,72 @@ class AcsmScheduler {
   }
 
   /// ACSM sets / reps / rest for the goal, level and age.
+  /// Sets / reps / effort per ACSM 2026.
+  ///
+  /// The 2026 stand deliberately dropped the detailed 2009 spec (8-10
+  /// exercises, 1-4 sets, 8-20 reps, 2-3 min rest, 40-70% 1RM) in favour of
+  /// "train every major muscle group 2+ times a week with high effort", and
+  /// its review found several old knobs make no difference for healthy
+  /// adults: training to failure, machines vs free weights, set structure,
+  /// time under tension, periodisation, time of day, and **how long you rest
+  /// between sets**. So rest here is a comfort default, not a prescription.
+  ///
+  /// What it does specify:
+  /// * strength — heavy load, full range, 2-3 sets per exercise, key lifts early
+  /// * hypertrophy — 10+ sets per muscle group per week; load anywhere from
+  ///   30-100% 1RM as long as effort is high
+  /// * effort — stop 2-3 reps short of failure (RIR 2-3) rather than going to
+  ///   failure; older adults are steered away from failure training entirely
+  /// * two sets per exercise is the practical minimum worth doing
   static ScheduleItem prescribe(ExerciseDef e, ScheduleConfig cfg, double factor) {
     final senior = cfg.age >= 65;
     int sets;
     int reps;
+    int rir;
     int rest;
 
     switch (cfg.goal) {
       case Goal.strength:
-        // novice / intermediate: 8-12 reps; advanced lifters go heavier
-        sets = cfg.level >= 3 ? 4 : 3;
-        reps = cfg.level >= 4 ? 6 : (cfg.level >= 3 ? 8 : 10);
-        rest = cfg.level >= 3 ? 180 : 120;
+        // heavy load, 2-3 sets; reps are a starting point, effort is the point
+        sets = cfg.level >= 3 ? 3 : 2;
+        reps = cfg.level >= 4 ? 6 : 8;
+        rir = 2;
+        rest = 120;
       case Goal.weightLoss:
+        // volume drives the muscle side; the aerobic target does the rest
         sets = 3;
         reps = 14;
-        rest = 60;
+        rir = 2;
+        rest = 75;
       case Goal.endurance:
-        sets = cfg.level >= 3 ? 3 : 2;
+        sets = 3;
         reps = 18;
-        rest = 45;
+        rir = 3;
+        rest = 60;
       case Goal.habit:
+        // the minimal dose the stand says is still clearly worth doing
         sets = 2;
         reps = 12;
+        rir = 3;
         rest = 90;
     }
 
     if (senior) {
-      // ACSM: 10-15 reps at moderate intensity for older adults
-      reps = reps.clamp(10, 15);
+      // the stand advises older adults away from training to failure
+      rir = math.max(rir, 3);
       sets = math.min(sets, 3);
-      rest = math.max(rest, 60);
     }
 
-    reps = (reps * factor).round().clamp(senior ? 10 : 5, senior ? 15 : 20);
+    reps = (reps * factor).round().clamp(5, 25);
 
     if (e.countMode == CountMode.time) {
       final base = 20 + cfg.level * 10;
       final hold = (base * factor).round().clamp(15, 90);
       return ScheduleItem(
-          exerciseId: e.id, sets: sets, timeSec: hold, restSec: rest);
+          exerciseId: e.id, sets: sets, timeSec: hold, rir: rir, restSec: rest);
     }
     return ScheduleItem(
-        exerciseId: e.id, sets: sets, reps: reps, restSec: rest);
+        exerciseId: e.id, sets: sets, reps: reps, rir: rir, restSec: rest);
   }
 
   /// >1 when the user is beating the prescription, <1 when falling short.
@@ -338,7 +421,8 @@ class AcsmScheduler {
   }
 
   /// True when the last two logged sessions cleared the target by 2+ reps on
-  /// every set — the ACSM "2-for-2 rule" cue to add load.
+  /// every set — the classic cue to add load. ACSM 2026 treats progression as
+  /// optional rather than required, so this is a suggestion, not a demand.
   static bool shouldAddLoad(List<PerformanceLog> recent, String exerciseId) {
     final hits = <bool>[];
     for (final log in recent) {

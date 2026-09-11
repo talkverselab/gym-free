@@ -13,6 +13,7 @@ void main() {
     Goal goal = Goal.strength,
     int level = 2,
     int age = 30,
+    int cycles = 1,
   }) =>
       ScheduleConfig(
         mode: mode,
@@ -23,6 +24,7 @@ void main() {
         minutesPerSession: 45,
         level: level,
         age: age,
+        cyclesPerWeek: cycles,
       );
 
   test('each split produces its number of days, all filled', () {
@@ -100,24 +102,77 @@ void main() {
     }
   });
 
-  test('older adults get the ACSM 10-15 rep range', () {
+  test('older adults are steered away from training to failure', () {
     final s = AcsmScheduler.generate(config(age: 70, goal: Goal.strength));
-    final reps = s.days
-        .expand((d) => d.items)
-        .where((i) => i.reps > 0)
-        .map((i) => i.reps);
-    expect(reps, isNotEmpty);
-    for (final r in reps) {
-      expect(r >= 10 && r <= 15, isTrue, reason: '$r reps outside 10-15');
+    final items = s.days.expand((d) => d.items);
+    expect(items, isNotEmpty);
+    for (final i in items) {
+      expect(i.rir >= 3, isTrue, reason: 'RIR ${i.rir} is too close to failure');
+      expect(i.sets <= 3, isTrue, reason: '${i.sets} sets is too many');
     }
   });
 
-  test('strength rest periods are longer than fat-loss rest periods', () {
+  test('strength stays inside the ACSM 2026 2-3 sets per exercise band', () {
+    for (final level in [1, 3, 5]) {
+      final s = AcsmScheduler.generate(config(goal: Goal.strength, level: level));
+      for (final i in s.days.expand((d) => d.items)) {
+        expect(i.sets >= 2 && i.sets <= 3, isTrue,
+            reason: 'level $level gave ${i.sets} sets');
+      }
+    }
+  });
+
+  test('every prescription leaves reps in reserve rather than going to failure',
+      () {
+    for (final goal in Goal.values) {
+      final s = AcsmScheduler.generate(config(goal: goal));
+      for (final i in s.days.expand((d) => d.items)) {
+        expect(i.rir >= 2, isTrue, reason: '${goal.name} gave RIR ${i.rir}');
+      }
+    }
+  });
+
+  test('weight loss gets a bigger aerobic target than strength', () {
     final strength = AcsmScheduler.generate(config(goal: Goal.strength));
     final loss = AcsmScheduler.generate(config(goal: Goal.weightLoss));
-    expect(strength.days.first.items.first.restSec,
-        greaterThan(loss.days.first.items.first.restSec));
     expect(loss.weeklyCardioMin, greaterThan(strength.weeklyCardioMin));
+  });
+
+  test('two cycles a week reach the ACSM 2x per muscle group frequency', () {
+    final once = config(split: SplitType.split3, cycles: 1);
+    final twice = config(split: SplitType.split3, cycles: 2);
+    expect(once.meetsAcsmFrequency, isFalse);
+    expect(twice.meetsAcsmFrequency, isTrue);
+
+    final s = AcsmScheduler.generate(twice);
+    expect(s.days.length, 6);
+
+    // each title comes round exactly twice, on days at least 48 h apart
+    final byTitle = <String, List<int>>{};
+    for (final d in s.days) {
+      byTitle.putIfAbsent(d.titleKey, () => []).add(d.weekday);
+    }
+    for (final entry in byTitle.entries) {
+      expect(entry.value.length, 2, reason: entry.key);
+      final days = entry.value..sort();
+      expect(days[1] - days[0] >= 2, isTrue,
+          reason: '${entry.key} on $days is too close together');
+    }
+  });
+
+  test('side activities count toward the weekly aerobic target', () {
+    const hike = SideSession(
+        activityId: 'hiking', weekday: DateTime.sunday, minutes: 180);
+    final plain = AcsmScheduler.generate(config());
+    final withSide = AcsmScheduler.generate(
+        config().copyWith(sideSessions: const [hike]));
+
+    // a vigorous 3 h hike counts double, so it covers the whole 150 min target
+    expect(AcsmScheduler.sideAerobicMinutes(const [hike]), 360);
+    final plainCardio = plain.days.fold(0, (a, d) => a + d.cardioMin);
+    final sideCardio = withSide.days.fold(0, (a, d) => a + d.cardioMin);
+    expect(sideCardio, lessThan(plainCardio));
+    expect(sideCardio, 0);
   });
 
   test('adherence reflects the sets actually ticked', () {

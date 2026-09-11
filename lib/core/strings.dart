@@ -210,6 +210,21 @@ class S {
       'ko': '가슴 · 등 · 어깨 · 하체 · 팔+코어 — 월~금',
       'en': 'Chest · Back · Shoulders · Legs · Arms+Core — Mon-Fri'
     },
+    'weekdayTitle': {'ko': '무슨 요일에 하시겠어요?', 'en': 'Which days?'},
+    'weekdayBody': {
+      'ko': '기본값은 같은 부위가 48시간 이상 쉬도록 배치한 요일입니다. 원하시는 요일로 바꾸셔도 됩니다.',
+      'en': 'The default spread gives each muscle group 48 h of rest. Change it to whatever fits your week.'
+    },
+    'weekdayCount': {'ko': '{n}일 중 {s}일 선택', 'en': '{s} of {n} days picked'},
+    'weekdayNeedMore': {
+      'ko': '{n}분할이므로 요일을 정확히 {n}개 골라주세요.',
+      'en': 'A {n}-day split needs exactly {n} days.'
+    },
+    'weekdayReset': {'ko': '기본 요일로', 'en': 'Reset'},
+    'weekdayBackToBack': {
+      'ko': '연달아 붙은 날이 있습니다. 분할이라 부위는 겹치지 않지만, 피로가 쌓이면 하루 띄우는 편이 낫습니다.',
+      'en': 'Some days are back to back. A split trains different muscles each day, so it works — but a rest day between helps recovery.'
+    },
     // setup: options
     'optionTitle': {'ko': '마지막으로 확인해주세요', 'en': 'One last check'},
     'sessionMinutes': {'ko': '회당 운동 시간', 'en': 'Minutes per session'},
@@ -243,21 +258,35 @@ class S {
     'todayLabel': {'ko': '오늘', 'en': 'Today'},
     'acsmTipTitle': {'ko': 'ACSM 2026 요약', 'en': 'ACSM 2026 in short'},
     'acsmTipBody': {
-      'ko': '• 주요 근육군은 주 2회 이상, 같은 부위는 48시간 이상 휴식\n'
-          '• 근력 목표 6~12회 × 2~4세트, 세트 간 2~3분 휴식\n'
-          '• 체중감량·지구력 목표 12~20회, 세트 간 30~90초 휴식\n'
-          '• 다관절(복합) 운동을 단관절 운동보다 먼저\n'
-          '• 65세 이상은 10~15회 중강도 범위 권장\n'
-          '• 중강도 유산소 주 150분 이상 (체중감량은 250분 이상)\n'
-          '• 목표를 2회 이상 초과해 2회 연속 성공하면 부하를 올리세요 (2-for-2 규칙)',
-      'en': '• Train each major muscle group 2+ times a week, 48 h apart\n'
-          '• Strength: 6-12 reps x 2-4 sets, 2-3 min rest\n'
-          '• Weight loss / endurance: 12-20 reps, 30-90 s rest\n'
-          '• Multi-joint work before single-joint work\n'
-          '• Age 65+: 10-15 reps at moderate intensity\n'
-          '• 150+ min of moderate cardio a week (250+ for weight loss)\n'
-          '• Beat the target by 2 reps twice in a row, then add load (2-for-2 rule)'
+      'ko': '핵심 한 줄: 모든 주요 근육군을 주 2회 이상, 높은 노력으로.\n\n'
+          '• 근력: 고부하(≥80% 1RM), 완전 가동범위, 운동당 2~3세트, 핵심 종목을 앞에\n'
+          '• 근비대: 근육군별 주 10세트 이상. 부하는 30~100% 1RM 어디서든 (노력이 충분하면)\n'
+          '• 노력: 실패지점까지 가지 말고 2~3회 여유(RIR)를 남기고 멈추기\n'
+          '• 최소 용량: 운동당 2세트만 해도 분명한 효과\n'
+          '• 부위 프레임: 상/하체 × 밀기/당기기 4부위면 주요 근육군 커버에 충분\n'
+          '• 중강도 유산소 주 150분 이상 (체중감량은 더 많이)\n\n'
+          '2009년판과 달리, 다음은 효과 차이가 없다고 정리됐습니다:\n'
+          '실패지점 훈련 · 머신 vs 프리웨이트 · 세트 구조 · 근긴장 시간 · '
+          '주기화 · 운동 시간대 · 세트 간 휴식 길이.\n'
+          '그래서 이 앱의 휴식 시간은 권고가 아니라 편의를 위한 기본값입니다.',
+      'en': 'In one line: train every major muscle group 2+ times a week, with high effort.\n\n'
+          '• Strength: heavy load (80%+ 1RM), full range, 2-3 sets per exercise, key lifts first\n'
+          '• Hypertrophy: 10+ sets per muscle group per week. Load anywhere from 30-100% 1RM if effort is high\n'
+          '• Effort: stop 2-3 reps short of failure (RIR) instead of going to failure\n'
+          '• Minimal dose: 2 sets per exercise is already clearly worth doing\n'
+          '• Coverage: upper/lower x push/pull is enough to hit the major groups\n'
+          '• 150+ min of moderate cardio a week (more for weight loss)\n\n'
+          'Unlike the 2009 stand, these were found to make no difference:\n'
+          'training to failure · machines vs free weights · set structure · time under tension · '
+          'periodisation · time of day · how long you rest between sets.\n'
+          'So the rest times here are a convenience default, not a recommendation.'
     },
+    'rirLabel': {'ko': 'RIR', 'en': 'RIR'},
+    'rirHint': {
+      'ko': '여유 {n}회 남기고 멈추기',
+      'en': 'stop {n} reps short of failure'
+    },
+    'restOptional': {'ko': '휴식(권고 아님)', 'en': 'rest (not prescribed)'},
     'freqNote': {
       'ko': '분할 운동은 각 부위를 주 1회 자극합니다. ACSM은 부위별 주 2회 이상을 권장하므로, 여력이 되면 같은 사이클을 주 2회 돌리거나 부위별 세트 수를 늘리세요.',
       'en': 'A split hits each muscle group once a week. ACSM asks for 2+ times, so run the cycle twice a week or add sets per muscle group when you can.'

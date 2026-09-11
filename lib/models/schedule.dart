@@ -35,6 +35,37 @@ extension SplitTypeX on SplitType {
       };
 }
 
+/// An outdoor / sport session the user schedules alongside the split.
+class SideSession {
+  final String activityId;
+
+  /// DateTime.monday..sunday
+  final int weekday;
+  final int minutes;
+
+  const SideSession({
+    required this.activityId,
+    required this.weekday,
+    required this.minutes,
+  });
+
+  SideSession copyWith({String? activityId, int? weekday, int? minutes}) =>
+      SideSession(
+        activityId: activityId ?? this.activityId,
+        weekday: weekday ?? this.weekday,
+        minutes: minutes ?? this.minutes,
+      );
+
+  Map<String, dynamic> toJson() =>
+      {'activityId': activityId, 'weekday': weekday, 'minutes': minutes};
+
+  factory SideSession.fromJson(Map<String, dynamic> j) => SideSession(
+        activityId: j['activityId'] as String,
+        weekday: (j['weekday'] ?? DateTime.saturday) as int,
+        minutes: (j['minutes'] ?? 60) as int,
+      );
+}
+
 /// The user's answers in the schedule setup wizard.
 class ScheduleConfig {
   final TrainingMode mode;
@@ -56,6 +87,18 @@ class ScheduleConfig {
   /// ACSM prescribes a higher rep / lower load range for adults 65+.
   final int age;
 
+  /// Training weekdays (DateTime.monday..sunday) the user picked. Empty means
+  /// "use the split's default spread".
+  final List<int> weekdays;
+
+  /// Hiking, climbing, a run outside — scheduled next to the split.
+  final List<SideSession> sideSessions;
+
+  /// How many times the split runs in a week. ACSM 2026 asks for every major
+  /// muscle group 2+ times a week, which a 3-way split only reaches when it is
+  /// run twice (6 training days).
+  final int cyclesPerWeek;
+
   const ScheduleConfig({
     required this.mode,
     required this.split,
@@ -65,7 +108,19 @@ class ScheduleConfig {
     this.age = 30,
     this.gear = const {},
     this.machineIds = const {},
+    this.weekdays = const [],
+    this.sideSessions = const [],
+    this.cyclesPerWeek = 1,
   });
+
+  /// Training days a week = split length x cycles.
+  int get trainingDays => split.days * cyclesPerWeek;
+
+  /// How many times each muscle group is trained per week.
+  int get weeklyFrequency => cyclesPerWeek;
+
+  /// ACSM 2026 asks for 2+ sessions per muscle group per week.
+  bool get meetsAcsmFrequency => weeklyFrequency >= 2;
 
   ScheduleConfig copyWith({
     TrainingMode? mode,
@@ -76,6 +131,9 @@ class ScheduleConfig {
     int? minutesPerSession,
     int? level,
     int? age,
+    List<int>? weekdays,
+    List<SideSession>? sideSessions,
+    int? cyclesPerWeek,
   }) =>
       ScheduleConfig(
         mode: mode ?? this.mode,
@@ -86,6 +144,9 @@ class ScheduleConfig {
         minutesPerSession: minutesPerSession ?? this.minutesPerSession,
         level: level ?? this.level,
         age: age ?? this.age,
+        weekdays: weekdays ?? this.weekdays,
+        sideSessions: sideSessions ?? this.sideSessions,
+        cyclesPerWeek: cyclesPerWeek ?? this.cyclesPerWeek,
       );
 
   Map<String, dynamic> toJson() => {
@@ -97,6 +158,9 @@ class ScheduleConfig {
         'minutesPerSession': minutesPerSession,
         'level': level,
         'age': age,
+        'weekdays': weekdays,
+        'sideSessions': sideSessions.map((e) => e.toJson()).toList(),
+        'cyclesPerWeek': cyclesPerWeek,
       };
 
   factory ScheduleConfig.fromJson(Map<String, dynamic> j) => ScheduleConfig(
@@ -115,6 +179,12 @@ class ScheduleConfig {
         minutesPerSession: (j['minutesPerSession'] ?? 45) as int,
         level: (j['level'] ?? 2) as int,
         age: (j['age'] ?? 30) as int,
+        weekdays:
+            ((j['weekdays'] as List?) ?? const []).map((e) => e as int).toList(),
+        sideSessions: ((j['sideSessions'] as List?) ?? const [])
+            .map((e) => SideSession.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        cyclesPerWeek: (j['cyclesPerWeek'] ?? 1) as int,
       );
 }
 
@@ -129,7 +199,13 @@ class ScheduleItem {
   /// Hold / cardio time target in seconds; 0 when measured in reps.
   final int timeSec;
 
-  /// ACSM rest-between-sets recommendation, in seconds.
+  /// Reps left in reserve at the end of a set — the ACSM 2026 effort cue.
+  /// The stand replaces "train to failure" with "stop 2-3 reps short".
+  final int rir;
+
+  /// Rest between sets, in seconds. ACSM 2026 found rest length does NOT
+  /// change strength outcomes, so this is a comfort default, not a
+  /// prescription, and the UI presents it that way.
   final int restSec;
 
   const ScheduleItem({
@@ -137,7 +213,8 @@ class ScheduleItem {
     required this.sets,
     this.reps = 0,
     this.timeSec = 0,
-    required this.restSec,
+    this.rir = 2,
+    this.restSec = 90,
   });
 
   Map<String, dynamic> toJson() => {
@@ -145,6 +222,7 @@ class ScheduleItem {
         'sets': sets,
         'reps': reps,
         'timeSec': timeSec,
+        'rir': rir,
         'restSec': restSec,
       };
 
@@ -153,6 +231,7 @@ class ScheduleItem {
         sets: j['sets'] as int,
         reps: (j['reps'] ?? 0) as int,
         timeSec: (j['timeSec'] ?? 0) as int,
+        rir: (j['rir'] ?? 2) as int,
         restSec: (j['restSec'] ?? 90) as int,
       );
 }
@@ -223,6 +302,15 @@ class TrainingSchedule {
 
   /// Weekly aerobic minutes this schedule targets (ACSM: 150 moderate).
   final int weeklyCardioMin;
+
+  List<SideSession> get sideSessions => config.sideSessions;
+
+  SideSession? sideForWeekday(int weekday) {
+    for (final s in sideSessions) {
+      if (s.weekday == weekday) return s;
+    }
+    return null;
+  }
 
   const TrainingSchedule({
     required this.created,
@@ -365,6 +453,13 @@ class PerformanceLog {
   /// Extra aerobic minutes actually done.
   int cardioMin;
 
+  /// Set when the day is a side activity (hiking, a run) rather than a split
+  /// session; then [cardioMin] is the whole record.
+  final String? sideActivityId;
+
+  /// Minutes the schedule asked for, used for the side-activity adherence.
+  final int plannedCardioMin;
+
   PerformanceLog({
     required this.dateKey,
     required this.date,
@@ -374,6 +469,8 @@ class PerformanceLog {
     this.note = '',
     this.skipped = false,
     this.cardioMin = 0,
+    this.sideActivityId,
+    this.plannedCardioMin = 0,
   });
 
   static String keyFor(DateTime d) =>
@@ -388,7 +485,21 @@ class PerformanceLog {
         dayIndex: day.index,
         titleKey: day.titleKey,
         items: day.items.map(LoggedItem.fromScheduleItem).toList(),
+        plannedCardioMin: day.cardioMin,
       );
+
+  factory PerformanceLog.forSide(SideSession session, DateTime date) =>
+      PerformanceLog(
+        dateKey: keyFor(date),
+        date: date,
+        dayIndex: 0,
+        titleKey: 'sideActivity',
+        items: const [],
+        sideActivityId: session.activityId,
+        plannedCardioMin: session.minutes,
+      );
+
+  bool get isSide => sideActivityId != null;
 
   int get plannedSets => items.fold(0, (a, i) => a + i.plannedSets);
 
@@ -396,7 +507,14 @@ class PerformanceLog {
 
   /// 0.0 .. 1.0 — how much of the prescribed work actually happened.
   double get adherence {
-    if (skipped || plannedSets == 0) return 0;
+    if (skipped) return 0;
+    if (plannedSets == 0) {
+      // a side-activity day is measured in minutes, not sets
+      if (plannedCardioMin > 0) {
+        return (cardioMin / plannedCardioMin).clamp(0.0, 1.0);
+      }
+      return 0;
+    }
     return (completedSets / plannedSets).clamp(0.0, 1.0);
   }
 
@@ -404,6 +522,10 @@ class PerformanceLog {
 
   DayStatus get status {
     if (skipped) return DayStatus.skipped;
+    if (plannedSets == 0) {
+      if (cardioMin <= 0) return DayStatus.notLogged;
+      return cardioMin >= plannedCardioMin ? DayStatus.done : DayStatus.partial;
+    }
     if (completedSets == 0) return DayStatus.notLogged;
     return completedSets >= plannedSets ? DayStatus.done : DayStatus.partial;
   }
@@ -417,6 +539,8 @@ class PerformanceLog {
         'note': note,
         'skipped': skipped,
         'cardioMin': cardioMin,
+        'sideActivityId': sideActivityId,
+        'plannedCardioMin': plannedCardioMin,
       };
 
   factory PerformanceLog.fromJson(Map<String, dynamic> j) => PerformanceLog(
@@ -430,5 +554,7 @@ class PerformanceLog {
         note: (j['note'] ?? '') as String,
         skipped: (j['skipped'] ?? false) as bool,
         cardioMin: (j['cardioMin'] ?? 0) as int,
+        sideActivityId: j['sideActivityId'] as String?,
+        plannedCardioMin: (j['plannedCardioMin'] ?? 0) as int,
       );
 }
