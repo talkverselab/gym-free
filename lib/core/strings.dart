@@ -37,7 +37,18 @@ class S {
     'obBodyTitle': {'ko': '기본 신체 정보', 'en': 'Body basics'},
     'obHeight': {'ko': '키 (cm)', 'en': 'Height (cm)'},
     'obWeight': {'ko': '몸무게 (kg)', 'en': 'Weight (kg)'},
-    'obAge': {'ko': '나이', 'en': 'Age'},
+    'obAge': {'ko': '만 나이', 'en': 'Age'},
+    'obAgeHint': {
+      'ko': '만 나이로 입력해주세요. 올해 생일이 아직이면 한 살 빼세요.',
+      'en': 'Your age in completed years.'
+    },
+    'obAgeByNumber': {'ko': '나이 입력', 'en': 'Enter age'},
+    'obAgeByBirth': {'ko': '생일 입력', 'en': 'Birth date'},
+    'obBirthDate': {'ko': '생년월일', 'en': 'Date of birth'},
+    'obAgeFromBirth': {
+      'ko': '만 {n}세 — 생일이 지나면 자동으로 올라갑니다',
+      'en': '{n} years old — updates itself on your birthday'
+    },
     'obSex': {'ko': '성별', 'en': 'Sex'},
     'obMale': {'ko': '남성', 'en': 'Male'},
     'obFemale': {'ko': '여성', 'en': 'Female'},
@@ -501,6 +512,10 @@ class S {
     'loginWrong': {'ko': '아이디 또는 비밀번호가 맞지 않습니다.', 'en': 'Wrong ID or password.'},
     'loginFailed': {'ko': '로그인하지 못했습니다', 'en': 'Could not sign in'},
     'logout': {'ko': '로그아웃', 'en': 'Sign out'},
+    'devLoginFailed': {
+      'ko': '자동 로그인 실패 — 눌러서 다시 시도',
+      'en': 'Auto sign-in failed — tap to retry'
+    },
     // ---------- in-app update ----------
     'updateTitle': {'ko': '앱 업데이트', 'en': 'App update'},
     'updateInstalled': {'ko': '지금 이 앱', 'en': 'Installed now'},

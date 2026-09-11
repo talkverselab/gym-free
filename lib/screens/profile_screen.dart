@@ -156,6 +156,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _accountTile() {
     final id = AuthService.currentId;
     if (id == null) {
+      // auto sign-in is meant to be on during development: say why it isn't
+      final err = AuthService.devLoginError;
+      if (AuthService.devAutoLogin && err != null) {
+        return _tile(
+          icon: Icons.cloud_off,
+          title: S.t('devLoginFailed'),
+          subtitle: err,
+          onTap: () async {
+            await AuthService.signInAsDeveloper();
+            if (AuthService.signedIn) await Storage.syncDown();
+            if (mounted) setState(() {});
+          },
+        );
+      }
       return _tile(
         icon: Icons.login,
         title: S.t('loginTitle'),

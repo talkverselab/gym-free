@@ -20,8 +20,11 @@ Future<void> main() async {
   // Sign-in is optional; a network hiccup must never keep the app from opening.
   try {
     await AuthService.init();
-    // In development Supabase is the source of truth: pull the signed-in
-    // user's records down before the first screen reads local storage.
+    // During development the app signs itself in, so records always reach
+    // Supabase and survive a reinstall without anyone logging in.
+    await AuthService.signInAsDeveloper();
+    // Supabase is the source of truth: pull the signed-in user's records
+    // down before the first screen reads local storage.
     if (AuthService.signedIn) await Storage.syncDown();
   } catch (_) {}
   final hasProfile = await Storage.loadProfile() != null;

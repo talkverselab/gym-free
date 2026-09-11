@@ -82,7 +82,13 @@ class ExerciseDef {
 class UserProfile {
   double heightCm;
   double weightKg;
-  int age;
+
+  /// Age typed in directly. Ignored once [birthDate] is known.
+  int enteredAge;
+
+  /// Set when the user gave a birth date instead of a number, so the age
+  /// stays right as birthdays pass.
+  DateTime? birthDate;
   String sex; // 'm' | 'f'
   Goal goal;
   int daysPerWeek;
@@ -102,7 +108,8 @@ class UserProfile {
   UserProfile({
     required this.heightCm,
     required this.weightKg,
-    required this.age,
+    required int age,
+    this.birthDate,
     required this.sex,
     required this.goal,
     required this.daysPerWeek,
@@ -112,7 +119,24 @@ class UserProfile {
     required this.maxSquats,
     this.monthsTrained,
     this.layoffWeeks = 0,
-  });
+  }) : enteredAge = age;
+
+  /// 만 나이 — completed years, the only age Korea has used officially since
+  /// 2023 and the one ACSM's 65+ guidance means.
+  int get age {
+    final b = birthDate;
+    if (b == null) return enteredAge;
+    final now = DateTime.now();
+    final hadBirthday =
+        now.month > b.month || (now.month == b.month && now.day >= b.day);
+    return now.year - b.year - (hadBirthday ? 0 : 1);
+  }
+
+  static int ageOn(DateTime birth, DateTime today) {
+    final hadBirthday = today.month > birth.month ||
+        (today.month == birth.month && today.day >= birth.day);
+    return today.year - birth.year - (hadBirthday ? 0 : 1);
+  }
 
   /// What the body can do today — drives sets and reps.
   int get capacityLevel =>
@@ -140,7 +164,8 @@ class UserProfile {
   Map<String, dynamic> toJson() => {
         'heightCm': heightCm,
         'weightKg': weightKg,
-        'age': age,
+        'age': enteredAge,
+        'birthDate': birthDate?.toIso8601String(),
         'sex': sex,
         'goal': goal.name,
         'daysPerWeek': daysPerWeek,
@@ -156,6 +181,9 @@ class UserProfile {
         heightCm: (j['heightCm'] as num).toDouble(),
         weightKg: (j['weightKg'] as num).toDouble(),
         age: j['age'] as int,
+        birthDate: j['birthDate'] == null
+            ? null
+            : DateTime.tryParse(j['birthDate'] as String),
         sex: j['sex'] as String,
         goal: Goal.values.firstWhere((g) => g.name == j['goal']),
         daysPerWeek: j['daysPerWeek'] as int,

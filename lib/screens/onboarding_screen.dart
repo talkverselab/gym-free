@@ -24,6 +24,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _height = TextEditingController(text: '170');
   final _weight = TextEditingController(text: '70');
   final _age = TextEditingController(text: '30');
+  DateTime? _birthDate;
   String _sex = 'm';
   Goal _goal = Goal.strength;
   int _daysPerWeek = 3;
@@ -57,6 +58,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       heightCm: double.tryParse(_height.text) ?? 170,
       weightKg: double.tryParse(_weight.text) ?? 70,
       age: int.tryParse(_age.text) ?? 30,
+      birthDate: _birthDate,
       sex: _sex,
       goal: _goal,
       daysPerWeek: _daysPerWeek,
@@ -208,20 +210,95 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  Widget _numField(String label, TextEditingController c) => Padding(
+  Widget _numField(String label, TextEditingController c, {String? helper}) =>
+      Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: TextField(
           controller: c,
           keyboardType: TextInputType.number,
-          decoration: InputDecoration(labelText: label),
+          decoration: InputDecoration(
+            labelText: label,
+            helperText: helper,
+            helperStyle:
+                const TextStyle(color: GfColors.textDim, fontSize: 12),
+          ),
         ),
       );
+
+  /// Age either way: type the number, or give a birth date and let the app
+  /// work it out — and keep it right as birthdays pass.
+  Widget _ageField() {
+    final b = _birthDate;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(value: false, label: Text(S.t('obAgeByNumber'))),
+              ButtonSegment(value: true, label: Text(S.t('obAgeByBirth'))),
+            ],
+            selected: {b != null},
+            showSelectedIcon: false,
+            onSelectionChanged: (v) async {
+              if (!v.first) {
+                setState(() => _birthDate = null);
+                return;
+              }
+              await _pickBirthDate();
+            },
+          ),
+          const SizedBox(height: 10),
+          if (b == null)
+            _numField(S.t('obAge'), _age, helper: S.t('obAgeHint'))
+          else
+            InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: _pickBirthDate,
+              child: InputDecorator(
+                decoration: InputDecoration(
+                  labelText: S.t('obBirthDate'),
+                  helperText: S.t('obAgeFromBirth')
+                      .replaceFirst('{n}', '${UserProfile.ageOn(b, DateTime.now())}'),
+                  helperStyle:
+                      const TextStyle(color: GfColors.neon, fontSize: 12),
+                  suffixIcon: const Icon(Icons.event, color: GfColors.textDim),
+                ),
+                child: Text(
+                  '${b.year}. ${b.month}. ${b.day}',
+                  style: const TextStyle(fontSize: 16),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _pickBirthDate() async {
+    final now = DateTime.now();
+    final initial = _birthDate ??
+        DateTime(now.year - (int.tryParse(_age.text) ?? 30), now.month, now.day);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(now.year - 100),
+      lastDate: now,
+      helpText: S.t('obBirthDate'),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _birthDate = picked;
+      _age.text = '${UserProfile.ageOn(picked, DateTime.now())}';
+    });
+  }
 
   Widget _bodyInfo() => _pad([
         _title(S.t('obBodyTitle')),
         _numField(S.t('obHeight'), _height),
         _numField(S.t('obWeight'), _weight),
-        _numField(S.t('obAge'), _age),
+        _ageField(),
         const SizedBox(height: 6),
         SegmentedButton<String>(
           segments: [
