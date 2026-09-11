@@ -91,7 +91,18 @@ flutter install --release -d <id>   # 릴리즈 APK 설치
 flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
 ```
 - 연결 기기 확인: `flutter devices`
-- adb가 PATH에 없으니 설치는 `flutter install` 사용.
+- adb는 PATH에 없다. 전체 경로로 쓴다:
+  `C:\Users\Johnjeon\AppData\Local\Android\Sdk\platform-tools\adb.exe`
+  (adb.exe에는 Windows 경로를 넘길 것 — MSYS의 `/tmp` 등은 다르게 해석된다)
+
+## 릴리스 루틴 (변경할 때마다, 묻지 않고)
+1. `flutter analyze` · `flutter test` 통과 → 커밋 → `main`에 푸시
+2. `flutter build apk --release --build-number=<CI 실행 번호>`로 빌드 후
+   `talkverselab/gym-free-releases`의 `latest`에 `app-latest.apk` + `latest.json` 업로드
+   (`RELEASE_TOKEN` secret이 생기기 전까지는 CI 업로드가 실패하므로 `gh release upload --clobber`로 직접)
+3. 폰이 adb로 연결돼 있으면 `adb install -r`로 바로 설치 (같은 서명이라 기록 유지).
+   삭제 후 재설치는 로컬 기록을 지우므로 하지 말 것.
+- `latest.json`처럼 한글이 들어가는 파일은 셸 heredoc 말고 에디터로 쓸 것 — 셸이 cp949로 깨뜨린다.
 
 ## 다음 작업 후보
 - 저장소 public 전환 + 서명 키 secrets 등록 → 자체 업데이트 실제 동작 확인.
