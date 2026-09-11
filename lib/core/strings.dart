@@ -140,6 +140,17 @@ class S {
       'ko': '이 동작은 자동 카운팅이 없습니다. 목표 횟수를 채우면 세트 완료를 눌러주세요.',
       'en': 'No auto-count for this move — tap Set done when you reach the target.'
     },
+    'silhouetteOn': {'ko': '실루엣', 'en': 'Silhouette'},
+    'cameraOn': {'ko': '카메라', 'en': 'Camera'},
+    'flipShort': {'ko': '전환', 'en': 'Flip'},
+    'zoomLimitFront': {
+      'ko': '전면 카메라는 여기까지입니다. 전신을 담으려면 후면 카메라(0.5배 광각)로 전환하세요.',
+      'en': 'The front camera stops here. Flip to the rear camera (0.5x wide) to fit your whole body.'
+    },
+    'zoomLimit': {
+      'ko': '이 렌즈는 여기까지입니다. 폰을 더 멀리 두세요.',
+      'en': 'This lens stops here. Move the phone further away.'
+    },
     'flipCamera': {'ko': '카메라 전환 (후면은 0.5배 광각으로 전신이 잘 들어옵니다)', 'en': 'Flip camera (the rear 0.5x fits a whole body)'},
     'getInFrame': {'ko': '전신이 화면에 나오도록 서주세요', 'en': 'Step back until your whole body is visible'},
     'resting': {'ko': '휴식 중', 'en': 'Resting'},

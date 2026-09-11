@@ -65,7 +65,7 @@ class _SessionScreenState extends State<SessionScreen> {
   /// Privacy mode: the camera keeps feeding the pose model, but the screen
   /// shows only a silhouette built from the joints — no camera image at all.
   /// Nothing else changes; no pixels were ever stored either way.
-  bool _privacy = false;
+  bool _privacy = true;
 
   /// Framing. Phones differ a lot in field of view, and the front camera on
   /// most cannot zoom out below 1x — the reliable way to get a whole body in
@@ -86,7 +86,7 @@ class _SessionScreenState extends State<SessionScreen> {
   void initState() {
     super.initState();
     Storage.loadPrivacyMode().then((on) {
-      if (mounted && on) setState(() => _privacy = true);
+      if (mounted) setState(() => _privacy = on);
     });
     _detector = _makeDetector(accurate: true);
     _initCamera();
@@ -148,7 +148,23 @@ class _SessionScreenState extends State<SessionScreen> {
     setState(() => _camera = controller);
   }
 
-  bool get _canZoom => _maxZoom > _minZoom + 0.01;
+  bool get _canZoomIn => _zoom < _maxZoom - 0.01;
+
+  bool get _canZoomOut => _zoom > _minZoom + 0.01;
+
+  /// The front lens on most phones stops at 1x; the way to get more of the
+  /// body in is the rear ultra-wide.
+  void _explainZoomLimit() {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      duration: const Duration(seconds: 3),
+      content: Text(_useFront && _cameras.length >= 2
+          ? S.t('zoomLimitFront')
+          : S.t('zoomLimit')),
+      action: _useFront && _cameras.length >= 2
+          ? SnackBarAction(label: S.t('flipShort'), onPressed: _flipCamera)
+          : null,
+    ));
+  }
 
   Future<void> _setZoom(double z) async {
     final cam = _camera;
@@ -397,9 +413,10 @@ class _SessionScreenState extends State<SessionScreen> {
     _savedSession = session;
   }
 
-  Widget _zoomButton(IconData icon, VoidCallback onTap) => IconButton(
+  Widget _zoomButton(IconData icon, VoidCallback onTap, {bool dim = false}) =>
+      IconButton(
         style: IconButton.styleFrom(backgroundColor: Colors.black54),
-        icon: Icon(icon, color: Colors.white),
+        icon: Icon(icon, color: dim ? Colors.white38 : Colors.white),
         onPressed: onTap,
       );
 
@@ -448,14 +465,19 @@ class _SessionScreenState extends State<SessionScreen> {
           // skeleton overlay
           if (_overlay.isNotEmpty)
             CustomPaint(painter: SkeletonPainter(points: _overlay)),
-          // zoom rail
-          if (_canZoom)
+          // zoom rail — always there, so its limits can be explained
+          if (_camera != null)
             Positioned(
               right: 12,
               top: MediaQuery.of(context).size.height * 0.34,
               child: Column(
                 children: [
-                  _zoomButton(Icons.add, () => _setZoom(_zoom + _zoomStep)),
+                  _zoomButton(
+                      Icons.add,
+                      _canZoomIn
+                          ? () => _setZoom(_zoom + _zoomStep)
+                          : _explainZoomLimit,
+                      dim: !_canZoomIn),
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     padding:
@@ -470,7 +492,15 @@ class _SessionScreenState extends State<SessionScreen> {
                             fontSize: 12,
                             fontWeight: FontWeight.w700)),
                   ),
-                  _zoomButton(Icons.remove, () => _setZoom(_zoom - _zoomStep)),
+                  _zoomButton(
+                      Icons.remove,
+                      _canZoomOut
+                          ? () => _setZoom(_zoom - _zoomStep)
+                          : _explainZoomLimit,
+                      dim: !_canZoomOut),
+                  const SizedBox(height: 10),
+                  if (_cameras.length >= 2)
+                    _zoomButton(Icons.cameraswitch, _flipCamera),
                 ],
               ),
             ),
@@ -486,14 +516,20 @@ class _SessionScreenState extends State<SessionScreen> {
                     onPressed: _confirmExit,
                   ),
                   const SizedBox(width: 8),
-                  IconButton(
-                    tooltip: S.t('privacyMode'),
-                    style: IconButton.styleFrom(
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
                         backgroundColor:
-                            _privacy ? GfColors.neon : Colors.black54),
+                            _privacy ? GfColors.neon : Colors.black54,
+                        foregroundColor:
+                            _privacy ? Colors.black : Colors.white,
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 10)),
                     icon: Icon(
                         _privacy ? Icons.visibility_off : Icons.visibility,
-                        color: _privacy ? Colors.black : Colors.white),
+                        size: 18),
+                    label: Text(_privacy ? S.t('silhouetteOn') : S.t('cameraOn'),
+                        style: const TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w700)),
                     onPressed: () {
                       setState(() => _privacy = !_privacy);
                       Storage.savePrivacyMode(_privacy);
@@ -504,14 +540,6 @@ class _SessionScreenState extends State<SessionScreen> {
                               : S.t('privacyOff'))));
                     },
                   ),
-                  const SizedBox(width: 8),
-                  if (_cameras.length >= 2)
-                    IconButton(
-                      tooltip: S.t('flipCamera'),
-                      style: IconButton.styleFrom(backgroundColor: Colors.black54),
-                      icon: const Icon(Icons.cameraswitch, color: Colors.white),
-                      onPressed: _flipCamera,
-                    ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Container(

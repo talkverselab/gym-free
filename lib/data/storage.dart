@@ -60,9 +60,11 @@ class Storage {
   }
 
   /// Session preview shows a body silhouette instead of the camera image.
+  /// On by default: the app never keeps video, so the silhouette is the
+  /// honest default and the camera image is the thing you opt into.
   static Future<bool> loadPrivacyMode() async {
     final sp = await SharedPreferences.getInstance();
-    return sp.getBool(_kPrivacy) ?? false;
+    return sp.getBool(_kPrivacy) ?? true;
   }
 
   static Future<void> savePrivacyMode(bool on) async {
