@@ -5,6 +5,7 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../models/schedule.dart';
+import '../screens/exercise_detail_screen.dart';
 
 /// The "what I actually did" form, embedded right in the schedule card.
 ///
@@ -190,9 +191,26 @@ class _DayLogPanelState extends State<DayLogPanel> {
                 const SizedBox(width: 6),
               ],
               Expanded(
-                child: Text(def?.name(ko) ?? item.exerciseId,
-                    style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.w700)),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(6),
+                  onTap: () =>
+                      ExerciseDetailScreen.open(context, item.exerciseId),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(def?.name(ko) ?? item.exerciseId,
+                              style: const TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.w700)),
+                        ),
+                        const SizedBox(width: 4),
+                        const Icon(Icons.help_outline,
+                            size: 15, color: GfColors.textDim),
+                      ],
+                    ),
+                  ),
+                ),
               ),
               Text(
                 '${item.plannedSets}×'

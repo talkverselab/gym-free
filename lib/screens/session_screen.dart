@@ -53,6 +53,11 @@ class _SessionScreenState extends State<SessionScreen> {
   WorkoutSession? _savedSession;
 
   List<Offset?> _overlay = const [];
+
+  /// Privacy mode: the camera keeps feeding the pose model, but the screen
+  /// shows only a silhouette built from the joints — no camera image at all.
+  /// Nothing else changes; no pixels were ever stored either way.
+  bool _privacy = false;
   Timer? _uiTick;
 
   PlannedExercise get _planned => widget.day.items[_exerciseIdx];
@@ -62,6 +67,9 @@ class _SessionScreenState extends State<SessionScreen> {
   @override
   void initState() {
     super.initState();
+    Storage.loadPrivacyMode().then((on) {
+      if (mounted && on) setState(() => _privacy = true);
+    });
     _detector = PoseDetector(
       options: PoseDetectorOptions(
         model: PoseDetectionModel.base,
@@ -322,10 +330,20 @@ class _SessionScreenState extends State<SessionScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (cam != null && cam.value.isInitialized)
-            Center(child: CameraPreview(cam))
+          if (cam == null || !cam.value.isInitialized)
+            const Center(child: CircularProgressIndicator())
+          else if (_privacy)
+            const ColoredBox(color: GfColors.bg)
           else
-            const Center(child: CircularProgressIndicator()),
+            Center(child: CameraPreview(cam)),
+          // privacy mode: a soft body mass drawn from the same joints
+          if (_privacy && _overlay.isNotEmpty)
+            CustomPaint(
+                painter: SkeletonPainter(
+                    points: _overlay,
+                    color: GfColors.neon.withValues(alpha: 0.16),
+                    strokeWidth: 42,
+                    glow: false)),
           // skeleton overlay
           if (_overlay.isNotEmpty)
             CustomPaint(painter: SkeletonPainter(points: _overlay)),
@@ -339,6 +357,25 @@ class _SessionScreenState extends State<SessionScreen> {
                     style: IconButton.styleFrom(backgroundColor: Colors.black54),
                     icon: const Icon(Icons.close, color: Colors.white),
                     onPressed: _confirmExit,
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: S.t('privacyMode'),
+                    style: IconButton.styleFrom(
+                        backgroundColor:
+                            _privacy ? GfColors.neon : Colors.black54),
+                    icon: Icon(
+                        _privacy ? Icons.visibility_off : Icons.visibility,
+                        color: _privacy ? Colors.black : Colors.white),
+                    onPressed: () {
+                      setState(() => _privacy = !_privacy);
+                      Storage.savePrivacyMode(_privacy);
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          duration: const Duration(seconds: 2),
+                          content: Text(_privacy
+                              ? S.t('privacyOn')
+                              : S.t('privacyOff'))));
+                    },
                   ),
                   const SizedBox(width: 8),
                   Expanded(

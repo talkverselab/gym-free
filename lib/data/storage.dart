@@ -23,6 +23,18 @@ class Storage {
   static const _kLang = 'lang';
   static const _kSchedule = 'acsmSchedule';
   static const _kOutbox = 'syncOutbox';
+  static const _kPrivacy = 'sessionPrivacy';
+
+  /// Session preview shows a body silhouette instead of the camera image.
+  static Future<bool> loadPrivacyMode() async {
+    final sp = await SharedPreferences.getInstance();
+    return sp.getBool(_kPrivacy) ?? false;
+  }
+
+  static Future<void> savePrivacyMode(bool on) async {
+    final sp = await SharedPreferences.getInstance();
+    await sp.setBool(_kPrivacy, on);
+  }
 
   // ---------- outbox ----------
 

@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/storage.dart';
 import '../models/models.dart';
+import 'exercise_detail_screen.dart';
 import 'profile_screen.dart';
 import 'session_screen.dart';
 
@@ -153,24 +154,33 @@ class HomeScreenState extends State<HomeScreen> {
               ],
             ),
             const SizedBox(height: 12),
+            // each row opens the exercise guide; back returns here
             for (final item in day.items)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    const Icon(Icons.bolt, color: GfColors.cyan, size: 18),
-                    const SizedBox(width: 8),
-                    Expanded(
-                        child: Text(exerciseById(item.exerciseId).name(ko),
-                            style: const TextStyle(fontSize: 16))),
-                    Text(
-                      item.targetTimeSec > 0
-                          ? '${item.sets}×${item.targetTimeSec}${S.t('seconds')}'
-                          : '${item.sets}×${item.targetReps}',
-                      style: const TextStyle(
-                          color: GfColors.textDim, fontWeight: FontWeight.w600),
-                    ),
-                  ],
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => ExerciseDetailScreen.open(context, item.exerciseId),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.bolt, color: GfColors.cyan, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                          child: Text(exerciseById(item.exerciseId).name(ko),
+                              style: const TextStyle(fontSize: 16))),
+                      Text(
+                        item.targetTimeSec > 0
+                            ? '${item.sets}×${item.targetTimeSec}${S.t('seconds')}'
+                            : '${item.sets}×${item.targetReps}',
+                        style: const TextStyle(
+                            color: GfColors.textDim,
+                            fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.chevron_right,
+                          color: GfColors.textDim, size: 18),
+                    ],
+                  ),
                 ),
               ),
             const SizedBox(height: 16),

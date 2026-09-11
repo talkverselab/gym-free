@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../models/models.dart';
 import '../widgets/exercise_illustration.dart';
+import 'exercise_detail_screen.dart';
 
 class GuideScreen extends StatefulWidget {
   const GuideScreen({super.key});
@@ -82,6 +83,12 @@ class _GuideScreenState extends State<GuideScreen> {
                     ),
                     title: Text(e.name(ko),
                         style: const TextStyle(fontWeight: FontWeight.w700)),
+                    trailing: IconButton(
+                      tooltip: S.t('howTo'),
+                      icon: const Icon(Icons.open_in_full,
+                          size: 18, color: GfColors.textDim),
+                      onPressed: () => ExerciseDetailScreen.open(context, e.id),
+                    ),
                     subtitle: Row(
                       children: [
                         Text('${S.t('difficulty')} ',

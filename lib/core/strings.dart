@@ -129,6 +129,12 @@ class S {
     'sun': {'ko': '일', 'en': 'Sun'},
     // session
     'getReady': {'ko': '준비하세요', 'en': 'Get ready'},
+    'privacyMode': {'ko': '프라이버시 모드', 'en': 'Privacy mode'},
+    'privacyOn': {
+      'ko': '프라이버시 모드 — 카메라 영상 대신 몸 형체만 보입니다. 저장은 원래부터 관절 좌표뿐입니다.',
+      'en': 'Privacy mode — a body silhouette instead of the camera image. Only joint positions were ever stored anyway.'
+    },
+    'privacyOff': {'ko': '카메라 화면으로 돌아왔습니다', 'en': 'Back to the camera view'},
     'getInFrame': {'ko': '전신이 화면에 나오도록 서주세요', 'en': 'Step back until your whole body is visible'},
     'resting': {'ko': '휴식 중', 'en': 'Resting'},
     'working': {'ko': '운동 중', 'en': 'Working'},
