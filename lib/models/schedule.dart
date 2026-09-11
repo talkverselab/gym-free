@@ -419,6 +419,13 @@ class TrainingSchedule {
   /// Do slot [index] today instead; everything after follows on from it.
   TrainingSchedule swappedTo(int index) => copyWith(nextIndex: wrap(index));
 
+  /// Replace a whole session's exercise list — reordering, mostly.
+  TrainingSchedule withItems(int slot, List<ScheduleItem> items) {
+    final next = [...days];
+    next[wrap(slot)] = days[wrap(slot)].copyWith(items: items);
+    return copyWith(days: next);
+  }
+
   /// Replace one exercise in one session of the rotation.
   TrainingSchedule withItem(int slot, int itemIndex, ScheduleItem item) {
     final day = days[wrap(slot)];

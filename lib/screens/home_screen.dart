@@ -304,6 +304,18 @@ class HomeScreenState extends State<HomeScreen> {
                           color: GfColors.neon, fontWeight: FontWeight.w700)),
                 ),
                 const Spacer(),
+                if (log == null)
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact),
+                    icon: const Icon(Icons.tune, size: 18),
+                    label: Text(S.t('editSession')),
+                    onPressed: () async {
+                      final changed = await showSessionEditor(context,
+                          schedule: s, slot: s.wrap(slot), prefs: _prefs);
+                      if (changed) reload();
+                    },
+                  ),
                 if (log != null)
                   Text(
                     '${statusLabel(log.status)} · ${(log.adherence * 100).round()}%',

@@ -410,12 +410,25 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                       style: const TextStyle(
                           fontSize: 18, fontWeight: FontWeight.w800)),
                 ),
-                if (!_loggedToday)
+                if (!_loggedToday) ...[
+                  IconButton(
+                    tooltip: S.t('editSession'),
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.tune, size: 20),
+                    onPressed: () async {
+                      final changed = await showSessionEditor(context,
+                          schedule: s, slot: s.nextIndex, prefs: _prefs);
+                      if (changed) reload();
+                    },
+                  ),
                   TextButton.icon(
+                    style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact),
                     icon: const Icon(Icons.swap_horiz, size: 18),
                     label: Text(S.t('swapToday')),
                     onPressed: _swapToday,
                   ),
+                ],
               ],
             ),
             const SizedBox(height: 4),

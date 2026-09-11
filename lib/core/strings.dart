@@ -484,9 +484,10 @@ class S {
     },
     'swapRejectedHeader': {'ko': '전에 빼셨던 운동', 'en': 'Swapped out before'},
     'swapShort': {'ko': '바꾸기', 'en': 'Swap'},
+    'editSession': {'ko': '순서·운동 편집', 'en': 'Edit'},
     'sessionEditBody': {
-      'ko': '마음에 안 드는 운동은 바꾸기를 눌러 같은 부위의 다른 운동으로 고르세요. 뺀 운동은 다음 추천에서 뒤로 갑니다.',
-      'en': 'Tap Swap on any exercise to pick another one for the same body part. What you swap out drops down the next recommendations.'
+      'ko': '오른쪽 손잡이(≡)를 끌어 순서를 바꾸고, 마음에 안 드는 운동은 바꾸기로 같은 부위의 다른 운동을 고르세요. 뺀 운동은 다음 추천에서 뒤로 갑니다.',
+      'en': 'Drag the handle (≡) to reorder. Tap Swap to pick another exercise for the same body part; what you swap out drops down the next recommendations.'
     },
     'swapChosenBefore': {'ko': '전에 고르셨던 운동', 'en': 'chosen before'},
     'logSavedCarried': {

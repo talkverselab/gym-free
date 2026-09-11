@@ -142,8 +142,9 @@ class _AltTile extends StatelessWidget {
   }
 }
 
-/// One session of the rotation with a swap button on every exercise. Returns
-/// true when anything changed.
+/// One session of the rotation: drag the handle to reorder, tap Swap to
+/// pick a different exercise for that line. Returns true when anything
+/// changed.
 Future<bool> showSessionEditor(
   BuildContext context, {
   required TrainingSchedule schedule,
@@ -170,50 +171,97 @@ Future<bool> showSessionEditor(
           child: ConstrainedBox(
             constraints: BoxConstraints(
                 maxHeight: MediaQuery.of(ctx).size.height * 0.8),
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text('${S.t(day.titleKey)} $variant',
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 4),
-                Text(S.t('sessionEditBody'),
-                    style: const TextStyle(
-                        color: GfColors.textDim, fontSize: 13, height: 1.4)),
-                const SizedBox(height: 10),
-                for (var i = 0; i < day.items.length; i++)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: SizedBox(
-                      width: 44,
-                      height: 44,
-                      child: ExerciseIllustration(
-                          exerciseId: day.items[i].exerciseId,
-                          height: 44,
-                          frameDuration: const Duration(milliseconds: 900)),
-                    ),
-                    title: Text(
-                        exerciseByIdOrNull(day.items[i].exerciseId)?.name(ko) ??
-                            day.items[i].exerciseId,
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text(itemTarget(day.items[i]),
-                        style: const TextStyle(
-                            color: GfColors.textDim, fontSize: 12)),
-                    trailing: TextButton.icon(
-                      icon: const Icon(Icons.swap_horiz, size: 18),
-                      label: Text(S.t('swapShort')),
-                      onPressed: () async {
-                        final ok = await showExerciseSwap(ctx,
-                            schedule: s, slot: slot, itemIndex: i, prefs: p);
-                        if (!ok) return;
-                        changed = true;
-                        s = (await Storage.loadSchedule()) ?? s;
-                        p = await Storage.loadExercisePrefs();
-                        setSheet(() {});
-                      },
-                    ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${S.t(day.titleKey)} $variant',
+                          style: const TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 4),
+                      Text(S.t('sessionEditBody'),
+                          style: const TextStyle(
+                              color: GfColors.textDim,
+                              fontSize: 13,
+                              height: 1.4)),
+                    ],
                   ),
+                ),
+                Flexible(
+                  child: ReorderableListView.builder(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(8, 4, 16, 24),
+                    itemCount: day.items.length,
+                    onReorder: (from, to) async {
+                      final items = [...day.items];
+                      final moved = items.removeAt(from);
+                      items.insert(to > from ? to - 1 : to, moved);
+                      s = s.withItems(slot, items);
+                      changed = true;
+                      setSheet(() {});
+                      await Storage.saveSchedule(s, reason: 'reordered');
+                    },
+                    itemBuilder: (ctx, i) {
+                      final item = day.items[i];
+                      return ListTile(
+                        key: ValueKey('${item.exerciseId}-$i'),
+                        contentPadding: const EdgeInsets.only(left: 4),
+                        leading: SizedBox(
+                          width: 44,
+                          height: 44,
+                          child: ExerciseIllustration(
+                              exerciseId: item.exerciseId,
+                              height: 44,
+                              frameDuration:
+                                  const Duration(milliseconds: 900)),
+                        ),
+                        title: Text(
+                            exerciseByIdOrNull(item.exerciseId)?.name(ko) ??
+                                item.exerciseId,
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w700)),
+                        subtitle: Text(itemTarget(item),
+                            style: const TextStyle(
+                                color: GfColors.textDim, fontSize: 12)),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextButton.icon(
+                              style: TextButton.styleFrom(
+                                  visualDensity: VisualDensity.compact),
+                              icon: const Icon(Icons.swap_horiz, size: 18),
+                              label: Text(S.t('swapShort')),
+                              onPressed: () async {
+                                final ok = await showExerciseSwap(ctx,
+                                    schedule: s,
+                                    slot: slot,
+                                    itemIndex: i,
+                                    prefs: p);
+                                if (!ok) return;
+                                changed = true;
+                                s = (await Storage.loadSchedule()) ?? s;
+                                p = await Storage.loadExercisePrefs();
+                                setSheet(() {});
+                              },
+                            ),
+                            ReorderableDragStartListener(
+                              index: i,
+                              child: const Padding(
+                                padding: EdgeInsets.all(8),
+                                child: Icon(Icons.drag_handle,
+                                    color: GfColors.textDim),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
               ],
             ),
           ),

@@ -5,6 +5,7 @@ import 'package:gym_free/models/models.dart';
 import 'package:gym_free/models/schedule.dart';
 
 void main() {
+  reorderTests();
   const cfg = ScheduleConfig(
     mode: TrainingMode.bodyweight,
     split: SplitType.split3,
@@ -64,5 +65,24 @@ void main() {
     expect(swapped.days.first.items.length, before.length);
     expect(swapped.days[1].items, s.days[1].items);
     expect(swapped.nextIndex, s.nextIndex);
+  });
+}
+
+void reorderTests() {
+  test('withItems reorders one session and leaves the rest alone', () {
+    final s = AcsmScheduler.generate(const ScheduleConfig(
+      mode: TrainingMode.bodyweight,
+      split: SplitType.split3,
+      goal: Goal.strength,
+      minutesPerSession: 45,
+      level: 3,
+    ));
+    final items = [...s.days.first.items];
+    final moved = items.removeAt(0);
+    items.add(moved);
+    final r = s.withItems(0, items);
+    expect(r.days.first.items.last.exerciseId, moved.exerciseId);
+    expect(r.days.first.items.length, s.days.first.items.length);
+    expect(r.days[1].items, s.days[1].items);
   });
 }
