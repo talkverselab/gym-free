@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
+import '../logic/level_model.dart';
 import '../logic/plan_generator.dart';
 import '../models/models.dart';
+import 'login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onDone;
@@ -30,7 +32,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _maxPushups = TextEditingController(text: '10');
   final _maxSquats = TextEditingController(text: '20');
 
-  static const _stepCount = 6;
+  // training history, for the experience level
+  int _monthsTrained = 0;
+  int _layoffWeeks = 0;
+
+  static const _stepCount = 7;
 
   void _next() {
     if (_step < _stepCount - 1) {
@@ -58,6 +64,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       equipment: _equipment,
       maxPushups: int.tryParse(_maxPushups.text) ?? 5,
       maxSquats: int.tryParse(_maxSquats.text) ?? 10,
+      monthsTrained: _monthsTrained,
+      layoffWeeks: _monthsTrained == 0 ? 0 : _layoffWeeks,
     );
     await Storage.saveProfile(profile);
     await Storage.savePlan(PlanGenerator.generate(profile));
@@ -99,6 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _goalStep(),
                   _scheduleStep(),
                   _equipmentStep(),
+                  _historyStep(),
                   _testStep(),
                 ],
               ),
@@ -171,7 +180,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             },
           ),
         ),
+        const SizedBox(height: 28),
+        // After a reinstall the records live in Supabase: sign in here and
+        // they come straight back, no need to fill the questionnaire again.
+        Center(
+          child: TextButton.icon(
+            icon: const Icon(Icons.cloud_download_outlined),
+            label: Text(S.t('obHaveAccount')),
+            onPressed: _restoreFromAccount,
+          ),
+        ),
       ]);
+
+  Future<void> _restoreFromAccount() async {
+    final ok = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => const LoginScreen()));
+    if (ok != true || !mounted) return;
+    final restored = await Storage.loadProfile() != null;
+    if (!mounted) return;
+    if (restored) {
+      widget.onDone();
+    } else {
+      // signed in, but the account has no profile yet: carry on setting up
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(S.t('obNoRemoteProfile'))));
+      _next();
+    }
+  }
 
   Widget _numField(String label, TextEditingController c) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
@@ -297,6 +332,85 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
       ]);
+
+  static const _monthOptions = [0, 1, 3, 6, 12, 24, 36, 60];
+  static const _layoffOptions = [0, 4, 8, 13, 26, 52];
+
+  String _monthsLabel(int m) {
+    if (m == 0) return S.t('histNone');
+    if (m < 12) return S.t('histMonths').replaceFirst('{n}', '$m');
+    return S.t('histYears').replaceFirst('{n}', '${m ~/ 12}');
+  }
+
+  String _layoffLabel(int w) {
+    if (w == 0) return S.t('layoffNone');
+    if (w < 13) return S.t('layoffWeeks').replaceFirst('{n}', '$w');
+    return S.t('layoffMonths').replaceFirst('{n}', '${(w / 4.345).round()}');
+  }
+
+  Widget _chips<T>(List<T> options, T selected, String Function(T) label,
+          ValueChanged<T> onPick) =>
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final o in options)
+            ChoiceChip(
+              label: Text(label(o)),
+              selected: o == selected,
+              selectedColor: GfColors.neon,
+              labelStyle: TextStyle(
+                  color: o == selected ? Colors.black : GfColors.text,
+                  fontWeight: FontWeight.w600),
+              onSelected: (_) => setState(() => onPick(o)),
+            ),
+        ],
+      );
+
+  /// Experience decays with a layoff (12-week half-life, 35 % floor), so the
+  /// preview shows how much of the history still counts.
+  Widget _historyStep() {
+    final kept = (LevelModel.retained(_layoffWeeks) * 100).round();
+    final level = LevelModel.experienceLevel(
+        monthsTrained: _monthsTrained, layoffWeeks: _layoffWeeks);
+    return _pad([
+      _title(S.t('histTitle')),
+      Text(S.t('histBody'),
+          style: const TextStyle(color: GfColors.textDim, height: 1.5)),
+      const SizedBox(height: 20),
+      Text(S.t('histQuestion'),
+          style: const TextStyle(fontWeight: FontWeight.w700)),
+      const SizedBox(height: 10),
+      _chips<int>(_monthOptions, _monthsTrained, _monthsLabel,
+          (v) => _monthsTrained = v),
+      if (_monthsTrained > 0) ...[
+        const SizedBox(height: 24),
+        Text(S.t('layoffQuestion'),
+            style: const TextStyle(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 10),
+        _chips<int>(_layoffOptions, _layoffWeeks, _layoffLabel,
+            (v) => _layoffWeeks = v),
+        const SizedBox(height: 20),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: GfColors.surface,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Text(
+            S
+                .t('histPreview')
+                .replaceFirst('{p}', '$kept')
+                .replaceFirst('{l}', '$level')
+                + (LevelModel.isReturning(layoffWeeks: _layoffWeeks)
+                    ? '\n${S.t('histReturning')}'
+                    : ''),
+            style: const TextStyle(fontSize: 13, height: 1.5),
+          ),
+        ),
+      ],
+    ]);
+  }
 
   Widget _testStep() => _pad([
         _title(S.t('obTestTitle')),

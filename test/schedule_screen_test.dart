@@ -93,6 +93,14 @@ void main() {
     await t.tap(find.text(S.t('next')));
     await t.pumpAndSettle();
 
+    // side activities are optional: pick hiking, pin it, move on
+    expect(find.text(S.t('sideTitle')), findsOneWidget);
+    await t.tap(find.text('등산'));
+    await t.pumpAndSettle();
+    expect(find.text(S.t('sideWhichDay')), findsOneWidget);
+    await t.tap(find.text(S.t('next')));
+    await t.pumpAndSettle();
+
     expect(find.text(S.t('optionTitle')), findsOneWidget);
     expect(find.widgetWithText(FilledButton, S.t('makeSchedule')),
         findsOneWidget);

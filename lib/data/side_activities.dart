@@ -140,6 +140,16 @@ const List<SideActivityDef> kSideActivities = [
     iconCode: 0xf06d3, // Icons.sports_soccer
   ),
   SideActivityDef(
+    id: 'dance',
+    nameKo: '댄스',
+    nameEn: 'Dance',
+    descKo: '줌바·K팝 댄스·에어로빅처럼 음악에 맞춰 계속 움직이면 중~고강도 유산소가 됩니다. 하체 운동 다음 날은 점프 동작을 줄이세요.',
+    descEn: 'Zumba, K-pop or aerobics — moving to music without stopping is moderate-to-vigorous cardio. Go easy on jumps the day after legs.',
+    defaultMinutes: 45,
+    intensity: SideIntensity.moderate,
+    iconCode: 0xe1e1, // Icons.music_note
+  ),
+  SideActivityDef(
     id: 'yoga',
     nameKo: '요가 · 스트레칭',
     nameEn: 'Yoga / stretching',

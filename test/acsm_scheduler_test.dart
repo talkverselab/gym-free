@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gym_free/data/exercise_catalog.dart';
 import 'package:gym_free/data/gym_catalog.dart';
 import 'package:gym_free/logic/acsm_scheduler.dart';
 import 'package:gym_free/models/models.dart';
@@ -13,7 +14,6 @@ void main() {
     Goal goal = Goal.strength,
     int level = 2,
     int age = 30,
-    int cycles = 1,
   }) =>
       ScheduleConfig(
         mode: mode,
@@ -24,13 +24,13 @@ void main() {
         minutesPerSession: 45,
         level: level,
         age: age,
-        cyclesPerWeek: cycles,
       );
 
-  test('each split produces its number of days, all filled', () {
+  test('the rotation holds two variants of every split day, all filled', () {
     for (final split in SplitType.values) {
       final s = AcsmScheduler.generate(config(split: split));
-      expect(s.days.length, split.days, reason: split.name);
+      expect(s.days.length, split.days * AcsmScheduler.rotationVariants,
+          reason: split.name);
       for (final d in s.days) {
         expect(d.items, isNotEmpty, reason: '${split.name} day ${d.index}');
         expect(d.items.every((i) => i.sets > 0), isTrue);
@@ -38,21 +38,16 @@ void main() {
     }
   });
 
-  test('same muscle group gets at least 48h between sessions', () {
+  test('no body part is trained on back-to-back sessions', () {
+    // training daily, consecutive rotation slots are consecutive days, so a
+    // part showing up twice in a row would break the 48 h recovery rule
     for (final split in SplitType.values) {
       final s = AcsmScheduler.generate(config(split: split));
-      final byPart = <BodyPart, List<int>>{};
-      for (final d in s.days) {
-        for (final p in d.parts) {
-          byPart.putIfAbsent(p, () => []).add(d.weekday);
-        }
-      }
-      for (final entry in byPart.entries) {
-        final days = entry.value..sort();
-        for (var i = 1; i < days.length; i++) {
-          expect(days[i] - days[i - 1] >= 2, isTrue,
-              reason: '${entry.key.name} trained on $days in ${split.name}');
-        }
+      for (var i = 0; i < s.days.length; i++) {
+        final today = s.days[i].parts.toSet();
+        final tomorrow = s.days[(i + 1) % s.days.length].parts.toSet();
+        expect(today.intersection(tomorrow), isEmpty,
+            reason: '${split.name}: slot $i and ${i + 1} share a part');
       }
     }
   });
@@ -138,26 +133,35 @@ void main() {
     expect(loss.weeklyCardioMin, greaterThan(strength.weeklyCardioMin));
   });
 
-  test('two cycles a week reach the ACSM 2x per muscle group frequency', () {
-    final once = config(split: SplitType.split3, cycles: 1);
-    final twice = config(split: SplitType.split3, cycles: 2);
-    expect(once.meetsAcsmFrequency, isFalse);
-    expect(twice.meetsAcsmFrequency, isTrue);
+  test('a 3-way split over six days reaches the ACSM 2x per week', () {
+    expect(config(split: SplitType.split3).meetsAcsmFrequency, isTrue);
+    expect(config(split: SplitType.split3).weeklyFrequency, 2.0);
+    expect(config(split: SplitType.split4).meetsAcsmFrequency, isFalse);
+    expect(config(split: SplitType.split5).meetsAcsmFrequency, isFalse);
+  });
 
-    final s = AcsmScheduler.generate(twice);
-    expect(s.days.length, 6);
+  test('the second variant of a split day prefers different exercises', () {
+    final s = AcsmScheduler.generate(
+        config(mode: TrainingMode.machine, split: SplitType.split3));
+    final a = s.days[0].items.map((i) => i.exerciseId).toSet();
+    final b = s.days[3].items.map((i) => i.exerciseId).toSet();
+    expect(s.days[0].titleKey, s.days[3].titleKey);
+    expect(a.difference(b), isNotEmpty, reason: 'push A and push B are identical');
+  });
 
-    // each title comes round exactly twice, on days at least 48 h apart
-    final byTitle = <String, List<int>>{};
-    for (final d in s.days) {
-      byTitle.putIfAbsent(d.titleKey, () => []).add(d.weekday);
+  test('experience caps difficulty and a return trims one set', () {
+    final novice = AcsmScheduler.generate(config(
+        mode: TrainingMode.machine, level: 3).copyWith(experienceLevel: 1));
+    for (final i in novice.days.expand((d) => d.items)) {
+      expect(exerciseById(i.exerciseId).difficulty <= 2, isTrue,
+          reason: '${i.exerciseId} is too hard for experience level 1');
     }
-    for (final entry in byTitle.entries) {
-      expect(entry.value.length, 2, reason: entry.key);
-      final days = entry.value..sort();
-      expect(days[1] - days[0] >= 2, isTrue,
-          reason: '${entry.key} on $days is too close together');
-    }
+
+    final base = AcsmScheduler.generate(config(goal: Goal.weightLoss));
+    final back = AcsmScheduler.generate(
+        config(goal: Goal.weightLoss).copyWith(returning: true));
+    expect(back.days.first.items.first.sets,
+        base.days.first.items.first.sets - 1);
   });
 
   test('side activities count toward the weekly aerobic target', () {

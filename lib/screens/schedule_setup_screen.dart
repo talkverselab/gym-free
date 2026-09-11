@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/gym_catalog.dart';
+import '../data/side_activities.dart';
 import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
 import '../models/models.dart';
@@ -31,7 +32,12 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
   Goal _goal = Goal.strength;
   int _minutes = 45;
   int _level = 2;
+  int _experience = 2;
+  bool _returning = false;
   int _age = 30;
+
+  /// activity id -> the side session the user set up for it
+  final Map<String, SideSession> _side = {};
   bool _loading = true;
 
   @override
@@ -49,7 +55,9 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
         _gear = {...p.equipment}..remove(Equipment.none);
         _goal = p.goal;
         _minutes = p.minutesPerSession;
-        _level = p.level;
+        _level = p.capacityLevel;
+        _experience = p.experienceLevel;
+        _returning = p.isReturning;
         _age = p.age;
       }
       if (init != null) {
@@ -59,6 +67,9 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
         if (init.machineIds.isNotEmpty) _machines = {...init.machineIds};
         _goal = init.goal;
         _minutes = init.minutesPerSession;
+        for (final side in init.sideSessions) {
+          _side[side.activityId] = side;
+        }
       }
       _loading = false;
     });
@@ -69,10 +80,13 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
         0, // mode
         if (_mode != TrainingMode.bodyweight) 1, // gear or machines
         2, // split
+        4, // side activities
         3, // options
       ];
 
   bool get _isLast => _step == _steps.last;
+
+  // step ids are stable; the order they are shown in is _steps
 
   String? get _blocker {
     if (_step == 1) {
@@ -119,7 +133,10 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
       goal: _goal,
       minutesPerSession: _minutes,
       level: _level,
+      experienceLevel: _experience,
+      returning: _returning,
       age: _age,
+      sideSessions: _side.values.toList(),
     );
     final recent = await Storage.recentLogs();
     final schedule = AcsmScheduler.generate(cfg, recent: recent);
@@ -174,6 +191,7 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
         0 => _modeStep(),
         1 => _mode == TrainingMode.machine ? _machineStep() : _gearStep(),
         2 => _splitStep(),
+        4 => _sideStep(),
         _ => _optionStep(),
       };
 
@@ -339,6 +357,14 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
 
   // ---------------- step 2: split ----------------
 
+  /// "6-day rotation · each muscle 2x a week ✓"
+  String _freqLine(SplitType split) {
+    final f = ScheduleConfig.sessionsPerWeek / split.days;
+    final n = f == f.roundToDouble() ? f.round().toString() : f.toStringAsFixed(1);
+    final ok = f >= 2;
+    return '${S.t('rotationLine').replaceFirst('{n}', n)} ${ok ? '✓ ACSM' : '⚠'}';
+  }
+
   Widget _splitStep() => ListView(
         children: [
           GfSectionTitle(S.t('splitTitle'), sub: S.t('splitBody')),
@@ -393,11 +419,118 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
                     Text(desc,
                         style: const TextStyle(
                             color: GfColors.textDim, fontSize: 13, height: 1.4)),
+                    const SizedBox(height: 6),
+                    Text(_freqLine(split),
+                        style: TextStyle(
+                            color: ScheduleConfig.sessionsPerWeek / split.days >= 2
+                                ? GfColors.neon
+                                : GfColors.orange,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700)),
                   ],
                 ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  // ---------------- step 4: side activities ----------------
+
+  Widget _sideStep() {
+    final ko = S.isKo;
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 20),
+      children: [
+        GfSectionTitle(S.t('sideTitle'), sub: S.t('sideBody')),
+        for (final a in kSideActivities) _sideTile(a, ko),
+      ],
+    );
+  }
+
+  Widget _sideTile(SideActivityDef a, bool ko) {
+    final picked = _side[a.id];
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: picked != null,
+              activeColor: GfColors.neon,
+              checkColor: Colors.black,
+              secondary: Icon(IconData(a.iconCode, fontFamily: 'MaterialIcons'),
+                  color: picked != null ? GfColors.neon : GfColors.textDim),
+              title: Text(a.name(ko),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(a.desc(ko),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
+              onChanged: (v) => setState(() {
+                if (v == true) {
+                  _side[a.id] = SideSession(
+                      activityId: a.id,
+                      weekday: DateTime.sunday,
+                      minutes: a.defaultMinutes);
+                } else {
+                  _side.remove(a.id);
+                }
+              }),
+            ),
+            if (picked != null) ...[
+              Text(S.t('sideWhichDay'),
+                  style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (var d = DateTime.monday; d <= DateTime.sunday; d++)
+                    ChoiceChip(
+                      label: Text(weekdayLabel(d)),
+                      selected: picked.weekday == d,
+                      selectedColor: GfColors.neon,
+                      labelStyle: TextStyle(
+                          color: picked.weekday == d
+                              ? Colors.black
+                              : GfColors.text,
+                          fontWeight: FontWeight.w700),
+                      onSelected: (_) => setState(
+                          () => _side[a.id] = picked.copyWith(weekday: d)),
+                    ),
+                ],
+              ),
+              Row(
+                children: [
+                  Text(S.t('sideMinutes'),
+                      style: const TextStyle(fontSize: 13)),
+                  Expanded(
+                    child: Slider(
+                      value: picked.minutes.toDouble().clamp(10, 300),
+                      min: 10,
+                      max: 300,
+                      divisions: 29,
+                      activeColor: GfColors.neon,
+                      label: '${picked.minutes}',
+                      onChanged: (v) => setState(() => _side[a.id] =
+                          picked.copyWith(minutes: v.round())),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 52,
+                    child: Text('${picked.minutes}${S.t('minutes')}',
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(
+                            color: GfColors.neon, fontWeight: FontWeight.w800)),
+                  ),
+                ],
+              ),
+            ],
+          ],
         ),
       ),
     );

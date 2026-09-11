@@ -10,14 +10,16 @@ import 'auth_service.dart';
 /// The device stays the working copy — every screen reads local storage, so
 /// the app keeps working offline. Supabase is the durable copy:
 ///
-/// * **push** — every local save is also written up. Failures are swallowed
-///   (and logged): a dropped connection must never lose the local save.
-/// * **pull** — on launch and right after sign-in, the user's rows come down
-///   and replace the local copies. While the app is in development Supabase
-///   is treated as the source of truth; once real users are on it this
-///   becomes a merge.
+/// * **push** — every local save is also written up. Each call reports
+///   whether it arrived; [Storage] keeps the change in an outbox until it
+///   does, so a save made offline is sent later rather than lost.
+/// * **pull** — on launch and right after sign-in, the outbox is flushed
+///   first and only then do the user's rows come down and replace the local
+///   copies. While the app is in development Supabase is the source of truth;
+///   once real users are on it this becomes a merge.
 ///
-/// Nothing happens when nobody is signed in.
+/// Nothing is sent while nobody is signed in; those changes wait in the
+/// outbox and go up at the next sign-in.
 class SyncService {
   SyncService._();
 
@@ -25,18 +27,24 @@ class SyncService {
 
   static String? get _uid => AuthService.currentUser?.id;
 
-  static Future<void> _guard(String what, Future<void> Function() job) async {
-    if (_uid == null) return;
+  static bool get signedIn => _uid != null;
+
+  /// Runs one upload. True only when it reached Supabase — the caller keeps
+  /// the change queued otherwise, so nothing is lost to a dropped connection.
+  static Future<bool> _guard(String what, Future<void> Function() job) async {
+    if (_uid == null) return false;
     try {
       await job();
+      return true;
     } catch (e) {
       debugPrint('[sync] $what failed: $e');
+      return false;
     }
   }
 
   // ---------------- push ----------------
 
-  static Future<void> pushProfile(UserProfile p) => _guard('profile', () async {
+  static Future<bool> pushProfile(UserProfile p) => _guard('profile', () async {
         await _db.from('profiles').upsert({
           'user_id': _uid,
           'data': p.toJson(),
@@ -46,7 +54,7 @@ class SyncService {
 
   /// Saves the schedule in effect and appends it to the change history with a
   /// short [reason] ("created", "swapped today", "makeup added", ...).
-  static Future<void> pushSchedule(TrainingSchedule s, {required String reason}) =>
+  static Future<bool> pushSchedule(TrainingSchedule s, {required String reason}) =>
       _guard('schedule', () async {
         final data = s.toJson();
         await _db.from('schedules').upsert({
@@ -61,11 +69,11 @@ class SyncService {
         });
       });
 
-  static Future<void> deleteSchedule() => _guard('schedule delete', () async {
+  static Future<bool> deleteSchedule() => _guard('schedule delete', () async {
         await _db.from('schedules').delete().eq('user_id', _uid!);
       });
 
-  static Future<void> pushLog(PerformanceLog log) => _guard('log', () async {
+  static Future<bool> pushLog(PerformanceLog log) => _guard('log', () async {
         await _db.from('performance_logs').upsert({
           'user_id': _uid,
           'date_key': log.dateKey,
@@ -74,7 +82,7 @@ class SyncService {
         });
       });
 
-  static Future<void> deleteLog(String dateKey) => _guard('log delete', () async {
+  static Future<bool> deleteLog(String dateKey) => _guard('log delete', () async {
         await _db
             .from('performance_logs')
             .delete()
@@ -82,7 +90,7 @@ class SyncService {
             .eq('date_key', dateKey);
       });
 
-  static Future<void> pushSession(WorkoutSession s) => _guard('session', () async {
+  static Future<bool> pushSession(WorkoutSession s) => _guard('session', () async {
         await _db.from('workout_sessions').upsert({
           'user_id': _uid,
           'id': s.id,

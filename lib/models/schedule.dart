@@ -81,23 +81,23 @@ class ScheduleConfig {
   final Goal goal;
   final int minutesPerSession;
 
-  /// 1..5 fitness level, taken from the profile self-test.
+  /// What the body can do today — decides sets and reps.
   final int level;
 
-  /// ACSM prescribes a higher rep / lower load range for adults 65+.
+  /// How long the user has trained, decayed by any layoff — caps how hard an
+  /// exercise may be.
+  final int experienceLevel;
+
+  /// Back after a long break: the same exercises, one set fewer for a while.
+  final bool returning;
+
+  /// Older adults are steered away from training to failure.
   final int age;
 
-  /// Training weekdays (DateTime.monday..sunday) the user picked. Empty means
-  /// "use the split's default spread".
-  final List<int> weekdays;
-
-  /// Hiking, climbing, a run outside — scheduled next to the split.
+  /// Hiking, climbing, dance and the like. These are the one thing pinned to
+  /// a weekday — they are fixed points in the user's week (hiking on Sunday),
+  /// while the split itself just follows the days actually trained.
   final List<SideSession> sideSessions;
-
-  /// How many times the split runs in a week. ACSM 2026 asks for every major
-  /// muscle group 2+ times a week, which a 3-way split only reaches when it is
-  /// run twice (6 training days).
-  final int cyclesPerWeek;
 
   const ScheduleConfig({
     required this.mode,
@@ -105,21 +105,25 @@ class ScheduleConfig {
     required this.goal,
     required this.minutesPerSession,
     required this.level,
+    int? experienceLevel,
+    this.returning = false,
     this.age = 30,
     this.gear = const {},
     this.machineIds = const {},
-    this.weekdays = const [],
     this.sideSessions = const [],
-    this.cyclesPerWeek = 1,
-  });
+  }) : experienceLevel = experienceLevel ?? level;
 
-  /// Training days a week = split length x cycles.
-  int get trainingDays => split.days * cyclesPerWeek;
+  /// The plan is six training days out of any seven, with the seventh left
+  /// for something else. There is no fixed week start: the seven days are
+  /// always the last seven, counted from whenever the user trained.
+  static const sessionsPerWeek = 6;
 
-  /// How many times each muscle group is trained per week.
-  int get weeklyFrequency => cyclesPerWeek;
+  /// Sessions per muscle group per week: the split rotates through the six
+  /// training days, so this is 6 / split length — a 3-way split lands on
+  /// exactly the "2+ times a week" ACSM 2026 asks for.
+  double get weeklyFrequency => sessionsPerWeek / split.days;
 
-  /// ACSM 2026 asks for 2+ sessions per muscle group per week.
+  /// ACSM 2026: every major muscle group 2+ times a week.
   bool get meetsAcsmFrequency => weeklyFrequency >= 2;
 
   ScheduleConfig copyWith({
@@ -130,10 +134,10 @@ class ScheduleConfig {
     Goal? goal,
     int? minutesPerSession,
     int? level,
+    int? experienceLevel,
+    bool? returning,
     int? age,
-    List<int>? weekdays,
     List<SideSession>? sideSessions,
-    int? cyclesPerWeek,
   }) =>
       ScheduleConfig(
         mode: mode ?? this.mode,
@@ -143,10 +147,10 @@ class ScheduleConfig {
         goal: goal ?? this.goal,
         minutesPerSession: minutesPerSession ?? this.minutesPerSession,
         level: level ?? this.level,
+        experienceLevel: experienceLevel ?? this.experienceLevel,
+        returning: returning ?? this.returning,
         age: age ?? this.age,
-        weekdays: weekdays ?? this.weekdays,
         sideSessions: sideSessions ?? this.sideSessions,
-        cyclesPerWeek: cyclesPerWeek ?? this.cyclesPerWeek,
       );
 
   Map<String, dynamic> toJson() => {
@@ -157,10 +161,10 @@ class ScheduleConfig {
         'goal': goal.name,
         'minutesPerSession': minutesPerSession,
         'level': level,
+        'experienceLevel': experienceLevel,
+        'returning': returning,
         'age': age,
-        'weekdays': weekdays,
         'sideSessions': sideSessions.map((e) => e.toJson()).toList(),
-        'cyclesPerWeek': cyclesPerWeek,
       };
 
   factory ScheduleConfig.fromJson(Map<String, dynamic> j) => ScheduleConfig(
@@ -178,13 +182,12 @@ class ScheduleConfig {
             orElse: () => Goal.strength),
         minutesPerSession: (j['minutesPerSession'] ?? 45) as int,
         level: (j['level'] ?? 2) as int,
+        experienceLevel: j['experienceLevel'] as int?,
+        returning: (j['returning'] ?? false) as bool,
         age: (j['age'] ?? 30) as int,
-        weekdays:
-            ((j['weekdays'] as List?) ?? const []).map((e) => e as int).toList(),
         sideSessions: ((j['sideSessions'] as List?) ?? const [])
             .map((e) => SideSession.fromJson(e as Map<String, dynamic>))
             .toList(),
-        cyclesPerWeek: (j['cyclesPerWeek'] ?? 1) as int,
       );
 }
 
@@ -294,43 +297,135 @@ class ScheduleDay {
       );
 }
 
-/// A generated weekly schedule.
+/// yyyy-MM-dd, the key used for per-day records.
+String dateKeyOf(DateTime d) => '${d.year.toString().padLeft(4, '0')}-'
+    '${d.month.toString().padLeft(2, '0')}-'
+    '${d.day.toString().padLeft(2, '0')}';
+
+DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// One exercise carried over from a day that was missed or cut short. It
+/// waits in the schedule and rides along with the next session that trains
+/// the same body part.
+class MakeupItem {
+  /// The day it was missed on.
+  final String fromDateKey;
+
+  final ScheduleItem item;
+  final BodyPart part;
+
+  const MakeupItem({
+    required this.fromDateKey,
+    required this.item,
+    required this.part,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'fromDateKey': fromDateKey,
+        'item': item.toJson(),
+        'part': part.name,
+      };
+
+  factory MakeupItem.fromJson(Map<String, dynamic> j) => MakeupItem(
+        fromDateKey: j['fromDateKey'] as String,
+        item: ScheduleItem.fromJson(j['item'] as Map<String, dynamic>),
+        part: BodyPart.values.firstWhere((v) => v.name == j['part'],
+            orElse: () => BodyPart.core),
+      );
+}
+
+/// A training schedule driven by the days the user actually trains.
+///
+/// There are no weekdays and no week start. [days] is a rotation — push A,
+/// pull A, legs A, push B, ... — and [nextIndex] points at the session that
+/// comes next. It only moves when the user does something:
+///
+/// * trains → the rotation moves on to the next session;
+/// * marks the day skipped → it moves on too, and one exercise per body part
+///   of the skipped session is carried to the next day that trains that part;
+/// * does nothing at all → nothing moves; the same session is waiting next
+///   time, so a missed day never silently throws the plan away;
+/// * swaps today's session → [nextIndex] jumps there, and every later session
+///   follows on from it.
 class TrainingSchedule {
   final DateTime created;
   final ScheduleConfig config;
+
+  /// The rotation, in order.
   final List<ScheduleDay> days;
 
   /// Weekly aerobic minutes this schedule targets (ACSM: 150 moderate).
   final int weeklyCardioMin;
 
-  List<SideSession> get sideSessions => config.sideSessions;
+  /// Rotation slot of the session to do next.
+  final int nextIndex;
 
-  SideSession? sideForWeekday(int weekday) {
-    for (final s in sideSessions) {
-      if (s.weekday == weekday) return s;
-    }
-    return null;
-  }
+  /// Exercises carried over, waiting for a session that trains their part.
+  final List<MakeupItem> makeups;
 
   const TrainingSchedule({
     required this.created,
     required this.config,
     required this.days,
     required this.weeklyCardioMin,
+    this.nextIndex = 0,
+    this.makeups = const [],
   });
 
-  ScheduleDay? dayForWeekday(int weekday) {
-    for (final d in days) {
-      if (d.weekday == weekday) return d;
+  List<SideSession> get sideSessions => config.sideSessions;
+
+  int wrap(int i) =>
+      days.isEmpty ? 0 : ((i % days.length) + days.length) % days.length;
+
+  /// The session [offset] steps after the next one (0 = the next one).
+  ScheduleDay sessionAt(int offset) => days[wrap(nextIndex + offset)];
+
+  ScheduleDay get nextSession => sessionAt(0);
+
+  /// Carried-over exercises that ride along with [day]: at most one per body
+  /// part, and only for parts the day actually trains. If the day already has
+  /// that exercise, it still rides along as extra sets — skipping it instead
+  /// would leave the carry-over waiting forever when both variants of a split
+  /// day share their exercises (a small bodyweight pool does exactly that).
+  List<MakeupItem> makeupsFor(ScheduleDay day) {
+    final seen = <BodyPart>{};
+    final out = <MakeupItem>[];
+    for (final m in makeups) {
+      if (!day.parts.contains(m.part) || seen.contains(m.part)) continue;
+      seen.add(m.part);
+      out.add(m);
+    }
+    return out;
+  }
+
+  /// A side activity pinned to [date]'s weekday, if any.
+  SideSession? sideFor(DateTime date) {
+    for (final s in sideSessions) {
+      if (s.weekday == date.weekday) return s;
     }
     return null;
   }
+
+  /// Do slot [index] today instead; everything after follows on from it.
+  TrainingSchedule swappedTo(int index) => copyWith(nextIndex: wrap(index));
+
+  TrainingSchedule copyWith({int? nextIndex, List<MakeupItem>? makeups}) =>
+      TrainingSchedule(
+        created: created,
+        config: config,
+        days: days,
+        weeklyCardioMin: weeklyCardioMin,
+        nextIndex: nextIndex ?? this.nextIndex,
+        makeups: makeups ?? this.makeups,
+      );
 
   Map<String, dynamic> toJson() => {
         'created': created.toIso8601String(),
         'config': config.toJson(),
         'days': days.map((d) => d.toJson()).toList(),
         'weeklyCardioMin': weeklyCardioMin,
+        'nextIndex': nextIndex,
+        'makeups': makeups.map((m) => m.toJson()).toList(),
       };
 
   factory TrainingSchedule.fromJson(Map<String, dynamic> j) => TrainingSchedule(
@@ -340,6 +435,10 @@ class TrainingSchedule {
             .map((d) => ScheduleDay.fromJson(d as Map<String, dynamic>))
             .toList(),
         weeklyCardioMin: (j['weeklyCardioMin'] ?? 150) as int,
+        nextIndex: (j['nextIndex'] ?? 0) as int,
+        makeups: ((j['makeups'] as List?) ?? const [])
+            .map((m) => MakeupItem.fromJson(m as Map<String, dynamic>))
+            .toList(),
       );
 }
 
@@ -473,10 +572,7 @@ class PerformanceLog {
     this.plannedCardioMin = 0,
   });
 
-  static String keyFor(DateTime d) =>
-      '${d.year.toString().padLeft(4, '0')}-'
-      '${d.month.toString().padLeft(2, '0')}-'
-      '${d.day.toString().padLeft(2, '0')}';
+  static String keyFor(DateTime d) => dateKeyOf(d);
 
   factory PerformanceLog.forDay(ScheduleDay day, DateTime date) =>
       PerformanceLog(

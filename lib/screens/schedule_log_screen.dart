@@ -138,7 +138,7 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
             Text(S.t(widget.day.titleKey),
                 style: const TextStyle(
                     fontWeight: FontWeight.w800, fontSize: 17)),
-            Text('${log.dateKey} (${weekdayLabel(widget.day.weekday)})',
+            Text('${log.dateKey} (${weekdayLabel(widget.date.weekday)})',
                 style:
                     const TextStyle(color: GfColors.textDim, fontSize: 12)),
           ],

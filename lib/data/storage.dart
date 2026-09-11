@@ -12,14 +12,82 @@ import '../services/sync_service.dart';
 /// Local persistence: profile + plan in SharedPreferences, sessions and pose
 /// recordings as files under app documents.
 ///
-/// Every save also goes up to Supabase when someone is signed in (see
-/// [SyncService]); `sync: false` is used when applying data that just came
-/// *down* from Supabase, so it is not echoed straight back.
+/// Every save also goes up to Supabase (see [SyncService]). A change is first
+/// written to an outbox and only crossed off once the upload succeeds, so a
+/// save made offline — or before signing in — is sent the next time the app
+/// can reach Supabase, and is never overwritten by an older copy coming down.
+/// `sync: false` is for data that just came *down*, so it is not echoed back.
 class Storage {
   static const _kProfile = 'profile';
   static const _kPlan = 'plan';
   static const _kLang = 'lang';
   static const _kSchedule = 'acsmSchedule';
+  static const _kOutbox = 'syncOutbox';
+
+  // ---------- outbox ----------
+
+  static Future<List<String>> _outbox() async {
+    final sp = await SharedPreferences.getInstance();
+    return sp.getStringList(_kOutbox) ?? const [];
+  }
+
+  static Future<void> _queue(String key) async {
+    final sp = await SharedPreferences.getInstance();
+    final keys = {...(sp.getStringList(_kOutbox) ?? const <String>[]), key};
+    // a delete supersedes a pending upload of the same log, and vice versa
+    if (key.startsWith('log:')) keys.remove('dellog:${key.substring(4)}');
+    if (key.startsWith('dellog:')) keys.remove('log:${key.substring(7)}');
+    await sp.setStringList(_kOutbox, keys.toList());
+  }
+
+  static Future<void> _done(String key) async {
+    final sp = await SharedPreferences.getInstance();
+    final keys = (sp.getStringList(_kOutbox) ?? const <String>[]).toList()
+      ..remove(key);
+    await sp.setStringList(_kOutbox, keys);
+  }
+
+  /// Queue the change, try to send it, cross it off if it arrived.
+  static Future<void> _send(String key, Future<bool> Function() push) async {
+    await _queue(key);
+    if (await push()) await _done(key);
+  }
+
+  /// Changes still waiting to reach Supabase.
+  static Future<int> pendingSyncCount() async => (await _outbox()).length;
+
+  /// Re-sends everything queued, from the current local copy. True when the
+  /// outbox is empty afterwards.
+  static Future<bool> flushOutbox() async {
+    for (final key in await _outbox()) {
+      bool ok;
+      if (key == 'profile') {
+        final p = await loadProfile();
+        ok = p == null || await SyncService.pushProfile(p);
+      } else if (key == 'schedule') {
+        final sch = await loadSchedule();
+        ok = sch == null
+            ? await SyncService.deleteSchedule()
+            : await SyncService.pushSchedule(sch, reason: 'offline sync');
+      } else if (key.startsWith('log:')) {
+        final dk = key.substring(4);
+        final log = await _loadLogByKey(dk);
+        ok = log == null
+            ? await SyncService.deleteLog(dk)
+            : await SyncService.pushLog(log);
+      } else if (key.startsWith('dellog:')) {
+        ok = await SyncService.deleteLog(key.substring(7));
+      } else if (key.startsWith('session:')) {
+        final id = key.substring(8);
+        final match = (await loadSessions()).where((x) => x.id == id);
+        ok = match.isEmpty || await SyncService.pushSession(match.first);
+      } else {
+        ok = true; // unknown key from an older build: drop it
+      }
+      if (ok) await _done(key);
+    }
+    return (await _outbox()).isEmpty;
+  }
 
   static Future<UserProfile?> loadProfile() async {
     final sp = await SharedPreferences.getInstance();
@@ -31,7 +99,7 @@ class Storage {
   static Future<void> saveProfile(UserProfile p, {bool sync = true}) async {
     final sp = await SharedPreferences.getInstance();
     await sp.setString(_kProfile, jsonEncode(p.toJson()));
-    if (sync) unawaited(SyncService.pushProfile(p));
+    if (sync) unawaited(_send('profile', () => SyncService.pushProfile(p)));
   }
 
   static Future<WorkoutPlan?> loadPlan() async {
@@ -76,7 +144,9 @@ class Storage {
     final dir = await _sessionsDir();
     final f = File('${dir.path}${Platform.pathSeparator}${s.id}.json');
     await f.writeAsString(jsonEncode(s.toJson()));
-    if (sync) unawaited(SyncService.pushSession(s));
+    if (sync) {
+      unawaited(_send('session:${s.id}', () => SyncService.pushSession(s)));
+    }
   }
 
   static Future<List<WorkoutSession>> loadSessions() async {
@@ -125,13 +195,16 @@ class Storage {
   }) async {
     final sp = await SharedPreferences.getInstance();
     await sp.setString(_kSchedule, jsonEncode(s.toJson()));
-    if (sync) unawaited(SyncService.pushSchedule(s, reason: reason));
+    if (sync) {
+      unawaited(_send(
+          'schedule', () => SyncService.pushSchedule(s, reason: reason)));
+    }
   }
 
   static Future<void> clearSchedule({bool sync = true}) async {
     final sp = await SharedPreferences.getInstance();
     await sp.remove(_kSchedule);
-    if (sync) unawaited(SyncService.deleteSchedule());
+    if (sync) unawaited(_send('schedule', SyncService.deleteSchedule));
   }
 
   // ---------- performance logs ----------
@@ -147,13 +220,17 @@ class Storage {
     final dir = await _logsDir();
     final f = File('${dir.path}${Platform.pathSeparator}${log.dateKey}.json');
     await f.writeAsString(jsonEncode(log.toJson()));
-    if (sync) unawaited(SyncService.pushLog(log));
+    if (sync) {
+      unawaited(_send('log:${log.dateKey}', () => SyncService.pushLog(log)));
+    }
   }
 
-  static Future<PerformanceLog?> loadLog(DateTime date) async {
+  static Future<PerformanceLog?> loadLog(DateTime date) =>
+      _loadLogByKey(PerformanceLog.keyFor(date));
+
+  static Future<PerformanceLog?> _loadLogByKey(String dateKey) async {
     final dir = await _logsDir();
-    final f = File(
-        '${dir.path}${Platform.pathSeparator}${PerformanceLog.keyFor(date)}.json');
+    final f = File('${dir.path}${Platform.pathSeparator}$dateKey.json');
     if (!await f.exists()) return null;
     try {
       return PerformanceLog.fromJson(
@@ -168,7 +245,7 @@ class Storage {
     final key = PerformanceLog.keyFor(date);
     final f = File('${dir.path}${Platform.pathSeparator}$key.json');
     if (await f.exists()) await f.delete();
-    unawaited(SyncService.deleteLog(key));
+    unawaited(_send('dellog:$key', () => SyncService.deleteLog(key)));
   }
 
   /// All performance logs, newest first.
@@ -206,6 +283,11 @@ class Storage {
   ///
   /// Returns false when signed out or offline; local data is left untouched.
   static Future<bool> syncDown() async {
+    if (!SyncService.signedIn) return false;
+    // Send anything saved offline first. If that fails, pulling would replace
+    // those changes with an older copy, so keep the device's data instead.
+    if (!await flushOutbox()) return false;
+
     final remote = await SyncService.pull();
     if (remote == null) return false;
 

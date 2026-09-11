@@ -5,6 +5,7 @@ import '../data/gym_catalog.dart';
 import '../data/side_activities.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
+import 'level_model.dart';
 
 /// Split builder that follows the ACSM 2026 resistance-training guidance.
 ///
@@ -51,49 +52,6 @@ class AcsmScheduler {
     }
   }
 
-  /// The days this schedule actually runs on: what the user picked, or the
-  /// default spread when they left it alone.
-  static List<int> weekdaysFor(ScheduleConfig cfg) {
-    final picked = cfg.weekdays.toSet().toList()..sort();
-    if (picked.length == cfg.trainingDays) return picked;
-    return defaultWeekdays(cfg.split, cfg.cyclesPerWeek);
-  }
-
-  /// Default weekday spread. One cycle spreads the days out for recovery; two
-  /// cycles run back to back so every muscle group gets its ACSM-recommended
-  /// second session in the same week.
-  static List<int> defaultWeekdays(SplitType split, int cycles) {
-    if (cycles >= 2) {
-      // 3-way x2 = Mon-Sat, each group repeating three days later
-      return List.generate(split.days * 2, (i) => DateTime.monday + i)
-          .where((d) => d <= DateTime.sunday)
-          .toList();
-    }
-    return switch (split) {
-      SplitType.split3 => const [
-          DateTime.monday,
-          DateTime.wednesday,
-          DateTime.friday,
-        ],
-      SplitType.split4 => const [
-          DateTime.monday,
-          DateTime.tuesday,
-          DateTime.thursday,
-          DateTime.friday,
-        ],
-      SplitType.split5 => const [
-          DateTime.monday,
-          DateTime.tuesday,
-          DateTime.wednesday,
-          DateTime.thursday,
-          DateTime.friday,
-        ],
-    };
-  }
-
-  /// How many cycles of [split] fit in a week at most.
-  static int maxCycles(SplitType split) => 7 ~/ split.days;
-
   /// Exercises the user can actually perform under this config.
   static List<ExerciseDef> pool(ScheduleConfig cfg) {
     switch (cfg.mode) {
@@ -119,12 +77,14 @@ class AcsmScheduler {
   static List<ExerciseDef> get _fallback =>
       kExercises.where((e) => e.equipment == Equipment.none).toList();
 
+  /// How many variants of each split day the rotation holds.
+  static const rotationVariants = 2;
+
   static TrainingSchedule generate(
     ScheduleConfig cfg, {
     List<PerformanceLog> recent = const [],
   }) {
     final tmpl = template(cfg.split);
-    final wds = weekdaysFor(cfg);
     final basePool = pool(cfg);
     final factor = progressionFactor(recent);
 
@@ -139,19 +99,21 @@ class AcsmScheduler {
     // remainder needs to hang off the training days.
     final sideCardio = sideAerobicMinutes(cfg.sideSessions);
     final remaining = (weeklyCardio - sideCardio).clamp(0, weeklyCardio);
-    final perDayCardio = ((remaining / cfg.trainingDays) / 5).round() * 5;
+    final perDayCardio =
+        ((remaining / ScheduleConfig.sessionsPerWeek) / 5).round() * 5;
 
     final used = <String>{};
     final days = <ScheduleDay>[];
-    for (var i = 0; i < tmpl.length * cfg.cyclesPerWeek && i < wds.length; i++) {
+    // Two variants of every split day make up the rotation (push A, pull A,
+    // legs A, push B, ...). `used` carries across, so the B sessions prefer
+    // exercises the A sessions did not take and the week is not one session
+    // repeated.
+    for (var i = 0; i < tmpl.length * rotationVariants; i++) {
       final t = tmpl[i % tmpl.length];
-      // `used` is deliberately not reset between cycles: the second pass
-      // prefers exercises the first pass did not take, so a push day in the
-      // back half of the week is a different session rather than a repeat.
       final picks = _pickForDay(cfg, basePool, t.parts, used);
       days.add(ScheduleDay(
         index: i + 1,
-        weekday: wds[i],
+        weekday: 0,
         titleKey: t.titleKey,
         parts: t.parts,
         items: picks.map((e) => prescribe(e, cfg, factor)).toList(),
@@ -221,7 +183,8 @@ class AcsmScheduler {
     List<BodyPart> parts,
     Set<String> used,
   ) {
-    final maxDifficulty = cfg.level + 1;
+    // what you have trained long enough to be trusted with
+    final maxDifficulty = cfg.experienceLevel + 1;
     bool fits(ExerciseDef e) =>
         e.part != BodyPart.cardio && e.difficulty <= maxDifficulty;
 
@@ -383,6 +346,9 @@ class AcsmScheduler {
       rir = math.max(rir, 3);
       sets = math.min(sets, 3);
     }
+
+    // back after a long break: same exercises, one set fewer (never below 2)
+    sets = LevelModel.rampedSets(sets, returning: cfg.returning);
 
     reps = (reps * factor).round().clamp(5, 25);
 

@@ -92,7 +92,8 @@ class UserProfile {
   int maxSquats;
 
   /// Months of training accumulated over a lifetime, however scattered.
-  int monthsTrained;
+  /// Null until the user answers — older profiles never asked.
+  int? monthsTrained;
 
   /// Weeks since the last stretch of regular training. Drives the experience
   /// decay and the return-to-training ramp.
@@ -109,7 +110,7 @@ class UserProfile {
     required this.equipment,
     required this.maxPushups,
     required this.maxSquats,
-    this.monthsTrained = 0,
+    this.monthsTrained,
     this.layoffWeeks = 0,
   });
 
@@ -117,10 +118,16 @@ class UserProfile {
   int get capacityLevel =>
       LevelModel.capacityLevel(maxPushups: maxPushups, maxSquats: maxSquats);
 
+  /// Whether the training-history question has been answered.
+  bool get experienceKnown => monthsTrained != null;
+
   /// How long the user has trained, decayed by any layoff — drives which
-  /// exercises they can be trusted with.
-  int get experienceLevel => LevelModel.experienceLevel(
-      monthsTrained: monthsTrained, layoffWeeks: layoffWeeks);
+  /// exercises they can be trusted with. Falls back to capacity when the user
+  /// has not said, so an unanswered question never drags the level down.
+  int get experienceLevel => monthsTrained == null
+      ? capacityLevel
+      : LevelModel.experienceLevel(
+          monthsTrained: monthsTrained!, layoffWeeks: layoffWeeks);
 
   /// Coming back from a long break: same exercises, less volume, for a while.
   bool get isReturning => LevelModel.isReturning(layoffWeeks: layoffWeeks);
@@ -158,7 +165,7 @@ class UserProfile {
             .toSet(),
         maxPushups: j['maxPushups'] as int,
         maxSquats: j['maxSquats'] as int,
-        monthsTrained: (j['monthsTrained'] ?? 0) as int,
+        monthsTrained: j['monthsTrained'] as int?,
         layoffWeeks: (j['layoffWeeks'] ?? 0) as int,
       );
 }

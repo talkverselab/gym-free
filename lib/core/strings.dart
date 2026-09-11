@@ -26,6 +26,14 @@ class S {
       'en': 'Your camera tracks your form and auto-counts reps and rest.\nNo video is stored — only joint motion data.'
     },
     'obStart': {'ko': '시작하기', 'en': 'Get started'},
+    'obHaveAccount': {
+      'ko': '계정이 있어요 · 로그인해서 기록 불러오기',
+      'en': 'I have an account · sign in to restore my records'
+    },
+    'obNoRemoteProfile': {
+      'ko': '로그인했습니다. 아직 저장된 프로필이 없어 이어서 설정합니다.',
+      'en': 'Signed in. No saved profile yet, so let\'s set one up.'
+    },
     'obBodyTitle': {'ko': '기본 신체 정보', 'en': 'Body basics'},
     'obHeight': {'ko': '키 (cm)', 'en': 'Height (cm)'},
     'obWeight': {'ko': '몸무게 (kg)', 'en': 'Weight (kg)'},
@@ -47,6 +55,27 @@ class S {
     'equipDumbbell': {'ko': '덤벨', 'en': 'Dumbbells'},
     'equipMat': {'ko': '요가매트', 'en': 'Yoga mat'},
     'equipBar': {'ko': '철봉', 'en': 'Pull-up bar'},
+    'histTitle': {'ko': '운동 경력', 'en': 'Training history'},
+    'histBody': {
+      'ko': '레벨은 지금 체력과 운동 경력을 함께 봅니다. 오래 쉬었다면 경력이 일부만 반영되지만, 근육기억이 있어 처음부터 다시 시작하지는 않습니다.',
+      'en': 'Your level weighs current fitness and training history. A long break counts some of the history less, but muscle memory means you never start from zero again.'
+    },
+    'histQuestion': {'ko': '지금까지 운동한 기간은 모두 합쳐 얼마나 되나요?', 'en': 'How long have you trained, all told?'},
+    'histNone': {'ko': '처음', 'en': 'Never'},
+    'histMonths': {'ko': '{n}개월', 'en': '{n} mo'},
+    'histYears': {'ko': '{n}년 이상', 'en': '{n}+ yr'},
+    'layoffQuestion': {'ko': '마지막으로 꾸준히 운동한 지 얼마나 됐나요?', 'en': 'When did you last train regularly?'},
+    'layoffNone': {'ko': '지금도 하는 중', 'en': 'Still training'},
+    'layoffWeeks': {'ko': '{n}주 쉼', 'en': '{n} wk off'},
+    'layoffMonths': {'ko': '{n}개월 쉼', 'en': '{n} mo off'},
+    'histPreview': {
+      'ko': '경력의 {p}%가 반영되어 경력 레벨 {l}입니다.',
+      'en': '{p}% of your history counts: experience level {l}.'
+    },
+    'histReturning': {
+      'ko': '복귀 모드: 처음 3주간은 종목은 그대로, 세트만 하나씩 줄여 시작합니다.',
+      'en': 'Return mode: for the first 3 weeks the exercises stay, with one set fewer each.'
+    },
     'obTestTitle': {'ko': '체력 테스트', 'en': 'Fitness test'},
     'obTestBody': {
       'ko': '쉬지 않고 할 수 있는 최대 횟수를 입력하세요.\n잘 모르면 대략적인 값도 좋습니다.',
@@ -195,21 +224,32 @@ class S {
     // setup: split
     'splitTitle': {'ko': '몇 분할로 하시겠어요?', 'en': 'Which split?'},
     'splitBody': {
-      'ko': 'ACSM 권고에 따라 같은 부위는 최소 48시간 쉬도록 요일을 배치합니다.',
-      'en': 'Days are spread so each muscle group gets the 48 h of rest ACSM asks for.'
+      'ko': '요일은 정하지 않습니다. 운동한 날을 기준으로 A→B→C 순서가 이어지고, 6일 운동하면 하루는 다른 운동을 추천합니다. ACSM 2026은 주요 근육군을 주 2회 이상 권장하므로 3분할이 가장 잘 맞습니다.',
+      'en': 'No fixed weekdays. The sessions follow on from whichever day you trained, and after six days one day is suggested for something else. ACSM 2026 asks for every major muscle group 2+ times a week, which a 3-way split fits best.'
     },
-    'split3': {'ko': '3분할', 'en': '3-day split'},
-    'split3Desc': {'ko': '밀기 · 당기기 · 하체 — 월/수/금', 'en': 'Push · Pull · Legs — Mon/Wed/Fri'},
-    'split4': {'ko': '4분할', 'en': '4-day split'},
+    'split3': {'ko': '3분할', 'en': '3-way split'},
+    'split3Desc': {'ko': '밀기 · 당기기 · 하체+코어', 'en': 'Push · Pull · Legs+Core'},
+    'split4': {'ko': '4분할', 'en': '4-way split'},
     'split4Desc': {
-      'ko': '가슴+삼두 · 등+이두 · 어깨+코어 · 하체 — 월/화/목/금',
-      'en': 'Chest+Tri · Back+Bi · Shoulders+Core · Legs — Mon/Tue/Thu/Fri'
+      'ko': '가슴+삼두 · 등+이두 · 어깨+코어 · 하체',
+      'en': 'Chest+Tri · Back+Bi · Shoulders+Core · Legs'
     },
-    'split5': {'ko': '5분할', 'en': '5-day split'},
+    'split5': {'ko': '5분할', 'en': '5-way split'},
     'split5Desc': {
-      'ko': '가슴 · 등 · 어깨 · 하체 · 팔+코어 — 월~금',
-      'en': 'Chest · Back · Shoulders · Legs · Arms+Core — Mon-Fri'
+      'ko': '가슴 · 등 · 어깨 · 하체 · 팔+코어',
+      'en': 'Chest · Back · Shoulders · Legs · Arms+Core'
     },
+    'rotationLine': {
+      'ko': '6일 순환 · 부위별 주 {n}회',
+      'en': '6-day rotation · each muscle {n}x a week'
+    },
+    'sideTitle': {'ko': '사이드 운동을 추가할까요?', 'en': 'Add side activities?'},
+    'sideBody': {
+      'ko': '등산·클라이밍·러닝·댄스 같은 활동입니다. 정해진 요일에 표시되고, 그날 분할 운동은 다음 운동하는 날로 넘어갑니다. 시간은 주간 유산소에 반영됩니다. 없으면 건너뛰세요.',
+      'en': 'Hiking, climbing, running, dance... They show up on the day you pick, the split simply waits for your next training day, and the minutes count toward weekly cardio. Skip if none.'
+    },
+    'sideWhichDay': {'ko': '하는 요일', 'en': 'Day'},
+    'sideMinutes': {'ko': '시간', 'en': 'Time'},
     'weekdayTitle': {'ko': '무슨 요일에 하시겠어요?', 'en': 'Which days?'},
     'weekdayBody': {
       'ko': '기본값은 같은 부위가 48시간 이상 쉬도록 배치한 요일입니다. 원하시는 요일로 바꾸셔도 됩니다.',
@@ -396,6 +436,55 @@ class S {
       'en': '{s} sessions · {l} logged days'
     },
     'close': {'ko': '닫기', 'en': 'Close'},
+    // ---------- rotation / today ----------
+    'skipCarriesOver': {
+      'ko': '순서는 다음으로 넘어가고, 부위별로 1개씩 다음 같은 부위 날에 추가됩니다',
+      'en': 'The rotation moves on, and one exercise per body part is added to the next day for that part'
+    },
+    'makeupBadge': {'ko': '보충', 'en': 'Makeup'},
+    'logSavedCarried': {
+      'ko': '저장했습니다 · 못한 부위 {n}개를 다음 같은 부위 날에 추가했어요',
+      'en': 'Saved · {n} unfinished part(s) added to the next day for that part'
+    },
+    'swapToday': {'ko': '바꾸기', 'en': 'Swap'},
+    'swapTitle': {'ko': '오늘 할 운동 바꾸기', 'en': 'Swap today\'s session'},
+    'swapBody': {
+      'ko': '고른 운동이 오늘 운동이 되고, 이후 일정은 거기서부터 이어집니다.',
+      'en': 'The one you pick becomes today\'s session, and the rest of the plan follows on from it.'
+    },
+    'freqBadge': {'ko': '부위별 주 {n}회', 'en': '{n}x / muscle / week'},
+    'returningBadge': {'ko': '복귀 모드', 'en': 'Returning'},
+    'last7Adherence': {'ko': '최근 7일 수행', 'en': 'Last 7 days'},
+    'last7Cardio': {'ko': '최근 7일 유산소', 'en': 'Cardio, last 7 days'},
+    'freqLowNote': {
+      'ko': '이 분할은 부위별 주 2회에 못 미칩니다. ACSM 2026은 주요 근육군을 주 2회 이상 권장하니, 가능하면 3분할을 고르세요.',
+      'en': 'This split trains each muscle group less than twice a week. ACSM 2026 asks for 2+, so a 3-way split is the better fit.'
+    },
+    'makeupPending': {
+      'ko': '보충 대기 {n}개 — 해당 부위 날에 자동으로 붙습니다',
+      'en': '{n} makeup(s) waiting — they join the next day for their part'
+    },
+    'offDayTitle': {'ko': '오늘은 다른 운동 하는 날', 'en': 'Today is for something else'},
+    'offDayBody': {
+      'ko': '{n}일 연속 운동했습니다. 6일 운동, 1일은 다른 활동으로 회복하는 게 좋습니다.',
+      'en': 'You have trained {n} days in a row. Six days on, one day doing something else helps you recover.'
+    },
+    'offDayPinned': {
+      'ko': '오늘은 정해두신 사이드 운동 날입니다. 분할 운동은 다음 운동하는 날로 그대로 넘어갑니다.',
+      'en': 'Today is your side-activity day. The split simply waits for your next training day.'
+    },
+    'didIt': {'ko': '했어요', 'en': 'Did it'},
+    'trainAnyway': {'ko': '그래도 오늘 운동하기', 'en': 'Train anyway'},
+    'weeklySchedule': {'ko': '주간 스케줄', 'en': 'Week view'},
+    'next7': {'ko': '앞으로 7일', 'en': 'Next 7 days'},
+    'next7Body': {
+      'ko': '오늘부터 매일 운동한다고 했을 때의 순서입니다. 쉬는 날이 생기면 그만큼 뒤로 밀립니다.',
+      'en': 'The order if you train every day from today. A day off simply pushes it back.'
+    },
+    'offDayShort': {'ko': '다른 운동 / 휴식', 'en': 'Something else / rest'},
+    'offDayHint': {'ko': '걷기·요가·댄스 같은 가벼운 활동', 'en': 'Walking, yoga, dance — something light'},
+    'last7': {'ko': '지난 7일', 'en': 'Last 7 days'},
+    'sideActivity': {'ko': '사이드 운동', 'en': 'Side activity'},
     // ---------- account ----------
     'accountTitle': {'ko': '계정', 'en': 'Account'},
     'accountSignedOut': {'ko': '로그인하지 않음 · 기록은 이 기기에만 저장', 'en': 'Not signed in · records stay on this device'},
