@@ -78,8 +78,12 @@ flutter:
   assets:
     - assets/icon/
     - assets/exercises/band_row/
+    - assets/exercises/incline_pushup/
+    - assets/exercises/inverted_row/
+    - assets/exercises/lunge/
     - assets/exercises/m_chest_press/
     - assets/exercises/m_incline_press/
+    - assets/exercises/m_lat_pulldown/
     - assets/exercises/pullup/
     - assets/exercises/pushup/
     - assets/exercises/squat/
