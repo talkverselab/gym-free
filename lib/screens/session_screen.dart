@@ -12,6 +12,7 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/storage.dart';
+import '../logic/acsm_scheduler.dart';
 import '../logic/motion_rep_counter.dart';
 import '../logic/pose_math.dart';
 import '../logic/pose_recorder.dart';
@@ -927,6 +928,10 @@ class _SessionScreenState extends State<SessionScreen> {
     final restSec = _rest.restStartedAt == null
         ? 0
         : DateTime.now().difference(_rest.restStartedAt!).inSeconds;
+    // the default rest is 3 min (see AcsmScheduler.prescribe): the clock
+    // counts up to it and turns green once the full rest is in
+    const target = AcsmScheduler.defaultRestSec;
+    final rested = restSec >= target;
     return Container(
       color: Colors.black.withValues(alpha: 0.75),
       child: Center(
@@ -941,10 +946,23 @@ class _SessionScreenState extends State<SessionScreen> {
             const SizedBox(height: 12),
             Text(
               '${restSec ~/ 60}:${(restSec % 60).toString().padLeft(2, '0')}',
-              style: const TextStyle(
-                  color: Colors.white,
+              style: TextStyle(
+                  color: rested ? GfColors.neon : Colors.white,
                   fontSize: 72,
                   fontWeight: FontWeight.w900),
+            ),
+            Text(rested ? S.t('restReady') : S.t('restTarget'),
+                style: TextStyle(
+                    color: rested ? GfColors.neon : GfColors.textDim,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Text(S.t('restKeepGoing'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 12)),
             ),
             const SizedBox(height: 8),
             Text(

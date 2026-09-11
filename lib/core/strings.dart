@@ -376,6 +376,14 @@ class S {
       'en': 'stop {n} reps short of failure'
     },
     'restOptional': {'ko': '휴식(권고 아님)', 'en': 'rest (not prescribed)'},
+    'restNoteTitle': {'ko': '세트 사이 휴식은 3분', 'en': 'Rest 3 minutes between sets'},
+    'restNoteBody': {
+      'ko': '휴식 길이를 직접 비교한 연구들은 긴 휴식 쪽 손을 들어줍니다. 숙련자에게 1분 vs 3분을 8주 비교한 연구(Schoenfeld 2016)에서 3분 쪽이 근력과 근두께 모두 더 늘었고, 1분 vs 5분 비교(McKendry 2016)에서는 짧은 휴식이 운동 후 근단백질 합성을 둔화시켰습니다. 9개 시험을 모은 메타분석(Singer 2024)은 60초 미만 휴식이 근비대에 불리하다고 봤습니다. 그래서 기본 휴식을 3분으로 둡니다 — 다음 세트를 온 힘으로 할 수 있을 만큼 쉬는 게 핵심입니다.',
+      'en': 'Trials that isolate rest length favour longer rests. In trained lifters, 3 min beat 1 min for both strength and muscle thickness over 8 weeks (Schoenfeld 2016); 1 min vs 5 min showed short rest blunting post-exercise muscle protein synthesis (McKendry 2016); and a meta-analysis of 9 trials (Singer 2024) found resting under 60 s costs hypertrophy. So the default is 3 minutes — long enough that the next set is a full-effort set.'
+    },
+    'restTarget': {'ko': '권장 3:00', 'en': 'aim for 3:00'},
+    'restReady': {'ko': '3분 쉬었어요 — 준비되면 다음 세트', 'en': '3 minutes rested — next set when ready'},
+    'restKeepGoing': {'ko': '다음 세트를 온 힘으로 할 수 있을 때까지 쉬세요', 'en': 'Rest until the next set can be a full-effort set'},
     'freqNote': {
       'ko': '분할 운동은 각 부위를 주 1회 자극합니다. ACSM은 부위별 주 2회 이상을 권장하므로, 여력이 되면 같은 사이클을 주 2회 돌리거나 부위별 세트 수를 늘리세요.',
       'en': 'A split hits each muscle group once a week. ACSM asks for 2+ times, so run the cycle twice a week or add sets per muscle group when you can.'

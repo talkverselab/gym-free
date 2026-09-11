@@ -331,7 +331,22 @@ class AcsmScheduler {
   /// its review found several old knobs make no difference for healthy
   /// adults: training to failure, machines vs free weights, set structure,
   /// time under tension, periodisation, time of day, and **how long you rest
-  /// between sets**. So rest here is a comfort default, not a prescription.
+  /// between sets**. That last one is an average over very mixed studies,
+  /// though; the trials that isolate rest length point the other way:
+  ///
+  /// * Schoenfeld et al. 2016 (J Strength Cond Res 30(7):1805) — trained
+  ///   men, 1 min vs 3 min between sets, same programme otherwise: the
+  ///   3-min group gained more strength and more muscle thickness.
+  /// * McKendry et al. 2016 (Exp Physiol 101(7):866) — 1 min vs 5 min: short
+  ///   rest blunted the post-exercise rise in myofibrillar protein synthesis.
+  /// * Singer et al. 2024 (Front Sports Act Living 6:1429789, Bayesian
+  ///   meta-analysis of 9 trials) — resting under 60 s costs hypertrophy;
+  ///   no further gain was detectable beyond ~90 s.
+  ///
+  /// So the default rest is [defaultRestSec] = 3 min for every goal: long
+  /// enough that the next set is a full-effort set, which is what the 2026
+  /// stand actually asks for. It is still a default, not a rule — the rest
+  /// screen counts up and the user moves on when ready.
   ///
   /// What it does specify:
   /// * strength — heavy load, full range, 2-3 sets per exercise, key lifts early
@@ -340,12 +355,15 @@ class AcsmScheduler {
   /// * effort — stop 2-3 reps short of failure (RIR 2-3) rather than going to
   ///   failure; older adults are steered away from failure training entirely
   /// * two sets per exercise is the practical minimum worth doing
+  /// Seconds between sets — see [prescribe].
+  static const defaultRestSec = 180;
+
   static ScheduleItem prescribe(ExerciseDef e, ScheduleConfig cfg, double factor) {
     final senior = cfg.age >= 65;
     int sets;
     int reps;
     int rir;
-    int rest;
+    const rest = defaultRestSec;
 
     switch (cfg.goal) {
       case Goal.strength:
@@ -353,24 +371,20 @@ class AcsmScheduler {
         sets = cfg.level >= 3 ? 3 : 2;
         reps = cfg.level >= 4 ? 6 : 8;
         rir = 2;
-        rest = 120;
       case Goal.weightLoss:
         // volume drives the muscle side; the aerobic target does the rest
         sets = 3;
         reps = 14;
         rir = 2;
-        rest = 75;
       case Goal.endurance:
         sets = 3;
         reps = 18;
         rir = 3;
-        rest = 60;
       case Goal.habit:
         // the minimal dose the stand says is still clearly worth doing
         sets = 2;
         reps = 12;
         rir = 3;
-        rest = 90;
     }
 
     if (senior) {

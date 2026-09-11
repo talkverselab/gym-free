@@ -661,6 +661,20 @@ class _WeeklyScheduleScreenState extends State<WeeklyScheduleScreen> {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
+          Card(
+            margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: ExpansionTile(
+              leading: const Icon(Icons.timer_outlined, color: GfColors.neon),
+              title: Text(S.t('restNoteTitle'),
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              children: [
+                Text(S.t('restNoteBody'),
+                    style: const TextStyle(
+                        color: GfColors.textDim, fontSize: 13, height: 1.5)),
+              ],
+            ),
+          ),
           GfSectionTitle(S.t('next7'), sub: S.t('next7Body')),
           for (final day in ahead)
             _row(
