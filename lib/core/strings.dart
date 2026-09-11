@@ -458,11 +458,14 @@ class S {
     },
     'infoArt': {'ko': '일러스트 출처', 'en': 'Illustration credits'},
     'infoArtSub': {
-      'ko': 'Everkinetic · CC BY-SA 4.0',
-      'en': 'Everkinetic · CC BY-SA 4.0'
+      'ko': '자체 제작 해부학 일러스트 · 일부 Everkinetic (CC BY-SA 4.0)',
+      'en': 'Own anatomical plates · some Everkinetic (CC BY-SA 4.0)'
     },
     'infoArtBody': {
-      'ko': '운동 가이드의 동작 그림은 Everkinetic의 자세 일러스트를 바탕으로 하며, '
+      'ko': '스쿼트·풀업·체스트 프레스처럼 밝은 종이 배경에 근육이 빨갛게 표시된 그림은 '
+          'Gym Free가 직접 제작한 해부학 일러스트입니다(캡 모자를 쓴 같은 인물, 발끝의 빨간 기준선). '
+          '종목을 차례로 이 그림으로 바꿔 가는 중입니다.\n\n'
+          '아직 바뀌지 않은 종목의 실루엣 그림은 Everkinetic의 자세 일러스트를 바탕으로 하며, '
           'Bryl Lim의 workout-guide가 512×512 벡터로 다듬은 것을 사용합니다.\n\n'
           '· 원작: Everkinetic (github.com/everkinetic/data)\n'
           '· 가공: Bryl Lim (github.com/bryllim/workout-guide)\n'
@@ -470,7 +473,11 @@ class S {
           '  (creativecommons.org/licenses/by-sa/4.0)\n\n'
           '이 그림들은 위 라이선스에 따라 계속 CC BY-SA 4.0으로 제공되며, '
           '그림을 고쳐 다시 배포할 때에도 같은 라이선스를 따라야 합니다.',
-      'en': 'The movement drawings in the exercise guide are based on Everkinetic\'s '
+      'en': 'The plates on a light paper background with the working muscles in red '
+          '(squat, pull-up, chest press, …) are Gym Free\'s own anatomical illustrations — '
+          'the same capped figure, a red reference line at the toes. Exercises are being '
+          'moved over to this art one by one.\n\n'
+          'The silhouette drawings still in use elsewhere are based on Everkinetic\'s '
           'pose artwork, as redrawn into 512×512 vectors by Bryl Lim\'s workout-guide.\n\n'
           '· Original art: Everkinetic (github.com/everkinetic/data)\n'
           '· Vector adaptation: Bryl Lim (github.com/bryllim/workout-guide)\n'
