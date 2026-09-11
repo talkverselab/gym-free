@@ -79,8 +79,11 @@ flutter:
     - assets/icon/
     - assets/exercises/band_row/
     - assets/exercises/bulgarian_split_squat/
+    - assets/exercises/calf_raise_bw/
     - assets/exercises/chair_dip/
+    - assets/exercises/diamond_pushup/
     - assets/exercises/glute_bridge/
+    - assets/exercises/good_morning_bw/
     - assets/exercises/incline_pushup/
     - assets/exercises/inverted_row/
     - assets/exercises/lunge/
@@ -88,7 +91,9 @@ flutter:
     - assets/exercises/m_incline_press/
     - assets/exercises/m_lat_pulldown/
     - assets/exercises/m_leg_press/
+    - assets/exercises/m_seated_row/
     - assets/exercises/m_shoulder_press/
+    - assets/exercises/mountain_climber/
     - assets/exercises/pike_pushup/
     - assets/exercises/pullup/
     - assets/exercises/pushup/
