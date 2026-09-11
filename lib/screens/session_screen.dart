@@ -795,7 +795,9 @@ class _SessionScreenState extends State<SessionScreen> {
                   ),
                 ),
               FilledButton(
-                onPressed: () => Navigator.of(context).pop(),
+                // the launcher gets the session, so a schedule day can be
+                // marked as done from what the camera counted
+                onPressed: () => Navigator.of(context).pop(_savedSession),
                 child: Text(S.t('backToHome')),
               ),
             ],

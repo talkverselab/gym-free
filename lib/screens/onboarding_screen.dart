@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
+import '../logic/acsm_scheduler.dart';
 import '../logic/level_model.dart';
-import '../logic/plan_generator.dart';
 import '../models/models.dart';
+import '../models/schedule.dart';
 import 'login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -70,7 +71,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       layoffWeeks: _monthsTrained == 0 ? 0 : _layoffWeeks,
     );
     await Storage.saveProfile(profile);
-    await Storage.savePlan(PlanGenerator.generate(profile));
+    // a first schedule straight from the answers, so home has a workout the
+    // moment onboarding ends; the schedule tab can refine it later
+    final gear = {..._equipment}..remove(Equipment.none);
+    final cfg = ScheduleConfig(
+      mode: gear.isEmpty ? TrainingMode.bodyweight : TrainingMode.bodyweightGear,
+      split: SplitType.split3,
+      gear: gear,
+      goal: profile.goal,
+      minutesPerSession: profile.minutesPerSession,
+      level: profile.capacityLevel,
+      experienceLevel: profile.experienceLevel,
+      returning: profile.isReturning,
+      age: profile.age,
+    );
+    await Storage.saveSchedule(AcsmScheduler.generate(cfg), reason: 'onboarding');
     widget.onDone();
   }
 

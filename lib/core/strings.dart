@@ -102,6 +102,7 @@ class S {
     'restDay': {'ko': '오늘은 휴식일입니다', 'en': 'Today is a rest day'},
     'restDayBody': {'ko': '가벼운 스트레칭으로 몸을 풀어주세요.', 'en': 'Loosen up with light stretching.'},
     'startWorkout': {'ko': '운동 시작', 'en': 'Start workout'},
+    'trainAgain': {'ko': '한 번 더', 'en': 'Train again'},
     'level': {'ko': '레벨', 'en': 'Level'},
     'weeklyGoal': {'ko': '이번 주', 'en': 'This week'},
     'sessions': {'ko': '세션', 'en': 'sessions'},
@@ -471,6 +472,11 @@ class S {
       'en': 'Same body part, same sets and reps — only the movement changes. What you swap out drops down the next recommendations; what you pick moves up.'
     },
     'swapRejectedHeader': {'ko': '전에 빼셨던 운동', 'en': 'Swapped out before'},
+    'swapShort': {'ko': '바꾸기', 'en': 'Swap'},
+    'sessionEditBody': {
+      'ko': '마음에 안 드는 운동은 바꾸기를 눌러 같은 부위의 다른 운동으로 고르세요. 뺀 운동은 다음 추천에서 뒤로 갑니다.',
+      'en': 'Tap Swap on any exercise to pick another one for the same body part. What you swap out drops down the next recommendations.'
+    },
     'swapChosenBefore': {'ko': '전에 고르셨던 운동', 'en': 'chosen before'},
     'logSavedCarried': {
       'ko': '저장했습니다 · 못한 부위 {n}개를 다음 같은 부위 날에 추가했어요',

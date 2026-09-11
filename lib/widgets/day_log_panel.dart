@@ -224,11 +224,13 @@ class _DayLogPanelState extends State<DayLogPanel> {
                     color: GfColors.textDim, fontWeight: FontWeight.w600),
               ),
               if (widget.onSwap != null && !makeup)
-                IconButton(
-                  visualDensity: VisualDensity.compact,
-                  tooltip: S.t('swapExercise'),
-                  icon: const Icon(Icons.swap_horiz,
-                      size: 20, color: GfColors.textDim),
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(horizontal: 8)),
+                  icon: const Icon(Icons.swap_horiz, size: 18),
+                  label: Text(S.t('swapShort'),
+                      style: const TextStyle(fontSize: 12)),
                   onPressed: () => widget.onSwap!(i),
                 ),
               IconButton(

@@ -5,13 +5,11 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/side_activities.dart';
 import '../data/storage.dart';
-import '../logic/acsm_scheduler.dart';
 import '../logic/rotation.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
 import '../widgets/day_log_panel.dart';
-import '../widgets/exercise_illustration.dart';
-import 'exercise_detail_screen.dart';
+import 'exercise_swap.dart';
 import 'schedule_common.dart';
 import 'schedule_log_screen.dart';
 import 'schedule_setup_screen.dart';
@@ -32,6 +30,7 @@ class ScheduleScreen extends StatefulWidget {
 
 class ScheduleScreenState extends State<ScheduleScreen> {
   TrainingSchedule? _schedule;
+  UserProfile? _profile;
   ExercisePrefs _prefs = const ExercisePrefs();
   Map<String, PerformanceLog> _logs = {};
   PerformanceLog? _draft;
@@ -53,10 +52,12 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     final schedule = await Storage.loadSchedule();
     final logs = await Storage.recentLogs(days: 60);
     final prefs = await Storage.loadExercisePrefs();
+    final profile = await Storage.loadProfile();
     if (!mounted) return;
     final byDate = {for (final l in logs) l.dateKey: l};
     setState(() {
       _schedule = schedule;
+      _profile = profile;
       _prefs = prefs;
       _logs = byDate;
       _buildDraft();
@@ -192,115 +193,13 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     await reload();
   }
 
-  /// Offer every exercise that could stand in for item [itemIndex] of
-  /// today's session — the user's favourites first, the ones they rejected
-  /// before at the bottom — and swap it in. The rejected one sinks a notch,
-  /// the chosen one rises, and the next generated schedule follows suit.
   Future<void> _swapExercise(int itemIndex) async {
     final s = _schedule;
-    final draft = _draft;
-    if (s == null || draft == null) return;
-    final slot = s.nextIndex;
-    final day = s.days[slot];
-    if (itemIndex >= day.items.length) return;
-    final current = day.items[itemIndex];
-    final def = exerciseByIdOrNull(current.exerciseId);
-    if (def == null) return;
-    final ko = S.isKo;
-
-    final options = AcsmScheduler.alternatives(s.config, def.part,
-        prefs: _prefs, excluding: def.id);
-    if (options.isEmpty) return;
-    final liked = options.where((e) => !_prefs.isRejected(e.id)).toList();
-    final rejected = options.where((e) => _prefs.isRejected(e.id)).toList();
-
-    final picked = await showModalBottomSheet<ExerciseDef>(
-      context: context,
-      backgroundColor: GfColors.surface,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(ctx).size.height * 0.8),
-          child: ListView(
-            shrinkWrap: true,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            children: [
-              Text(S.t('swapExerciseTitle').replaceFirst('{name}', def.name(ko)),
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 6),
-              Text(S.t('swapExerciseBody'),
-                  style: const TextStyle(
-                      color: GfColors.textDim, fontSize: 13, height: 1.4)),
-              const SizedBox(height: 12),
-              for (final e in liked) _altTile(ctx, e, ko, rejected: false),
-              if (rejected.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Text(S.t('swapRejectedHeader'),
-                    style: const TextStyle(
-                        color: GfColors.textDim,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700)),
-                const SizedBox(height: 4),
-                for (final e in rejected) _altTile(ctx, e, ko, rejected: true),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-    if (picked == null) return;
-
-    // same sets / reps / effort, different movement
-    final replacement = ScheduleItem(
-      exerciseId: picked.id,
-      sets: current.sets,
-      reps: picked.countMode == CountMode.time ? 0 : (current.reps > 0 ? current.reps : 10),
-      timeSec: picked.countMode == CountMode.time
-          ? (current.timeSec > 0 ? current.timeSec : 30)
-          : 0,
-      rir: current.rir,
-      restSec: current.restSec,
-    );
-    final next = s.withItem(slot, itemIndex, replacement);
-    final prefs = _prefs.swapped(from: def.id, to: picked.id);
-    await Storage.saveSchedule(next, reason: 'exercise swapped');
-    await Storage.saveExercisePrefs(prefs);
-    await reload();
+    if (s == null) return;
+    final ok = await showExerciseSwap(context,
+        schedule: s, slot: s.nextIndex, itemIndex: itemIndex, prefs: _prefs);
+    if (ok) await reload();
   }
-
-  Widget _altTile(BuildContext ctx, ExerciseDef e, bool ko,
-          {required bool rejected}) =>
-      Card(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        color: rejected ? GfColors.surface : GfColors.surfaceHi,
-        child: ListTile(
-          onTap: () => Navigator.pop(ctx, e),
-          leading: SizedBox(
-            width: 52,
-            height: 52,
-            child: ExerciseIllustration(
-                exerciseId: e.id, height: 52, frameDuration: const Duration(milliseconds: 900)),
-          ),
-          title: Text(e.name(ko),
-              style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: rejected ? GfColors.textDim : GfColors.text)),
-          subtitle: Text(
-            '${e.muscles(ko).join(' · ')}'
-            '${_prefs.of(e.id) > 0 ? '  ·  ${S.t('swapChosenBefore')}' : ''}',
-            style: const TextStyle(color: GfColors.textDim, fontSize: 12),
-          ),
-          trailing: IconButton(
-            tooltip: S.t('howTo'),
-            icon: const Icon(Icons.help_outline, size: 18, color: GfColors.textDim),
-            onPressed: () => ExerciseDetailScreen.open(ctx, e.id),
-          ),
-        ),
-      );
 
   /// "Push A", "Legs B" — the variant letter tells the two apart.
   static String _sessionLabel(TrainingSchedule s, int index) {
@@ -428,7 +327,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   '${cfg.meetsAcsmFrequency ? '✓' : '⚠'}',
                   cfg.meetsAcsmFrequency ? GfColors.neon : GfColors.orange,
                 ),
-                _pill('Lv.${cfg.level}', GfColors.textDim),
+                _pill('Lv.${_profile?.level ?? cfg.level}', GfColors.textDim),
                 if (cfg.returning) _pill(S.t('returningBadge'), GfColors.orange),
               ],
             ),
@@ -692,13 +591,47 @@ class ScheduleScreenState extends State<ScheduleScreen> {
 }
 
 /// The week around today: what was done in the last seven days, and how the
-/// rotation plays out over the next seven if the user keeps going.
-class WeeklyScheduleScreen extends StatelessWidget {
+/// rotation plays out over the next seven if the user keeps going. Every
+/// upcoming session can be opened and its exercises swapped.
+class WeeklyScheduleScreen extends StatefulWidget {
   final TrainingSchedule schedule;
   final Map<String, PerformanceLog> logs;
 
   const WeeklyScheduleScreen(
       {super.key, required this.schedule, required this.logs});
+
+  @override
+  State<WeeklyScheduleScreen> createState() => _WeeklyScheduleScreenState();
+}
+
+class _WeeklyScheduleScreenState extends State<WeeklyScheduleScreen> {
+  late TrainingSchedule schedule = widget.schedule;
+  ExercisePrefs _prefs = const ExercisePrefs();
+
+  Map<String, PerformanceLog> get logs => widget.logs;
+
+  @override
+  void initState() {
+    super.initState();
+    Storage.loadExercisePrefs().then((p) {
+      if (mounted) setState(() => _prefs = p);
+    });
+  }
+
+  Future<void> _edit(ScheduleDay session) async {
+    final slot = schedule.days.indexOf(session);
+    if (slot < 0) return;
+    final changed = await showSessionEditor(context,
+        schedule: schedule, slot: slot, prefs: _prefs);
+    if (!changed) return;
+    final s = await Storage.loadSchedule();
+    final p = await Storage.loadExercisePrefs();
+    if (!mounted) return;
+    setState(() {
+      if (s != null) schedule = s;
+      _prefs = p;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -720,6 +653,7 @@ class WeeklyScheduleScreen extends StatelessWidget {
             _row(
               date: day.date,
               isToday: day.date == today,
+              onTap: day.session == null ? null : () => _edit(day.session!),
               title: day.session == null
                   ? S.t('offDayShort')
                   : S.t(day.session!.titleKey),
@@ -771,9 +705,15 @@ class WeeklyScheduleScreen extends StatelessWidget {
     required String title,
     required String detail,
     required Color color,
+    VoidCallback? onTap,
   }) =>
       Card(
         child: ListTile(
+          onTap: onTap,
+          trailing: onTap == null
+              ? null
+              : const Icon(Icons.edit_outlined,
+                  size: 18, color: GfColors.textDim),
           leading: CircleAvatar(
             radius: 20,
             backgroundColor: isToday ? GfColors.neon : GfColors.surfaceHi,

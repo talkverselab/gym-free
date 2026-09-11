@@ -9,7 +9,6 @@ import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
-import 'screens/plan_screen.dart';
 import 'screens/schedule_screen.dart';
 
 Future<void> main() async {
@@ -80,7 +79,6 @@ class _MainShellState extends State<MainShell> {
         children: [
           HomeScreen(key: _homeKey),
           ScheduleScreen(key: _scheduleKey),
-          const PlanScreen(),
           const GuideScreen(),
           HistoryScreen(key: _historyKey),
         ],
@@ -93,7 +91,7 @@ class _MainShellState extends State<MainShell> {
           setState(() => _tab = i);
           if (i == 0) _homeKey.currentState?.reload();
           if (i == 1) _scheduleKey.currentState?.reload();
-          if (i == 4) _historyKey.currentState?.reload();
+          if (i == 3) _historyKey.currentState?.reload();
         },
         destinations: [
           NavigationDestination(
@@ -105,11 +103,6 @@ class _MainShellState extends State<MainShell> {
               selectedIcon:
                   const Icon(Icons.event_note, color: GfColors.neon),
               label: S.t('tabSchedule')),
-          NavigationDestination(
-              icon: const Icon(Icons.calendar_month_outlined),
-              selectedIcon:
-                  const Icon(Icons.calendar_month, color: GfColors.neon),
-              label: S.t('tabPlan')),
           NavigationDestination(
               icon: const Icon(Icons.menu_book_outlined),
               selectedIcon: const Icon(Icons.menu_book, color: GfColors.neon),
