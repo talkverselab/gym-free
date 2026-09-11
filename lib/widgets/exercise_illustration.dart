@@ -1,22 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/theme.dart';
 
 /// The anatomical illustration in the exercise guide.
 ///
-/// Each exercise ships a few frames of the same figure through the movement;
-/// cycling them shows the rep the way a flip-book would.
+/// Every plate is the app's own art: the same capped figure on a light
+/// paper background, the working muscles in red, a red reference line at
+/// the toes. An exercise ships a few frames through the movement and the
+/// widget crossfades them, so the rep reads as motion.
 ///
-/// Two kinds of art:
-/// - **Drawn plates** (`frame-N.jpg`, in [rasterFrames]): the app's own
-///   anatomical line art — a capped woman on a light paper background, the
-///   working muscles in red, a red vertical line at the toes. Frames
-///   crossfade so the movement reads as motion.
-/// - **Silhouette SVGs** (`frame-N.svg`) for everything else, tinted to sit
-///   on the dark theme. One path per frame, so muscles cannot be coloured;
-///   the guide names them in red under the drawing instead.
-///   Art: Everkinetic via Bryl Lim's workout-guide, CC BY-SA 4.0.
+/// Frames live in `assets/exercises/<id>/frame-N.jpg` with a 160 px
+/// `thumb-N.jpg` beside each for list rows. Exercises whose plates have not
+/// been drawn yet ([rasterFrames] has no entry) show a placeholder instead.
 class ExerciseIllustration extends StatefulWidget {
   final String exerciseId;
   final double height;
@@ -31,29 +26,27 @@ class ExerciseIllustration extends StatefulWidget {
     this.frameDuration = const Duration(milliseconds: 620),
   });
 
-  /// Exercises with drawn plates, and how many frames each has. Everything
-  /// else falls back to the three silhouette SVGs.
+  /// Exercises with plates, and how many frames each has.
   static const rasterFrames = <String, int>{
     'squat': 5,
     'pullup': 3,
     'm_chest_press': 3,
   };
 
-  /// The paper colour of the drawn plates, so the card edge matches.
+  /// The paper colour of the plates, so the card edge matches.
   static const paper = Color(0xFFE8E7E4);
 
-  static bool isRaster(String exerciseId) =>
+  /// At or under this height the thumbnails are used.
+  static const thumbMaxHeight = 96.0;
+
+  static bool hasArt(String exerciseId) =>
       rasterFrames.containsKey(exerciseId);
 
-  static int frameCount(String exerciseId) => rasterFrames[exerciseId] ?? 3;
+  static int frameCount(String exerciseId) => rasterFrames[exerciseId] ?? 0;
 
-  /// Every exercise in the catalog ships artwork; this guards against a typo
-  /// or a newly added exercise whose frames have not been fetched yet.
-  static String framePath(String exerciseId, int frame) =>
-      'assets/exercises/$exerciseId/frame-$frame.svg';
-
-  static String rasterPath(String exerciseId, int frame) =>
-      'assets/exercises/$exerciseId/frame-$frame.jpg';
+  static String framePath(String exerciseId, int frame,
+          {bool thumb = false}) =>
+      'assets/exercises/$exerciseId/${thumb ? 'thumb' : 'frame'}-$frame.jpg';
 
   @override
   State<ExerciseIllustration> createState() => _ExerciseIllustrationState();
@@ -62,17 +55,26 @@ class ExerciseIllustration extends StatefulWidget {
 class _ExerciseIllustrationState extends State<ExerciseIllustration>
     with SingleTickerProviderStateMixin {
   int get _frames => ExerciseIllustration.frameCount(widget.exerciseId);
-  bool get _raster => ExerciseIllustration.isRaster(widget.exerciseId);
+  bool get _hasArt => _frames > 0;
 
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    // one pass down the frames and back up again
-    duration: widget.frameDuration * (_frames * 2 - 2),
-  )..repeat();
+  /// Only exercises with plates get a ticker; a placeholder is static.
+  AnimationController? _c;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_hasArt) {
+      _c = AnimationController(
+        vsync: this,
+        // one pass down the frames and back up again
+        duration: widget.frameDuration * (_frames * 2 - 2),
+      )..repeat();
+    }
+  }
 
   @override
   void dispose() {
-    _c.dispose();
+    _c?.dispose();
     super.dispose();
   }
 
@@ -89,47 +91,47 @@ class _ExerciseIllustrationState extends State<ExerciseIllustration>
       height: widget.height,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: _raster ? ExerciseIllustration.paper : GfColors.bg,
+        color: _hasArt ? ExerciseIllustration.paper : GfColors.surfaceHi,
         borderRadius: BorderRadius.circular(14),
       ),
       clipBehavior: Clip.antiAlias,
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (context, _) {
-          final frame = _frameAt(_c.value);
-          if (_raster) return _plates(frame);
-          return Padding(
-            padding: const EdgeInsets.all(10),
-            child: SvgPicture.asset(
-              ExerciseIllustration.framePath(widget.exerciseId, frame),
-              fit: BoxFit.contain,
-              colorFilter:
-                  const ColorFilter.mode(GfColors.text, BlendMode.srcIn),
-              placeholderBuilder: (_) => const SizedBox.shrink(),
+      child: _c == null
+          ? _placeholder()
+          : AnimatedBuilder(
+              animation: _c!,
+              builder: (context, _) => _plates(_frameAt(_c!.value)),
             ),
-          );
-        },
-      ),
     );
   }
 
   /// All plates stacked, the current one faded in — a crossfade rather than
   /// a cut, and no flash while the next image decodes.
-  Widget _plates(int current) => Stack(
-        fit: StackFit.expand,
-        children: [
-          for (var n = 1; n <= _frames; n++)
-            AnimatedOpacity(
-              opacity: n == current ? 1 : 0,
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOut,
-              child: Image.asset(
-                ExerciseIllustration.rasterPath(widget.exerciseId, n),
-                fit: BoxFit.contain,
-                alignment: Alignment.bottomCenter,
-                gaplessPlayback: true,
-              ),
+  Widget _plates(int current) {
+    final thumb = widget.height <= ExerciseIllustration.thumbMaxHeight;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        for (var n = 1; n <= _frames; n++)
+          AnimatedOpacity(
+            opacity: n == current ? 1 : 0,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            child: Image.asset(
+              ExerciseIllustration.framePath(widget.exerciseId, n,
+                  thumb: thumb),
+              fit: BoxFit.contain,
+              alignment: Alignment.bottomCenter,
+              gaplessPlayback: true,
             ),
-        ],
+          ),
+      ],
+    );
+  }
+
+  /// Until the plates for this exercise are drawn.
+  Widget _placeholder() => Center(
+        child: Icon(Icons.accessibility_new,
+            color: GfColors.textDim,
+            size: (widget.height * 0.45).clamp(20.0, 72.0)),
       );
 }

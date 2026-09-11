@@ -113,5 +113,6 @@
 | 인클라인 프레스 머신 | `m_incline_press` | `assets/exercises/m_incline_press/frame-1~3.jpg` |
 | 밴드 시티드 로우 | `band_row` | `assets/exercises/band_row/frame-1~3.jpg` |
 
-새 종목은 `lib/widgets/exercise_illustration.dart`의 `rasterFrames`에 `'pushup': 3`처럼 한 줄
-추가하면 SVG 대신 그 그림을 쓴다. 폴더는 이미 pubspec에 등록돼 있다.
+새 종목은 ① jpg를 폴더에 넣고 ② 높이 160 `thumb-N.jpg`를 만들고(PIL) ③ `pubspec.yaml`의
+`assets:`에 폴더를 추가하고 ④ `lib/widgets/exercise_illustration.dart`의 `rasterFrames`에
+`'pushup': 3`처럼 한 줄 넣으면 된다. 그림이 없는 종목은 플레이스홀더 아이콘이 뜬다.
