@@ -83,6 +83,7 @@ class AcsmScheduler {
   static TrainingSchedule generate(
     ScheduleConfig cfg, {
     List<PerformanceLog> recent = const [],
+    ExercisePrefs prefs = const ExercisePrefs(),
   }) {
     final tmpl = template(cfg.split);
     final basePool = pool(cfg);
@@ -110,7 +111,7 @@ class AcsmScheduler {
     // repeated.
     for (var i = 0; i < tmpl.length * rotationVariants; i++) {
       final t = tmpl[i % tmpl.length];
-      final picks = _pickForDay(cfg, basePool, t.parts, used);
+      final picks = _pickForDay(cfg, basePool, t.parts, used, prefs);
       days.add(ScheduleDay(
         index: i + 1,
         weekday: 0,
@@ -158,6 +159,35 @@ class AcsmScheduler {
     return a.difficulty.compareTo(b.difficulty);
   }
 
+  /// What the user has chosen before comes first and what they swapped out
+  /// goes last; inside a band the ACSM ordering decides.
+  static Comparator<ExerciseDef> _orderWith(ExercisePrefs prefs) =>
+      (a, b) {
+        final pa = prefs.of(a.id), pb = prefs.of(b.id);
+        if (pa != pb) return pb.compareTo(pa);
+        return _order(a, b);
+      };
+
+  /// Every exercise that could stand in for one working [part] under this
+  /// config, best first, the ones the user rejected last. The current
+  /// exercise itself is left out.
+  static List<ExerciseDef> alternatives(
+    ScheduleConfig cfg,
+    BodyPart part, {
+    required ExercisePrefs prefs,
+    String? excluding,
+  }) {
+    final maxDifficulty = cfg.experienceLevel + 1;
+    final seen = <String>{};
+    final out = <ExerciseDef>[];
+    for (final e in [...pool(cfg), ..._fallback]) {
+      if (e.part != part || e.id == excluding) continue;
+      if (e.difficulty > maxDifficulty || !seen.add(e.id)) continue;
+      out.add(e);
+    }
+    return out..sort(_orderWith(prefs));
+  }
+
   /// The movement patterns a day is really about, derived from its parts.
   static Set<MovementPattern> _patternsFor(List<BodyPart> parts) => {
         for (final p in parts)
@@ -182,7 +212,9 @@ class AcsmScheduler {
     List<ExerciseDef> basePool,
     List<BodyPart> parts,
     Set<String> used,
+    ExercisePrefs prefs,
   ) {
+    final order = _orderWith(prefs);
     // what you have trained long enough to be trusted with
     final maxDifficulty = cfg.experienceLevel + 1;
     bool fits(ExerciseDef e) =>
@@ -194,14 +226,14 @@ class AcsmScheduler {
     final preferred = basePool
         .where((e) => fits(e) && parts.contains(e.part))
         .toList()
-      ..sort(_order);
+      ..sort(order);
     final substitutes = _fallback
         .where((e) =>
             fits(e) &&
             parts.contains(e.part) &&
             !preferred.any((p) => p.id == e.id))
         .toList()
-      ..sort(_order);
+      ..sort(order);
     preferred.addAll(substitutes);
 
     // Padding, used only to reach the 3-exercise floor. Same movement pattern
@@ -217,7 +249,7 @@ class AcsmScheduler {
         final pa = dayPatterns.contains(a.pattern) ? 0 : 1;
         final pb = dayPatterns.contains(b.pattern) ? 0 : 1;
         if (pa != pb) return pa - pb;
-        return _order(a, b);
+        return order(a, b);
       });
 
     final want = exerciseCount(cfg);
@@ -278,7 +310,7 @@ class AcsmScheduler {
       if (!hasBodyweight) {
         final bw = firstOf(
             _fallback.where((e) => fits(e) && parts.contains(e.part)).toList()
-              ..sort(_order),
+              ..sort(order),
             (e) => !picked.any((p) => p.id == e.id) && !used.contains(e.id));
         if (bw != null) picked[picked.length - 1] = bw;
       }

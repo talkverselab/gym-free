@@ -271,6 +271,16 @@ class ScheduleDay {
     this.cardioMin = 0,
   });
 
+  ScheduleDay copyWith({List<ScheduleItem>? items}) => ScheduleDay(
+        index: index,
+        weekday: weekday,
+        titleKey: titleKey,
+        parts: parts,
+        items: items ?? this.items,
+        warmupMin: warmupMin,
+        cardioMin: cardioMin,
+      );
+
   Map<String, dynamic> toJson() => {
         'index': index,
         'weekday': weekday,
@@ -409,11 +419,25 @@ class TrainingSchedule {
   /// Do slot [index] today instead; everything after follows on from it.
   TrainingSchedule swappedTo(int index) => copyWith(nextIndex: wrap(index));
 
-  TrainingSchedule copyWith({int? nextIndex, List<MakeupItem>? makeups}) =>
+  /// Replace one exercise in one session of the rotation.
+  TrainingSchedule withItem(int slot, int itemIndex, ScheduleItem item) {
+    final day = days[wrap(slot)];
+    final items = [...day.items];
+    items[itemIndex] = item;
+    final next = [...days];
+    next[wrap(slot)] = day.copyWith(items: items);
+    return copyWith(days: next);
+  }
+
+  TrainingSchedule copyWith({
+    int? nextIndex,
+    List<MakeupItem>? makeups,
+    List<ScheduleDay>? days,
+  }) =>
       TrainingSchedule(
         created: created,
         config: config,
-        days: days,
+        days: days ?? this.days,
         weeklyCardioMin: weeklyCardioMin,
         nextIndex: nextIndex ?? this.nextIndex,
         makeups: makeups ?? this.makeups,
@@ -653,4 +677,37 @@ class PerformanceLog {
         sideActivityId: j['sideActivityId'] as String?,
         plannedCardioMin: (j['plannedCardioMin'] ?? 0) as int,
       );
+}
+
+// ---------------------------------------------------------------------------
+// Which exercises the user actually wants
+// ---------------------------------------------------------------------------
+
+/// A running score per exercise: swapping one out counts against it, picking
+/// one counts for it. The scheduler ranks candidates by this first, so an
+/// exercise the user keeps rejecting sinks to the bottom of every list — and
+/// one they keep choosing floats up. Nothing is ever removed outright: a
+/// rejected exercise is still offered, just last.
+class ExercisePrefs {
+  final Map<String, int> score;
+
+  const ExercisePrefs([this.score = const {}]);
+
+  int of(String exerciseId) => score[exerciseId] ?? 0;
+
+  bool isRejected(String exerciseId) => of(exerciseId) < 0;
+
+  ExercisePrefs bump(String exerciseId, int delta) =>
+      ExercisePrefs({...score, exerciseId: of(exerciseId) + delta});
+
+  /// The user swapped [from] out for [to].
+  ExercisePrefs swapped({required String from, required String to}) =>
+      bump(from, -1).bump(to, 1);
+
+  Map<String, dynamic> toJson() => {'score': score};
+
+  factory ExercisePrefs.fromJson(Map<String, dynamic> j) => ExercisePrefs({
+        for (final e in ((j['score'] as Map?) ?? const {}).entries)
+          e.key as String: (e.value as num).toInt(),
+      });
 }

@@ -135,6 +135,11 @@ class S {
       'en': 'Privacy mode — a body silhouette instead of the camera image. Only joint positions were ever stored anyway.'
     },
     'privacyOff': {'ko': '카메라 화면으로 돌아왔습니다', 'en': 'Back to the camera view'},
+    'manualCountHint': {
+      'ko': '이 동작은 자동 카운팅이 없습니다. 목표 횟수를 채우면 세트 완료를 눌러주세요.',
+      'en': 'No auto-count for this move — tap Set done when you reach the target.'
+    },
+    'flipCamera': {'ko': '카메라 전환 (후면은 0.5배 광각으로 전신이 잘 들어옵니다)', 'en': 'Flip camera (the rear 0.5x fits a whole body)'},
     'getInFrame': {'ko': '전신이 화면에 나오도록 서주세요', 'en': 'Step back until your whole body is visible'},
     'resting': {'ko': '휴식 중', 'en': 'Resting'},
     'working': {'ko': '운동 중', 'en': 'Working'},
@@ -459,6 +464,14 @@ class S {
       'en': 'The rotation moves on, and one exercise per body part is added to the next day for that part'
     },
     'makeupBadge': {'ko': '보충', 'en': 'Makeup'},
+    'swapExercise': {'ko': '다른 운동으로', 'en': 'Swap exercise'},
+    'swapExerciseTitle': {'ko': '{name} 대신 할 운동', 'en': 'Instead of {name}'},
+    'swapExerciseBody': {
+      'ko': '같은 부위를 쓰는 운동입니다. 세트·횟수는 그대로 두고 종목만 바꿉니다. 빼는 운동은 다음 추천에서 뒤로 밀리고, 고른 운동은 앞으로 옵니다.',
+      'en': 'Same body part, same sets and reps — only the movement changes. What you swap out drops down the next recommendations; what you pick moves up.'
+    },
+    'swapRejectedHeader': {'ko': '전에 빼셨던 운동', 'en': 'Swapped out before'},
+    'swapChosenBefore': {'ko': '전에 고르셨던 운동', 'en': 'chosen before'},
     'logSavedCarried': {
       'ko': '저장했습니다 · 못한 부위 {n}개를 다음 같은 부위 날에 추가했어요',
       'en': 'Saved · {n} unfinished part(s) added to the next day for that part'

@@ -21,11 +21,16 @@ class DayLogPanel extends StatefulWidget {
 
   final VoidCallback onChanged;
 
+  /// Called with the item index when the user wants a different exercise in
+  /// that slot. Null hides the swap button (a saved log cannot be swapped).
+  final ValueChanged<int>? onSwap;
+
   const DayLogPanel({
     super.key,
     required this.log,
     required this.onChanged,
     this.makeupFrom = 1 << 30,
+    this.onSwap,
   });
 
   @override
@@ -218,6 +223,14 @@ class _DayLogPanelState extends State<DayLogPanel> {
                 style: const TextStyle(
                     color: GfColors.textDim, fontWeight: FontWeight.w600),
               ),
+              if (widget.onSwap != null && !makeup)
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: S.t('swapExercise'),
+                  icon: const Icon(Icons.swap_horiz,
+                      size: 20, color: GfColors.textDim),
+                  onPressed: () => widget.onSwap!(i),
+                ),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: S.t('doneLabel'),

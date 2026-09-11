@@ -65,9 +65,9 @@ class _ReplayScreenState extends State<ReplayScreen> {
     final out =
         List<Offset?>.filled(PoseLandmarkType.values.length, null);
     for (var i = 0; i < PoseLandmarkType.values.length; i++) {
-      final x = row[1 + i * 3], y = row[2 + i * 3], lk = row[3 + i * 3];
-      if (lk < 30) continue;
-      out[i] = Offset(x / 4095, y / 4095);
+      final l = rec.landmark(row, i);
+      if (l.likelihood < 30) continue;
+      out[i] = Offset(l.x, l.y);
     }
     return out;
   }

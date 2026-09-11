@@ -24,6 +24,40 @@ class Storage {
   static const _kSchedule = 'acsmSchedule';
   static const _kOutbox = 'syncOutbox';
   static const _kPrivacy = 'sessionPrivacy';
+  static const _kPrefs = 'exercisePrefs';
+  static const _kFront = 'sessionFrontCamera';
+  static const _kZoom = 'sessionZoom';
+
+  static Future<bool> loadFrontCamera() async =>
+      (await SharedPreferences.getInstance()).getBool(_kFront) ?? true;
+
+  static Future<void> saveFrontCamera(bool front) async =>
+      (await SharedPreferences.getInstance()).setBool(_kFront, front);
+
+  /// Null until the user has touched the zoom.
+  static Future<double?> loadZoom() async =>
+      (await SharedPreferences.getInstance()).getDouble(_kZoom);
+
+  static Future<void> saveZoom(double z) async =>
+      (await SharedPreferences.getInstance()).setDouble(_kZoom, z);
+
+  static Future<ExercisePrefs> loadExercisePrefs() async {
+    final sp = await SharedPreferences.getInstance();
+    final raw = sp.getString(_kPrefs);
+    if (raw == null) return const ExercisePrefs();
+    try {
+      return ExercisePrefs.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return const ExercisePrefs();
+    }
+  }
+
+  static Future<void> saveExercisePrefs(ExercisePrefs p,
+      {bool sync = true}) async {
+    final sp = await SharedPreferences.getInstance();
+    await sp.setString(_kPrefs, jsonEncode(p.toJson()));
+    if (sync) unawaited(_send('prefs', () => SyncService.pushPrefs(p)));
+  }
 
   /// Session preview shows a body silhouette instead of the camera image.
   static Future<bool> loadPrivacyMode() async {
@@ -89,6 +123,8 @@ class Storage {
             : await SyncService.pushLog(log);
       } else if (key.startsWith('dellog:')) {
         ok = await SyncService.deleteLog(key.substring(7));
+      } else if (key == 'prefs') {
+        ok = await SyncService.pushPrefs(await loadExercisePrefs());
       } else if (key.startsWith('session:')) {
         final id = key.substring(8);
         final match = (await loadSessions()).where((x) => x.id == id);
@@ -311,6 +347,9 @@ class Storage {
     if (remote.profile != null) {
       await saveProfile(remote.profile!, sync: false);
     }
+    if (remote.prefs != null) {
+      await saveExercisePrefs(remote.prefs!, sync: false);
+    }
     if (remote.schedule != null) {
       await saveSchedule(remote.schedule!, sync: false);
     } else {
@@ -338,6 +377,8 @@ class Storage {
   static Future<void> _seedRemoteFromLocal() async {
     final profile = await loadProfile();
     if (profile != null) await SyncService.pushProfile(profile);
+    final prefs = await loadExercisePrefs();
+    if (prefs.score.isNotEmpty) await SyncService.pushPrefs(prefs);
     final schedule = await loadSchedule();
     if (schedule != null) {
       await SyncService.pushSchedule(schedule, reason: 'first sync');

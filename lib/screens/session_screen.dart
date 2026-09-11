@@ -31,7 +31,15 @@ class SessionScreen extends StatefulWidget {
 class _SessionScreenState extends State<SessionScreen> {
   CameraController? _camera;
   CameraDescription? _cameraDesc;
-  late final PoseDetector _detector;
+  late PoseDetector _detector;
+
+  /// The accurate model gives noticeably steadier landmarks — that matters
+  /// more for form than frame rate does. It costs ~2x the compute, so if this
+  /// phone cannot keep it near 15 fps we drop to the base model mid-session.
+  bool _accurate = true;
+  final List<int> _inferMs = [];
+  static const _fallbackAfterFrames = 24;
+  static const _fallbackAboveMs = 90;
   bool _busy = false;
   String? _error;
 
@@ -58,6 +66,16 @@ class _SessionScreenState extends State<SessionScreen> {
   /// shows only a silhouette built from the joints — no camera image at all.
   /// Nothing else changes; no pixels were ever stored either way.
   bool _privacy = false;
+
+  /// Framing. Phones differ a lot in field of view, and the front camera on
+  /// most cannot zoom out below 1x — the reliable way to get a whole body in
+  /// frame is the rear camera, which usually has a 0.5x ultra-wide. So the
+  /// user gets zoom in/out within what the current lens allows, plus a flip.
+  double _zoom = 1.0;
+  double _minZoom = 1.0;
+  double _maxZoom = 1.0;
+  bool _useFront = true;
+  List<CameraDescription> _cameras = const [];
   Timer? _uiTick;
 
   PlannedExercise get _planned => widget.day.items[_exerciseIdx];
@@ -70,12 +88,7 @@ class _SessionScreenState extends State<SessionScreen> {
     Storage.loadPrivacyMode().then((on) {
       if (mounted && on) setState(() => _privacy = true);
     });
-    _detector = PoseDetector(
-      options: PoseDetectorOptions(
-        model: PoseDetectionModel.base,
-        mode: PoseDetectionMode.stream,
-      ),
-    );
+    _detector = _makeDetector(accurate: true);
     _initCamera();
     _uiTick = Timer.periodic(const Duration(milliseconds: 500), (_) {
       if (mounted && _phase != _Phase.done) setState(() {});
@@ -84,28 +97,81 @@ class _SessionScreenState extends State<SessionScreen> {
 
   Future<void> _initCamera() async {
     try {
-      final cameras = await availableCameras();
-      final front = cameras.firstWhere(
-        (c) => c.lensDirection == CameraLensDirection.front,
-        orElse: () => cameras.first,
-      );
-      _cameraDesc = front;
-      final controller = CameraController(
-        front,
-        ResolutionPreset.medium,
-        enableAudio: false,
-        imageFormatGroup: Platform.isAndroid
-            ? ImageFormatGroup.nv21
-            : ImageFormatGroup.bgra8888,
-      );
-      await controller.initialize();
-      await controller.startImageStream(_onImage);
-      if (!mounted) return;
-      setState(() => _camera = controller);
+      _cameras = await availableCameras();
+      _useFront = await Storage.loadFrontCamera();
+      final saved = await Storage.loadZoom();
+      await _openCamera(zoomHint: saved);
       _startExercise();
     } catch (e) {
       if (mounted) setState(() => _error = S.t('cameraDenied'));
     }
+  }
+
+  CameraDescription _pickLens() {
+    final want =
+        _useFront ? CameraLensDirection.front : CameraLensDirection.back;
+    return _cameras.firstWhere((c) => c.lensDirection == want,
+        orElse: () => _cameras.first);
+  }
+
+  /// (Re)opens the camera on the chosen lens and applies the zoom, clamped to
+  /// what this lens supports.
+  Future<void> _openCamera({double? zoomHint}) async {
+    final old = _camera;
+    _camera = null;
+    if (old != null) {
+      try {
+        await old.stopImageStream();
+      } catch (_) {}
+      await old.dispose();
+    }
+    final desc = _pickLens();
+    _cameraDesc = desc;
+    final controller = CameraController(
+      desc,
+      ResolutionPreset.medium,
+      enableAudio: false,
+      imageFormatGroup: Platform.isAndroid
+          ? ImageFormatGroup.nv21
+          : ImageFormatGroup.bgra8888,
+    );
+    await controller.initialize();
+    _minZoom = await controller.getMinZoomLevel();
+    _maxZoom = await controller.getMaxZoomLevel();
+    _zoom = (zoomHint ?? _zoom).clamp(_minZoom, _maxZoom);
+    await controller.setZoomLevel(_zoom);
+    await controller.startImageStream(_onImage);
+    if (!mounted) {
+      await controller.dispose();
+      return;
+    }
+    setState(() => _camera = controller);
+  }
+
+  bool get _canZoom => _maxZoom > _minZoom + 0.01;
+
+  Future<void> _setZoom(double z) async {
+    final cam = _camera;
+    if (cam == null) return;
+    final next = z.clamp(_minZoom, _maxZoom);
+    if ((next - _zoom).abs() < 0.01) return;
+    await cam.setZoomLevel(next);
+    setState(() => _zoom = next);
+    Storage.saveZoom(next);
+  }
+
+  /// One step is a quarter of the way between 1x and the lens limit, so both
+  /// a 0.5x ultra-wide and an 8x telephoto take a sensible number of taps.
+  double get _zoomStep => _zoom < 1.0
+      ? ((1.0 - _minZoom) / 4).clamp(0.1, 0.5)
+      : ((_maxZoom - 1.0) / 8).clamp(0.1, 1.0);
+
+  Future<void> _flipCamera() async {
+    if (_cameras.length < 2) return;
+    _useFront = !_useFront;
+    Storage.saveFrontCamera(_useFront);
+    // start the other lens at its widest: that is what a flip is for
+    await _openCamera(zoomHint: 0);
   }
 
   void _startExercise() {
@@ -159,13 +225,42 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
+  PoseDetector _makeDetector({required bool accurate}) => PoseDetector(
+        options: PoseDetectorOptions(
+          model: accurate
+              ? PoseDetectionModel.accurate
+              : PoseDetectionModel.base,
+          mode: PoseDetectionMode.stream,
+        ),
+      );
+
+  /// Rolling check of inference time; swaps to the base model once it is
+  /// clear the accurate one is too slow here.
+  void _noteInference(int ms) {
+    if (!_accurate) return;
+    _inferMs.add(ms);
+    if (_inferMs.length < _fallbackAfterFrames) return;
+    final avg = _inferMs.reduce((a, b) => a + b) / _inferMs.length;
+    _inferMs.clear();
+    if (avg > _fallbackAboveMs) {
+      _accurate = false;
+      final old = _detector;
+      _detector = _makeDetector(accurate: false);
+      old.close();
+      debugPrint('[pose] accurate model averaged ${avg.round()} ms, '
+          'switching to base');
+    }
+  }
+
   Future<void> _onImage(CameraImage image) async {
     if (_busy || _phase == _Phase.done) return;
     _busy = true;
     try {
       final input = _toInputImage(image);
       if (input == null) return;
+      final t0 = DateTime.now();
       final poses = await _detector.processImage(input);
+      _noteInference(DateTime.now().difference(t0).inMilliseconds);
       final pose = poses.isEmpty ? null : poses.first;
 
       final rotDeg = input.metadata!.rotation.rawValue;
@@ -302,6 +397,12 @@ class _SessionScreenState extends State<SessionScreen> {
     _savedSession = session;
   }
 
+  Widget _zoomButton(IconData icon, VoidCallback onTap) => IconButton(
+        style: IconButton.styleFrom(backgroundColor: Colors.black54),
+        icon: Icon(icon, color: Colors.white),
+        onPressed: onTap,
+      );
+
   @override
   void dispose() {
     _uiTick?.cancel();
@@ -347,6 +448,32 @@ class _SessionScreenState extends State<SessionScreen> {
           // skeleton overlay
           if (_overlay.isNotEmpty)
             CustomPaint(painter: SkeletonPainter(points: _overlay)),
+          // zoom rail
+          if (_canZoom)
+            Positioned(
+              right: 12,
+              top: MediaQuery.of(context).size.height * 0.34,
+              child: Column(
+                children: [
+                  _zoomButton(Icons.add, () => _setZoom(_zoom + _zoomStep)),
+                  Container(
+                    margin: const EdgeInsets.symmetric(vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.black54,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text('${_zoom.toStringAsFixed(1)}x',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700)),
+                  ),
+                  _zoomButton(Icons.remove, () => _setZoom(_zoom - _zoomStep)),
+                ],
+              ),
+            ),
           // top bar
           SafeArea(
             child: Padding(
@@ -378,6 +505,14 @@ class _SessionScreenState extends State<SessionScreen> {
                     },
                   ),
                   const SizedBox(width: 8),
+                  if (_cameras.length >= 2)
+                    IconButton(
+                      tooltip: S.t('flipCamera'),
+                      style: IconButton.styleFrom(backgroundColor: Colors.black54),
+                      icon: const Icon(Icons.cameraswitch, color: Colors.white),
+                      onPressed: _flipCamera,
+                    ),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -408,76 +543,128 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
+  /// Live count against the target, big enough to read from across the room:
+  /// "7 / 12" for reps, "18 / 30s" for holds, with the set you are on and a
+  /// bar that fills as you go.
   Widget _hud() {
-    final String big;
-    final String label;
-    if (_phase == _Phase.ready) {
-      big = '···';
-      label = S.t('getInFrame');
-    } else if (_isTimeMode) {
-      big = '${_holdCounter.heldSec.floor()}';
-      label =
-          '${S.t('holdSeconds')} · ${S.t('target')} ${_planned.targetTimeSec}${S.t('seconds')}';
-    } else if (_repCounter != null) {
-      big = '${_repCounter!.reps}';
-      label = '${S.t('target')} ${_planned.targetReps}${S.t('reps')}';
+    final ready = _phase == _Phase.ready;
+    final ko = S.isKo;
+    int current;
+    int target;
+    String unit;
+    if (_isTimeMode) {
+      current = _holdCounter.heldSec.floor();
+      target = _planned.targetTimeSec;
+      unit = S.t('seconds');
     } else {
-      big = '-';
-      label = '${S.t('target')} ${_planned.targetReps}${S.t('reps')}';
+      current = _repCounter?.reps ?? 0;
+      target = _planned.targetReps;
+      unit = S.t('reps');
     }
+    final progress = target <= 0 ? 0.0 : (current / target).clamp(0.0, 1.0);
+    final hit = !ready && target > 0 && current >= target;
 
     return SafeArea(
       child: Container(
         margin: const EdgeInsets.all(16),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.65),
+          color: Colors.black.withValues(alpha: 0.68),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-              color: _phase == _Phase.working
-                  ? GfColors.neon
-                  : GfColors.textDim,
+              color: hit
+                  ? GfColors.cyan
+                  : _phase == _Phase.working
+                      ? GfColors.neon
+                      : GfColors.textDim,
               width: 1.5),
         ),
-        child: Row(
+        child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              big,
-              style: const TextStyle(
-                  color: GfColors.neon,
-                  fontSize: 64,
-                  fontWeight: FontWeight.w900,
-                  height: 1),
-            ),
-            const SizedBox(width: 20),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+            // exercise · set n/N
+            Row(
               children: [
-                Text(
-                  _phase == _Phase.ready ? S.t('getReady') : S.t('working'),
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16),
+                Expanded(
+                  child: Text(_exercise.name(ko),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15)),
                 ),
-                const SizedBox(height: 4),
-                Text(label,
-                    style:
-                        const TextStyle(color: GfColors.textDim, fontSize: 13)),
-                const SizedBox(height: 10),
-                OutlinedButton(
-                  onPressed: _phase == _Phase.working ? _completeSet : null,
-                  style: OutlinedButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                    side: const BorderSide(color: GfColors.cyan),
-                    foregroundColor: GfColors.cyan,
-                  ),
-                  child: Text(S.t('setDone')),
+                Text(
+                  '${S.t('set')} ${_setIdx + 1} / ${_planned.sets}',
+                  style: const TextStyle(
+                      color: GfColors.textDim,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13),
                 ),
               ],
             ),
+            const SizedBox(height: 6),
+            // 7 / 12
+            if (ready)
+              Text(S.t('getInFrame'),
+                  style: const TextStyle(
+                      color: GfColors.neon,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800))
+            else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text('$current',
+                      style: TextStyle(
+                          color: hit ? GfColors.cyan : GfColors.neon,
+                          fontSize: 72,
+                          fontWeight: FontWeight.w900,
+                          height: 1)),
+                  Text(' / $target',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 34,
+                          fontWeight: FontWeight.w800,
+                          height: 1)),
+                  const SizedBox(width: 6),
+                  Text(unit,
+                      style: const TextStyle(
+                          color: GfColors.textDim,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700)),
+                  const Spacer(),
+                  OutlinedButton(
+                    onPressed:
+                        _phase == _Phase.working ? _completeSet : null,
+                    style: OutlinedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      side: BorderSide(color: hit ? GfColors.cyan : GfColors.textDim),
+                      foregroundColor: hit ? GfColors.cyan : Colors.white,
+                    ),
+                    child: Text(S.t('setDone')),
+                  ),
+                ],
+              ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: ready ? 0 : progress,
+                minHeight: 6,
+                backgroundColor: Colors.white12,
+                valueColor: AlwaysStoppedAnimation(
+                    hit ? GfColors.cyan : GfColors.neon),
+              ),
+            ),
+            if (!ready && _repCounter == null && !_isTimeMode) ...[
+              const SizedBox(height: 6),
+              Text(S.t('manualCountHint'),
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 12)),
+            ],
           ],
         ),
       ),

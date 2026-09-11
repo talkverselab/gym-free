@@ -69,6 +69,14 @@ class SyncService {
         });
       });
 
+  static Future<bool> pushPrefs(ExercisePrefs p) => _guard('prefs', () async {
+        await _db.from('exercise_prefs').upsert({
+          'user_id': _uid,
+          'data': p.toJson(),
+          'updated_at': DateTime.now().toIso8601String(),
+        });
+      });
+
   static Future<bool> deleteSchedule() => _guard('schedule delete', () async {
         await _db.from('schedules').delete().eq('user_id', _uid!);
       });
@@ -118,6 +126,17 @@ class SyncService {
           .select('data')
           .eq('user_id', uid)
           .maybeSingle();
+      // the prefs table may not exist yet on an older project: not fatal
+      Map<String, dynamic>? prefs;
+      try {
+        prefs = await _db
+            .from('exercise_prefs')
+            .select('data')
+            .eq('user_id', uid)
+            .maybeSingle();
+      } catch (e) {
+        debugPrint('[sync] prefs pull skipped: $e');
+      }
       final logs =
           await _db.from('performance_logs').select('data').eq('user_id', uid);
       final sessions =
@@ -131,6 +150,9 @@ class SyncService {
             ? null
             : TrainingSchedule.fromJson(
                 schedule['data'] as Map<String, dynamic>),
+        prefs: prefs == null
+            ? null
+            : ExercisePrefs.fromJson(prefs['data'] as Map<String, dynamic>),
         logs: [
           for (final r in logs)
             PerformanceLog.fromJson(r['data'] as Map<String, dynamic>)
@@ -150,16 +172,22 @@ class SyncService {
 class RemoteSnapshot {
   final UserProfile? profile;
   final TrainingSchedule? schedule;
+  final ExercisePrefs? prefs;
   final List<PerformanceLog> logs;
   final List<WorkoutSession> sessions;
 
   const RemoteSnapshot({
     required this.profile,
     required this.schedule,
+    this.prefs,
     required this.logs,
     required this.sessions,
   });
 
   bool get isEmpty =>
-      profile == null && schedule == null && logs.isEmpty && sessions.isEmpty;
+      profile == null &&
+      schedule == null &&
+      prefs == null &&
+      logs.isEmpty &&
+      sessions.isEmpty;
 }

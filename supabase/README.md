@@ -14,6 +14,7 @@
 | schedule_changes | 스케줄 변경 이력 (reason: created / rebuilt / ...) | id |
 | performance_logs | 날짜별 실제 수행 내역 | (user_id, date_key) |
 | workout_sessions | 카메라 트래킹 세션 | (user_id, id) |
+| exercise_prefs | 운동 선호도 점수 — 바꿔 뺀 운동 −1, 고른 운동 +1. 추천 순서에 반영 | user_id |
 | user_totals (view) | 누적 집계 — 원본에서 계산하므로 어긋날 수 없음 | — |
 
 ## 동기화 규칙 (`lib/services/sync_service.dart`)
