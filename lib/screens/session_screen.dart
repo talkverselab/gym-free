@@ -15,6 +15,7 @@ import '../logic/pose_recorder.dart';
 import '../logic/rep_counter.dart';
 import '../logic/rest_detector.dart';
 import '../models/models.dart';
+import '../widgets/body_silhouette_painter.dart';
 import '../widgets/skeleton_painter.dart';
 import 'session_review_screen.dart';
 
@@ -61,6 +62,12 @@ class _SessionScreenState extends State<SessionScreen> {
   WorkoutSession? _savedSession;
 
   List<Offset?> _overlay = const [];
+
+  /// Landmarks jitter a few pixels every frame even when the body is still.
+  /// The overlay is smoothed adaptively: tiny changes are damped hard, big
+  /// moves pass almost straight through, so the figure holds still between
+  /// reps without lagging behind a real movement.
+  List<Offset?> _smoothed = const [];
 
   /// Privacy mode: the camera keeps feeding the pose model, but the screen
   /// shows only a silhouette built from the joints — no camera image at all.
@@ -241,6 +248,27 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
+  /// One-Euro-style smoothing on normalized points. Movement under about
+  /// 0.4 % of the frame is treated as noise and mostly ignored; movement over
+  /// ~4 % is followed at nearly full speed.
+  static List<Offset?> _smoothOverlay(List<Offset?> prev, List<Offset?> raw) {
+    if (raw.isEmpty) return raw;
+    if (prev.length != raw.length) return List<Offset?>.of(raw);
+    final out = List<Offset?>.filled(raw.length, null);
+    for (var i = 0; i < raw.length; i++) {
+      final r = raw[i], p = prev[i];
+      if (r == null) continue;
+      if (p == null) {
+        out[i] = r;
+        continue;
+      }
+      final d = (r - p).distance;
+      final alpha = ((d - 0.004) / 0.036).clamp(0.12, 0.9);
+      out[i] = p + (r - p) * alpha;
+    }
+    return out;
+  }
+
   PoseDetector _makeDetector({required bool accurate}) => PoseDetector(
         options: PoseDetectorOptions(
           model: accurate
@@ -285,14 +313,16 @@ class _SessionScreenState extends State<SessionScreen> {
       final h = rotated ? image.width : image.height;
 
       // overlay points
-      _overlay = pose == null
-          ? const []
+      final rawPoints = pose == null
+          ? const <Offset?>[]
           : normalizedPoints(
               pose: pose,
               imageSize: Size(image.width.toDouble(), image.height.toDouble()),
               rotationDegrees: rotDeg,
               mirror: _cameraDesc!.lensDirection == CameraLensDirection.front,
             );
+      _smoothed = _smoothOverlay(_smoothed, rawPoints);
+      _overlay = _smoothed;
 
       final restFlipped = _rest.update(pose);
 
@@ -454,17 +484,16 @@ class _SessionScreenState extends State<SessionScreen> {
             const ColoredBox(color: GfColors.bg)
           else
             Center(child: CameraPreview(cam)),
-          // privacy mode: a soft body mass drawn from the same joints
+          // privacy mode: a solid human figure drawn from the same joints
           if (_privacy && _overlay.isNotEmpty)
+            CustomPaint(painter: BodySilhouettePainter(points: _overlay)),
+          // skeleton overlay (thinner over the silhouette so the body reads)
+          if (_overlay.isNotEmpty)
             CustomPaint(
                 painter: SkeletonPainter(
                     points: _overlay,
-                    color: GfColors.neon.withValues(alpha: 0.16),
-                    strokeWidth: 42,
-                    glow: false)),
-          // skeleton overlay
-          if (_overlay.isNotEmpty)
-            CustomPaint(painter: SkeletonPainter(points: _overlay)),
+                    strokeWidth: _privacy ? 2.5 : 4,
+                    glow: !_privacy)),
           // zoom rail — always there, so its limits can be explained
           if (_camera != null)
             Positioned(
