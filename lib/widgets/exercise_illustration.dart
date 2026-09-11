@@ -30,8 +30,10 @@ class ExerciseIllustration extends StatefulWidget {
   static const rasterFrames = <String, int>{
     'band_row': 3,
     'bulgarian_split_squat': 3,
+    'burpee': 3,
     'calf_raise_bw': 3,
     'chair_dip': 3,
+    'dead_bug': 3,
     'diamond_pushup': 3,
     'glute_bridge': 3,
     'good_morning_bw': 3,
@@ -46,8 +48,11 @@ class ExerciseIllustration extends StatefulWidget {
     'm_shoulder_press': 3,
     'mountain_climber': 3,
     'pike_pushup': 3,
+    'plank': 3,
     'pullup': 3,
     'pushup': 3,
+    'side_plank': 3,
+    'single_leg_bridge': 3,
     'squat': 5,
   };
 

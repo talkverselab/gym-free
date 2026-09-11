@@ -79,8 +79,10 @@ flutter:
     - assets/icon/
     - assets/exercises/band_row/
     - assets/exercises/bulgarian_split_squat/
+    - assets/exercises/burpee/
     - assets/exercises/calf_raise_bw/
     - assets/exercises/chair_dip/
+    - assets/exercises/dead_bug/
     - assets/exercises/diamond_pushup/
     - assets/exercises/glute_bridge/
     - assets/exercises/good_morning_bw/
@@ -95,8 +97,11 @@ flutter:
     - assets/exercises/m_shoulder_press/
     - assets/exercises/mountain_climber/
     - assets/exercises/pike_pushup/
+    - assets/exercises/plank/
     - assets/exercises/pullup/
     - assets/exercises/pushup/
+    - assets/exercises/side_plank/
+    - assets/exercises/single_leg_bridge/
     - assets/exercises/squat/
 
   # An image asset can refer to one or more resolution-specific "variants", see
