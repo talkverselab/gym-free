@@ -29,16 +29,19 @@ class ExerciseIllustration extends StatefulWidget {
   /// Exercises with plates, and how many frames each has.
   static const rasterFrames = <String, int>{
     'band_row': 3,
+    'bicycle_crunch': 3,
     'bulgarian_split_squat': 3,
     'burpee': 3,
     'calf_raise_bw': 3,
     'chair_dip': 3,
     'dead_bug': 3,
-    'diamond_pushup': 3,
+    'diamond_pushup': 2,
     'glute_bridge': 3,
     'good_morning_bw': 3,
+    'hollow_hold': 3,
     'incline_pushup': 3,
     'inverted_row': 3,
+    'legraise': 3,
     'lunge': 3,
     'm_chest_press': 3,
     'm_incline_press': 3,
@@ -53,7 +56,9 @@ class ExerciseIllustration extends StatefulWidget {
     'pushup': 3,
     'side_plank': 3,
     'single_leg_bridge': 3,
+    'situp': 3,
     'squat': 5,
+    'towel_row': 3,
   };
 
   /// The paper colour of the plates, so the card edge matches.
