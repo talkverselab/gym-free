@@ -5,11 +5,14 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
+import 'package:sensors_plus/sensors_plus.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/storage.dart';
+import '../logic/motion_rep_counter.dart';
 import '../logic/pose_math.dart';
 import '../logic/pose_recorder.dart';
 import '../logic/rep_counter.dart';
@@ -20,6 +23,11 @@ import '../widgets/skeleton_painter.dart';
 import 'session_review_screen.dart';
 
 enum _Phase { ready, working, resting, done }
+
+/// How one exercise gets counted. Chosen per exercise: the camera watches
+/// form and records the silhouette; pocket mode turns the camera off and
+/// counts from the accelerometer, buzzing so the phone can stay put.
+enum _CountWith { camera, pocket }
 
 class SessionScreen extends StatefulWidget {
   final PlanDay day;
@@ -85,6 +93,23 @@ class _SessionScreenState extends State<SessionScreen> {
   List<CameraDescription> _cameras = const [];
   Timer? _uiTick;
 
+  /// Per-exercise counting choice. Null until the user picks for the
+  /// exercise on screen; the previous pick is offered first.
+  _CountWith? _countWith;
+  _CountWith _lastCountWith = _CountWith.camera;
+  final MotionRepCounter _motion = MotionRepCounter();
+  StreamSubscription<AccelerometerEvent>? _accel;
+
+  /// Seconds left before pocket counting starts — time to put the phone
+  /// away and get into position.
+  int _pocketCountdown = 0;
+  Timer? _pocketTimer;
+
+  /// Pocket mode locks the screen so a thigh cannot tap "set done".
+  bool _locked = false;
+
+  bool get _pocket => _countWith == _CountWith.pocket;
+
   PlannedExercise get _planned => widget.day.items[_exerciseIdx];
   ExerciseDef get _exercise => exerciseById(_planned.exerciseId);
   bool get _isTimeMode => _exercise.countMode == CountMode.time;
@@ -96,9 +121,19 @@ class _SessionScreenState extends State<SessionScreen> {
       if (mounted) setState(() => _privacy = on);
     });
     _detector = _makeDetector(accurate: true);
+    WakelockPlus.enable();
     _initCamera();
     _uiTick = Timer.periodic(const Duration(milliseconds: 500), (_) {
-      if (mounted && _phase != _Phase.done) setState(() {});
+      if (!mounted || _phase == _Phase.done) return;
+      // pocket holds are timed by the clock, not by the pose
+      if (_pocket &&
+          _isTimeMode &&
+          _phase == _Phase.working &&
+          _pocketHeldSec >= _planned.targetTimeSec) {
+        _completeSet();
+        return;
+      }
+      setState(() {});
     });
   }
 
@@ -206,7 +241,118 @@ class _SessionScreenState extends State<SessionScreen> {
     _setIdx = 0;
     _recorder = null; // created lazily once we know image dims
     _phase = _Phase.ready;
+    _countWith = null;
+    _pocketTimer?.cancel();
+    _pocketCountdown = 0;
+    _motion.reset();
+    _stopMotion();
     if (!_sessionWatch.isRunning) _sessionWatch.start();
+  }
+
+  // ------------------------------------------------------------ pocket mode
+
+  int get _pocketHeldSec => _setStartedAt == null
+      ? 0
+      : DateTime.now().difference(_setStartedAt!).inSeconds;
+
+  Future<void> _chooseCamera() async {
+    _countWith = _CountWith.camera;
+    _lastCountWith = _CountWith.camera;
+    setState(() {});
+    // the previous exercise may have switched the camera off
+    if (_camera == null) {
+      try {
+        await _openCamera();
+      } catch (_) {
+        if (mounted) setState(() => _error = S.t('cameraDenied'));
+      }
+    }
+  }
+
+  Future<void> _choosePocket() async {
+    _countWith = _CountWith.pocket;
+    _lastCountWith = _CountWith.pocket;
+    _pocketCountdown = 5;
+    setState(() {});
+    // camera off: nothing to see, and it saves the battery
+    final cam = _camera;
+    _camera = null;
+    _overlay = const [];
+    _smoothed = const [];
+    if (cam != null) {
+      try {
+        await cam.stopImageStream();
+      } catch (_) {}
+      await cam.dispose();
+    }
+    _pocketTimer?.cancel();
+    _pocketTimer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted || !_pocket) {
+        t.cancel();
+        return;
+      }
+      _pocketCountdown--;
+      HapticFeedback.lightImpact();
+      if (_pocketCountdown <= 0) {
+        t.cancel();
+        _beginPocketSet();
+      }
+      setState(() {});
+    });
+  }
+
+  void _beginPocketSet() {
+    _phase = _Phase.working;
+    _setStartedAt = DateTime.now();
+    _locked = true;
+    _motion.reset();
+    _buzz(1);
+    _accel ??= accelerometerEventStream(
+            samplingPeriod: SensorInterval.gameInterval)
+        .listen(_onAccel);
+  }
+
+  void _onAccel(AccelerometerEvent e) {
+    if (!_pocket || _isTimeMode) return;
+    final hit = _motion.add(e.x, e.y, e.z);
+    if (!hit) return;
+    switch (_phase) {
+      case _Phase.working:
+        HapticFeedback.mediumImpact();
+        if (_motion.reps >= _planned.targetReps) _completeSet();
+      case _Phase.resting:
+        // moving again after a real pause means the next set has begun —
+        // and that first movement was its first rep
+        final restedSec = _rest.restStartedAt == null
+            ? 0
+            : DateTime.now().difference(_rest.restStartedAt!).inSeconds;
+        if (restedSec < 5) return;
+        _resumeFromRest();
+        _motion.reps = 1;
+        HapticFeedback.mediumImpact();
+      case _Phase.ready:
+      case _Phase.done:
+        break;
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _stopMotion() async {
+    await _accel?.cancel();
+    _accel = null;
+  }
+
+  /// Long buzzes the pocket can feel: one per rep is a tap, two means the
+  /// set is done, three the exercise.
+  Future<void> _buzz(int times) async {
+    for (var i = 0; i < times; i++) {
+      HapticFeedback.heavyImpact();
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      HapticFeedback.vibrate();
+      if (i < times - 1) {
+        await Future<void>.delayed(const Duration(milliseconds: 380));
+      }
+    }
   }
 
   static const _orientations = {
@@ -328,7 +474,9 @@ class _SessionScreenState extends State<SessionScreen> {
 
       switch (_phase) {
         case _Phase.ready:
-          if (pose != null && bodyInFrame(pose)) {
+          if (_countWith == _CountWith.camera &&
+              pose != null &&
+              bodyInFrame(pose)) {
             _phase = _Phase.working;
             _setStartedAt = DateTime.now();
           }
@@ -369,17 +517,25 @@ class _SessionScreenState extends State<SessionScreen> {
     final dur = _setStartedAt == null
         ? 0.0
         : now.difference(_setStartedAt!).inMilliseconds / 1000.0;
-    final reps = _isTimeMode
-        ? _holdCounter.heldSec.round()
-        : (_repCounter?.reps ?? _planned.targetReps);
+    final int reps;
+    if (_pocket) {
+      reps = _isTimeMode ? _pocketHeldSec : _motion.reps;
+    } else {
+      reps = _isTimeMode
+          ? _holdCounter.heldSec.round()
+          : (_repCounter?.reps ?? _planned.targetReps);
+    }
     _currentSets.add(SetRecord(
         reps: reps, durationSec: dur, restAfterSec: 0)); // rest patched later
     _repCounter?.reset();
     _holdCounter.reset();
+    _motion.reset();
 
     if (_setIdx + 1 >= _planned.sets) {
+      if (_pocket) _buzz(3);
       _finishExercise();
     } else {
+      if (_pocket) _buzz(2);
       _setIdx++;
       _phase = _Phase.resting;
       _rest.reset();
@@ -426,13 +582,20 @@ class _SessionScreenState extends State<SessionScreen> {
       _exerciseIdx++;
       _startExercise();
     }
+    // a pocket exercise ends with the camera off; the next choice needs
+    // the phone in hand anyway, so the screen unlocks here
+    _locked = false;
     if (mounted) setState(() {});
   }
 
   Future<void> _finishWorkout() async {
     _phase = _Phase.done;
     _sessionWatch.stop();
-    await _camera?.stopImageStream();
+    await _stopMotion();
+    WakelockPlus.disable();
+    try {
+      await _camera?.stopImageStream();
+    } catch (_) {}
     final session = WorkoutSession(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       date: DateTime.now(),
@@ -453,6 +616,9 @@ class _SessionScreenState extends State<SessionScreen> {
   @override
   void dispose() {
     _uiTick?.cancel();
+    _pocketTimer?.cancel();
+    _accel?.cancel();
+    WakelockPlus.disable();
     _camera?.dispose();
     _detector.close();
     super.dispose();
@@ -478,7 +644,9 @@ class _SessionScreenState extends State<SessionScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (cam == null || !cam.value.isInitialized)
+          if (_pocket)
+            _pocketPanel()
+          else if (cam == null || !cam.value.isInitialized)
             const Center(child: CircularProgressIndicator())
           else if (_privacy)
             const ColoredBox(color: GfColors.bg)
@@ -495,7 +663,7 @@ class _SessionScreenState extends State<SessionScreen> {
                     strokeWidth: _privacy ? 2.5 : 4,
                     glow: !_privacy)),
           // zoom rail — always there, so its limits can be explained
-          if (_camera != null)
+          if (_camera != null && !_pocket)
             Positioned(
               right: 12,
               top: MediaQuery.of(context).size.height * 0.34,
@@ -545,6 +713,17 @@ class _SessionScreenState extends State<SessionScreen> {
                     onPressed: _confirmExit,
                   ),
                   const SizedBox(width: 8),
+                  if (_pocket)
+                    IconButton(
+                      tooltip: S.t('lockScreen'),
+                      style: IconButton.styleFrom(
+                          backgroundColor: Colors.black54),
+                      icon: const Icon(Icons.lock_outline, color: Colors.white),
+                      onPressed: _phase == _Phase.ready
+                          ? null
+                          : () => setState(() => _locked = true),
+                    )
+                  else
                   TextButton.icon(
                     style: TextButton.styleFrom(
                         backgroundColor:
@@ -595,6 +774,8 @@ class _SessionScreenState extends State<SessionScreen> {
           // main HUD
           Align(alignment: Alignment.bottomCenter, child: _hud()),
           if (_phase == _Phase.resting) _restOverlay(),
+          if (_phase == _Phase.ready && _countWith == null) _countWithSheet(),
+          if (_pocket && _locked) _lockOverlay(),
         ],
       ),
     );
@@ -610,11 +791,11 @@ class _SessionScreenState extends State<SessionScreen> {
     int target;
     String unit;
     if (_isTimeMode) {
-      current = _holdCounter.heldSec.floor();
+      current = _pocket ? _pocketHeldSec : _holdCounter.heldSec.floor();
       target = _planned.targetTimeSec;
       unit = S.t('seconds');
     } else {
-      current = _repCounter?.reps ?? 0;
+      current = _pocket ? _motion.reps : (_repCounter?.reps ?? 0);
       target = _planned.targetReps;
       unit = S.t('reps');
     }
@@ -663,7 +844,16 @@ class _SessionScreenState extends State<SessionScreen> {
             ),
             const SizedBox(height: 6),
             // 7 / 12
-            if (ready)
+            if (ready && _pocket)
+              Text(
+                  S
+                      .t('pocketStartsIn')
+                      .replaceFirst('{n}', '$_pocketCountdown'),
+                  style: const TextStyle(
+                      color: GfColors.neon,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800))
+            else if (ready)
               Text(S.t('getInFrame'),
                   style: const TextStyle(
                       color: GfColors.neon,
@@ -716,7 +906,12 @@ class _SessionScreenState extends State<SessionScreen> {
                     hit ? GfColors.cyan : GfColors.neon),
               ),
             ),
-            if (!ready && _repCounter == null && !_isTimeMode) ...[
+            if (!ready && _pocket) ...[
+              const SizedBox(height: 6),
+              Text(S.t('pocketMissedHint'),
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 12)),
+            ] else if (!ready && _repCounter == null && !_isTimeMode) ...[
               const SizedBox(height: 6),
               Text(S.t('manualCountHint'),
                   style: const TextStyle(
@@ -756,9 +951,22 @@ class _SessionScreenState extends State<SessionScreen> {
               '${_exercise.name(S.isKo)} · ${S.t('sets')} ${_setIdx + 1}/${_planned.sets}',
               style: const TextStyle(color: GfColors.textDim),
             ),
+            if (_pocket) ...[
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Text(S.t('pocketRestHint'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: GfColors.textDim, fontSize: 13)),
+              ),
+            ],
             const SizedBox(height: 24),
             FilledButton(
-              onPressed: _resumeFromRest,
+              onPressed: () {
+                _resumeFromRest();
+                if (_pocket) _buzz(1);
+              },
               child: Text(S.t('working')),
             ),
           ],
@@ -766,6 +974,150 @@ class _SessionScreenState extends State<SessionScreen> {
       ),
     );
   }
+
+  /// Bottom sheet-style card at the start of every exercise: camera, or
+  /// phone in the pocket. The previous pick is listed first.
+  Widget _countWithSheet() {
+    final ko = S.isKo;
+    Widget option(_CountWith w) {
+      final pocket = w == _CountWith.pocket;
+      return Card(
+        color: GfColors.surfaceHi,
+        child: ListTile(
+          onTap: pocket ? _choosePocket : _chooseCamera,
+          leading: Icon(pocket ? Icons.vibration : Icons.videocam,
+              color: GfColors.neon, size: 30),
+          title: Text(S.t(pocket ? 'countWithPocket' : 'countWithCamera'),
+              style: const TextStyle(fontWeight: FontWeight.w800)),
+          subtitle: Text(
+              S.t(pocket ? 'countWithPocketSub' : 'countWithCameraSub'),
+              style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
+          trailing: const Icon(Icons.chevron_right, color: GfColors.textDim),
+        ),
+      );
+    }
+
+    final order = _lastCountWith == _CountWith.pocket
+        ? [_CountWith.pocket, _CountWith.camera]
+        : [_CountWith.camera, _CountWith.pocket];
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: SafeArea(
+        child: Container(
+          margin: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          decoration: BoxDecoration(
+            color: GfColors.surface.withValues(alpha: 0.96),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: GfColors.neon, width: 1.5),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_exercise.name(ko),
+                  style: const TextStyle(
+                      color: GfColors.textDim,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700)),
+              const SizedBox(height: 2),
+              Text(S.t('countWithTitle'),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 10),
+              for (final w in order) option(w),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Pocket mode has nothing to show but the count, so make it huge.
+  Widget _pocketPanel() {
+    final ready = _phase == _Phase.ready;
+    final ko = S.isKo;
+    final current = _isTimeMode ? _pocketHeldSec : _motion.reps;
+    final target = _isTimeMode ? _planned.targetTimeSec : _planned.targetReps;
+    return ColoredBox(
+      color: GfColors.bg,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 90, 24, 24),
+          child: Column(
+            children: [
+              Icon(Icons.vibration,
+                  color: ready ? GfColors.neon : GfColors.textDim, size: 40),
+              const SizedBox(height: 10),
+              Text(
+                  ready
+                      ? S.t('pocketPutAway')
+                      : S.t(_isTimeMode ? 'pocketTiming' : 'pocketCounting'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: GfColors.textDim,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700)),
+              const SizedBox(height: 24),
+              if (ready)
+                Text('$_pocketCountdown',
+                    style: const TextStyle(
+                        color: GfColors.neon,
+                        fontSize: 120,
+                        fontWeight: FontWeight.w900,
+                        height: 1))
+              else
+                Text('$current',
+                    style: TextStyle(
+                        color: current >= target
+                            ? GfColors.cyan
+                            : GfColors.neon,
+                        fontSize: 120,
+                        fontWeight: FontWeight.w900,
+                        height: 1)),
+              const SizedBox(height: 8),
+              Text(
+                  '${_exercise.name(ko)} · ${S.t('target')} $target'
+                  '${_isTimeMode ? S.t('seconds') : ''}',
+                  style: const TextStyle(color: GfColors.textDim)),
+              const SizedBox(height: 16),
+              Text(S.t('pocketDoneHint'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 12)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Swallows every tap while the phone is in a pocket; a long press
+  /// brings the controls back.
+  Widget _lockOverlay() => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onLongPress: () => setState(() => _locked = false),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.lock, color: GfColors.textDim, size: 16),
+                  const SizedBox(width: 6),
+                  Text(S.t('holdToUnlock'),
+                      style: const TextStyle(
+                          color: GfColors.textDim,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 
   Future<void> _confirmExit() async {
     final leave = await showDialog<bool>(
