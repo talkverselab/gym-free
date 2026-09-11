@@ -77,8 +77,11 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/exercises/band_row/
     - assets/exercises/m_chest_press/
+    - assets/exercises/m_incline_press/
     - assets/exercises/pullup/
+    - assets/exercises/pushup/
     - assets/exercises/squat/
 
   # An image asset can refer to one or more resolution-specific "variants", see
