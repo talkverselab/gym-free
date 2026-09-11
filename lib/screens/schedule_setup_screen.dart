@@ -123,7 +123,8 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
     );
     final recent = await Storage.recentLogs();
     final schedule = AcsmScheduler.generate(cfg, recent: recent);
-    await Storage.saveSchedule(schedule);
+    await Storage.saveSchedule(schedule,
+        reason: widget.initial == null ? 'created' : 'rebuilt');
     if (!mounted) return;
     Navigator.pop(context, true);
   }

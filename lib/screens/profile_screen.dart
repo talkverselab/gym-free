@@ -4,7 +4,9 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
 import '../models/models.dart';
+import '../services/auth_service.dart';
 import '../services/update_service.dart';
+import 'login_screen.dart';
 import 'onboarding_screen.dart';
 import 'update_screen.dart';
 
@@ -94,6 +96,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         padding: const EdgeInsets.only(bottom: 32),
         children: [
           _profileCard(),
+          _sectionTitle(S.t('accountTitle')),
+          _group([_accountTile()]),
           _sectionTitle(S.t('sectionSettings')),
           _group([
             _tile(
@@ -145,6 +149,35 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ]),
         ],
+      ),
+    );
+  }
+
+  Widget _accountTile() {
+    final id = AuthService.currentId;
+    if (id == null) {
+      return _tile(
+        icon: Icons.login,
+        title: S.t('loginTitle'),
+        subtitle: S.t('accountSignedOut'),
+        onTap: () async {
+          final ok = await Navigator.of(context).push<bool>(
+              MaterialPageRoute(builder: (_) => const LoginScreen()));
+          if (ok == true && mounted) setState(() {});
+        },
+      );
+    }
+    return _tile(
+      icon: Icons.verified_user_outlined,
+      title: S.t('accountSignedIn').replaceFirst('{id}', id),
+      subtitle: AuthService.currentUser?.email ?? '',
+      trailing: TextButton(
+        onPressed: () async {
+          await AuthService.signOut();
+          if (mounted) setState(() {});
+        },
+        child: Text(S.t('logout'),
+            style: const TextStyle(color: GfColors.textDim)),
       ),
     );
   }

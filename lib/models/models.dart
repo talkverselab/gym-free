@@ -1,6 +1,8 @@
 /// Core data models. Everything serializes to plain JSON for local storage.
 library;
 
+import '../logic/level_model.dart';
+
 enum Equipment { none, band, dumbbell, mat, bar, machine }
 
 enum Goal { strength, weightLoss, endurance, habit }
@@ -89,6 +91,13 @@ class UserProfile {
   int maxPushups;
   int maxSquats;
 
+  /// Months of training accumulated over a lifetime, however scattered.
+  int monthsTrained;
+
+  /// Weeks since the last stretch of regular training. Drives the experience
+  /// decay and the return-to-training ramp.
+  int layoffWeeks;
+
   UserProfile({
     required this.heightCm,
     required this.weightKg,
@@ -100,17 +109,26 @@ class UserProfile {
     required this.equipment,
     required this.maxPushups,
     required this.maxSquats,
+    this.monthsTrained = 0,
+    this.layoffWeeks = 0,
   });
 
-  /// 1..5 rough fitness level from the self test.
-  int get level {
-    final score = maxPushups * 1.5 + maxSquats;
-    if (score < 15) return 1;
-    if (score < 35) return 2;
-    if (score < 60) return 3;
-    if (score < 95) return 4;
-    return 5;
-  }
+  /// What the body can do today — drives sets and reps.
+  int get capacityLevel =>
+      LevelModel.capacityLevel(maxPushups: maxPushups, maxSquats: maxSquats);
+
+  /// How long the user has trained, decayed by any layoff — drives which
+  /// exercises they can be trusted with.
+  int get experienceLevel => LevelModel.experienceLevel(
+      monthsTrained: monthsTrained, layoffWeeks: layoffWeeks);
+
+  /// Coming back from a long break: same exercises, less volume, for a while.
+  bool get isReturning => LevelModel.isReturning(layoffWeeks: layoffWeeks);
+
+  /// The single number shown in the UI: what you can do, nudged by what you
+  /// know. Capacity leads, because that is what limits today's session.
+  int get level =>
+      ((capacityLevel * 2 + experienceLevel) / 3).round().clamp(1, 5);
 
   Map<String, dynamic> toJson() => {
         'heightCm': heightCm,
@@ -123,6 +141,8 @@ class UserProfile {
         'equipment': equipment.map((e) => e.name).toList(),
         'maxPushups': maxPushups,
         'maxSquats': maxSquats,
+        'monthsTrained': monthsTrained,
+        'layoffWeeks': layoffWeeks,
       };
 
   factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
@@ -138,6 +158,8 @@ class UserProfile {
             .toSet(),
         maxPushups: j['maxPushups'] as int,
         maxSquats: j['maxSquats'] as int,
+        monthsTrained: (j['monthsTrained'] ?? 0) as int,
+        layoffWeeks: (j['layoffWeeks'] ?? 0) as int,
       );
 }
 

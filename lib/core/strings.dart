@@ -396,6 +396,22 @@ class S {
       'en': '{s} sessions · {l} logged days'
     },
     'close': {'ko': '닫기', 'en': 'Close'},
+    // ---------- account ----------
+    'accountTitle': {'ko': '계정', 'en': 'Account'},
+    'accountSignedOut': {'ko': '로그인하지 않음 · 기록은 이 기기에만 저장', 'en': 'Not signed in · records stay on this device'},
+    'accountSignedIn': {'ko': '{id} 로 로그인됨', 'en': 'Signed in as {id}'},
+    'loginTitle': {'ko': '로그인', 'en': 'Sign in'},
+    'loginBody': {
+      'ko': '로그인은 선택입니다. 로그인하지 않아도 모든 기능을 쓸 수 있고, 기록은 이 기기에 저장됩니다.',
+      'en': 'Signing in is optional. Every feature works without it, and records are kept on this device.'
+    },
+    'loginId': {'ko': '아이디', 'en': 'ID'},
+    'loginPassword': {'ko': '비밀번호', 'en': 'Password'},
+    'loginButton': {'ko': '로그인', 'en': 'Sign in'},
+    'loginEmpty': {'ko': '아이디와 비밀번호를 입력해주세요.', 'en': 'Enter your ID and password.'},
+    'loginWrong': {'ko': '아이디 또는 비밀번호가 맞지 않습니다.', 'en': 'Wrong ID or password.'},
+    'loginFailed': {'ko': '로그인하지 못했습니다', 'en': 'Could not sign in'},
+    'logout': {'ko': '로그아웃', 'en': 'Sign out'},
     // ---------- in-app update ----------
     'updateTitle': {'ko': '앱 업데이트', 'en': 'App update'},
     'updateInstalled': {'ko': '지금 이 앱', 'en': 'Installed now'},

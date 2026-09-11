@@ -49,6 +49,9 @@ void main() {
 
   /// Storage reads real files, which only resolve outside the fake-async zone.
   Future<void> pumpProfile(WidgetTester t) async {
+    // tall enough that the lazily built list shows every section
+    await t.binding.setSurfaceSize(const Size(800, 2000));
+    addTearDown(() => t.binding.setSurfaceSize(null));
     await t.runAsync(() async {
       await t.pumpWidget(
           MaterialApp(theme: gfTheme(), home: const ProfileScreen()));
@@ -76,6 +79,10 @@ void main() {
     // profile card
     expect(find.textContaining('Lv.'), findsOneWidget);
     expect(find.text(S.t('goalStrength')), findsOneWidget);
+
+    // signed out by default: the account row offers to sign in
+    expect(find.text(S.t('accountTitle')), findsOneWidget);
+    expect(find.text(S.t('accountSignedOut')), findsOneWidget);
 
     // sections and rows
     expect(find.text(S.t('sectionSettings')), findsOneWidget);

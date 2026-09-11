@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/strings.dart';
 import 'core/theme.dart';
 import 'data/storage.dart';
+import 'services/auth_service.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
@@ -16,6 +17,13 @@ Future<void> main() async {
   await initializeDateFormatting('ko');
   await initializeDateFormatting('en');
   S.lang.value = await Storage.loadLang();
+  // Sign-in is optional; a network hiccup must never keep the app from opening.
+  try {
+    await AuthService.init();
+    // In development Supabase is the source of truth: pull the signed-in
+    // user's records down before the first screen reads local storage.
+    if (AuthService.signedIn) await Storage.syncDown();
+  } catch (_) {}
   final hasProfile = await Storage.loadProfile() != null;
   runApp(GymFreeApp(onboarded: hasProfile));
 }
