@@ -81,10 +81,12 @@ flutter:
     - assets/exercises/band_pullapart/
     - assets/exercises/band_row/
     - assets/exercises/bicycle_crunch/
+    - assets/exercises/bird_dog/
     - assets/exercises/bulgarian_split_squat/
     - assets/exercises/burpee/
     - assets/exercises/calf_raise_bw/
     - assets/exercises/chair_dip/
+    - assets/exercises/db_curl/
     - assets/exercises/db_goblet_squat/
     - assets/exercises/db_press/
     - assets/exercises/db_row/
@@ -100,7 +102,10 @@ flutter:
     - assets/exercises/m_chest_press/
     - assets/exercises/m_incline_press/
     - assets/exercises/m_lat_pulldown/
+    - assets/exercises/m_leg_curl/
+    - assets/exercises/m_leg_extension/
     - assets/exercises/m_leg_press/
+    - assets/exercises/m_pec_deck/
     - assets/exercises/m_seated_row/
     - assets/exercises/m_shoulder_press/
     - assets/exercises/mountain_climber/
@@ -112,6 +117,7 @@ flutter:
     - assets/exercises/single_leg_bridge/
     - assets/exercises/situp/
     - assets/exercises/squat/
+    - assets/exercises/superman/
     - assets/exercises/towel_row/
     - assets/exercises/underhand_row/
     - assets/exercises/wall_sit/
