@@ -24,9 +24,19 @@ Grok이 반복해서 놓치는 것: **"팔이 펴진다/굽혀진다"를 말로 
 
 ---
 
-## 프롬프트 (복사해서 2차 A안 스쿼트 ①② 이미지와 함께 전송)
+## 프롬프트 (복사해서 전송 — 참고 이미지는 아래 URL로 지정, 첨부 불필요)
+
+참고 이미지(공개 저장소, 로그인 없이 열림):
+- https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat-1.jpg
+- https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat-2.jpg
+- https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat-strip-round2.jpg (2차 5장 스트립)
 
 ```
+참고 이미지는 이 주소에서 가져와: 
+https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat-1.jpg
+https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat-2.jpg
+(2차에서 만든 A안 스쿼트 ①②야. 인물·복장·카메라 거리·배경·인물 크기의 기준이야.)
+
 2차에서 만든 A안과 같은 조건이야: 캡 모자를 쓴 같은 여성, 탱크톱+숏팬츠, 흑백 근육 라인아트,
 밝은 회색 종이 배경, 바닥 그림자, 발끝 빨간 수직선, 글자·숫자·워터마크 없음.
 
@@ -42,7 +52,7 @@ Grok이 반복해서 놓치는 것: **"팔이 펴진다/굽혀진다"를 말로 
 
 ## A. 재작업
 
-### A-1. 스쿼트 ③ ④ ⑤ (①②는 2차 그대로 쓸 거니까 첨부 이미지의 인물 크기·배경에 정확히 맞춰)
+### A-1. 스쿼트 ③ ④ ⑤ (①②는 2차 그대로 쓸 거니까 위 URL 이미지의 인물 크기·배경에 정확히 맞춰)
 - 옆모습, 첨부한 ①②와 같은 캔버스.
 - ③ 절반: 무릎 약 90도, 엉덩이가 무릎보다 한 뼘 위.  ④ 3/4: 엉덩이가 무릎 높이 바로 위.
   ⑤ 최저점: 허벅지가 바닥과 평행.
