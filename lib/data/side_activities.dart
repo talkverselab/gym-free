@@ -5,6 +5,8 @@
 /// (150 min moderate, more when the goal is weight loss).
 library;
 
+import 'package:flutter/material.dart';
+
 /// Roughly how hard the activity is, which is what decides whether its minutes
 /// count fully toward the aerobic target.
 enum SideIntensity {
@@ -30,8 +32,9 @@ class SideActivityDef {
 
   final SideIntensity intensity;
 
-  /// Codepoint of the Material icon shown next to it.
-  final int iconCode;
+  /// Must be a constant icon: release builds tree-shake the icon font and
+  /// refuse icons built from a runtime codepoint.
+  final IconData icon;
 
   const SideActivityDef({
     required this.id,
@@ -41,7 +44,7 @@ class SideActivityDef {
     required this.descEn,
     required this.defaultMinutes,
     required this.intensity,
-    required this.iconCode,
+    required this.icon,
   });
 
   String name(bool ko) => ko ? nameKo : nameEn;
@@ -56,8 +59,6 @@ class SideActivityDef {
       };
 }
 
-// Icon codepoints are taken from Icons.* so the guide can render them without
-// pulling the whole icon class into the data layer.
 const List<SideActivityDef> kSideActivities = [
   SideActivityDef(
     id: 'hiking',
@@ -67,7 +68,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Climbing works the legs and the heart together. Shorten your stride on the way down to spare the knees.',
     defaultMinutes: 180,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xe4c1, // Icons.terrain
+    icon: Icons.terrain,
   ),
   SideActivityDef(
     id: 'climbing',
@@ -77,7 +78,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Back, arms, grip and core. It overlaps with pulling work, so try not to put it next to your back day.',
     defaultMinutes: 90,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xf05a2, // Icons.hiking
+    icon: Icons.hiking,
   ),
   SideActivityDef(
     id: 'running',
@@ -87,7 +88,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Moderate means you can talk but not sing. Keep it short the day after leg training.',
     defaultMinutes: 40,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xe566, // Icons.directions_run
+    icon: Icons.directions_run,
   ),
   SideActivityDef(
     id: 'walking',
@@ -97,7 +98,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'The gentlest option. An easy walk the day after training eases soreness.',
     defaultMinutes: 40,
     intensity: SideIntensity.moderate,
-    iconCode: 0xe560, // Icons.directions_walk
+    icon: Icons.directions_walk,
   ),
   SideActivityDef(
     id: 'cycling',
@@ -107,7 +108,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Easier on the knees than running. A saddle set too low is what makes knees ache.',
     defaultMinutes: 60,
     intensity: SideIntensity.moderate,
-    iconCode: 0xe52f, // Icons.directions_bike
+    icon: Icons.directions_bike,
   ),
   SideActivityDef(
     id: 'swimming',
@@ -117,7 +118,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Full body with almost no joint load. It leans on the shoulders, so keep it off your shoulder day.',
     defaultMinutes: 50,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xe578, // Icons.pool
+    icon: Icons.pool,
   ),
   SideActivityDef(
     id: 'badminton',
@@ -127,7 +128,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Lots of direction changes load the ankles and knees. Warm up before you start.',
     defaultMinutes: 60,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xf06e1, // Icons.sports_tennis
+    icon: Icons.sports_tennis,
   ),
   SideActivityDef(
     id: 'ballgame',
@@ -137,7 +138,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'The stop-start intensity is tiring. Avoid training legs the next day.',
     defaultMinutes: 90,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xf06d3, // Icons.sports_soccer
+    icon: Icons.sports_soccer,
   ),
   SideActivityDef(
     id: 'dance',
@@ -147,7 +148,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Zumba, K-pop or aerobics — moving to music without stopping is moderate-to-vigorous cardio. Go easy on jumps the day after legs.',
     defaultMinutes: 45,
     intensity: SideIntensity.moderate,
-    iconCode: 0xe1e1, // Icons.music_note
+    icon: Icons.music_note,
   ),
   SideActivityDef(
     id: 'yoga',
@@ -157,7 +158,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Helps flexibility and recovery. It barely counts as aerobic work, but it is a good rest-day filler.',
     defaultMinutes: 30,
     intensity: SideIntensity.light,
-    iconCode: 0xe595, // Icons.self_improvement
+    icon: Icons.self_improvement,
   ),
   SideActivityDef(
     id: 'jumprope',
@@ -167,7 +168,7 @@ const List<SideActivityDef> kSideActivities = [
     descEn: 'Spikes your heart rate fast. Hard on the calves and ankles, so avoid concrete.',
     defaultMinutes: 20,
     intensity: SideIntensity.vigorous,
-    iconCode: 0xe1a3, // Icons.bolt
+    icon: Icons.bolt,
   ),
 ];
 

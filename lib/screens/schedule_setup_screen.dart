@@ -463,7 +463,7 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
               value: picked != null,
               activeColor: GfColors.neon,
               checkColor: Colors.black,
-              secondary: Icon(IconData(a.iconCode, fontFamily: 'MaterialIcons'),
+              secondary: Icon(a.icon,
                   color: picked != null ? GfColors.neon : GfColors.textDim),
               title: Text(a.name(ko),
                   style: const TextStyle(fontWeight: FontWeight.w700)),

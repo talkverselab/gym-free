@@ -488,7 +488,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
             for (final a in suggestions)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(IconData(a.iconCode, fontFamily: 'MaterialIcons'),
+                leading: Icon(a.icon,
                     color: GfColors.neon),
                 title: Text(a.name(ko),
                     style: const TextStyle(fontWeight: FontWeight.w700)),
