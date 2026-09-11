@@ -29,12 +29,18 @@ class ExerciseIllustration extends StatefulWidget {
   /// Exercises with plates, and how many frames each has.
   static const rasterFrames = <String, int>{
     'band_row': 3,
+    'bulgarian_split_squat': 3,
+    'chair_dip': 3,
+    'glute_bridge': 3,
     'incline_pushup': 3,
     'inverted_row': 3,
     'lunge': 3,
     'm_chest_press': 3,
     'm_incline_press': 3,
     'm_lat_pulldown': 3,
+    'm_leg_press': 3,
+    'm_shoulder_press': 3,
+    'pike_pushup': 3,
     'pullup': 3,
     'pushup': 3,
     'squat': 5,
