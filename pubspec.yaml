@@ -101,6 +101,7 @@ flutter:
     - assets/exercises/lunge/
     - assets/exercises/m_ab_crunch/
     - assets/exercises/m_abductor/
+    - assets/exercises/m_assisted_dip/
     - assets/exercises/m_assisted_pullup/
     - assets/exercises/m_back_extension/
     - assets/exercises/m_bench_press/
@@ -112,6 +113,7 @@ flutter:
     - assets/exercises/m_deadlift/
     - assets/exercises/m_decline_press/
     - assets/exercises/m_dip_machine/
+    - assets/exercises/m_glute_kickback/
     - assets/exercises/m_hack_squat/
     - assets/exercises/m_high_row/
     - assets/exercises/m_hip_thrust/
@@ -126,6 +128,8 @@ flutter:
     - assets/exercises/m_preacher_curl/
     - assets/exercises/m_rdl/
     - assets/exercises/m_rear_delt/
+    - assets/exercises/m_reverse_hyper/
+    - assets/exercises/m_seated_calf/
     - assets/exercises/m_seated_row/
     - assets/exercises/m_seated_row_machine/
     - assets/exercises/m_shoulder_press/
