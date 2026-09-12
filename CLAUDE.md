@@ -35,7 +35,11 @@
   등록 안 된 종목은 플레이스홀더 아이콘. 새 종목을 넣을 때: jpg 복사 → `thumb` 생성(PIL, 높이 160)
   → pubspec `assets:`에 폴더 추가 → `rasterFrames`에 한 줄.
   타사 그림(Everkinetic CC BY-SA)은 2026-09-11에 전부 제거해 출처 표기 의무가 없다.
-  생성 프롬프트는 `docs/grok-gif-prompt.md`, `docs/grok-prompt-round2.md`.
+  생성 프롬프트와 라운드별 판정표는 `docs/grok-prompt-round2.md` ~ `round15.md`. 2026-09-12 15차로 마감:
+  유산소 5종(아이콘)과 포기 3건(어시스트 풀업, 다이아몬드 푸시업 ③, 스미스 슈러그 ③ — 2프레임) 빼고
+  전 종목(80종목) 완료. 이후 재작업은 실제로 쓰다가 이상한 것만 개별 요청.
+  Grok 원본 저장소: `talkverselab/yonder-pilot-lagoon-lark`(private, gh 로그인으로 읽힘),
+  참고 이미지는 공개 저장소 `gym-free-releases`의 `refs/`.
 - `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
 
 ## ACSM 스케줄 (탭 2번)
