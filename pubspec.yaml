@@ -99,15 +99,20 @@ flutter:
     - assets/exercises/inverted_row/
     - assets/exercises/legraise/
     - assets/exercises/lunge/
+    - assets/exercises/m_assisted_pullup/
+    - assets/exercises/m_biceps_curl/
     - assets/exercises/m_chest_press/
+    - assets/exercises/m_hip_thrust/
     - assets/exercises/m_incline_press/
     - assets/exercises/m_lat_pulldown/
+    - assets/exercises/m_lateral_raise/
     - assets/exercises/m_leg_curl/
     - assets/exercises/m_leg_extension/
     - assets/exercises/m_leg_press/
     - assets/exercises/m_pec_deck/
     - assets/exercises/m_seated_row/
     - assets/exercises/m_shoulder_press/
+    - assets/exercises/m_triceps_pushdown/
     - assets/exercises/mountain_climber/
     - assets/exercises/pike_pushup/
     - assets/exercises/plank/
