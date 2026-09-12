@@ -99,9 +99,14 @@ flutter:
     - assets/exercises/inverted_row/
     - assets/exercises/legraise/
     - assets/exercises/lunge/
+    - assets/exercises/m_ab_crunch/
     - assets/exercises/m_assisted_pullup/
+    - assets/exercises/m_back_extension/
+    - assets/exercises/m_bench_press/
     - assets/exercises/m_biceps_curl/
+    - assets/exercises/m_calf_raise/
     - assets/exercises/m_chest_press/
+    - assets/exercises/m_deadlift/
     - assets/exercises/m_hip_thrust/
     - assets/exercises/m_incline_press/
     - assets/exercises/m_lat_pulldown/
@@ -112,6 +117,7 @@ flutter:
     - assets/exercises/m_pec_deck/
     - assets/exercises/m_seated_row/
     - assets/exercises/m_shoulder_press/
+    - assets/exercises/m_smith_squat/
     - assets/exercises/m_triceps_pushdown/
     - assets/exercises/mountain_climber/
     - assets/exercises/pike_pushup/
