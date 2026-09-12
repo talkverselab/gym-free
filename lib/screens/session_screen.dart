@@ -1140,7 +1140,7 @@ class _SessionScreenState extends State<SessionScreen> {
   Future<void> _confirmExit() async {
     final leave = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AlertDialog.adaptive(
         backgroundColor: GfColors.surface,
         title: Text(S.t('finishWorkout')),
         actions: [

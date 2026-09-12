@@ -123,7 +123,7 @@ class _DayLogPanelState extends State<DayLogPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SwitchListTile(
+        SwitchListTile.adaptive(
           dense: true,
           contentPadding: EdgeInsets.zero,
           value: log.skipped,

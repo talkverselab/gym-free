@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/strings.dart';
@@ -13,6 +14,15 @@ import 'screens/schedule_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // dark app on both phones: light status-bar icons, and on Android a
+  // transparent nav bar so the bottom tabs sit over the gesture area
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+    systemNavigationBarColor: GfColors.bg,
+    systemNavigationBarIconBrightness: Brightness.light,
+  ));
   await initializeDateFormatting('ko');
   await initializeDateFormatting('en');
   S.lang.value = await Storage.loadLang();

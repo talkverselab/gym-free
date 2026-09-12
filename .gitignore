@@ -53,3 +53,9 @@ Source/
 # Local credential notes — never commit (this repo is public)
 비번.txt
 *.pw
+
+# iOS signing material - never commit
+ios_secrets/
+*.p12
+*.p8
+*.mobileprovision

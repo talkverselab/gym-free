@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
@@ -51,7 +53,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _redoProfile() async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AlertDialog.adaptive(
         backgroundColor: GfColors.surface,
         title: Text(S.t('profileEdit')),
         content: Text(S.t('profileEditWarn')),
@@ -107,13 +109,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onTap: _redoProfile,
             ),
             _languageTile(),
-            _tile(
-              icon: Icons.system_update_alt,
-              title: S.t('updateTitle'),
-              subtitle: S.t('updateSub'),
-              onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const UpdateScreen())),
-            ),
+            // Android installs release APKs itself; on iOS the update path is
+            // TestFlight, so the tile only explains where builds come from.
+            if (Platform.isIOS)
+              _tile(
+                icon: Icons.system_update_alt,
+                title: S.t('updateTitle'),
+                subtitle: S.t('updateIosSub'),
+              )
+            else
+              _tile(
+                icon: Icons.system_update_alt,
+                title: S.t('updateTitle'),
+                subtitle: S.t('updateSub'),
+                onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const UpdateScreen())),
+              ),
           ]),
           _sectionTitle(S.t('sectionInfo')),
           _group([
@@ -192,7 +203,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _showPrivacy() => showDialog<void>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => AlertDialog.adaptive(
           backgroundColor: GfColors.surface,
           title: Text(S.t('infoPrivacy')),
           content: Text(S.t('infoPrivacyBody'),

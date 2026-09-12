@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/adaptive.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
@@ -295,11 +296,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final now = DateTime.now();
     final initial = _birthDate ??
         DateTime(now.year - (int.tryParse(_age.text) ?? 30), now.month, now.day);
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: DateTime(now.year - 100),
-      lastDate: now,
+    final picked = await pickDate(
+      context,
+      initial: initial,
+      first: DateTime(now.year - 100),
+      last: now,
       helpText: S.t('obBirthDate'),
     );
     if (picked == null || !mounted) return;

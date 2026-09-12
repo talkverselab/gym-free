@@ -102,7 +102,7 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
   Future<void> _delete() async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AlertDialog.adaptive(
         backgroundColor: GfColors.surface,
         title: Text(S.t('deleteLog')),
         actions: [
@@ -210,7 +210,7 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
               ],
             ),
             const SizedBox(height: 10),
-            SwitchListTile(
+            SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               value: log.skipped,
               activeThumbColor: GfColors.danger,

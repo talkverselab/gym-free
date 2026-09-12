@@ -1,0 +1,49 @@
+name: iOS Build (unsigned)
+
+# Builds the iOS app on GitHub's macOS runner (Xcode + CocoaPods preinstalled).
+# No signing: the unsigned .ipa proves the iOS project compiles and can be
+# sideloaded (Sideloadly etc.) until the TestFlight pipeline is switched on.
+#
+# This repo is PRIVATE, so macOS minutes are billed at 10x Linux minutes.
+# The job therefore runs only on demand or when iOS files change — not on
+# every app push. Trigger it from the Actions tab when you want to check.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.7'
+          cache: true
+
+      - run: flutter --version
+      - run: flutter pub get
+
+      - name: Build iOS (release, no codesign)
+        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+
+      - name: Package unsigned IPA
+        run: |
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -qr gym-free-unsigned.ipa Payload
+          ls -la gym-free-unsigned.ipa
+          du -sh Runner.app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gym-free-ios-unsigned-${{ github.run_number }}
+          path: build/ios/iphoneos/gym-free-unsigned.ipa
+          retention-days: 14

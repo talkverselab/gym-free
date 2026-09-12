@@ -79,6 +79,18 @@
   fine-grained PAT. 없으면 CI 마지막 단계(릴리스 업로드)가 실패한다.
 - CI Flutter 버전은 로컬(3.41.7)과 같게 고정. 안 그러면 로컬 통과가 CI에서 깨진다.
 
+## iOS (공동 개발, TestFlight)
+`docs/ios-build-and-testflight.md` — 태국어 앱 경로를 옮긴 것. 맥 없이 GitHub macOS 러너로 빌드·서명·TestFlight 업로드.
+- `.github/workflows/ios-build.yml`(무서명, 수동/`ios/**` 변경 때만) · `ios-testflight.yml`(`IOS_TESTFLIGHT_ENABLED` 변수로 on/off).
+- **저장소가 private이라 macOS 분은 10배 과금** — 평소 변수 off, 올릴 때만 on.
+- 번들 ID `com.gymfree.gymfree`, iOS 최소 15.5(ML Kit), `ios/Podfile` platform 15.5, Info.plist 카메라·모션 문구.
+- 서명 재료는 `tools/ios/make_ios_cert.py`로(태국어 앱 팀 공용 `.p12` 재사용). `ios_secrets/`·`*.p12`·`*.p8`는 gitignore.
+- 앱 내 업데이트는 iOS에서 TestFlight 안내로 대체(`Platform.isIOS`).
+- **듀얼폰 UI**(갤럭시·아이폰 공용): `core/adaptive.dart` — `isCupertino()`, `pickDate()`(iOS는 휠 피커).
+  테마에 `pageTransitionsTheme`(iOS 스와이프 백) + `cupertinoOverrideTheme`, 다이얼로그는 `AlertDialog.adaptive`,
+  스위치는 `SwitchListTile.adaptive`, `main.dart`에서 `SystemChrome` 상태바·내비바 색. 새 화면을 만들 때도 이 규칙을 따를 것.
+- 사용자가 할 일: 무서명 빌드 확인 → 번들 ID 등록 → App Store Connect 앱 레코드 → 시크릿 6개 + 변수 → 내부 테스터.
+
 ## 운동 종목
 - 맨몸 24종 — 기본 8종(스쿼트·푸시업·플랭크·런지·버피·윗몸일으키기·레그레이즈·풀업) +
   분할용 16종(인클라인/파이크/다이아몬드 푸시업, 체어 딥스, 인버티드·타월·언더그립 로우,

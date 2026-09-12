@@ -555,6 +555,10 @@ class S {
     },
     // ---------- in-app update ----------
     'updateTitle': {'ko': '앱 업데이트', 'en': 'App update'},
+    'updateIosSub': {
+      'ko': 'iOS는 TestFlight 앱에서 새 빌드를 받습니다',
+      'en': 'On iOS new builds arrive through the TestFlight app'
+    },
     'updateInstalled': {'ko': '지금 이 앱', 'en': 'Installed now'},
     'updateLatest': {'ko': '최신 빌드', 'en': 'Latest build'},
     'updateCheck': {'ko': '업데이트 확인', 'en': 'Check for updates'},

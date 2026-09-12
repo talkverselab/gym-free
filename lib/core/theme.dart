@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 /// Gym Free dark + neon design tokens.
@@ -17,6 +18,18 @@ ThemeData gfTheme() {
   final base = ThemeData.dark(useMaterial3: true);
   return base.copyWith(
     scaffoldBackgroundColor: GfColors.bg,
+    // Galaxy and iPhone both: iOS gets the edge-swipe-to-go-back transition,
+    // Android the Material one. Adaptive dialogs/switches read the same
+    // platform, so the rest of the app follows without per-screen code.
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: ZoomPageTransitionsBuilder(),
+      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+    }),
+    cupertinoOverrideTheme: const CupertinoThemeData(
+      brightness: Brightness.dark,
+      primaryColor: GfColors.neon,
+    ),
     colorScheme: base.colorScheme.copyWith(
       primary: GfColors.neon,
       secondary: GfColors.cyan,
