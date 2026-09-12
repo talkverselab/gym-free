@@ -127,11 +127,18 @@ flutter:
     - assets/exercises/m_rdl/
     - assets/exercises/m_rear_delt/
     - assets/exercises/m_seated_row/
+    - assets/exercises/m_seated_row_machine/
     - assets/exercises/m_shoulder_press/
     - assets/exercises/m_smith_bench/
+    - assets/exercises/m_smith_deadlift/
     - assets/exercises/m_smith_incline_press/
+    - assets/exercises/m_smith_lunge/
+    - assets/exercises/m_smith_overhead_press/
+    - assets/exercises/m_smith_row/
+    - assets/exercises/m_smith_shrug/
     - assets/exercises/m_smith_squat/
     - assets/exercises/m_tbar_row/
+    - assets/exercises/m_triceps_extension/
     - assets/exercises/m_triceps_pushdown/
     - assets/exercises/mountain_climber/
     - assets/exercises/pike_pushup/
