@@ -23,6 +23,34 @@ void main() {
     }
   });
 
+  test('every plate exercise has a morphed animation built from its frames',
+      () {
+    for (final e in ExerciseIllustration.rasterFrames.entries) {
+      final anim = File(ExerciseIllustration.animPath(e.key));
+      expect(anim.existsSync(), isTrue, reason: 'missing ${anim.path} — run '
+          'python tools/art/interpolate.py');
+      // an animated WebP, not a stray still
+      final head = anim.readAsBytesSync().sublist(0, 16);
+      expect(String.fromCharCodes(head.sublist(0, 4)), 'RIFF');
+      expect(String.fromCharCodes(head.sublist(8, 12)), 'WEBP');
+      expect(String.fromCharCodes(head.sublist(12, 16)), 'VP8X',
+          reason: '${e.key} anim.webp is not an animated (extended) WebP');
+      // it must be newer than the key frames it was morphed from
+      for (var frame = 1; frame <= e.value; frame++) {
+        final src = File(ExerciseIllustration.framePath(e.key, frame));
+        expect(src.lastModifiedSync().isAfter(anim.lastModifiedSync()), isFalse,
+            reason: '${e.key} frame-$frame.jpg is newer than anim.webp — '
+                'run python tools/art/interpolate.py');
+      }
+    }
+  });
+
+  test('the interpolation tool reads the same frame counts as the widget', () {
+    final tool = File('tools/art/interpolate.py');
+    expect(tool.existsSync(), isTrue);
+    expect(tool.readAsStringSync(), contains('rasterFrames'));
+  });
+
   test('no third-party artwork is left in the assets', () {
     final svgs = Directory('assets/exercises')
         .listSync(recursive: true)
@@ -30,25 +58,34 @@ void main() {
     expect(svgs, isEmpty);
   });
 
-  testWidgets('a plate exercise stacks one image per frame and animates',
-      (t) async {
+  testWidgets('a plate exercise plays its single baked animation', (t) async {
     await t.pumpWidget(const MaterialApp(
       home: Scaffold(body: ExerciseIllustration(exerciseId: 'squat')),
     ));
     await t.pump(const Duration(milliseconds: 100));
-    expect(find.byType(Image), findsNWidgets(5));
-    // a repeating controller always has the next frame queued
-    expect(t.binding.hasScheduledFrame, isTrue);
+    expect(find.byType(Image), findsOneWidget);
+    final img = t.widget<Image>(find.byType(Image));
+    expect((img.image as AssetImage).assetName,
+        'assets/exercises/squat/anim.webp');
   });
 
-  testWidgets('small heights use the thumbnails', (t) async {
+  testWidgets('small heights use one static thumbnail', (t) async {
     await t.pumpWidget(const MaterialApp(
       home: Scaffold(
           body: ExerciseIllustration(exerciseId: 'pullup', height: 52)),
     ));
     await t.pump(const Duration(milliseconds: 100));
-    final img = t.widget<Image>(find.byType(Image).first);
+    expect(find.byType(Image), findsOneWidget);
+    final img = t.widget<Image>(find.byType(Image));
     expect((img.image as AssetImage).assetName, contains('thumb-'));
+    // no ticker: a list row must not animate
+    expect(t.binding.hasScheduledFrame, isFalse);
+  });
+
+  test('the list thumbnail is the middle key frame', () {
+    expect(ExerciseIllustration.thumbFrame('squat'), 3); // 5 frames
+    expect(ExerciseIllustration.thumbFrame('pullup'), 2); // 3 frames
+    expect(ExerciseIllustration.thumbFrame('diamond_pushup'), 1); // 2 frames
   });
 
   testWidgets('an exercise without plates shows a placeholder', (t) async {

@@ -6,17 +6,24 @@ import '../core/theme.dart';
 ///
 /// Every plate is the app's own art: the same capped figure on a light
 /// paper background, the working muscles in red, a red reference line at
-/// the toes. An exercise ships a few frames through the movement and the
-/// widget crossfades them, so the rep reads as motion.
+/// the toes. An exercise is drawn as a few key frames through the movement.
 ///
-/// Frames live in `assets/exercises/<id>/frame-N.jpg` with a 160 px
-/// `thumb-N.jpg` beside each for list rows. Exercises whose plates have not
-/// been drawn yet ([rasterFrames] has no entry) show a placeholder instead.
-class ExerciseIllustration extends StatefulWidget {
+/// The key frames live in `assets/exercises/<id>/frame-N.jpg` (the source of
+/// truth) with a 160 px `thumb-N.jpg` beside each. Cutting between two or
+/// three of them reads as a slideshow, so `tools/art/interpolate.py` morphs
+/// in-betweens with optical flow and bakes the whole ping-pong loop into
+/// `assets/exercises/<id>/anim.webp`, which Flutter plays natively — one
+/// decoder, one frame in memory at a time, timing already eased.
+///
+/// List rows (height at or under [thumbMaxHeight]) stay on a single static
+/// thumbnail; only the big illustration animates. Exercises whose plates have
+/// not been drawn yet ([rasterFrames] has no entry) show a placeholder.
+class ExerciseIllustration extends StatelessWidget {
   final String exerciseId;
   final double height;
 
-  /// Time each frame is held.
+  /// Kept for source compatibility. The loop's timing is baked into the
+  /// WebP now (key frames held, in-betweens fast), so this is ignored.
   final Duration frameDuration;
 
   const ExerciseIllustration({
@@ -125,83 +132,38 @@ class ExerciseIllustration extends StatefulWidget {
           {bool thumb = false}) =>
       'assets/exercises/$exerciseId/${thumb ? 'thumb' : 'frame'}-$frame.jpg';
 
-  @override
-  State<ExerciseIllustration> createState() => _ExerciseIllustrationState();
-}
+  /// The morphed ping-pong loop built by `tools/art/interpolate.py`.
+  static String animPath(String exerciseId) =>
+      'assets/exercises/$exerciseId/anim.webp';
 
-class _ExerciseIllustrationState extends State<ExerciseIllustration>
-    with SingleTickerProviderStateMixin {
-  int get _frames => ExerciseIllustration.frameCount(widget.exerciseId);
-  bool get _hasArt => _frames > 0;
-
-  /// Only exercises with plates get a ticker; a placeholder is static.
-  AnimationController? _c;
-
-  @override
-  void initState() {
-    super.initState();
-    if (_hasArt) {
-      _c = AnimationController(
-        vsync: this,
-        // one pass down the frames and back up again
-        duration: widget.frameDuration * (_frames * 2 - 2),
-      )..repeat();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c?.dispose();
-    super.dispose();
-  }
-
-  /// 1 → 2 → 3 → 2 → 1, so the movement reverses instead of snapping back.
-  int _frameAt(double t) {
-    final steps = _frames * 2 - 2; // 4 for three frames
-    final i = (t * steps).floor() % steps;
-    return (i < _frames ? i : steps - i) + 1;
-  }
+  /// The key frame that stands in for the exercise in a list row — the middle
+  /// of the movement, where the pose is most recognisable.
+  static int thumbFrame(String exerciseId) =>
+      (frameCount(exerciseId) + 1) ~/ 2;
 
   @override
   Widget build(BuildContext context) {
+    final art = hasArt(exerciseId);
     return Container(
-      height: widget.height,
+      height: height,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: _hasArt ? ExerciseIllustration.paper : GfColors.surfaceHi,
+        color: art ? paper : GfColors.surfaceHi,
         borderRadius: BorderRadius.circular(14),
       ),
       clipBehavior: Clip.antiAlias,
-      child: _c == null
+      child: !art
           ? _placeholder()
-          : AnimatedBuilder(
-              animation: _c!,
-              builder: (context, _) => _plates(_frameAt(_c!.value)),
-            ),
-    );
-  }
-
-  /// All plates stacked, the current one faded in — a crossfade rather than
-  /// a cut, and no flash while the next image decodes.
-  Widget _plates(int current) {
-    final thumb = widget.height <= ExerciseIllustration.thumbMaxHeight;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        for (var n = 1; n <= _frames; n++)
-          AnimatedOpacity(
-            opacity: n == current ? 1 : 0,
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOut,
-            child: Image.asset(
-              ExerciseIllustration.framePath(widget.exerciseId, n,
-                  thumb: thumb),
+          : Image.asset(
+              // Small rows would decode 20-odd frames each for a 44 px
+              // picture, so they get one still instead.
+              height <= thumbMaxHeight
+                  ? framePath(exerciseId, thumbFrame(exerciseId), thumb: true)
+                  : animPath(exerciseId),
               fit: BoxFit.contain,
               alignment: Alignment.bottomCenter,
               gaplessPlayback: true,
             ),
-          ),
-      ],
     );
   }
 
@@ -209,6 +171,6 @@ class _ExerciseIllustrationState extends State<ExerciseIllustration>
   Widget _placeholder() => Center(
         child: Icon(Icons.accessibility_new,
             color: GfColors.textDim,
-            size: (widget.height * 0.45).clamp(20.0, 72.0)),
+            size: (height * 0.45).clamp(20.0, 72.0)),
       );
 }

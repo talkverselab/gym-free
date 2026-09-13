@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Turn the hand-drawn key-frame plates into a smooth looping animation.
+
+Every exercise ships 2-5 key frames (``assets/exercises/<id>/frame-N.jpg``).
+Crossfading them reads as a slideshow, so this tool synthesises in-between
+frames with optical-flow morphing and bakes the whole ping-pong loop into one
+animated WebP (``assets/exercises/<id>/anim.webp``) that Flutter plays natively.
+
+Technique
+---------
+For a key-frame pair (A, B) we compute dense optical flow both ways with
+OpenCV's DIS solver.  An in-between at time t is a two-way warp morph: A pulled
+towards B's geometry with the B->A field scaled by t, B pulled back towards A
+with the A->B field scaled by (1-t), then blended (1-t)/t.
+
+The flow settings are picked per pair off a ladder, coarsest first.  Fine
+settings track small limbs best but wobble on long thin props - at
+``finestScale=1`` the pull-up bar melted into a squiggle - so we only reach for
+them when the coarse field cannot explain the motion.  A pair is accepted at the
+first rung whose warp residual falls under ``GOOD_RATIO`` of the plain frame
+difference; if even the finest rung stays above ``DISSOLVE_RATIO`` the pair
+falls back to a plain dissolve, which is soft but never smears.
+
+Timing is eased by holding the key frames longer than the in-betweens.
+
+Usage
+-----
+    python tools/art/interpolate.py                 # every exercise that changed
+    python tools/art/interpolate.py squat pullup    # only these
+    python tools/art/interpolate.py --force         # rebuild everything
+    python tools/art/interpolate.py --preview squat pullup m_leg_press
+                                                    # + contact strip & GIF in --out
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import os
+import re
+import sys
+import time
+
+import cv2
+import numpy as np
+from PIL import Image
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+ASSETS = os.path.join(REPO, 'assets', 'exercises')
+WIDGET = os.path.join(REPO, 'lib', 'widgets', 'exercise_illustration.dart')
+
+# --- output profile -------------------------------------------------------
+WIDTH = 480          # the guide shows the plate ~190 dp wide, so 480 px covers 2.5x
+STEPS = 5            # in-betweens synthesised per key-frame pair
+QUALITY = 60         # WebP quality; line art on paper stays clean here
+METHOD = 4           # WebP effort; 6 only saves ~6% and is 10x slower
+KEY_MS = 240         # key frames are held (the eased "pause" at each pose)
+TWEEN_MS = 70        # in-betweens fly past at ~14 fps
+
+# (finestScale, patchSize, field blur) - coarse first, see the module docstring
+LADDER = [(3, 16, 8.0), (2, 12, 6.0), (1, 8, 3.0), (0, 8, 1.5)]
+LADDER_NAMES = ['coarse', 'mid', 'fine', 'finest']
+GOOD_RATIO = 0.85      # residual/difference at which a rung is good enough
+DISSOLVE_RATIO = 0.95  # above this even the finest rung is giving up -> dissolve
+
+
+def read_raster_frames() -> dict[str, int]:
+    """The id -> key-frame-count map, read straight out of the widget."""
+    src = open(WIDGET, encoding='utf-8').read()
+    body = re.search(r'rasterFrames\s*=\s*<String,\s*int>\{(.*?)\n\s*\};', src, re.S)
+    if not body:
+        raise SystemExit('could not find rasterFrames in ' + WIDGET)
+    return {m[1]: int(m[2]) for m in re.finditer(r"'([^']+)'\s*:\s*(\d+)", body.group(1))}
+
+
+def load(exercise: str, n: int, width: int) -> np.ndarray:
+    path = os.path.join(ASSETS, exercise, f'frame-{n}.jpg')
+    im = cv2.imread(path, cv2.IMREAD_COLOR)
+    if im is None:
+        raise SystemExit('missing plate ' + path)
+    return cv2.resize(im, (width, round(width * im.shape[0] / im.shape[1])),
+                      interpolation=cv2.INTER_AREA)
+
+
+def _gray(img: np.ndarray) -> np.ndarray:
+    return cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (0, 0), 1.2)
+
+
+def flow(a: np.ndarray, b: np.ndarray, rung: int) -> np.ndarray:
+    """Dense flow from a to b at the given ladder rung (0 = coarsest)."""
+    finest, patch, blur = LADDER[rung]
+    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    d.setUseSpatialPropagation(True)
+    d.setFinestScale(finest)
+    d.setPatchSize(patch)
+    return cv2.GaussianBlur(d.calc(_gray(a), _gray(b), None), (0, 0), blur)
+
+
+def warp(img: np.ndarray, f: np.ndarray, scale: float) -> np.ndarray:
+    h, w = img.shape[:2]
+    gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    return cv2.remap(img, gx + f[..., 0] * scale, gy + f[..., 1] * scale,
+                     cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def tween(a: np.ndarray, b: np.ndarray, steps: int):
+    """`steps` in-betweens for the pair, plus (rung name, residual ratio)."""
+    base = float(np.mean(np.abs(a.astype(np.int16) - b.astype(np.int16))))
+    best = None
+    for rung in range(len(LADDER)):
+        f_ab, f_ba = flow(a, b, rung), flow(b, a, rung)
+        res = 0.5 * (np.mean(np.abs(warp(a, f_ba, 1.0).astype(np.int16) - b.astype(np.int16)))
+                     + np.mean(np.abs(warp(b, f_ab, 1.0).astype(np.int16) - a.astype(np.int16))))
+        ratio = float(res) / max(base, 1e-3)
+        if best is None or ratio < best[0]:
+            best = (ratio, rung, f_ab, f_ba)
+        if ratio <= GOOD_RATIO:  # coarse enough is good enough - stop climbing
+            break
+    ratio, rung, f_ab, f_ba = best
+    label = LADDER_NAMES[rung]
+    if ratio > DISSOLVE_RATIO:  # flow failed everywhere - a soft dissolve beats a smear
+        f_ab = f_ba = np.zeros((*a.shape[:2], 2), np.float32)
+        label = 'dissolve'
+    out = []
+    for j in range(steps):
+        t = (j + 1) / (steps + 1)
+        out.append(cv2.addWeighted(warp(a, f_ba, t), 1 - t, warp(b, f_ab, 1 - t), t, 0))
+    return out, (label, ratio)
+
+
+def build(exercise: str, keys: int, width: int, steps: int):
+    """The forward pose sequence: [(bgr, is_key), ...] plus the per-pair ratios."""
+    plates = [load(exercise, i + 1, width) for i in range(keys)]
+    seq: list[tuple[np.ndarray, bool]] = []
+    report = []
+    for i in range(keys - 1):
+        mid, info = tween(plates[i], plates[i + 1], steps)
+        report.append(info)
+        seq.append((plates[i], True))
+        seq.extend((m, False) for m in mid)
+    seq.append((plates[-1], True))
+    return seq, report
+
+
+def pingpong(seq):
+    """1 -> N -> 1 so the rep reverses instead of snapping back to the start."""
+    return seq + seq[-2:0:-1]
+
+
+def encode(frames, out_path: str, quality: int, method: int) -> int:
+    pil = [Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)) for f, _ in frames]
+    durations = [KEY_MS if is_key else TWEEN_MS for _, is_key in frames]
+    buf = io.BytesIO()
+    pil[0].save(buf, 'WEBP', save_all=True, append_images=pil[1:], duration=durations,
+                loop=0, quality=quality, method=method, minimize_size=True)
+    data = buf.getvalue()
+    with open(out_path, 'wb') as fh:
+        fh.write(data)
+    return len(data)
+
+
+def up_to_date(exercise: str, keys: int) -> bool:
+    out = os.path.join(ASSETS, exercise, 'anim.webp')
+    if not os.path.exists(out):
+        return False
+    stamp = os.path.getmtime(out)
+    return all(os.path.getmtime(os.path.join(ASSETS, exercise, f'frame-{i + 1}.jpg')) <= stamp
+               for i in range(keys))
+
+
+def write_preview(exercise: str, seq, out_dir: str):
+    os.makedirs(out_dir, exist_ok=True)
+    strip = np.hstack([f for f, _ in seq])
+    scale = min(1.0, 4200 / strip.shape[1])
+    cv2.imwrite(os.path.join(out_dir, f'{exercise}_strip.jpg'),
+                cv2.resize(strip, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA),
+                [cv2.IMWRITE_JPEG_QUALITY, 86])
+    frames = pingpong(seq)
+    pil = [Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)).resize(
+        (300, round(300 * f.shape[0] / f.shape[1])), Image.LANCZOS) for f, _ in frames]
+    pil[0].save(os.path.join(out_dir, f'{exercise}.gif'), save_all=True,
+                append_images=pil[1:], loop=0, optimize=True,
+                duration=[KEY_MS if k else TWEEN_MS for _, k in frames])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('ids', nargs='*', help='exercise ids (default: all that changed)')
+    ap.add_argument('--force', action='store_true', help='rebuild even if up to date')
+    ap.add_argument('--preview', action='store_true', help='also write a strip and GIF')
+    ap.add_argument('--out', default=os.path.join(REPO, 'build', 'art-preview'))
+    ap.add_argument('--width', type=int, default=WIDTH)
+    ap.add_argument('--steps', type=int, default=STEPS)
+    ap.add_argument('--quality', type=int, default=QUALITY)
+    ap.add_argument('--method', type=int, default=METHOD)
+    args = ap.parse_args()
+
+    raster = read_raster_frames()
+    todo = args.ids or sorted(raster)
+    unknown = [i for i in todo if i not in raster]
+    if unknown:
+        raise SystemExit('not in rasterFrames: ' + ', '.join(unknown))
+
+    total, built, dissolved = 0, 0, []
+    t0 = time.time()
+    for exercise in todo:
+        keys = raster[exercise]
+        out = os.path.join(ASSETS, exercise, 'anim.webp')
+        if not args.force and not args.preview and up_to_date(exercise, keys):
+            total += os.path.getsize(out)
+            continue
+        seq, report = build(exercise, keys, args.width, args.steps)
+        frames = pingpong(seq)
+        size = encode(frames, out, args.quality, args.method)
+        total += size
+        built += 1
+        bad = [i + 1 for i, (label, _) in enumerate(report) if label == 'dissolve']
+        if bad:
+            dissolved.append(f'{exercise} (pair {"/".join(map(str, bad))})')
+        print(f'{exercise:24s} {keys} keys -> {len(frames):3d} frames '
+              f'{size / 1024:6.0f} KB  '
+              + '  '.join(f'{label} {ratio:.2f}' for label, ratio in report), flush=True)
+        if args.preview:
+            write_preview(exercise, seq, args.out)
+
+    print(f'\n{built} rebuilt, {len(todo)} total, {total / 1024 / 1024:.1f} MB of anim.webp, '
+          f'{time.time() - t0:.0f}s')
+    if dissolved:
+        print('dissolve fallback: ' + ', '.join(dissolved))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

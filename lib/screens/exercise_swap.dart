@@ -118,10 +118,7 @@ class _AltTile extends StatelessWidget {
         leading: SizedBox(
           width: 52,
           height: 52,
-          child: ExerciseIllustration(
-              exerciseId: e.id,
-              height: 52,
-              frameDuration: const Duration(milliseconds: 900)),
+          child: ExerciseIllustration(exerciseId: e.id, height: 52),
         ),
         title: Text(e.name(ko),
             style: TextStyle(
@@ -214,10 +211,7 @@ Future<bool> showSessionEditor(
                           width: 44,
                           height: 44,
                           child: ExerciseIllustration(
-                              exerciseId: item.exerciseId,
-                              height: 44,
-                              frameDuration:
-                                  const Duration(milliseconds: 900)),
+                              exerciseId: item.exerciseId, height: 44),
                         ),
                         title: Text(
                             exerciseByIdOrNull(item.exerciseId)?.name(ko) ??
