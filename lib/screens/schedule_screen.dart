@@ -134,7 +134,9 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     final s = _schedule;
     if (s == null) return;
     final ko = S.isKo;
-    final picked = await showModalBottomSheet<int>(
+    // an int picks a strength session; a SideActivityDef makes today a
+    // one-off cardio / side day
+    final picked = await showModalBottomSheet<Object>(
       context: context,
       backgroundColor: GfColors.surface,
       isScrollControlled: true,
@@ -143,7 +145,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
       builder: (ctx) => SafeArea(
         child: ConstrainedBox(
           constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(ctx).size.height * 0.75),
+              maxHeight: MediaQuery.of(ctx).size.height * 0.8),
           child: ListView(
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -156,6 +158,66 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   style: const TextStyle(
                       color: GfColors.textDim, fontSize: 13, height: 1.4)),
               const SizedBox(height: 12),
+              // cardio and other activities first: that is what a strength
+              // list is missing when you want to run today
+              Text(S.t('swapSideHeader'),
+                  style: const TextStyle(
+                      color: GfColors.cyan,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2),
+              Text(S.t('swapSideBody'),
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 12, height: 1.4)),
+              const SizedBox(height: 6),
+              SizedBox(
+                height: 92,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: [
+                    for (final a in kSideActivities)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => Navigator.pop(ctx, a),
+                          child: Container(
+                            width: 84,
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: GfColors.surfaceHi,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(a.icon, color: GfColors.cyan, size: 26),
+                                const SizedBox(height: 6),
+                                Text(a.name(ko),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700)),
+                                Text('${a.defaultMinutes}${S.t('minutes')}',
+                                    style: const TextStyle(
+                                        color: GfColors.textDim,
+                                        fontSize: 11)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(S.t('swapStrengthHeader'),
+                  style: const TextStyle(
+                      color: GfColors.neon,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
               for (var i = 0; i < s.days.length; i++)
                 Card(
                   margin: const EdgeInsets.symmetric(vertical: 4),
@@ -187,8 +249,31 @@ class ScheduleScreenState extends State<ScheduleScreen> {
         ),
       ),
     );
-    if (picked == null || picked == s.nextIndex) return;
-    await Storage.saveSchedule(s.swappedTo(picked), reason: 'swapped');
+    if (picked == null) return;
+    if (picked is SideActivityDef) {
+      await Storage.saveSchedule(
+          s.withSideOn(
+              _today,
+              SideSession(
+                  activityId: picked.id,
+                  weekday: _today.weekday,
+                  minutes: picked.defaultMinutes)),
+          reason: 'side day');
+      _trainAnyway = false;
+      await reload();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(S
+              .t('sideTodaySet')
+              .replaceFirst('{name}', picked.name(ko)))));
+      return;
+    }
+    if (picked is! int || picked == s.nextIndex) return;
+    // a strength pick cancels a one-off side day set earlier today
+    final base = s.sideFor(_today)?.isOneOff == true
+        ? s.withoutSideOn(_today)
+        : s;
+    await Storage.saveSchedule(base.swappedTo(picked), reason: 'swapped');
     _trainAnyway = true;
     await reload();
   }
@@ -266,6 +351,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
   Widget _content(TrainingSchedule s) => ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
+          _weekStrip(s),
           _summaryCard(s),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -536,6 +622,17 @@ class ScheduleScreenState extends State<ScheduleScreen> {
               label: Text(S.t('trainAnyway')),
               onPressed: () => setState(() => _trainAnyway = true),
             ),
+            // a one-off side day picked from the swap sheet can be undone
+            if (pinned?.isOneOff == true)
+              TextButton(
+                onPressed: () async {
+                  await Storage.saveSchedule(s.withoutSideOn(_today),
+                      reason: 'side day undone');
+                  await reload();
+                },
+                child: Text(S.t('sideTodayUndo'),
+                    style: const TextStyle(color: GfColors.textDim)),
+              ),
           ],
         ),
       ),
@@ -552,6 +649,156 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(S.t('logSaved'))));
+  }
+
+  /// The week at a glance: three days back, today, three days ahead — what
+  /// was done (or skipped), what is planned, where the off day falls. Tapping
+  /// opens the full week view.
+  Widget _weekStrip(TrainingSchedule s) {
+    final ko = S.isKo;
+    final ahead = Rotation.projection(s, _today, _logs, days: 4);
+    final cells = <({DateTime date, String label, Color color, IconData? mark})>[];
+    for (var i = 3; i >= 1; i--) {
+      final d = _today.subtract(Duration(days: i));
+      final log = _logs[dateKeyOf(d)];
+      if (log == null) {
+        cells.add((date: d, label: S.t('noneShort'), color: GfColors.textDim, mark: null));
+      } else if (log.isSide) {
+        cells.add((
+          date: d,
+          label: sideActivityById(log.sideActivityId ?? '')?.name(ko) ??
+              S.t('sideActivity'),
+          color: GfColors.cyan,
+          mark: Icons.check,
+        ));
+      } else if (log.skipped) {
+        cells.add((date: d, label: S.t('skippedShort'), color: GfColors.danger, mark: Icons.close));
+      } else {
+        cells.add((
+          date: d,
+          label: S.t(log.titleKey),
+          color: statusColor(log.status),
+          mark: log.status == DayStatus.done ? Icons.check : Icons.remove,
+        ));
+      }
+    }
+    for (final day in ahead) {
+      final log = _logs[dateKeyOf(day.date)];
+      final side = s.sideFor(day.date);
+      if (log != null && day.date == _today) {
+        cells.add((
+          date: day.date,
+          label: log.isSide
+              ? (sideActivityById(log.sideActivityId ?? '')?.name(ko) ??
+                  S.t('sideActivity'))
+              : S.t(log.titleKey),
+          color: log.isSide ? GfColors.cyan : statusColor(log.status),
+          mark: Icons.check,
+        ));
+      } else if (day.session == null) {
+        cells.add((
+          date: day.date,
+          label: side != null
+              ? (sideActivityById(side.activityId)?.name(ko) ?? S.t('restShort'))
+              : S.t('restShort'),
+          color: GfColors.cyan,
+          mark: null,
+        ));
+      } else {
+        cells.add((
+          date: day.date,
+          label: S.t(day.session!.titleKey),
+          color: GfColors.neon,
+          mark: null,
+        ));
+      }
+    }
+    final wd = ko
+        ? const ['월', '화', '수', '목', '금', '토', '일']
+        : const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return InkWell(
+      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => WeeklyScheduleScreen(schedule: s, logs: _logs))),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(S.t('weekGlance'),
+                    style: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w800)),
+                const SizedBox(width: 8),
+                Text(S.t('weekGlanceSub'),
+                    style: const TextStyle(
+                        color: GfColors.textDim, fontSize: 11)),
+                const Spacer(),
+                const Icon(Icons.chevron_right,
+                    size: 18, color: GfColors.textDim),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (final c in cells)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8, horizontal: 2),
+                        decoration: BoxDecoration(
+                          color: c.date == _today
+                              ? c.color.withValues(alpha: 0.18)
+                              : GfColors.surface,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                              color: c.date == _today
+                                  ? c.color
+                                  : GfColors.surfaceHi,
+                              width: c.date == _today ? 1.4 : 1),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                                c.date == _today
+                                    ? S.t('todayShort')
+                                    : wd[c.date.weekday - 1],
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: c.date == _today
+                                        ? c.color
+                                        : GfColors.textDim)),
+                            Text('${c.date.day}',
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800)),
+                            const SizedBox(height: 4),
+                            Icon(c.mark ?? Icons.circle_outlined,
+                                size: 14, color: c.color),
+                            const SizedBox(height: 2),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(c.label,
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: c.color)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _pill(String text, Color color) => Container(

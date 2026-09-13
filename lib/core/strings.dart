@@ -524,6 +524,20 @@ class S {
     'didIt': {'ko': '했어요', 'en': 'Did it'},
     'trainAnyway': {'ko': '그래도 오늘 운동하기', 'en': 'Train anyway'},
     'weeklySchedule': {'ko': '주간 스케줄', 'en': 'Week view'},
+    'weekGlance': {'ko': '이번 주 한눈에', 'en': 'This week at a glance'},
+    'weekGlanceSub': {'ko': '지난 3일 · 오늘 · 앞으로 3일', 'en': 'Last 3 days · today · next 3'},
+    'todayShort': {'ko': '오늘', 'en': 'Today'},
+    'restShort': {'ko': '휴식', 'en': 'Rest'},
+    'skippedShort': {'ko': '건너뜀', 'en': 'Skipped'},
+    'noneShort': {'ko': '기록 없음', 'en': 'No log'},
+    'swapStrengthHeader': {'ko': '근력 세션', 'en': 'Strength sessions'},
+    'swapSideHeader': {'ko': '유산소 · 다른 활동으로', 'en': 'Cardio · something else'},
+    'swapSideBody': {
+      'ko': '오늘은 근력 대신 이 활동을 합니다. 내일부터 근력 순환이 이어집니다.',
+      'en': 'Today becomes this activity instead of strength; the rotation resumes tomorrow.'
+    },
+    'sideTodaySet': {'ko': '오늘은 {name} — 아래에서 기록하세요', 'en': 'Today: {name} — log it below'},
+    'sideTodayUndo': {'ko': '근력으로 되돌리기', 'en': 'Back to strength'},
     'next7': {'ko': '앞으로 7일', 'en': 'Next 7 days'},
     'next7Body': {
       'ko': '오늘부터 매일 운동한다고 했을 때의 순서입니다. 쉬는 날이 생기면 그만큼 뒤로 밀립니다.',

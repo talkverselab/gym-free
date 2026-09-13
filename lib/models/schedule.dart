@@ -43,26 +43,39 @@ class SideSession {
   final int weekday;
   final int minutes;
 
+  /// Set for a one-off: "today is a run" picked from the swap sheet. Such an
+  /// entry applies to that date only, never to the weekday in general.
+  final String? dateKey;
+
   const SideSession({
     required this.activityId,
     required this.weekday,
     required this.minutes,
+    this.dateKey,
   });
+
+  bool get isOneOff => dateKey != null;
 
   SideSession copyWith({String? activityId, int? weekday, int? minutes}) =>
       SideSession(
         activityId: activityId ?? this.activityId,
         weekday: weekday ?? this.weekday,
         minutes: minutes ?? this.minutes,
+        dateKey: dateKey,
       );
 
-  Map<String, dynamic> toJson() =>
-      {'activityId': activityId, 'weekday': weekday, 'minutes': minutes};
+  Map<String, dynamic> toJson() => {
+        'activityId': activityId,
+        'weekday': weekday,
+        'minutes': minutes,
+        if (dateKey != null) 'dateKey': dateKey,
+      };
 
   factory SideSession.fromJson(Map<String, dynamic> j) => SideSession(
         activityId: j['activityId'] as String,
         weekday: (j['weekday'] ?? DateTime.saturday) as int,
         minutes: (j['minutes'] ?? 60) as int,
+        dateKey: j['dateKey'] as String?,
       );
 }
 
@@ -408,12 +421,52 @@ class TrainingSchedule {
     return out;
   }
 
-  /// A side activity pinned to [date]'s weekday, if any.
+  /// A side activity pinned to [date]: a one-off for that exact date wins,
+  /// then anything set for its weekday.
   SideSession? sideFor(DateTime date) {
+    final key = dateKeyOf(date);
     for (final s in sideSessions) {
-      if (s.weekday == date.weekday) return s;
+      if (s.dateKey == key) return s;
+    }
+    for (final s in sideSessions) {
+      if (!s.isOneOff && s.weekday == date.weekday) return s;
     }
     return null;
+  }
+
+  /// Make [date] a one-off side day (a run, a hike…) instead of the next
+  /// strength session; the rotation simply resumes the day after. Replaces
+  /// any earlier one-off for the same date and drops stale ones.
+  TrainingSchedule withSideOn(DateTime date, SideSession side) {
+    final key = dateKeyOf(date);
+    final today = dateOnly(DateTime.now());
+    final kept = [
+      for (final s in sideSessions)
+        if (!s.isOneOff ||
+            (s.dateKey != key &&
+                !DateTime.parse(s.dateKey!).isBefore(today)))
+          s,
+    ];
+    return copyWith(
+        config: config.copyWith(sideSessions: [
+      ...kept,
+      SideSession(
+          activityId: side.activityId,
+          weekday: date.weekday,
+          minutes: side.minutes,
+          dateKey: key),
+    ]));
+  }
+
+  /// Undo [withSideOn] for [date].
+  TrainingSchedule withoutSideOn(DateTime date) {
+    final key = dateKeyOf(date);
+    return copyWith(
+        config: config.copyWith(
+            sideSessions: [
+          for (final s in sideSessions)
+            if (s.dateKey != key) s,
+        ]));
   }
 
   /// Do slot [index] today instead; everything after follows on from it.
@@ -440,10 +493,11 @@ class TrainingSchedule {
     int? nextIndex,
     List<MakeupItem>? makeups,
     List<ScheduleDay>? days,
+    ScheduleConfig? config,
   }) =>
       TrainingSchedule(
         created: created,
-        config: config,
+        config: config ?? this.config,
         days: days ?? this.days,
         weeklyCardioMin: weeklyCardioMin,
         nextIndex: nextIndex ?? this.nextIndex,

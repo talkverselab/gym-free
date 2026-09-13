@@ -367,8 +367,8 @@ class AcsmScheduler {
 
     switch (cfg.goal) {
       case Goal.strength:
-        // heavy load, 2-3 sets; reps are a starting point, effort is the point
-        sets = cfg.level >= 3 ? 3 : 2;
+        // heavy load, 3 sets; reps are a starting point, effort is the point
+        sets = 3;
         reps = cfg.level >= 4 ? 6 : 8;
         rir = 2;
       case Goal.weightLoss:
@@ -381,8 +381,9 @@ class AcsmScheduler {
         reps = 18;
         rir = 3;
       case Goal.habit:
-        // the minimal dose the stand says is still clearly worth doing
-        sets = 2;
+        // three sets even here: the user asked for 3 as the floor, and the
+        // returning-mode ramp below still trims it to 2 after a long break
+        sets = 3;
         reps = 12;
         rir = 3;
     }

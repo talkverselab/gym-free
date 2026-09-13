@@ -7,6 +7,10 @@ import '../models/models.dart';
 import '../widgets/exercise_illustration.dart';
 import 'exercise_detail_screen.dart';
 
+/// The exercise catalogue as a grid of square tiles — the plate as the
+/// picture, the name under it — so a page of it reads like a poster wall
+/// rather than a list. Tapping a tile opens the detail screen with the
+/// animated plate, muscles and instructions.
 class GuideScreen extends StatefulWidget {
   const GuideScreen({super.key});
 
@@ -19,7 +23,6 @@ class _GuideScreenState extends State<GuideScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ko = S.isKo;
     final list = _filter == null
         ? kAllExercises
         : kAllExercises.where((e) => e.equipment == _filter).toList();
@@ -61,130 +64,105 @@ class _GuideScreenState extends State<GuideScreen> {
             ),
           ),
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.only(bottom: 24),
+            child: GridView.builder(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                // picture is square; the caption strip sits under it
+                childAspectRatio: 1 / 1.28,
+              ),
               itemCount: list.length,
-              itemBuilder: (ctx, i) {
-                final e = list[i];
-                return Card(
-                  child: ExpansionTile(
-                    shape: const Border(),
-                    leading: CircleAvatar(
-                      backgroundColor: GfColors.surfaceHi,
-                      child: Icon(
-                        e.lowerBody
-                            ? Icons.airline_seat_legroom_extra
-                            : e.core
-                                ? Icons.circle_outlined
-                                : Icons.fitness_center,
-                        color: GfColors.neon,
-                        size: 20,
-                      ),
-                    ),
-                    title: Text(e.name(ko),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    trailing: IconButton(
-                      tooltip: S.t('howTo'),
-                      icon: const Icon(Icons.open_in_full,
-                          size: 18, color: GfColors.textDim),
-                      onPressed: () => ExerciseDetailScreen.open(context, e.id),
-                    ),
-                    subtitle: Row(
-                      children: [
-                        Text('${S.t('difficulty')} ',
-                            style: const TextStyle(
-                                color: GfColors.textDim, fontSize: 12)),
-                        for (var d = 0; d < 5; d++)
-                          Icon(Icons.local_fire_department,
-                              size: 13,
-                              color: d < e.difficulty
-                                  ? GfColors.orange
-                                  : GfColors.surfaceHi),
-                        const SizedBox(width: 8),
-                        if (e.repSpec != null || e.countMode == CountMode.time)
-                          const Icon(Icons.videocam,
-                              size: 14, color: GfColors.cyan),
-                      ],
-                    ),
-                    childrenPadding:
-                        const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    children: [
-                      ExerciseIllustration(exerciseId: e.id),
-                      const SizedBox(height: 12),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Wrap(
-                          spacing: 6,
-                          children: [
-                            Chip(
-                              label: Text(
-                                e.equipment == Equipment.none
-                                    ? S.t('bodyweight')
-                                    : S.t(_equipKey(e.equipment)),
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                              visualDensity: VisualDensity.compact,
-                            ),
-                            // the muscles this movement trains, in red
-                            for (final m in e.muscles(ko))
-                              Chip(
-                                label: Text(m,
-                                    style: const TextStyle(
-                                        fontSize: 12,
-                                        color: GfColors.danger,
-                                        fontWeight: FontWeight.w700)),
-                                backgroundColor:
-                                    GfColors.danger.withValues(alpha: 0.14),
-                                side: BorderSide(
-                                    color: GfColors.danger
-                                        .withValues(alpha: 0.45)),
-                                avatar: const Icon(Icons.local_fire_department,
-                                    size: 14, color: GfColors.danger),
-                                visualDensity: VisualDensity.compact,
-                              ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(S.t('howTo'),
-                            style: const TextStyle(
-                                color: GfColors.neon,
-                                fontWeight: FontWeight.w700)),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(e.guide(ko),
-                          style: const TextStyle(
-                              color: GfColors.text, height: 1.5)),
-                      if (e.repSpec != null) ...[
-                        const SizedBox(height: 8),
-                        Row(children: [
-                          const Icon(Icons.auto_awesome,
-                              size: 14, color: GfColors.cyan),
-                          const SizedBox(width: 6),
-                          Text(S.t('trackable'),
-                              style: const TextStyle(
-                                  color: GfColors.cyan, fontSize: 12)),
-                        ]),
-                      ],
-                    ],
-                  ),
-                );
-              },
+              itemBuilder: (ctx, i) => _GuideTile(list[i]),
             ),
           ),
         ],
       ),
     );
   }
+}
 
-  static String _equipKey(Equipment e) => switch (e) {
-        Equipment.band => 'equipBand',
-        Equipment.dumbbell => 'equipDumbbell',
-        Equipment.mat => 'equipMat',
-        Equipment.bar => 'equipBar',
-        Equipment.machine => 'modeMachine',
-        Equipment.none => 'bodyweight',
-      };
+class _GuideTile extends StatelessWidget {
+  final ExerciseDef e;
+  const _GuideTile(this.e);
+
+  @override
+  Widget build(BuildContext context) {
+    final ko = S.isKo;
+    final hasArt = ExerciseIllustration.hasArt(e.id);
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () => ExerciseDetailScreen.open(context, e.id),
+      child: Container(
+        decoration: BoxDecoration(
+          color: GfColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: GfColors.surfaceHi),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 1:1 picture — one still plate, decoded small so a full grid
+            // of them stays cheap; the animation lives on the detail screen
+            AspectRatio(
+              aspectRatio: 1,
+              child: ColoredBox(
+                color: hasArt ? ExerciseIllustration.paper : GfColors.surfaceHi,
+                child: hasArt
+                    ? Image.asset(
+                        ExerciseIllustration.framePath(
+                            e.id, ExerciseIllustration.thumbFrame(e.id)),
+                        fit: BoxFit.cover,
+                        alignment: Alignment.center,
+                        cacheHeight: 540,
+                        gaplessPlayback: true,
+                      )
+                    : Center(
+                        child: Icon(
+                          e.lowerBody
+                              ? Icons.airline_seat_legroom_extra
+                              : e.core
+                                  ? Icons.circle_outlined
+                                  : Icons.fitness_center,
+                          color: GfColors.textDim,
+                          size: 40,
+                        ),
+                      ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(e.name(ko),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 14, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      for (var d = 0; d < 5; d++)
+                        Icon(Icons.local_fire_department,
+                            size: 12,
+                            color: d < e.difficulty
+                                ? GfColors.orange
+                                : GfColors.surfaceHi),
+                      const Spacer(),
+                      if (e.repSpec != null || e.countMode == CountMode.time)
+                        const Icon(Icons.videocam,
+                            size: 14, color: GfColors.cyan),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
