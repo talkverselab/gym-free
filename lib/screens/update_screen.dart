@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,10 @@ import '../services/update_service.dart';
 enum _Stage { idle, checking, upToDate, available, downloading, ready }
 
 /// Check the GitHub release, download the APK, hand it to the installer.
+///
+/// The download runs in the system DownloadManager, so leaving this screen
+/// (or the app) does not stop it. Coming back picks the job up where it is;
+/// a finished job shows the Install button straight away.
 class UpdateScreen extends StatefulWidget {
   const UpdateScreen({super.key});
 
@@ -26,6 +31,8 @@ class _UpdateScreenState extends State<UpdateScreen> {
   String? _apkPath;
   int _received = 0;
   int _total = -1;
+  int? _jobId;
+  Timer? _poll;
 
   @override
   void initState() {
@@ -33,11 +40,18 @@ class _UpdateScreenState extends State<UpdateScreen> {
     _init();
   }
 
+  @override
+  void dispose() {
+    _poll?.cancel();
+    super.dispose();
+  }
+
   Future<void> _init() async {
     await _svc.loadCurrent();
     if (!mounted) return;
     setState(() {});
     await _check();
+    await _resumePending();
   }
 
   Future<void> _check() async {
@@ -64,27 +78,36 @@ class _UpdateScreenState extends State<UpdateScreen> {
     }
   }
 
+  /// A job started on an earlier visit: still running → keep showing its
+  /// progress; finished → offer Install; for an older build → drop it.
+  Future<void> _resumePending() async {
+    final pending = await _svc.pendingBackgroundDownload();
+    if (pending == null || !mounted) return;
+    final (id, build) = pending;
+    if (_latest != null && build != _latest!.build) {
+      await _svc.cancelBackgroundDownload(id);
+      return;
+    }
+    final s = await _svc.backgroundStatus(id);
+    if (!mounted) return;
+    _apply(s);
+  }
+
   Future<void> _download() async {
+    final info = _latest;
+    if (info == null) return;
     setState(() {
       _stage = _Stage.downloading;
       _error = null;
       _received = 0;
-      _total = _latest?.size ?? -1;
+      _total = info.size;
     });
     try {
-      final file = await _svc.download(onProgress: (r, t) {
-        if (!mounted) return;
-        setState(() {
-          _received = r;
-          if (t > 0) _total = t;
-        });
-      });
+      final s = await _svc.startBackgroundDownload(info,
+          title: 'Gym Free ${info.version} · ${S.t('updateBuild')} ${info.build}',
+          description: S.t('updateDownloading'));
       if (!mounted) return;
-      setState(() {
-        _apkPath = file.path;
-        _stage = _Stage.ready;
-      });
-      await _install();
+      _apply(s);
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -92,6 +115,65 @@ class _UpdateScreenState extends State<UpdateScreen> {
         _error = _message(e);
       });
     }
+  }
+
+  /// Reflect one DownloadManager status; keeps polling while it runs.
+  void _apply(BackgroundDownload s) {
+    _jobId = s.id;
+    setState(() {
+      if (s.inProgress) {
+        _stage = _Stage.downloading;
+        _received = s.received;
+        if (s.total > 0) _total = s.total;
+        _error = null;
+        _startPolling();
+      } else if (s.status == DownloadStatus.done &&
+          s.path != null &&
+          File(s.path!).existsSync()) {
+        _stopPolling();
+        _apkPath = s.path;
+        _received = s.total > 0 ? s.total : _received;
+        _stage = _Stage.ready;
+        _error = null;
+      } else if (s.status == DownloadStatus.failed) {
+        _stopPolling();
+        _svc.forgetBackgroundDownload();
+        _stage = _Stage.available;
+        _error = S.t('updateDownloadFailed');
+      } else {
+        // unknown / removed by the user from the notification
+        _stopPolling();
+        _svc.forgetBackgroundDownload();
+        _stage = _latest == null ? _Stage.idle : _Stage.available;
+      }
+    });
+  }
+
+  void _startPolling() {
+    if (_poll != null) return;
+    _poll = Timer.periodic(const Duration(milliseconds: 700), (_) async {
+      final id = _jobId;
+      if (id == null) return;
+      final s = await _svc.backgroundStatus(id);
+      if (!mounted) return;
+      _apply(s);
+    });
+  }
+
+  void _stopPolling() {
+    _poll?.cancel();
+    _poll = null;
+  }
+
+  Future<void> _cancel() async {
+    final id = _jobId;
+    _stopPolling();
+    if (id != null) await _svc.cancelBackgroundDownload(id);
+    if (!mounted) return;
+    setState(() {
+      _stage = _Stage.available;
+      _received = 0;
+    });
   }
 
   Future<void> _install() async {
@@ -134,7 +216,10 @@ class _UpdateScreenState extends State<UpdateScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-            child: Text(S.t('updateHint'),
+            child: Text(
+                _stage == _Stage.downloading
+                    ? S.t('updateBgHint')
+                    : S.t('updateHint'),
                 style: const TextStyle(
                     color: GfColors.textDim, fontSize: 12, height: 1.5)),
           ),
@@ -169,6 +254,12 @@ class _UpdateScreenState extends State<UpdateScreen> {
               '${_mb(_received)}${_total > 0 ? ' / ${_mb(_total)}' : ''}'
               '${pct != null ? '  (${(pct * 100).round()}%)' : ''}',
               style: const TextStyle(color: GfColors.textDim, fontSize: 13),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: _cancel,
+              child: Text(S.t('updateCancel'),
+                  style: const TextStyle(color: GfColors.textDim)),
             ),
           ],
         );

@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Self-update over GitHub releases.
 ///
@@ -51,6 +53,45 @@ class UpdateInfo {
 }
 
 enum InstallResult { started, needPermission, missing }
+
+enum DownloadStatus { pending, running, paused, done, failed, unknown }
+
+/// One DownloadManager job as the platform reports it.
+class BackgroundDownload {
+  final int id;
+  final DownloadStatus status;
+  final int received;
+  final int total;
+  final String? path;
+
+  const BackgroundDownload({
+    required this.id,
+    required this.status,
+    this.received = 0,
+    this.total = -1,
+    this.path,
+  });
+
+  static BackgroundDownload fromMap(Map<String, dynamic> m) => BackgroundDownload(
+        id: (m['id'] as num?)?.toInt() ?? -1,
+        status: switch (m['status']) {
+          'pending' => DownloadStatus.pending,
+          'running' => DownloadStatus.running,
+          'paused' => DownloadStatus.paused,
+          'done' => DownloadStatus.done,
+          'failed' => DownloadStatus.failed,
+          _ => DownloadStatus.unknown,
+        },
+        received: (m['received'] as num?)?.toInt() ?? 0,
+        total: (m['total'] as num?)?.toInt() ?? -1,
+        path: m['path'] as String?,
+      );
+
+  bool get inProgress =>
+      status == DownloadStatus.pending ||
+      status == DownloadStatus.running ||
+      status == DownloadStatus.paused;
+}
 
 class UpdateService {
   UpdateService._();
@@ -136,6 +177,77 @@ class UpdateService {
     } finally {
       client.close(force: true);
     }
+  }
+
+  // ---------------------------------------------------------------------
+  // Background download (Android DownloadManager)
+  //
+  // The system does the transfer, so the user can leave this screen, switch
+  // apps or lock the phone and the APK still arrives; a system notification
+  // shows progress. We remember the job id so the update screen can pick the
+  // job back up, and the activity forwards the "complete" broadcast so a
+  // "ready to install" bar can appear on whatever screen is open.
+
+  static const _prefKey = 'update.downloadId';
+  static const _prefBuildKey = 'update.downloadBuild';
+
+  /// Set when a background download finishes while the app is open.
+  final ValueNotifier<BackgroundDownload?> completed = ValueNotifier(null);
+
+  bool _channelBound = false;
+
+  /// Hook the native → Dart callback once.
+  void bindChannel() {
+    if (_channelBound) return;
+    _channelBound = true;
+    _channel.setMethodCallHandler((call) async {
+      if (call.method == 'downloadComplete') {
+        final s = BackgroundDownload.fromMap(
+            Map<String, dynamic>.from(call.arguments as Map));
+        if (s.status == DownloadStatus.done) completed.value = s;
+      }
+    });
+  }
+
+  /// Starts the system download and remembers its id. Returns the status
+  /// right after enqueueing (usually pending).
+  Future<BackgroundDownload> startBackgroundDownload(UpdateInfo info,
+      {required String title, required String description}) async {
+    final id = await _channel.invokeMethod<num>('startDownload', {
+      'url': '$_base/$apkName',
+      'fileName': apkName,
+      'title': title,
+      'description': description,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_prefKey, id!.toInt());
+    await prefs.setInt(_prefBuildKey, info.build);
+    return backgroundStatus(id.toInt());
+  }
+
+  /// The job started earlier, if any — (id, build it was for).
+  Future<(int, int)?> pendingBackgroundDownload() async {
+    final prefs = await SharedPreferences.getInstance();
+    final id = prefs.getInt(_prefKey);
+    if (id == null) return null;
+    return (id, prefs.getInt(_prefBuildKey) ?? 0);
+  }
+
+  Future<void> forgetBackgroundDownload() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_prefKey);
+    await prefs.remove(_prefBuildKey);
+  }
+
+  Future<BackgroundDownload> backgroundStatus(int id) async {
+    final m = await _channel
+        .invokeMethod<Map<Object?, Object?>>('downloadStatus', {'id': id});
+    return BackgroundDownload.fromMap(Map<String, dynamic>.from(m ?? {}));
+  }
+
+  Future<void> cancelBackgroundDownload(int id) async {
+    await _channel.invokeMethod<void>('cancelDownload', {'id': id});
+    await forgetBackgroundDownload();
   }
 
   Future<InstallResult> install(String path) async {

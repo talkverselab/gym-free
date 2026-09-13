@@ -590,6 +590,17 @@ class S {
       'ko': '내려받은 파일을 찾지 못했습니다.',
       'en': 'The downloaded file is missing.'
     },
+    'updateBgHint': {
+      'ko': '다른 화면으로 가거나 앱을 닫아도 계속 내려받습니다. 알림에서 진행 상황을 볼 수 있어요.',
+      'en': 'Keeps downloading if you leave this screen or the app. Progress shows in the notification shade.'
+    },
+    'updateDownloadFailed': {
+      'ko': '내려받기에 실패했습니다. 다시 시도해 주세요.',
+      'en': 'The download failed. Please try again.'
+    },
+    'updateReadyToInstall': {'ko': '새 빌드 다운로드 완료', 'en': 'New build downloaded'},
+    'updateInstallNow': {'ko': '설치', 'en': 'Install'},
+    'updateCancel': {'ko': '취소', 'en': 'Cancel'},
     'updateHint': {
       'ko': 'GitHub 릴리스에서 최신 빌드를 받아 설치합니다. 로컬에서 만든 빌드를 쓰고 있다면 항상 새 빌드가 있다고 표시될 수 있습니다.',
       'en': 'Installs the latest build from the GitHub release. A locally built APK will usually look out of date here.'

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -6,6 +8,7 @@ import 'core/strings.dart';
 import 'core/theme.dart';
 import 'data/storage.dart';
 import 'services/auth_service.dart';
+import 'services/update_service.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
@@ -50,6 +53,38 @@ class GymFreeApp extends StatefulWidget {
 
 class _GymFreeAppState extends State<GymFreeApp> {
   late bool _onboarded = widget.onboarded;
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  @override
+  void initState() {
+    super.initState();
+    // A background APK download that finishes while the app is open puts an
+    // "Install" bar on whatever screen is showing.
+    if (Platform.isAndroid) {
+      UpdateService.instance.bindChannel();
+      UpdateService.instance.completed.addListener(_onDownloadComplete);
+    }
+  }
+
+  @override
+  void dispose() {
+    UpdateService.instance.completed.removeListener(_onDownloadComplete);
+    super.dispose();
+  }
+
+  void _onDownloadComplete() {
+    final d = UpdateService.instance.completed.value;
+    if (d?.path == null) return;
+    _messenger.currentState?.showSnackBar(SnackBar(
+      duration: const Duration(seconds: 12),
+      content: Text(S.t('updateReadyToInstall')),
+      action: SnackBarAction(
+        label: S.t('updateInstallNow'),
+        textColor: GfColors.neon,
+        onPressed: () => UpdateService.instance.install(d!.path!),
+      ),
+    ));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +93,7 @@ class _GymFreeAppState extends State<GymFreeApp> {
       builder: (context, lang, _) => MaterialApp(
         title: 'Gym Free',
         debugShowCheckedModeBanner: false,
+        scaffoldMessengerKey: _messenger,
         theme: gfTheme(),
         home: _onboarded
             ? const MainShell()
