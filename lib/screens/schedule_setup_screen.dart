@@ -25,7 +25,15 @@ class ScheduleSetupScreen extends StatefulWidget {
 class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
   int _step = 0;
 
-  TrainingMode _mode = TrainingMode.bodyweight;
+  /// Every track picked (multi-select). The plan mixes them.
+  Set<TrainingMode> _modes = {TrainingMode.bodyweight};
+
+  /// Primary track for labels and older code paths: the "heaviest" one.
+  TrainingMode get _mode => _modes.contains(TrainingMode.machine)
+      ? TrainingMode.machine
+      : _modes.contains(TrainingMode.bodyweightGear)
+          ? TrainingMode.bodyweightGear
+          : TrainingMode.bodyweight;
   SplitType _split = SplitType.split3;
   Set<Equipment> _gear = {};
   Set<String> _machines = kCommonMachines.map((m) => m.id).toSet();
@@ -61,7 +69,7 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
         _age = p.age;
       }
       if (init != null) {
-        _mode = init.mode;
+        _modes = {...init.tracks};
         _split = init.split;
         if (init.gear.isNotEmpty) _gear = {...init.gear};
         if (init.machineIds.isNotEmpty) _machines = {...init.machineIds};
@@ -78,7 +86,8 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
   /// Steps actually shown, given the chosen track.
   List<int> get _steps => [
         0, // mode
-        if (_mode != TrainingMode.bodyweight) 1, // gear or machines
+        if (_modes.contains(TrainingMode.bodyweightGear)) 1, // gear
+        if (_modes.contains(TrainingMode.machine)) 5, // machines
         2, // split
         4, // side activities
         3, // options
@@ -89,14 +98,8 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
   // step ids are stable; the order they are shown in is _steps
 
   String? get _blocker {
-    if (_step == 1) {
-      if (_mode == TrainingMode.bodyweightGear && _gear.isEmpty) {
-        return S.t('noGearSelected');
-      }
-      if (_mode == TrainingMode.machine && _machines.isEmpty) {
-        return S.t('noMachineSelected');
-      }
-    }
+    if (_step == 1 && _gear.isEmpty) return S.t('noGearSelected');
+    if (_step == 5 && _machines.isEmpty) return S.t('noMachineSelected');
     return null;
   }
 
@@ -127,9 +130,11 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
   Future<void> _create() async {
     final cfg = ScheduleConfig(
       mode: _mode,
+      modes: {..._modes},
       split: _split,
-      gear: _mode == TrainingMode.bodyweightGear ? _gear : const {},
-      machineIds: _mode == TrainingMode.machine ? _machines : const {},
+      gear: _modes.contains(TrainingMode.bodyweightGear) ? _gear : const {},
+      machineIds:
+          _modes.contains(TrainingMode.machine) ? _machines : const {},
       goal: _goal,
       minutesPerSession: _minutes,
       level: _level,
@@ -191,7 +196,8 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
 
   Widget _body() => switch (_step) {
         0 => _modeStep(),
-        1 => _mode == TrainingMode.machine ? _machineStep() : _gearStep(),
+        1 => _gearStep(),
+        5 => _machineStep(),
         2 => _splitStep(),
         4 => _sideStep(),
         _ => _optionStep(),
@@ -212,12 +218,19 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
       );
 
   Widget _modeCard(TrainingMode mode, IconData icon, String title, String desc) {
-    final selected = _mode == mode;
+    final selected = _modes.contains(mode);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: () => setState(() => _mode = mode),
+        // multi-select; at least one track stays picked
+        onTap: () => setState(() {
+          if (selected) {
+            if (_modes.length > 1) _modes.remove(mode);
+          } else {
+            _modes.add(mode);
+          }
+        }),
         child: Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
@@ -265,6 +278,7 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
       Equipment.dumbbell,
       Equipment.mat,
       Equipment.bar,
+      Equipment.kettlebell,
     ];
     return ListView(
       children: [

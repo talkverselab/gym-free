@@ -3,7 +3,7 @@ library;
 
 import '../logic/level_model.dart';
 
-enum Equipment { none, band, dumbbell, mat, bar, machine }
+enum Equipment { none, band, dumbbell, mat, bar, kettlebell, machine }
 
 enum Goal { strength, weightLoss, endurance, habit }
 

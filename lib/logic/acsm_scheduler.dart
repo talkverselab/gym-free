@@ -52,24 +52,52 @@ class AcsmScheduler {
     }
   }
 
-  /// Exercises the user can actually perform under this config.
+  /// Exercises the user can actually perform under this config: the union of
+  /// every track picked. Bodyweight is always in — a gym has a floor and a
+  /// bar too. Order matters downstream: machines, then gear, then bodyweight,
+  /// which [_pickForDay] interleaves so a mixed plan really is mixed.
   static List<ExerciseDef> pool(ScheduleConfig cfg) {
-    switch (cfg.mode) {
-      case TrainingMode.bodyweight:
-        return kExercises.where((e) => e.equipment == Equipment.none).toList();
-      case TrainingMode.bodyweightGear:
-        return kExercises
-            .where((e) =>
-                e.equipment == Equipment.none || cfg.gear.contains(e.equipment))
-            .toList();
-      case TrainingMode.machine:
-        // A gym has a floor and a bar too, so bodyweight work belongs in a
-        // machine plan; the machines just get picked first.
-        return [
-          ...kMachines.where((m) => cfg.machineIds.contains(m.id)),
-          ..._fallback,
-        ];
+    final out = <ExerciseDef>[];
+    if (cfg.has(TrainingMode.machine)) {
+      out.addAll(kMachines.where((m) => cfg.machineIds.contains(m.id)));
     }
+    if (cfg.has(TrainingMode.bodyweightGear)) {
+      out.addAll(kExercises.where(
+          (e) => e.equipment != Equipment.none && cfg.gear.contains(e.equipment)));
+    }
+    out.addAll(_fallback);
+    return out;
+  }
+
+  /// Which track an exercise belongs to, for mixing.
+  static TrainingMode _trackOf(ExerciseDef e) => e.equipment == Equipment.machine
+      ? TrainingMode.machine
+      : e.equipment == Equipment.none
+          ? TrainingMode.bodyweight
+          : TrainingMode.bodyweightGear;
+
+  /// Deal a sorted list out across tracks round-robin, so a mixed plan
+  /// alternates machine / gear / bodyweight instead of running through all
+  /// the machines first. Order within a track is kept.
+  static List<ExerciseDef> _interleave(List<ExerciseDef> sorted) {
+    final byTrack = <TrainingMode, List<ExerciseDef>>{};
+    for (final e in sorted) {
+      byTrack.putIfAbsent(_trackOf(e), () => []).add(e);
+    }
+    if (byTrack.length <= 1) return sorted;
+    final queues = byTrack.values.toList();
+    final out = <ExerciseDef>[];
+    var any = true;
+    while (any) {
+      any = false;
+      for (final q in queues) {
+        if (q.isNotEmpty) {
+          out.add(q.removeAt(0));
+          any = true;
+        }
+      }
+    }
+    return out;
   }
 
   /// Bodyweight moves used to top up a gym day when too few machines are
@@ -146,7 +174,7 @@ class AcsmScheduler {
   /// How many exercises fit in the session.
   static int exerciseCount(ScheduleConfig cfg) {
     // machines take longer per exercise (setup + heavier rest periods)
-    final perExercise = cfg.mode == TrainingMode.machine ? 9 : 7;
+    final perExercise = cfg.has(TrainingMode.machine) ? 9 : 7;
     final working = cfg.minutesPerSession - (cfg.minutesPerSession >= 45 ? 10 : 6);
     return (working / perExercise).round().clamp(3, 6).toInt();
   }
@@ -268,9 +296,14 @@ class AcsmScheduler {
 
     // Round-robin over the day's body parts: every part gets its first
     // exercise before any part gets a second one, so a shoulder+core day does
-    // not turn into four core moves.
+    // not turn into four core moves. With several tracks picked, each part's
+    // queue alternates tracks too, so the mix shows up inside every session.
+    final mixed = cfg.tracks.length > 1;
     final byPart = {
-      for (final p in parts) p: preferred.where((e) => e.part == p).toList()
+      for (final p in parts)
+        p: mixed
+            ? _interleave(preferred.where((e) => e.part == p).toList())
+            : preferred.where((e) => e.part == p).toList()
     };
 
     void fill({required bool allowRepeat}) {
@@ -304,7 +337,7 @@ class AcsmScheduler {
 
     // A gym day should still include bodyweight work. If machines filled every
     // slot, trade the last one for the best bodyweight move for these parts.
-    if (cfg.mode == TrainingMode.machine && picked.length >= _minExercises) {
+    if (cfg.has(TrainingMode.machine) && picked.length >= _minExercises) {
       final hasBodyweight =
           picked.any((e) => e.equipment == Equipment.none);
       if (!hasBodyweight) {

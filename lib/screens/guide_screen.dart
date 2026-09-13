@@ -46,6 +46,7 @@ class _GuideScreenState extends State<GuideScreen> {
                   (Equipment.dumbbell, S.t('equipDumbbell')),
                   (Equipment.mat, S.t('equipMat')),
                   (Equipment.bar, S.t('equipBar')),
+                  (Equipment.kettlebell, S.t('equipKettlebell')),
                   (Equipment.machine, S.t('modeMachine')),
                 ])
                   Padding(

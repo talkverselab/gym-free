@@ -81,10 +81,17 @@ class SideSession {
 
 /// The user's answers in the schedule setup wizard.
 class ScheduleConfig {
+  /// The primary track — kept for older saves and for labels; the plan is
+  /// actually drawn from every track in [modes].
   final TrainingMode mode;
+
+  /// Every track the user picked. More than one means the sessions mix
+  /// them: a gym day still has bodyweight and band work in it, a home day
+  /// can borrow a machine when the user said they have one.
+  final Set<TrainingMode> modes;
   final SplitType split;
 
-  /// Home gear owned, used when [mode] is [TrainingMode.bodyweightGear].
+  /// Home gear owned, used when [modes] has [TrainingMode.bodyweightGear].
   final Set<Equipment> gear;
 
   /// Machine ids available at the gym, used when [mode] is
@@ -124,7 +131,15 @@ class ScheduleConfig {
     this.gear = const {},
     this.machineIds = const {},
     this.sideSessions = const [],
-  }) : experienceLevel = experienceLevel ?? level;
+    Set<TrainingMode>? modes,
+  })  : experienceLevel = experienceLevel ?? level,
+        modes = modes ?? const {};
+
+  /// [modes], never empty: an old save without the field means "the one
+  /// track in [mode]".
+  Set<TrainingMode> get tracks => modes.isEmpty ? {mode} : modes;
+
+  bool has(TrainingMode m) => tracks.contains(m);
 
   /// The plan is six training days out of any seven, with the seventh left
   /// for something else. There is no fixed week start: the seven days are
@@ -151,9 +166,11 @@ class ScheduleConfig {
     bool? returning,
     int? age,
     List<SideSession>? sideSessions,
+    Set<TrainingMode>? modes,
   }) =>
       ScheduleConfig(
         mode: mode ?? this.mode,
+        modes: modes ?? this.modes,
         split: split ?? this.split,
         gear: gear ?? this.gear,
         machineIds: machineIds ?? this.machineIds,
@@ -168,6 +185,7 @@ class ScheduleConfig {
 
   Map<String, dynamic> toJson() => {
         'mode': mode.name,
+        'modes': tracks.map((m) => m.name).toList(),
         'split': split.name,
         'gear': gear.map((e) => e.name).toList(),
         'machineIds': machineIds.toList(),
@@ -183,6 +201,11 @@ class ScheduleConfig {
   factory ScheduleConfig.fromJson(Map<String, dynamic> j) => ScheduleConfig(
         mode: TrainingMode.values.firstWhere((m) => m.name == j['mode'],
             orElse: () => TrainingMode.bodyweight),
+        modes: {
+          for (final name in (j['modes'] as List?) ?? const [])
+            for (final m in TrainingMode.values)
+              if (m.name == name) m,
+        },
         split: SplitType.values.firstWhere((s) => s.name == j['split'],
             orElse: () => SplitType.split3),
         gear: ((j['gear'] as List?) ?? [])

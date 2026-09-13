@@ -406,7 +406,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _pill(modeLabel(cfg.mode), GfColors.cyan),
+                _pill(cfg.tracks.map(modeLabel).join(' + '), GfColors.cyan),
                 _pill(S.t(cfg.split.labelKey), GfColors.neon),
                 _pill(
                   '${S.t('freqBadge').replaceFirst('{n}', freqText)} '

@@ -397,6 +397,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           (Equipment.dumbbell, 'equipDumbbell', Icons.fitness_center),
           (Equipment.mat, 'equipMat', Icons.rectangle_outlined),
           (Equipment.bar, 'equipBar', Icons.horizontal_rule),
+          (Equipment.kettlebell, 'equipKettlebell', Icons.sports_handball),
         ])
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),

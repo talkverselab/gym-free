@@ -66,6 +66,7 @@ class S {
     'equipDumbbell': {'ko': '덤벨', 'en': 'Dumbbells'},
     'equipMat': {'ko': '요가매트', 'en': 'Yoga mat'},
     'equipBar': {'ko': '철봉', 'en': 'Pull-up bar'},
+    'equipKettlebell': {'ko': '케틀벨', 'en': 'Kettlebell'},
     'histTitle': {'ko': '운동 경력', 'en': 'Training history'},
     'histBody': {
       'ko': '레벨은 지금 체력과 운동 경력을 함께 봅니다. 오래 쉬었다면 경력이 일부만 반영되지만, 근육기억이 있어 처음부터 다시 시작하지는 않습니다.',
@@ -227,8 +228,8 @@ class S {
     // setup: mode
     'modeTitle': {'ko': '어떤 방식으로 운동하시나요?', 'en': 'How do you train?'},
     'modeBody': {
-      'ko': '세 가지 중 하나를 고르면 그에 맞는 종목만 추천합니다.',
-      'en': 'Pick one track and we only recommend exercises that fit it.'
+      'ko': '여러 개 골라도 됩니다. 고른 방식들을 섞어서 매 세션에 번갈아 넣습니다 — 헬스장 날에도 맨몸·밴드 운동이 섞이고, 집에서는 가진 도구를 씁니다.',
+      'en': 'Pick as many as apply. The plan mixes them inside every session — a gym day still has bodyweight and band work, a home day uses what you own.'
     },
     'modeBodyweight': {'ko': '맨몸운동', 'en': 'Bodyweight'},
     'modeBodyweightDesc': {

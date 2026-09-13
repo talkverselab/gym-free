@@ -122,6 +122,7 @@ class ExerciseDetailScreen extends StatelessWidget {
         Equipment.dumbbell => S.t('equipDumbbell'),
         Equipment.mat => S.t('equipMat'),
         Equipment.bar => S.t('equipBar'),
+        Equipment.kettlebell => S.t('equipKettlebell'),
         Equipment.machine => S.t('modeMachine'),
         Equipment.none => S.t('bodyweight'),
       };
