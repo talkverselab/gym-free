@@ -146,6 +146,38 @@ def build(exercise: str, keys: int, width: int, steps: int):
     return seq, report
 
 
+NEON_BGR = (74, 255, 198)   # GfColors.neon #C6FF4A
+
+
+def stamp(img: np.ndarray, n: int) -> np.ndarray:
+    """A lime badge with the pose number in the top-right corner (copy)."""
+    out = img.copy()
+    w = out.shape[1]
+    r = max(12, round(w * 0.055))
+    cx, cy = w - r - round(w * 0.03), r + round(w * 0.03)
+    cv2.circle(out, (cx, cy), r, NEON_BGR, -1, cv2.LINE_AA)
+    cv2.circle(out, (cx, cy), r, (30, 30, 30), max(1, r // 12), cv2.LINE_AA)
+    text = str(n)
+    scale = r / 22.0
+    thick = max(1, round(r / 9))
+    (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_DUPLEX, scale, thick)
+    cv2.putText(out, text, (cx - tw // 2, cy + th // 2), cv2.FONT_HERSHEY_DUPLEX, scale,
+                (20, 20, 20), thick, cv2.LINE_AA)
+    return out
+
+
+def numbered(seq):
+    """Stamp every frame with the number of its nearest key pose, so the badge
+    reads correctly in both directions of the ping-pong."""
+    keys = [i for i, (_, is_key) in enumerate(seq) if is_key]
+    out = []
+    for i, (img, is_key) in enumerate(seq):
+        # nearest key index (ties go to the earlier pose)
+        k = min(range(len(keys)), key=lambda j: (abs(keys[j] - i), j))
+        out.append((stamp(img, k + 1), is_key))
+    return out
+
+
 def pingpong(seq):
     """1 -> N -> 1 so the rep reverses instead of snapping back to the start."""
     return seq + seq[-2:0:-1]
@@ -212,10 +244,15 @@ def main() -> int:
         keys = raster[exercise]
         out = os.path.join(ANIM, exercise, 'anim.webp')
         os.makedirs(os.path.dirname(out), exist_ok=True)
+        # loops made by ai_animate.py --install carry an ai.json; keep them unless named explicitly
+        if os.path.exists(os.path.join(ANIM, exercise, 'ai.json')) and not args.ids:
+            total += os.path.getsize(out)
+            continue
         if not args.force and not args.preview and up_to_date(exercise, keys):
             total += os.path.getsize(out)
             continue
         seq, report = build(exercise, keys, args.width, args.steps)
+        seq = numbered(seq)
         frames = pingpong(seq)
         size = encode(frames, out, args.quality, args.method)
         total += size

@@ -298,7 +298,7 @@ def build(backend: str, exercise: str, keys: int, model: str, seconds: int, step
         seq.append((plates[i - 1], True))
         seq.extend((m, False) for m in mids)
     seq.append((plates[-1], True))
-    return seq, drift
+    return interp.numbered(seq), drift
 
 
 def write_outputs(exercise: str, seq) -> tuple[str, int]:
@@ -357,7 +357,10 @@ def main() -> int:
         if args.install:
             os.makedirs(os.path.join(ANIM, e), exist_ok=True)
             shutil.copyfile(webp, os.path.join(ANIM, e, 'anim.webp'))
-            print(f'  installed into art/anim/{e}/anim.webp')
+            with open(os.path.join(ANIM, e, 'ai.json'), 'w') as fh:
+                json.dump({'backend': args.backend, 'model': args.model if args.backend == 'kling' else FAL_MODELS[args.backend],
+                           'seconds': args.seconds, 'steps': args.steps, 'date': time.strftime('%Y-%m-%d')}, fh, indent=1)
+            print(f'  installed into art/anim/{e}/anim.webp (+ ai.json so interpolate.py leaves it alone)')
     print('previews: build/ai-anim/<id>/anim.gif  (landing drift ~0 = clip ends on the next plate; '
           '>0.5 = it wandered, consider regenerating)')
     return 0
