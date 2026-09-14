@@ -10,6 +10,7 @@ import '../services/auth_service.dart';
 import '../services/update_service.dart';
 import 'login_screen.dart';
 import 'onboarding_screen.dart';
+import 'schedule_setup_screen.dart';
 import 'update_screen.dart';
 
 /// Profile card on top, then the settings the user can actually change and
@@ -107,6 +108,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: S.t('profileEdit'),
               subtitle: S.t('profileEditSub'),
               onTap: _redoProfile,
+            ),
+            _tile(
+              icon: Icons.tune,
+              title: S.t('remakeSchedule'),
+              subtitle: S.t('remakeScheduleSub'),
+              onTap: () async {
+                final s = await Storage.loadSchedule();
+                if (!mounted) return;
+                await Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => ScheduleSetupScreen(initial: s?.config)));
+              },
             ),
             _languageTile(),
             // Android installs release APKs itself; on iOS the update path is

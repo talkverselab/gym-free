@@ -224,6 +224,10 @@ class S {
     },
     'makeSchedule': {'ko': '스케줄 만들기', 'en': 'Build my schedule'},
     'remakeSchedule': {'ko': '스케줄 다시 짜기', 'en': 'Rebuild schedule'},
+    'remakeScheduleSub': {
+      'ko': '운동 방식(맨몸·소도구·기구 여러 개)·분할·기구·사이드 활동 바꾸기',
+      'en': 'Change tracks (bodyweight · gear · machines, any mix), split, machines, side activities'
+    },
     'scheduleCreated': {'ko': '스케줄이 만들어졌습니다', 'en': 'Schedule created'},
     // setup: mode
     'modeTitle': {'ko': '어떤 방식으로 운동하시나요?', 'en': 'How do you train?'},

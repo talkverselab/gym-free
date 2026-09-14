@@ -383,6 +383,30 @@ class ScheduleScreenState extends State<ScheduleScreen> {
             ),
           ),
           if (_offDay) _offDayCard(s) else _todayCard(s),
+          // the wizard again — tracks, split, machines, side activities.
+          // Was only the tune icon in the app bar, which nobody found.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.tune, size: 18),
+              label: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(S.t('remakeSchedule')),
+                  Text(S.t('remakeScheduleSub'),
+                      style: const TextStyle(
+                          color: GfColors.textDim,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w400)),
+                ],
+              ),
+              style: OutlinedButton.styleFrom(
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 12)),
+              onPressed: _openSetup,
+            ),
+          ),
           _acsmCard(),
         ],
       );
