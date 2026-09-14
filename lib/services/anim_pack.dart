@@ -29,6 +29,7 @@ class AnimPack {
   final Set<String> _inFlight = {};
   final Set<String> _failed = {};
   int _rev = 0;
+  Future<void>? _revCheck;
 
   /// Bumps whenever a file lands or the cache is cleared; widgets listen to it.
   final ValueNotifier<int> revision = ValueNotifier(0);
@@ -84,6 +85,10 @@ class AnimPack {
     _failed.remove(exerciseId);
     revision.value++;
     try {
+      // once per app session: a re-published pack invalidates what we hold
+      await (_revCheck ??= refreshRev());
+      final again = local(exerciseId);
+      if (again != null) return again;
       final bytes = await _get(fileUrl(exerciseId));
       if (!_looksLikeWebp(bytes)) throw const FormatException('not a WebP');
       final tmp = File('${_fileFor(exerciseId).path}.part');
@@ -109,7 +114,8 @@ class AnimPack {
     bulkProgress.value = (0, ids.length);
     var failures = 0;
     try {
-      await refreshRev();
+      _revCheck = refreshRev();
+      await _revCheck;
       for (var i = 0; i < ids.length; i++) {
         if (local(ids[i]) == null && await fetch(ids[i]) == null) failures++;
         bulkProgress.value = (i + 1, ids.length);
