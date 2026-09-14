@@ -71,14 +71,24 @@ const List<SideActivityDef> kSideActivities = [
     icon: Icons.terrain,
   ),
   SideActivityDef(
-    id: 'climbing',
-    nameKo: '클라이밍',
-    nameEn: 'Climbing',
-    descKo: '등·팔·악력과 코어를 씁니다. 당기기 운동과 겹치니 등 운동일과 붙이지 않는 편이 낫습니다.',
-    descEn: 'Back, arms, grip and core. It overlaps with pulling work, so try not to put it next to your back day.',
+    id: 'climbing_indoor',
+    nameKo: '실내 클라이밍',
+    nameEn: 'Indoor climbing',
+    descKo: '볼더링·리드 등 암장 운동. 등·팔·악력과 코어를 씁니다. 당기기 운동과 겹치니 등 운동일과 붙이지 않는 편이 낫습니다.',
+    descEn: 'Bouldering or lead at the gym. Back, arms, grip and core; it overlaps with pulling work, so keep it off your back day.',
     defaultMinutes: 90,
     intensity: SideIntensity.vigorous,
     icon: Icons.hiking,
+  ),
+  SideActivityDef(
+    id: 'climbing_outdoor',
+    nameKo: '야외 클라이밍',
+    nameEn: 'Outdoor climbing',
+    descKo: '자연 암벽. 접근 산행까지 더해져 하루가 길고 강도가 높습니다. 다음 날은 등·팔을 쉬게 하세요.',
+    descEn: 'Real rock. With the approach hike it is a long, hard day; rest the back and arms the day after.',
+    defaultMinutes: 240,
+    intensity: SideIntensity.vigorous,
+    icon: Icons.landscape,
   ),
   SideActivityDef(
     id: 'running',
@@ -173,8 +183,11 @@ const List<SideActivityDef> kSideActivities = [
 ];
 
 SideActivityDef? sideActivityById(String id) {
+  // 'climbing' was split into indoor / outdoor on 2026-09-14; old logs keep
+  // the old id and read as indoor
+  final key = id == 'climbing' ? 'climbing_indoor' : id;
   for (final a in kSideActivities) {
-    if (a.id == id) return a;
+    if (a.id == key) return a;
   }
   return null;
 }

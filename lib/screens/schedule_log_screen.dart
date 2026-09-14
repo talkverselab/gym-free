@@ -5,8 +5,10 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/storage.dart';
+import '../data/weight_prefs.dart';
 import '../logic/acsm_scheduler.dart';
 import '../models/schedule.dart';
+import '../widgets/weight_picker.dart';
 import 'schedule_common.dart';
 
 /// "Did I actually do it?" — the user ticks the sets they really completed and
@@ -31,7 +33,10 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
   final _noteCtl = TextEditingController();
   final _cardioCtl = TextEditingController();
   final _repCtls = <String, TextEditingController>{};
-  final _weightCtls = <String, TextEditingController>{};
+  WeightPrefs _wp = WeightPrefs();
+
+  /// Last load logged per exercise (kg) — the picker's starting point.
+  final Map<String, double> _lastKg = {};
 
   @override
   void initState() {
@@ -46,15 +51,25 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
     for (final c in _repCtls.values) {
       c.dispose();
     }
-    for (final c in _weightCtls.values) {
-      c.dispose();
-    }
     super.dispose();
   }
 
   Future<void> _load() async {
     final saved = await Storage.loadLog(widget.date);
     final recent = await Storage.recentLogs();
+    _wp = await WeightPrefs.load();
+    // newest first; the first log with a load for an exercise is "last time"
+    final all = await Storage.loadLogs()
+      ..sort((a, b) => b.date.compareTo(a.date));
+    final today = PerformanceLog.keyFor(widget.date);
+    for (final l in all) {
+      if (l.dateKey == today) continue;
+      for (final it in l.items) {
+        if (_lastKg.containsKey(it.exerciseId)) continue;
+        final w = it.sets.fold(0.0, (m, s) => s.weightKg > m ? s.weightKg : m);
+        if (w > 0) _lastKg[it.exerciseId] = w;
+      }
+    }
     final log = saved ?? PerformanceLog.forDay(widget.day, widget.date);
     if (!mounted) return;
 
@@ -67,8 +82,6 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
             text: item.plannedTimeSec > 0
                 ? (set.timeSec > 0 ? '${set.timeSec}' : '')
                 : (set.reps > 0 ? '${set.reps}' : ''));
-        _weightCtls[key] = TextEditingController(
-            text: set.weightKg > 0 ? _trim(set.weightKg) : '');
       }
       if (AcsmScheduler.shouldAddLoad(recent, item.exerciseId)) {
         _addLoad.add(item.exerciseId);
@@ -83,9 +96,6 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
       _loading = false;
     });
   }
-
-  static String _trim(double v) =>
-      v == v.roundToDouble() ? '${v.round()}' : v.toStringAsFixed(1);
 
   Future<void> _save() async {
     final log = _log;
@@ -370,16 +380,60 @@ class _ScheduleLogScreenState extends State<ScheduleLogScreen> {
           if (weighted) ...[
             const SizedBox(width: 8),
             Expanded(
-              child: _numField(
-                controller: _weightCtls[key]!,
-                suffix: 'kg',
-                decimal: true,
-                onChanged: (v) =>
-                    set.weightKg = double.tryParse(v) ?? 0,
-              ),
+              child: _weightCell(item, set),
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  /// The load, tapped rather than typed: opens the picker (kg / lb, step,
+  /// last time's value). A chosen load also fills the exercise's other sets
+  /// that are still empty — the same weight across sets is the norm.
+  Widget _weightCell(LoggedItem item, LoggedSet set) {
+    final has = set.weightKg > 0;
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () async {
+        final def = exerciseByIdOrNull(item.exerciseId);
+        final kg = await showWeightPicker(
+          context,
+          prefs: _wp,
+          exerciseId: item.exerciseId,
+          exerciseName: def?.name(S.isKo) ?? item.exerciseId,
+          currentKg: set.weightKg,
+          lastKg: _lastKg[item.exerciseId] ?? 0,
+        );
+        if (kg == null || !mounted) return;
+        setState(() {
+          set.weightKg = kg;
+          if (kg > 0) {
+            for (final other in item.sets) {
+              if (other.weightKg <= 0) other.weightKg = kg;
+            }
+          }
+        });
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: GfColors.surfaceHi,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                has ? _wp.label(set.weightKg) : S.t('weightEmpty'),
+                style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: has ? GfColors.text : GfColors.textDim),
+              ),
+            ),
+            const Icon(Icons.unfold_more, size: 16, color: GfColors.textDim),
+          ],
+        ),
       ),
     );
   }

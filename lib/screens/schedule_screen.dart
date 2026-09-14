@@ -10,6 +10,7 @@ import '../logic/rotation.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
 import '../widgets/day_log_panel.dart';
+import 'exercise_picker_screen.dart';
 import 'exercise_swap.dart';
 import 'schedule_common.dart';
 import 'schedule_log_screen.dart';
@@ -288,6 +289,15 @@ class ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   /// "Push A", "Legs B" — the variant letter tells the two apart.
+  /// The 2x2 action buttons share one height so a longer label never makes
+  /// its cell taller than its neighbour.
+  static ButtonStyle _actionStyle({Color? color}) => OutlinedButton.styleFrom(
+        fixedSize: const Size.fromHeight(52),
+        foregroundColor: color,
+        side: color == null ? null : BorderSide(color: color),
+        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+      );
+
   static String _sessionLabel(TrainingSchedule s, int index) {
     final day = s.days[index];
     final variant = String.fromCharCode(
@@ -357,9 +367,11 @@ class ScheduleScreenState extends State<ScheduleScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
+                    style: _actionStyle(),
                     icon: const Icon(Icons.view_week_outlined, size: 18),
                     label: Text(S.t('weeklySchedule')),
                     onPressed: () => Navigator.of(context).push(
@@ -371,6 +383,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: OutlinedButton.icon(
+                    style: _actionStyle(),
                     icon: const Icon(Icons.fact_check_outlined, size: 18),
                     label: Text(S.t('logHistory')),
                     onPressed: () async {
@@ -388,12 +401,11 @@ class ScheduleScreenState extends State<ScheduleScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                        foregroundColor: GfColors.cyan,
-                        side: const BorderSide(color: GfColors.cyan)),
+                    style: _actionStyle(color: GfColors.cyan),
                     icon: const Icon(Icons.self_improvement, size: 18),
                     label: Text(S.t('restOrSide')),
                     onPressed: _loggedToday ? null : () => _restOrSide(s),
@@ -402,6 +414,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: OutlinedButton.icon(
+                    style: _actionStyle(),
                     icon: const Icon(Icons.auto_awesome, size: 18),
                     label: Text(S.t('aiUpdate')),
                     onPressed: () => _aiUpdate(s),
@@ -804,6 +817,16 @@ class ScheduleScreenState extends State<ScheduleScreen> {
       await reload();
       return;
     }
+    if (existing != null && !existing.isSide && existing.items.isNotEmpty) {
+      // a set the user put together themselves: rebuild the day from the log
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => ScheduleLogScreen(
+              day: _customDay(
+                  existing.items.map((i) => i.exerciseId).toList(), date),
+              date: date)));
+      await reload();
+      return;
+    }
     final picked = await showModalBottomSheet<Object>(
       context: context,
       backgroundColor: GfColors.surface,
@@ -828,44 +851,147 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   style: const TextStyle(
                       color: GfColors.textDim, fontSize: 13)),
               const SizedBox(height: 12),
-              for (var i = 0; i < s.days.length; i++)
-                Card(
-                  margin: const EdgeInsets.symmetric(vertical: 4),
-                  color: GfColors.surfaceHi,
-                  child: ListTile(
-                    onTap: () => Navigator.pop(ctx, i),
-                    title: Text(_sessionLabel(s, i),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text(
-                      s.days[i].items
-                          .map((it) =>
-                              exerciseByIdOrNull(it.exerciseId)?.name(ko) ??
-                              it.exerciseId)
-                          .join(' · '),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: GfColors.textDim, fontSize: 12),
+              // two columns: the split's sessions on the left, cardio and
+              // other activities on the right — one screen instead of a
+              // long list to scroll through
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(S.t('logSessionsHeader'),
+                            style: const TextStyle(
+                                color: GfColors.neon,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 4),
+                        for (var i = 0; i < s.days.length; i++)
+                          Card(
+                            margin: const EdgeInsets.symmetric(vertical: 3),
+                            color: GfColors.surfaceHi,
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: () => Navigator.pop(ctx, i),
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                    12, 10, 12, 10),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(_sessionLabel(s, i),
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 14)),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      s.days[i].items
+                                          .map((it) =>
+                                              exerciseByIdOrNull(
+                                                      it.exerciseId)
+                                                  ?.name(ko) ??
+                                              it.exerciseId)
+                                          .join(' · '),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          color: GfColors.textDim,
+                                          fontSize: 11,
+                                          height: 1.3),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        // the user's own set: pick from the catalogue
+                        Card(
+                          margin: const EdgeInsets.symmetric(vertical: 3),
+                          color: GfColors.surfaceHi,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () => Navigator.pop(ctx, 'custom'),
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Icon(Icons.playlist_add,
+                                          color: GfColors.neon, size: 18),
+                                      const SizedBox(width: 6),
+                                      Text(S.t('pickCustomSet'),
+                                          style: const TextStyle(
+                                              color: GfColors.neon,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 14)),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(S.t('pickCustomSub'),
+                                      maxLines: 2,
+                                      style: const TextStyle(
+                                          color: GfColors.textDim,
+                                          fontSize: 11,
+                                          height: 1.3)),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              const SizedBox(height: 8),
-              Text(S.t('swapSideHeader'),
-                  style: const TextStyle(
-                      color: GfColors.cyan,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800)),
-              for (final a in kSideActivities)
-                Card(
-                  margin: const EdgeInsets.symmetric(vertical: 4),
-                  color: GfColors.surfaceHi,
-                  child: ListTile(
-                    leading: Icon(a.icon, color: GfColors.cyan),
-                    title: Text(a.name(ko),
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                    onTap: () => Navigator.pop(ctx, a),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(S.t('swapSideHeader'),
+                            style: const TextStyle(
+                                color: GfColors.cyan,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 4),
+                        for (final a in kSideActivities)
+                          Card(
+                            margin: const EdgeInsets.symmetric(vertical: 3),
+                            color: GfColors.surfaceHi,
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: () => Navigator.pop(ctx, a),
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                    10, 10, 8, 10),
+                                child: Row(
+                                  children: [
+                                    Icon(a.icon,
+                                        color: GfColors.cyan, size: 20),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(a.name(ko),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 13)),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
+                ],
+              ),
             ],
           ),
         ),
@@ -875,6 +1001,12 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     if (picked is int) {
       await Navigator.of(context).push(MaterialPageRoute(
           builder: (_) => ScheduleLogScreen(day: s.days[picked], date: date)));
+    } else if (picked == 'custom') {
+      final ids = await ExercisePickerScreen.open(context);
+      if (ids == null || ids.isEmpty || !mounted) return;
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) =>
+              ScheduleLogScreen(day: _customDay(ids, date), date: date)));
     } else if (picked is SideActivityDef) {
       final log = PerformanceLog.forSide(
           SideSession(
@@ -887,6 +1019,29 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     }
     await reload();
   }
+
+  /// A one-off day from exercises the user picked themselves. Index 0 keeps
+  /// it out of the split rotation; 3 sets each with the catalogue's count
+  /// mode (10 reps or a 30 s hold) as the planned amount to log against.
+  static ScheduleDay _customDay(List<String> ids, DateTime date) => ScheduleDay(
+        index: 0,
+        weekday: date.weekday,
+        titleKey: 'dayCustom',
+        parts: const [],
+        items: [
+          for (final id in ids)
+            ScheduleItem(
+              exerciseId: id,
+              sets: 3,
+              reps:
+                  exerciseByIdOrNull(id)?.countMode == CountMode.time ? 0 : 10,
+              timeSec:
+                  exerciseByIdOrNull(id)?.countMode == CountMode.time ? 30 : 0,
+              rir: 2,
+              restSec: AcsmScheduler.defaultRestSec,
+            ),
+        ],
+      );
 
   /// The week at a glance: three days back, today, three days ahead — what
   /// was done (or skipped), what is planned, where the off day falls. Tapping

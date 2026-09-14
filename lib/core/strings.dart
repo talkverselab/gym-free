@@ -421,6 +421,14 @@ class S {
     },
     'markSkipped': {'ko': '이 날은 건너뜀', 'en': 'Skipped this day'},
     'setNo': {'ko': '세트', 'en': 'Set'},
+    'weightLast': {'ko': '지난번 {w}', 'en': 'Last time {w}'},
+    'weightStep': {'ko': '증가 단위', 'en': 'Increment'},
+    'weightStepThis': {'ko': '(이 운동만)', 'en': '(this exercise)'},
+    'weightStepAllNote': {'ko': '(기본값)', 'en': '(default)'},
+    'weightStepAll': {'ko': '모든 운동 기본으로', 'en': 'Use for all'},
+    'weightClear': {'ko': '지우기', 'en': 'Clear'},
+    'confirmBtn': {'ko': '확인', 'en': 'OK'},
+    'weightEmpty': {'ko': '무게', 'en': 'load'},
     'weightKg': {'ko': '중량(kg)', 'en': 'Weight (kg)'},
     'planned': {'ko': '계획', 'en': 'Planned'},
     'actual': {'ko': '실제', 'en': 'Actual'},
@@ -544,7 +552,7 @@ class S {
       'en': 'Rest or do something else today instead of strength; the rotation resumes tomorrow.'
     },
     'restOnly': {'ko': '휴식 (오늘은 운동 없음)', 'en': 'Rest (no training today)'},
-    'aiUpdate': {'ko': 'AI 스케줄 업데이트', 'en': 'AI schedule update'},
+    'aiUpdate': {'ko': 'AI 일정', 'en': 'AI update'},
     'aiUpdateSub': {
       'ko': '최근 수행 기록으로 횟수·종목을 다시 맞춥니다 (방식·분할은 그대로)',
       'en': 'Re-fits reps and exercises to your recent logs (tracks and split unchanged)'
@@ -567,6 +575,13 @@ class S {
     'noneShort': {'ko': '기록 없음', 'en': 'No log'},
     'swapStrengthHeader': {'ko': '근력 세션', 'en': 'Strength sessions'},
     'swapSideHeader': {'ko': '유산소 · 다른 활동으로', 'en': 'Cardio · something else'},
+    'logSessionsHeader': {'ko': '분할 운동', 'en': 'Split sessions'},
+    'dayCustom': {'ko': '직접 고른 운동', 'en': 'My own set'},
+    'pickCustomSet': {'ko': '직접 고르기', 'en': 'Pick my own'},
+    'pickCustomSub': {'ko': '그날 실제로 한 운동을 목록에서 고릅니다', 'en': 'Choose the exercises you actually did'},
+    'pickerTitle': {'ko': '운동 고르기', 'en': 'Pick exercises'},
+    'pickerSearch': {'ko': '운동 이름 검색', 'en': 'Search exercises'},
+    'pickerDone': {'ko': '{n}개 선택 완료', 'en': 'Done ({n} picked)'},
     'swapSideBody': {
       'ko': '오늘은 근력 대신 이 활동을 합니다. 내일부터 근력 순환이 이어집니다.',
       'en': 'Today becomes this activity instead of strength; the rotation resumes tomorrow.'
