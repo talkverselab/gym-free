@@ -43,6 +43,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import interpolate as interp  # noqa: E402  (shares plate loading + WebP timing)
+from motions import MOTIONS, STILL, check as check_motions  # noqa: E402
 
 REPO = interp.REPO
 PLATES = interp.PLATES
@@ -58,30 +59,23 @@ METHOD = interp.METHOD
 
 COST = {'fal-kling': 0.49, 'fal-luma': 0.50, 'kling': 0.084}  # kling: per second at 720p
 
-# One-line motion descriptions for the prompt; anything missing falls back to the id.
-NAMES = {
-    'squat': 'a bodyweight squat',
-    'pullup': 'a pull-up on a bar',
-    'burpee': 'a burpee',
-    'pushup': 'a push-up',
-    'plank': 'a plank hold',
-    'lunge': 'a forward lunge',
-    'situp': 'a sit-up',
-    'leg_raise': 'a lying leg raise',
-}
-
-STYLE = ('Hand-drawn instructional fitness illustration: a woman wearing a cap, '
-         'black-and-white muscle line art on light grey paper, the working muscles '
-         'shaded red, a thin red baseline under the feet. ')
-NEGATIVE = ('blur, smear, distortion, extra limbs, extra people, changing face, colour shift, '
-            'camera movement, zoom, pan, new objects, text, watermark, photo-realistic, 3d render')
+STYLE = ('Hand-drawn fitness illustration: a woman wearing a cap, black-and-white muscle '
+         'line art on light grey paper, the working muscles shaded red, a thin red guide line. '
+         'Fixed camera, no zoom, no pan. The paper background, outfit, line style and red shading '
+         'stay identical in every frame. One slow, controlled movement. ')
 
 
-def prompt_for(exercise: str) -> str:
-    what = NAMES.get(exercise, exercise.replace('m_', 'a machine ').replace('_', ' '))
-    return (STYLE + f'She performs one slow, controlled repetition of {what}, moving smoothly '
-            'from the first pose to the last pose. Fixed camera, no camera motion, background, '
-            'paper texture, outfit and drawing style stay exactly the same throughout.')
+def prompt_for(exercise: str, pair: int) -> str:
+    """The prompt for plates pair -> pair+1 (1-based)."""
+    m = MOTIONS.get(exercise)
+    if m is None:
+        raise SystemExit(f'{exercise}: no entry in tools/art/motions.py')
+    if not 1 <= pair <= len(m['pairs']):
+        raise SystemExit(f'{exercise}: pair {pair} out of range (has {len(m["pairs"])})')
+    return (STYLE
+            + f"The red shading stays on exactly the same muscle groups in every frame: {m['muscles']}. "
+            + m['pairs'][pair - 1] + ' ' + STILL
+            + ' She ends exactly in the pose of the last frame.')
 
 
 # ---------------------------------------------------------------- image helpers
@@ -115,12 +109,11 @@ def fal_key() -> str:
     return key
 
 
-def fal_submit(backend: str, exercise: str, a: str, b: str) -> dict:
+def fal_submit(backend: str, exercise: str, pair: int, a: str, b: str) -> dict:
     model = FAL_MODELS[backend]
     if backend == 'fal-kling':
         body = {
-            'prompt': prompt_for(exercise),
-            'negative_prompt': NEGATIVE,
+            'prompt': prompt_for(exercise, pair),
             'image_url': data_uri(a),
             'tail_image_url': data_uri(b),
             'duration': '5',
@@ -128,7 +121,7 @@ def fal_submit(backend: str, exercise: str, a: str, b: str) -> dict:
         }
     else:
         body = {
-            'prompt': prompt_for(exercise),
+            'prompt': prompt_for(exercise, pair),
             'image_url': data_uri(a),
             'end_image_url': data_uri(b),
             'duration': '5s',
@@ -184,11 +177,11 @@ def kling_token() -> str:
                       algorithm='HS256', headers={'alg': 'HS256', 'typ': 'JWT'})
 
 
-def kling_submit(exercise: str, a: str, b: str, model: str, seconds: int) -> dict:
+def kling_submit(exercise: str, pair: int, a: str, b: str, model: str, seconds: int) -> dict:
     """Kling 3.0 API: first_frame + last_frame, billed per second (720p 0.6 unit/s)."""
     body = {
         'contents': [
-            {'type': 'prompt', 'text': prompt_for(exercise) + ' Negative: ' + NEGATIVE},
+            {'type': 'prompt', 'text': prompt_for(exercise, pair)},
             {'type': 'first_frame', 'url': raw_b64(a)},
             {'type': 'last_frame', 'url': raw_b64(b)},
         ],
@@ -236,14 +229,14 @@ def fetch_clip(backend: str, exercise: str, i: int, model: str, seconds: int) ->
     a, b = plate_path(exercise, i), plate_path(exercise, i + 1)
     print(f'  {exercise} {i}->{i + 1} via {backend} ', end='', flush=True)
     if backend.startswith('fal-'):
-        url = fal_wait(fal_submit(backend, exercise, a, b))
+        url = fal_wait(fal_submit(backend, exercise, i, a, b))
     else:
-        url = kling_wait(kling_submit(exercise, a, b, model, seconds))
+        url = kling_wait(kling_submit(exercise, i, a, b, model, seconds))
     data = requests.get(url, timeout=300).content
     with open(mp4, 'wb') as fh:
         fh.write(data)
     with open(mp4 + '.json', 'w') as fh:
-        json.dump({'url': url, 'prompt': prompt_for(exercise), 'backend': backend,
+        json.dump({'url': url, 'prompt': prompt_for(exercise, i), 'backend': backend,
                    'model': model if backend == 'kling' else FAL_MODELS[backend]}, fh, indent=1)
     print(f'{len(data) // 1024} KB')
     return mp4
@@ -333,6 +326,9 @@ def main() -> int:
     args = ap.parse_args()
 
     raster = interp.read_raster_frames()
+    bad = check_motions(raster)
+    if bad:
+        raise SystemExit('motions.py pair count does not match rasterFrames: ' + ', '.join(bad))
     unknown = [e for e in args.exercises if e not in raster]
     if unknown:
         raise SystemExit('not in rasterFrames: ' + ', '.join(unknown))
