@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -201,7 +203,16 @@ class _ExerciseIllustrationState extends State<ExerciseIllustration> {
               : ValueListenableBuilder<int>(
                   valueListenable: AnimPack.instance.revision,
                   builder: (_, _, _) {
-                    final file = AnimPack.instance.local(id);
+                    final pack = AnimPack.instance;
+                    final file = pack.local(id);
+                    // the cache was cleared (new pack rev) after initState:
+                    // ask again, outside build
+                    if (file == null &&
+                        pack.ready &&
+                        !pack.isFetching(id) &&
+                        !pack.hasFailed(id)) {
+                      scheduleMicrotask(() => pack.fetch(id));
+                    }
                     if (file != null) {
                       return Image.file(
                         file,

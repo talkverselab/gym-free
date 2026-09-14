@@ -59,6 +59,9 @@ class AnimPack {
       }
     }
     revision.value++;
+    // in the background: a re-published pack wipes the stale loops, and the
+    // widgets showing them re-fetch on the revision bump
+    _revCheck = refreshRev();
   }
 
   File _fileFor(String exerciseId) =>
