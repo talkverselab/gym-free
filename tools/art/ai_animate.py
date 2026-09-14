@@ -3,14 +3,14 @@
 
 ``interpolate.py`` morphs the plates with optical flow, which ghosts when two
 plates differ a lot (burpee, bicycle crunch).  This tool instead asks a video
-model to travel from plate N to plate N+1 in a 5 s clip, samples that clip for
+model to travel from plate N to plate N+1 in a short clip (3 s on Kling 3.0, 5 s on fal), samples that clip for
 in-betweens and bakes the same ``anim.webp`` the app already plays.  Assets and
 the widget do not change; only the in-betweens come from a different source.
 
 Backends (pick with ``--backend``):
   fal-kling   fal.ai  Kling 2.1 Pro image-to-video   $0.49 / clip   env FAL_KEY
   fal-luma    fal.ai  Luma Ray 2 540p                $0.50 / clip   env FAL_KEY
-  kling       Kling official API, pro mode           ~$0.42 / clip  env KLING_API_KEY (or KLING_ACCESS_KEY + KLING_SECRET_KEY)
+  kling       Kling official API, Kling 3.0 720p    $0.084 / s ($0.25 for 3 s)  env KLING_API_KEY (or KLING_ACCESS_KEY + KLING_SECRET_KEY)
 
 Keys live in environment variables only - never in the repo.
 
@@ -53,7 +53,7 @@ STEPS = 10           # in-betweens sampled per pair (clip has ~120 frames; 10 ke
 QUALITY = interp.QUALITY
 METHOD = interp.METHOD
 
-COST = {'fal-kling': 0.49, 'fal-luma': 0.50, 'kling': 0.42}
+COST = {'fal-kling': 0.49, 'fal-luma': 0.50, 'kling': 0.084}  # kling: per second at 720p
 
 # One-line motion descriptions for the prompt; anything missing falls back to the id.
 NAMES = {
@@ -181,19 +181,19 @@ def kling_token() -> str:
                       algorithm='HS256', headers={'alg': 'HS256', 'typ': 'JWT'})
 
 
-def kling_submit(exercise: str, a: str, b: str, model: str) -> dict:
+def kling_submit(exercise: str, a: str, b: str, model: str, seconds: int) -> dict:
+    """Kling 3.0 API: first_frame + last_frame, billed per second (720p 0.6 unit/s)."""
     body = {
-        'model_name': model,
-        'mode': 'pro',            # image_tail (end frame) needs pro mode
-        'duration': '5',
-        'image': raw_b64(a),
-        'image_tail': raw_b64(b),
-        'prompt': prompt_for(exercise),
-        'negative_prompt': NEGATIVE,
-        'cfg_scale': 0.5,
+        'contents': [
+            {'type': 'prompt', 'text': prompt_for(exercise) + ' Negative: ' + NEGATIVE},
+            {'type': 'first_frame', 'url': raw_b64(a)},
+            {'type': 'last_frame', 'url': raw_b64(b)},
+        ],
+        'settings': {'resolution': '720p', 'duration': seconds, 'audio': 'off', 'multi_shot': False},
+        'options': {'watermark_info': {'enabled': False}},
     }
     headers = {'Authorization': 'Bearer ' + kling_token(), 'Content-Type': 'application/json'}
-    r = requests.post(KLING_BASE + '/v1/videos/image2video', headers=headers, json=body, timeout=120)
+    r = requests.post(KLING_BASE + f'/image-to-video/{model}', headers=headers, json=body, timeout=120)
     js = r.json()
     if r.status_code >= 300 or js.get('code') != 0:
         raise SystemExit(f'kling submit failed {r.status_code}: {r.text[:400]}')
@@ -204,15 +204,17 @@ def kling_wait(task: dict) -> str:
     t0 = time.time()
     while True:
         headers = {'Authorization': 'Bearer ' + kling_token()}
-        js = requests.get(KLING_BASE + f"/v1/videos/image2video/{task['task_id']}",
+        js = requests.get(KLING_BASE + '/tasks', params={'task_ids': task['id']},
                           headers=headers, timeout=60).json()
-        d = js.get('data', {})
-        st = d.get('task_status')
-        if st == 'succeed':
+        rows = js.get('data') or []
+        d = rows[0] if rows else {}
+        st = d.get('status')
+        if st == 'succeeded':
             print()
-            return d['task_result']['videos'][0]['url']
+            vids = [o for o in d.get('outputs', []) if o.get('type') == 'video']
+            return vids[0]['url']
         if st == 'failed':
-            raise SystemExit('kling task failed: ' + str(d.get('task_status_msg')))
+            raise SystemExit('kling task failed: ' + str(d.get('message')))
         if time.time() - t0 > 900:
             raise SystemExit('kling task timed out after 15 min')
         print('.', end='', flush=True)
@@ -221,7 +223,7 @@ def kling_wait(task: dict) -> str:
 
 # ---------------------------------------------------------------- pipeline
 
-def fetch_clip(backend: str, exercise: str, i: int, model: str) -> str:
+def fetch_clip(backend: str, exercise: str, i: int, model: str, seconds: int) -> str:
     """Return the cached mp4 for pair i (plates i, i+1), generating it if needed."""
     out_dir = os.path.join(OUT, exercise)
     os.makedirs(out_dir, exist_ok=True)
@@ -233,7 +235,7 @@ def fetch_clip(backend: str, exercise: str, i: int, model: str) -> str:
     if backend.startswith('fal-'):
         url = fal_wait(fal_submit(backend, exercise, a, b))
     else:
-        url = kling_wait(kling_submit(exercise, a, b, model))
+        url = kling_wait(kling_submit(exercise, a, b, model, seconds))
     data = requests.get(url, timeout=300).content
     with open(mp4, 'wb') as fh:
         fh.write(data)
@@ -277,13 +279,13 @@ def sample(mp4: str, steps: int, width: int, height: int) -> list[np.ndarray]:
     return [fit(frames[int(round(k))], width, height) for k in idx]
 
 
-def build(backend: str, exercise: str, keys: int, model: str):
+def build(backend: str, exercise: str, keys: int, model: str, seconds: int):
     plates = [interp.load(exercise, i + 1, WIDTH) for i in range(keys)]
     h = plates[0].shape[0]
     seq: list[tuple[np.ndarray, bool]] = []
     drift = []
     for i in range(1, keys):
-        mp4 = fetch_clip(backend, exercise, i, model)
+        mp4 = fetch_clip(backend, exercise, i, model, seconds)
         mids = sample(mp4, STEPS, WIDTH, h)
         # how far the clip's last frame wandered from plate i+1 (0 = perfect landing)
         cap = cv2.VideoCapture(mp4)
@@ -318,7 +320,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('exercises', nargs='+')
     ap.add_argument('--backend', choices=sorted(COST), default='fal-kling')
-    ap.add_argument('--model', default='kling-v2-1', help='official Kling model_name (kling backend only)')
+    ap.add_argument('--model', default='kling-3.0', help='official Kling model path (kling backend only)')
+    ap.add_argument('--seconds', type=int, default=3, help='clip length for the kling backend (3-15; fal clips are 5)')
     ap.add_argument('--dry-run', action='store_true', help='print the clip count and cost, do nothing')
     ap.add_argument('--install', action='store_true', help='copy the WebP into assets/exercises/<id>/')
     args = ap.parse_args()
@@ -334,7 +337,8 @@ def main() -> int:
             cached = os.path.join(OUT, e, f'pair-{i}.{args.backend}.mp4')
             if not os.path.exists(cached):
                 todo.append((e, i))
-    cost = len(todo) * COST[args.backend]
+    per = COST[args.backend] * (args.seconds if args.backend == 'kling' else 1)
+    cost = len(todo) * per
     pairs = sum(raster[e] - 1 for e in args.exercises)
     print(f'{len(args.exercises)} exercises, {pairs} pairs, {len(todo)} clips to generate '
           f'via {args.backend} = ~${cost:.2f}')
@@ -343,7 +347,7 @@ def main() -> int:
 
     for e in args.exercises:
         t0 = time.time()
-        seq, drift = build(args.backend, e, raster[e], args.model)
+        seq, drift = build(args.backend, e, raster[e], args.model, args.seconds)
         webp, size = write_outputs(e, seq)
         drift_txt = ' '.join(f'{d:.2f}' for d in drift)
         print(f'{e}: {len(interp.pingpong(seq))} frames {size // 1024} KB, landing drift [{drift_txt}] '
