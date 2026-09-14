@@ -49,7 +49,7 @@ ASSETS = interp.ASSETS
 OUT = os.path.join(REPO, 'build', 'ai-anim')
 
 WIDTH = interp.WIDTH
-STEPS = 10           # in-betweens sampled per pair (clip has ~120 frames; 10 keeps WebP small)
+STEPS = interp.STEPS  # in-betweens sampled per pair - same as the optical-flow build, so anim.webp stays the same size
 QUALITY = interp.QUALITY
 METHOD = interp.METHOD
 
@@ -279,14 +279,14 @@ def sample(mp4: str, steps: int, width: int, height: int) -> list[np.ndarray]:
     return [fit(frames[int(round(k))], width, height) for k in idx]
 
 
-def build(backend: str, exercise: str, keys: int, model: str, seconds: int):
+def build(backend: str, exercise: str, keys: int, model: str, seconds: int, steps: int = STEPS):
     plates = [interp.load(exercise, i + 1, WIDTH) for i in range(keys)]
     h = plates[0].shape[0]
     seq: list[tuple[np.ndarray, bool]] = []
     drift = []
     for i in range(1, keys):
         mp4 = fetch_clip(backend, exercise, i, model, seconds)
-        mids = sample(mp4, STEPS, WIDTH, h)
+        mids = sample(mp4, steps, WIDTH, h)
         # how far the clip's last frame wandered from plate i+1 (0 = perfect landing)
         cap = cv2.VideoCapture(mp4)
         n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -321,6 +321,7 @@ def main() -> int:
     ap.add_argument('exercises', nargs='+')
     ap.add_argument('--backend', choices=sorted(COST), default='fal-kling')
     ap.add_argument('--model', default='kling-3.0', help='official Kling model path (kling backend only)')
+    ap.add_argument('--steps', type=int, default=STEPS, help=f'in-betweens per pair baked into the WebP (default {STEPS})')
     ap.add_argument('--seconds', type=int, default=3, help='clip length for the kling backend (3-15; fal clips are 5)')
     ap.add_argument('--dry-run', action='store_true', help='print the clip count and cost, do nothing')
     ap.add_argument('--install', action='store_true', help='copy the WebP into assets/exercises/<id>/')
@@ -347,7 +348,7 @@ def main() -> int:
 
     for e in args.exercises:
         t0 = time.time()
-        seq, drift = build(args.backend, e, raster[e], args.model, args.seconds)
+        seq, drift = build(args.backend, e, raster[e], args.model, args.seconds, args.steps)
         webp, size = write_outputs(e, seq)
         drift_txt = ' '.join(f'{d:.2f}' for d in drift)
         print(f'{e}: {len(interp.pingpong(seq))} frames {size // 1024} KB, landing drift [{drift_txt}] '
