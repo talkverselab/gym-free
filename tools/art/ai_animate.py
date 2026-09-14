@@ -48,11 +48,11 @@ REPO = interp.REPO
 ASSETS = interp.ASSETS
 OUT = os.path.join(REPO, 'build', 'ai-anim')
 
-WIDTH = interp.WIDTH
+WIDTH = 360          # the guide plate is ~190 dp wide; 360 px is sharp on 2x screens and 45% lighter than 480
 STEPS = 16           # in-betweens sampled per pair (optical-flow build uses 5)
 KEY_MS = 400         # pause on each drawn pose
 TWEEN_MS = 125       # a transition is then 16 x 125 ms = 2 s at 8 fps
-QUALITY = interp.QUALITY
+QUALITY = 45         # line art on paper still looks clean here (measured: 369 KB for a 3-plate exercise)
 METHOD = interp.METHOD
 
 COST = {'fal-kling': 0.49, 'fal-luma': 0.50, 'kling': 0.084}  # kling: per second at 720p
