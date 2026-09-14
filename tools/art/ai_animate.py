@@ -10,7 +10,7 @@ the widget do not change; only the in-betweens come from a different source.
 Backends (pick with ``--backend``):
   fal-kling   fal.ai  Kling 2.1 Pro image-to-video   $0.49 / clip   env FAL_KEY
   fal-luma    fal.ai  Luma Ray 2 540p                $0.50 / clip   env FAL_KEY
-  kling       Kling official API, pro mode           ~$0.42 / clip  env KLING_ACCESS_KEY + KLING_SECRET_KEY
+  kling       Kling official API, pro mode           ~$0.42 / clip  env KLING_API_KEY (or KLING_ACCESS_KEY + KLING_SECRET_KEY)
 
 Keys live in environment variables only - never in the repo.
 
@@ -165,13 +165,17 @@ KLING_BASE = 'https://api-singapore.klingai.com'
 
 
 def kling_token() -> str:
+    # the dev console can hand out a plain API key that works as a bearer token
+    direct = os.environ.get('KLING_API_KEY')
+    if direct:
+        return direct
     try:
         import jwt  # PyJWT
     except ImportError as e:  # pragma: no cover
         raise SystemExit('pip install pyjwt') from e
     ak, sk = os.environ.get('KLING_ACCESS_KEY'), os.environ.get('KLING_SECRET_KEY')
     if not ak or not sk:
-        raise SystemExit('KLING_ACCESS_KEY / KLING_SECRET_KEY are not set (klingai.com/dev)')
+        raise SystemExit('KLING_API_KEY or KLING_ACCESS_KEY / KLING_SECRET_KEY are not set (klingai.com/dev)')
     now = int(time.time())
     return jwt.encode({'iss': ak, 'exp': now + 1800, 'nbf': now - 5}, sk,
                       algorithm='HS256', headers={'alg': 'HS256', 'typ': 'JWT'})
