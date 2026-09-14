@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,6 +51,20 @@ void main() {
         expect(src.lastModifiedSync().isAfter(anim.lastModifiedSync()), isFalse,
             reason: '${e.key} frame-$frame.jpg is newer than anim.webp — '
                 'run python tools/art/interpolate.py');
+      }
+    }
+  });
+
+  test('every loop decodes to the last frame with the engine codec', () async {
+    // Pillow's minimize_size=True used to emit sub-frames Skia cannot decode,
+    // so the animation stopped part-way on the phone. Decode every frame.
+    for (final e in ExerciseIllustration.rasterFrames.entries) {
+      final bytes = File(ExerciseIllustration.animPath(e.key)).readAsBytesSync();
+      final codec = await ui.instantiateImageCodec(bytes);
+      expect(codec.repetitionCount, -1, reason: '${e.key} must loop forever');
+      for (var i = 0; i < codec.frameCount; i++) {
+        final frame = await codec.getNextFrame();
+        frame.image.dispose();
       }
     }
   });

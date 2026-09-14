@@ -187,8 +187,11 @@ def encode(frames, out_path: str, quality: int, method: int) -> int:
     pil = [Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)) for f, _ in frames]
     durations = [KEY_MS if is_key else TWEEN_MS for _, is_key in frames]
     buf = io.BytesIO()
+    # NOT minimize_size=True: it emits sub-frames Flutter's (Skia) WebP decoder
+    # cannot getPixels for, so playback stops part-way (found 2026-09-14);
+    # plain frames cost ~6% more and play to the end.
     pil[0].save(buf, 'WEBP', save_all=True, append_images=pil[1:], duration=durations,
-                loop=0, quality=quality, method=method, minimize_size=True)
+                loop=0, quality=quality, method=method)
     data = buf.getvalue()
     with open(out_path, 'wb') as fh:
         fh.write(data)
