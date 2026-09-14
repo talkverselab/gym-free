@@ -49,9 +49,9 @@ ASSETS = interp.ASSETS
 OUT = os.path.join(REPO, 'build', 'ai-anim')
 
 WIDTH = interp.WIDTH
-STEPS = 10           # in-betweens sampled per pair (optical-flow build uses 5)
+STEPS = 16           # in-betweens sampled per pair (optical-flow build uses 5)
 KEY_MS = 400         # pause on each drawn pose
-TWEEN_MS = 120       # a transition is then 10 x 120 ms = 1.2 s, a real controlled rep
+TWEEN_MS = 125       # a transition is then 16 x 125 ms = 2 s at 8 fps
 QUALITY = interp.QUALITY
 METHOD = interp.METHOD
 
