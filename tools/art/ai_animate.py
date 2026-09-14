@@ -49,7 +49,9 @@ ASSETS = interp.ASSETS
 OUT = os.path.join(REPO, 'build', 'ai-anim')
 
 WIDTH = interp.WIDTH
-STEPS = interp.STEPS  # in-betweens sampled per pair - same as the optical-flow build, so anim.webp stays the same size
+STEPS = 8            # in-betweens sampled per pair (optical-flow build uses 5)
+KEY_MS = 400         # pause on each drawn pose
+TWEEN_MS = 110       # a transition is then 8 x 110 ms ~ 0.9 s, close to a real controlled rep
 QUALITY = interp.QUALITY
 METHOD = interp.METHOD
 
@@ -307,6 +309,8 @@ def build(backend: str, exercise: str, keys: int, model: str, seconds: int, step
 
 def write_outputs(exercise: str, seq) -> tuple[str, int]:
     out_dir = os.path.join(OUT, exercise)
+    # interpolate.encode reads its timing from module globals; slow them down for AI clips
+    interp.KEY_MS, interp.TWEEN_MS = KEY_MS, TWEEN_MS
     frames = interp.pingpong(seq)
     webp = os.path.join(out_dir, 'anim.webp')
     size = interp.encode(frames, webp, QUALITY, METHOD)
