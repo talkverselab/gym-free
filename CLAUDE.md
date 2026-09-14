@@ -177,7 +177,7 @@ flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
 - `latest.json`처럼 한글이 들어가는 파일은 셸 heredoc 말고 에디터로 쓸 것 — 셸이 cp949로 깨뜨린다.
 
 ## 다음 작업 후보
-- **[일정] 2026-09-17(목) — Grok 복구일에 재개**: ① Grok 16차 프롬프트(`docs/grok-prompt-round16.md`) 전송,
+- **[일정] 2026-09-17(목) 오전 7:33 Grok 구독 초기화 — 그때 재개**: ① Grok 16차 프롬프트(`docs/grok-prompt-round16.md`) 전송,
   ② Kling $98/$140 팩(1,000유닛, 30일) 구매, ③ 재생성 4클립(슈퍼맨·체어딥스·힙브릿지·한다리 브릿지) → 나머지 47종목 94클립
   → 16차 원화 10종목 → 신규 종목(약 80종목 예정, 원화가 오는 대로). 첫 트라이얼 팩(1.0유닛 남음)은 2026-10-14 만료.
   AI 완료 19종목은 `art/anim/<id>/ai.json`으로 표시. 검토는 `python tools/art/review_sheet.py <id...>`.
