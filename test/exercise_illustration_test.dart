@@ -3,10 +3,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_free/data/exercise_catalog.dart';
+import 'package:gym_free/services/anim_pack.dart';
 import 'package:gym_free/widgets/exercise_illustration.dart';
 
 void main() {
-  test('every plate declared in the widget exists on disk, with a thumb', () {
+  test('every plate declared in the widget exists in art/ with a bundled thumb', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     for (final e in ExerciseIllustration.rasterFrames.entries) {
       expect(kAllExercises.any((x) => x.id == e.key), isTrue,
@@ -23,7 +24,15 @@ void main() {
     }
   });
 
-  test('every plate exercise has a morphed animation built from its frames',
+  test('nothing but thumbnails is bundled under assets/exercises', () {
+    final stray = Directory('assets/exercises')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => !f.uri.pathSegments.last.startsWith('thumb-'));
+    expect(stray.map((f) => f.path), isEmpty);
+  });
+
+  test('every plate exercise has a baked animation built from its frames',
       () {
     for (final e in ExerciseIllustration.rasterFrames.entries) {
       final anim = File(ExerciseIllustration.animPath(e.key));
@@ -58,7 +67,8 @@ void main() {
     expect(svgs, isEmpty);
   });
 
-  testWidgets('a plate exercise plays its single baked animation', (t) async {
+  testWidgets('before the loop is downloaded the big picture is the still',
+      (t) async {
     await t.pumpWidget(const MaterialApp(
       home: Scaffold(body: ExerciseIllustration(exerciseId: 'squat')),
     ));
@@ -66,7 +76,16 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     final img = t.widget<Image>(find.byType(Image));
     expect((img.image as AssetImage).assetName,
-        'assets/exercises/squat/anim.webp');
+        'assets/exercises/squat/thumb-3.jpg');
+    // the cache was never initialised in a test, so nothing is fetched
+    expect(AnimPack.instance.ready, isFalse);
+    expect(AnimPack.instance.local('squat'), isNull);
+    expect(AnimPack.instance.isFetching('squat'), isFalse);
+  });
+
+  test('loops are fetched from the public releases repo by exercise id', () {
+    expect(AnimPack.fileUrl('squat').toString(),
+        'https://github.com/talkverselab/gym-free-releases/releases/download/latest/anim-squat.webp');
   });
 
   testWidgets('small heights use one static thumbnail', (t) async {

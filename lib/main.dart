@@ -7,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/strings.dart';
 import 'core/theme.dart';
 import 'data/storage.dart';
+import 'services/anim_pack.dart';
 import 'services/auth_service.dart';
 import 'services/update_service.dart';
 import 'screens/guide_screen.dart';
@@ -39,6 +40,11 @@ Future<void> main() async {
     // Supabase is the source of truth: pull the signed-in user's records
     // down before the first screen reads local storage.
     if (AuthService.signedIn) await Storage.syncDown();
+  } catch (_) {}
+  // scan the downloaded animation cache (no network) so the guide knows
+  // which loops it already has
+  try {
+    await AnimPack.instance.init();
   } catch (_) {}
   final hasProfile = await Storage.loadProfile() != null;
   runApp(GymFreeApp(onboarded: hasProfile));

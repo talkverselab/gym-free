@@ -40,11 +40,18 @@
 - `services/` — update_service.dart(GitHub 릴리스 자체 업데이트)
 - `widgets/exercise_illustration.dart` — 가이드 동작 일러스트. **전부 자체 제작(Grok 생성, A안:
   캡 모자 여성·흑백 근육 라인아트·밝은 회색 종이 배경·자극 부위 빨강·발끝 빨간 기준선)**.
-  `assets/exercises/<id>/frame-N.jpg`(720×1080, 원본·진실의 원천)와 목록용 `thumb-N.jpg`(높이 160),
-  그리고 아래에서 만드는 `anim.webp`를 둔다. 위젯의 `rasterFrames`에 `'id': 원화수`를 등록해야
-  그림이 붙고, 등록 안 된 종목은 플레이스홀더 아이콘. 새 종목을 넣을 때: jpg 복사 →
-  `thumb` 생성(PIL, 높이 160) → pubspec `assets:`에 폴더 추가 → `rasterFrames`에 한 줄 →
-  `python tools/art/interpolate.py <id>`.
+  파일 배치(2026-09-14 개편, APK 용량 때문):
+  - `art/plates/<id>/frame-N.jpg`(720×1080, 원본·진실의 원천) — **APK에 안 들어감**.
+  - `assets/exercises/<id>/thumb-N.jpg`(높이 360) — **APK에 들어가는 유일한 그림**(전체 3.6MB). 목록 행·가이드 격자·
+    큰 그림의 대기 화면에 쓴다.
+  - `art/anim/<id>/anim.webp` — 구운 애니메이션. APK에 안 넣고 `tools/art/publish_anims.py`가
+    `gym-free-releases`의 `latest` 릴리스에 `anim-<id>.webp` + `anim-manifest.json`(rev)으로 올린다.
+    앱은 `services/anim_pack.dart`가 큰 그림을 처음 열 때 종목별로 내려받아 앱 지원 폴더 `anim/`에 캐시하고,
+    가이드 탭 상단 배너 「전부 받기」로 한꺼번에 받을 수도 있다. manifest rev가 올라가면 캐시를 비운다.
+    내려받기 전·오프라인이면 썸네일 정지 화면으로 대체된다.
+  위젯의 `rasterFrames`에 `'id': 원화수`를 등록해야 그림이 붙고, 등록 안 된 종목은 플레이스홀더 아이콘.
+  새 종목을 넣을 때: jpg를 `art/plates/<id>/`에 복사 → `thumb` 생성(PIL, 높이 360, `assets/exercises/<id>/`) →
+  pubspec `assets:`에 폴더 추가 → `rasterFrames`에 한 줄 → 애니메이션 굽기(아래) → `publish_anims.py`.
   타사 그림(Everkinetic CC BY-SA)은 2026-09-11에 전부 제거해 출처 표기 의무가 없다.
   생성 프롬프트와 라운드별 판정표는 `docs/grok-prompt-round2.md` ~ `round15.md`. 2026-09-12 15차로 마감:
   유산소 5종(아이콘)과 포기 3건(어시스트 풀업, 다이아몬드 푸시업 ③, 스미스 슈러그 ③ — 2프레임) 빼고
@@ -52,28 +59,27 @@
   Grok 원본 저장소: `talkverselab/yonder-pilot-lagoon-lark`(private, gh 로그인으로 읽힘),
   참고 이미지는 공개 저장소 `gym-free-releases`의 `refs/`.
 
-### 부드러운 재생 — 광학 흐름 보간 (`tools/art/interpolate.py`)
+### 부드러운 재생 1 — 광학 흐름 보간 (`tools/art/interpolate.py`)
 원화 2~5장을 크로스페이드로 넘기면 슬라이드쇼로 보여서, 2026-09-13에 **중간 프레임을 합성**해
-하나의 애니메이션 WebP(`assets/exercises/<id>/anim.webp`)로 굽도록 바꿨다.
+하나의 애니메이션 WebP(`art/anim/<id>/anim.webp`)로 굽도록 바꿨다.
 - **기법**: 원화 쌍 (A,B)마다 OpenCV DIS로 양방향 dense optical flow를 구해 **양방향 워프 모핑** —
   시각 t에서 A는 B→A 흐름의 t배로, B는 A→B 흐름의 (1−t)배로 각각 당겨 놓고 (1−t):t로 섞는다.
   쌍마다 **거친 설정부터 사다리**(`LADDER`: finestScale 3→2→1→0)를 올라가며 잔차비가
-  `GOOD_RATIO`(0.85) 아래로 떨어지면 멈춘다. 세밀한 설정은 팔다리를 잘 따라가지만
-  **철봉처럼 길고 얇은 물체를 물결처럼 일그러뜨려서** 일부러 거친 쪽을 먼저 쓴다.
-  끝까지 `DISSOLVE_RATIO`(0.95)를 못 넘기면 그 쌍만 순수 디졸브로 물러선다(지금은 80종목 전부 0건).
-- **출력**: 480 px 폭, 쌍당 중간 5장, 핑퐁(1→…→N→…→1)을 통째로 구운 WebP q60.
-  **시간 이징**: 원화는 240 ms 유지, 중간 프레임은 70 ms — 자세에서 잠깐 머물고 사이는 빠르게 지난다.
-  3원화 종목 24프레임 ≈ 250 KB, 스쿼트(5원화) 48프레임 456 KB, **전체 18.4 MB**
-  (`assets/exercises` 40 MB → 59 MB).
-- **위젯**: `ExerciseIllustration`은 이제 StatelessWidget. 큰 그림은 `anim.webp` 하나를
-  `Image.asset`으로 재생(Flutter가 애니메이션 WebP를 네이티브로 디코드, 한 번에 한 프레임만 메모리에),
-  **목록 행(높이 ≤ 96)은 애니메이션 없이 가운데 원화의 `thumb-N.jpg` 한 장만** 쓴다.
-  `frameDuration` 인자는 호환용으로 남겼지만 타이밍이 WebP에 구워져 있어 무시된다.
-- **다시 만들 때**: `python tools/art/interpolate.py` (원화보다 오래된 것만 다시 굽는다) ·
-  `--force` 전체 · `<id> ...` 특정 종목 · `--preview` 컨택트 시트와 GIF를 `build/art-preview/`에.
-  `rasterFrames` 맵을 위젯에서 직접 읽으므로 목록을 두 곳에 적을 필요가 없다. `opencv-python` 필요.
-- **한계**: 버피처럼 원화 3장 사이 자세 차이가 너무 큰 종목은 흐름이 회전을 못 만들어 반투명하게
-  겹쳐 보인다. 알고리즘을 조이기보다 **그 종목 원화를 한두 장 더 그리는 편이 낫다.**
+  `GOOD_RATIO`(0.85) 아래로 떨어지면 멈춘다. 끝까지 `DISSOLVE_RATIO`(0.95)를 못 넘기면 그 쌍만 디졸브.
+- **출력**: 480 px 폭, 쌍당 중간 5장, 핑퐁, WebP q60, 원화 240 ms / 중간 70 ms. 전체 18.7 MB.
+- **한계**: 버피처럼 원화 사이 자세 차이가 큰 종목은 반투명하게 겹쳐 보인다 → 아래 AI 영상으로 대체 중.
+
+### 부드러운 재생 2 — AI 영상 (`tools/art/ai_animate.py`, 2026-09-14 파일럿)
+원화 쌍의 **시작 프레임 + 끝 프레임**을 Kling 3.0 API(`/image-to-video/kling-3.0`, 720p, 무음, 3초)에 보내
+받은 mp4에서 중간 프레임을 뽑아 같은 규격의 `anim.webp`로 굽는다. 원화는 그대로 키프레임.
+- 백엔드 `--backend kling`(공식, `KLING_API_KEY` 환경변수 — 저장소에 절대 넣지 않음) · `fal-kling` · `fal-luma`.
+  가격·예산은 `docs/ai-video-budget.md`. 공식 Kling은 kling.ai/dev/pricing 「비디오 API → 체험 플랜」
+  $9.8/100유닛(30일)으로 충분(3초 720p = 1.8유닛 ≈ $0.25/클립, 160클립 ≈ $40 이하). `klingai.com/dev`는 중국 콘솔이니 주의.
+- 출력 규격: **360 px 폭, q45, 쌍당 중간 16장×125 ms(한 동작 2초), 원화 400 ms 유지**. 3원화 종목 약 370 KB.
+- 클립은 `build/ai-anim/<id>/pair-N.kling.mp4`에 캐시(재실행해도 재결제 없음), `--install`로 `art/anim/`에 복사.
+- 파일럿 결과(스쿼트·풀업·버피 설치됨): 스타일 유지 완벽, 버피 동작도 자연스러움. 남은 문제는 프롬프트가 아니라
+  **원화** — 풀업은 사람이 화면 중앙 고정이라 철봉이 움직이고 ③≈②, 버피는 원화마다 빨간 부위가 달라 색이 옮겨 다님.
+  다음 단계: 구간별 동작 문장 160개(`docs/gemini-i2v-prompts.md`의 구조) + 종목별 빨간 근육 목록 고정, 풀업·버피 원화 재작업(Grok 16차).
 - `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
 
 ## ACSM 스케줄 (탭 2번)
@@ -143,7 +149,7 @@
 ## 현재 상태 (2026-09)
 - MVP + ACSM 스케줄 + 프로필·설정 + 자체 업데이트. `flutter analyze` 클린, 테스트 69건 통과.
 - 저장소 public 전환, 서명 키(secrets 4개) 등록, CI 첫 릴리스 성공, 실기기 설치까지 확인.
-- 릴리스 APK 빌드 확인(91.9MB, 로컬 빌드는 디버그 키 서명). 삼성 SM-S936N 실기기 설치 완료.
+- 릴리스 APK: 원화·애니메이션을 APK 밖으로 낸 뒤(빌드 45) 약 100MB. 로컬 빌드는 디버그 키 서명. 삼성 SM-S936N 실기기 설치 완료.
 - 앱 GitHub 저장소: **https://github.com/talkverselab/gym-free** (private). 이 폴더(`C:\Users\Johnjeon\gym-free`)가 앱 루트. (웹 사이트 저장소 `talkverse-site`와 혼동 주의.)
 
 ## 자주 쓰는 명령
@@ -163,7 +169,8 @@ flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
 ## 릴리스 루틴 (변경할 때마다, 묻지 않고)
 1. `flutter analyze` · `flutter test` 통과 → 커밋 → `main`에 푸시
 2. `flutter build apk --release --build-number=<CI 실행 번호>`로 빌드 후
-   `talkverselab/gym-free-releases`의 `latest`에 `app-latest.apk` + `latest.json` 업로드
+   `talkverselab/gym-free-releases`의 `latest`에 `app-latest.apk` + `latest.json` 업로드.
+   애니메이션을 바꿨으면 `python tools/art/publish_anims.py`도(바뀐 종목만 올리고 manifest rev를 올림)
    (`RELEASE_TOKEN` secret이 생기기 전까지는 CI 업로드가 실패하므로 `gh release upload --clobber`로 직접)
 3. 폰이 adb로 연결돼 있으면 `adb install -r`로 바로 설치 (같은 서명이라 기록 유지).
    삭제 후 재설치는 로컬 기록을 지우므로 하지 말 것.

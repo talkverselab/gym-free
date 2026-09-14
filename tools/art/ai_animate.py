@@ -23,7 +23,7 @@ Usage
 Clips are cached in ``build/ai-anim/<id>/pair-N.<backend>.mp4`` so a re-run
 never pays twice; delete a clip to regenerate that pair.  Previews
 (``anim.webp`` + ``anim.gif``) land next to the clips; ``--install`` copies the
-WebP over ``assets/exercises/<id>/anim.webp``.
+WebP over ``art/anim/<id>/anim.webp`` (then ``publish_anims.py`` uploads it).
 """
 
 from __future__ import annotations
@@ -45,7 +45,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import interpolate as interp  # noqa: E402  (shares plate loading + WebP timing)
 
 REPO = interp.REPO
-ASSETS = interp.ASSETS
+PLATES = interp.PLATES
+ANIM = interp.ANIM
 OUT = os.path.join(REPO, 'build', 'ai-anim')
 
 WIDTH = 360          # the guide plate is ~190 dp wide; 360 px is sharp on 2x screens and 45% lighter than 480
@@ -86,7 +87,7 @@ def prompt_for(exercise: str) -> str:
 # ---------------------------------------------------------------- image helpers
 
 def plate_path(exercise: str, n: int) -> str:
-    return os.path.join(ASSETS, exercise, f'frame-{n}.jpg')
+    return os.path.join(PLATES, exercise, f'frame-{n}.jpg')
 
 
 def data_uri(path: str) -> str:
@@ -328,7 +329,7 @@ def main() -> int:
     ap.add_argument('--steps', type=int, default=STEPS, help=f'in-betweens per pair baked into the WebP (default {STEPS})')
     ap.add_argument('--seconds', type=int, default=3, help='clip length for the kling backend (3-15; fal clips are 5)')
     ap.add_argument('--dry-run', action='store_true', help='print the clip count and cost, do nothing')
-    ap.add_argument('--install', action='store_true', help='copy the WebP into assets/exercises/<id>/')
+    ap.add_argument('--install', action='store_true', help='copy the WebP into art/anim/<id>/')
     args = ap.parse_args()
 
     raster = interp.read_raster_frames()
@@ -358,8 +359,9 @@ def main() -> int:
         print(f'{e}: {len(interp.pingpong(seq))} frames {size // 1024} KB, landing drift [{drift_txt}] '
               f'({time.time() - t0:.0f}s) -> {webp}')
         if args.install:
-            shutil.copyfile(webp, os.path.join(ASSETS, e, 'anim.webp'))
-            print(f'  installed into assets/exercises/{e}/anim.webp')
+            os.makedirs(os.path.join(ANIM, e), exist_ok=True)
+            shutil.copyfile(webp, os.path.join(ANIM, e, 'anim.webp'))
+            print(f'  installed into art/anim/{e}/anim.webp')
     print('previews: build/ai-anim/<id>/anim.gif  (landing drift ~0 = clip ends on the next plate; '
           '>0.5 = it wandered, consider regenerating)')
     return 0

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Turn the hand-drawn key-frame plates into a smooth looping animation.
 
-Every exercise ships 2-5 key frames (``assets/exercises/<id>/frame-N.jpg``).
+Every exercise has 2-5 key frames (``art/plates/<id>/frame-N.jpg``; only the
+``thumb-N.jpg`` stills under ``assets/exercises`` are bundled with the app).
 Crossfading them reads as a slideshow, so this tool synthesises in-between
 frames with optical-flow morphing and bakes the whole ping-pong loop into one
-animated WebP (``assets/exercises/<id>/anim.webp``) that Flutter plays natively.
+animated WebP (``art/anim/<id>/anim.webp``) that the app downloads on demand
+(``tools/art/publish_anims.py``) and plays natively.
 
 Technique
 ---------
@@ -46,7 +48,9 @@ import numpy as np
 from PIL import Image
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-ASSETS = os.path.join(REPO, 'assets', 'exercises')
+PLATES = os.path.join(REPO, 'art', 'plates')   # key frames, the source of truth (not bundled)
+ANIM = os.path.join(REPO, 'art', 'anim')       # baked loops, shipped as a downloadable pack (not bundled)
+ASSETS = PLATES  # compatibility alias
 WIDGET = os.path.join(REPO, 'lib', 'widgets', 'exercise_illustration.dart')
 
 # --- output profile -------------------------------------------------------
@@ -74,7 +78,7 @@ def read_raster_frames() -> dict[str, int]:
 
 
 def load(exercise: str, n: int, width: int) -> np.ndarray:
-    path = os.path.join(ASSETS, exercise, f'frame-{n}.jpg')
+    path = os.path.join(PLATES, exercise, f'frame-{n}.jpg')
     im = cv2.imread(path, cv2.IMREAD_COLOR)
     if im is None:
         raise SystemExit('missing plate ' + path)
@@ -160,11 +164,11 @@ def encode(frames, out_path: str, quality: int, method: int) -> int:
 
 
 def up_to_date(exercise: str, keys: int) -> bool:
-    out = os.path.join(ASSETS, exercise, 'anim.webp')
+    out = os.path.join(ANIM, exercise, 'anim.webp')
     if not os.path.exists(out):
         return False
     stamp = os.path.getmtime(out)
-    return all(os.path.getmtime(os.path.join(ASSETS, exercise, f'frame-{i + 1}.jpg')) <= stamp
+    return all(os.path.getmtime(os.path.join(PLATES, exercise, f'frame-{i + 1}.jpg')) <= stamp
                for i in range(keys))
 
 
@@ -206,7 +210,8 @@ def main() -> int:
     t0 = time.time()
     for exercise in todo:
         keys = raster[exercise]
-        out = os.path.join(ASSETS, exercise, 'anim.webp')
+        out = os.path.join(ANIM, exercise, 'anim.webp')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         if not args.force and not args.preview and up_to_date(exercise, keys):
             total += os.path.getsize(out)
             continue

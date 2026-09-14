@@ -194,6 +194,15 @@ class S {
     'pause': {'ko': '일시정지', 'en': 'Pause'},
     // guide
     'guideTitle': {'ko': '운동 가이드', 'en': 'Exercise guide'},
+    'animPackTitle': {'ko': '동작 애니메이션 내려받기', 'en': 'Download the animations'},
+    'animPackBody': {
+      'ko': '큰 그림을 처음 열 때 종목마다 자동으로 받습니다(약 0.4MB). 전부 미리 받아두면 오프라인에서도 움직입니다({n}종목, 약 {mb}MB).',
+      'en': 'Each exercise fetches its loop the first time you open it (~0.4 MB). Download all {n} now (~{mb} MB) to have them offline.',
+    },
+    'animPackAll': {'ko': '전부 받기', 'en': 'Get all'},
+    'animPackProgress': {'ko': '내려받는 중 {d}/{t}', 'en': 'Downloading {d}/{t}'},
+    'animPackDone': {'ko': '애니메이션 {n}개 준비됨', 'en': '{n} animations ready'},
+    'animPackFailed': {'ko': '{n}개를 못 받았습니다. 연결을 확인하고 다시 시도하세요.', 'en': '{n} failed. Check the connection and try again.'},
     'equipment': {'ko': '도구', 'en': 'Equipment'},
     'bodyweight': {'ko': '맨몸', 'en': 'Bodyweight'},
     'difficulty': {'ko': '난이도', 'en': 'Difficulty'},
