@@ -146,10 +146,17 @@ class ScheduleConfig {
   /// always the last seven, counted from whenever the user trained.
   static const sessionsPerWeek = 6;
 
-  /// Sessions per muscle group per week: the split rotates through the six
-  /// training days, so this is 6 / split length — a 3-way split lands on
-  /// exactly the "2+ times a week" ACSM 2026 asks for.
-  double get weeklyFrequency => sessionsPerWeek / split.days;
+  /// Sessions per muscle group per week. The split rotates through the six
+  /// training days; a 3-way split hits every part 6/3 = 2 times. The 4- and
+  /// 5-way splits would fall short (1.5 / 1.2), so their templates give every
+  /// part a second appearance as a *secondary* part on another day (one
+  /// exercise there) — see AcsmScheduler.template — which brings them to
+  /// 2 × 6/4 = 3.0 and 2 × 6/5 = 2.4. ACSM 2026 asks for 2+.
+  double get weeklyFrequency => switch (split) {
+        SplitType.split3 => 2.0,
+        SplitType.split4 => 3.0,
+        SplitType.split5 => 2.4,
+      };
 
   /// ACSM 2026: every major muscle group 2+ times a week.
   bool get meetsAcsmFrequency => weeklyFrequency >= 2;

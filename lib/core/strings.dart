@@ -529,6 +529,27 @@ class S {
     'didIt': {'ko': '했어요', 'en': 'Did it'},
     'trainAnyway': {'ko': '그래도 오늘 운동하기', 'en': 'Train anyway'},
     'weeklySchedule': {'ko': '주간 스케줄', 'en': 'Week view'},
+    'restOrSide': {'ko': '휴식 · 대체운동', 'en': 'Rest · other activity'},
+    'restOrSideBody': {
+      'ko': '오늘은 근력 대신 쉬거나 다른 활동을 합니다. 근력 순환은 내일부터 이어집니다.',
+      'en': 'Rest or do something else today instead of strength; the rotation resumes tomorrow.'
+    },
+    'restOnly': {'ko': '휴식 (오늘은 운동 없음)', 'en': 'Rest (no training today)'},
+    'aiUpdate': {'ko': 'AI 스케줄 업데이트', 'en': 'AI schedule update'},
+    'aiUpdateSub': {
+      'ko': '최근 수행 기록으로 횟수·종목을 다시 맞춥니다 (방식·분할은 그대로)',
+      'en': 'Re-fits reps and exercises to your recent logs (tracks and split unchanged)'
+    },
+    'aiUpdated': {
+      'ko': '최근 기록을 반영해 스케줄을 갱신했습니다 (목표 횟수 ×{f})',
+      'en': 'Schedule refreshed from your recent logs (target reps ×{f})'
+    },
+    'logPastDay': {'ko': '{date} 기록', 'en': 'Log {date}'},
+    'pickSessionForDay': {'ko': '그날 무엇을 했나요?', 'en': 'What did you do that day?'},
+    'freqSecondaryNote': {
+      'ko': '4·5분할은 세션마다 보조 부위 운동을 1개씩 넣어 모든 부위가 주 2회 이상 자극되게 짭니다 (ACSM 2026).',
+      'en': '4- and 5-day splits add one secondary-part exercise per session so every muscle group is hit 2+ times a week (ACSM 2026).'
+    },
     'weekGlance': {'ko': '이번 주 한눈에', 'en': 'This week at a glance'},
     'weekGlanceSub': {'ko': '지난 3일 · 오늘 · 앞으로 3일', 'en': 'Last 3 days · today · next 3'},
     'todayShort': {'ko': '오늘', 'en': 'Today'},
@@ -624,5 +645,149 @@ class S {
       'ko': 'GitHub 릴리스에서 최신 빌드를 받아 설치합니다. 로컬에서 만든 빌드를 쓰고 있다면 항상 새 빌드가 있다고 표시될 수 있습니다.',
       'en': 'Installs the latest build from the GitHub release. A locally built APK will usually look out of date here.'
     },
+    // ---------------- paid tier: trainer marketplace (phase 1) ----------------
+    'tabTrainers': {'ko': '트레이너', 'en': 'Trainers'},
+    'trFindTitle': {'ko': '트레이너 찾기', 'en': 'Find a trainer'},
+    'trBecomeTitle': {'ko': '트레이너로 활동하기', 'en': 'Become a trainer'},
+    'trBecomeSub': {
+      'ko': '프로필·사진·가격표를 올리면 고객이 찾아옵니다',
+      'en': 'Put up a profile, photos and prices so clients can find you'
+    },
+    // states every trainer screen can land in
+    'trSignInNeeded': {'ko': '로그인이 필요합니다', 'en': 'Sign in required'},
+    'trSignInSub': {
+      'ko': '트레이너 기능은 로그인한 계정에 연결됩니다. 프로필 · 설정에서 로그인해 주세요.',
+      'en': 'Trainer features are tied to a signed-in account. Sign in from Profile & settings.'
+    },
+    'trNotReady': {'ko': '준비 중입니다', 'en': 'Not available yet'},
+    'trNotReadySub': {
+      'ko': '트레이너 마켓플레이스 서버가 아직 준비되지 않았습니다. 잠시 후 다시 시도해 주세요.',
+      'en': 'The marketplace backend is not up yet. Please try again later.'
+    },
+    'trRetry': {'ko': '다시 시도', 'en': 'Try again'},
+    'trEmpty': {'ko': '아직 등록된 트레이너가 없습니다', 'en': 'No trainers yet'},
+    'trEmptySub': {
+      'ko': '승인된 트레이너가 생기면 여기에 나타납니다.',
+      'en': 'Approved trainers will show up here.'
+    },
+    // tier badges and registration status
+    'trTierBasic': {'ko': '기본', 'en': 'Basic'},
+    'trTierReputable': {'ko': '좋은 평판', 'en': 'Good reputation'},
+    'trTierMaster': {'ko': '마스터', 'en': 'Master'},
+    'trStatusPending': {'ko': '검토 중', 'en': 'Under review'},
+    'trStatusPendingSub': {
+      'ko': '관리자 승인 후 「트레이너 찾기」 목록에 나타납니다.',
+      'en': 'You appear in the list once an admin approves you.'
+    },
+    'trStatusActive': {'ko': '활동 중', 'en': 'Active'},
+    'trStatusActiveSub': {
+      'ko': '목록에 노출되고 있습니다.',
+      'en': 'You are visible in the list.'
+    },
+    'trStatusHidden': {'ko': '숨김', 'en': 'Hidden'},
+    'trStatusHiddenSub': {
+      'ko': '목록에서 내려가 있습니다.',
+      'en': 'You are currently off the list.'
+    },
+    // numbers on a card
+    'trScore': {'ko': '점수', 'en': 'Score'},
+    'trReviews': {'ko': '리뷰', 'en': 'Reviews'},
+    'trReviewCount': {'ko': '리뷰 {n}개', 'en': '{n} reviews'},
+    'trFrom': {'ko': '최저', 'en': 'from'},
+    'trPrice': {'ko': '{n}원', 'en': '₩{n}'},
+    'trNoPrice': {'ko': '가격표 준비 중', 'en': 'No plans yet'},
+    'trFilterAll': {'ko': '전체', 'en': 'All'},
+    // specialty tags — ids live in models/trainer.dart
+    'trSpec_bodyweight': {'ko': '맨몸', 'en': 'Bodyweight'},
+    'trSpec_machine': {'ko': '기구', 'en': 'Machines'},
+    'trSpec_strength': {'ko': '근력', 'en': 'Strength'},
+    'trSpec_diet': {'ko': '다이어트', 'en': 'Fat loss'},
+    'trSpec_rehab': {'ko': '재활', 'en': 'Rehab'},
+    'trSpec_posture': {'ko': '자세교정', 'en': 'Posture'},
+    'trSpec_senior': {'ko': '시니어', 'en': 'Senior'},
+    'trSpec_cardio': {'ko': '유산소', 'en': 'Cardio'},
+    // my trainer profile
+    'trProfileTitle': {'ko': '트레이너 프로필', 'en': 'Trainer profile'},
+    'trDisplayName': {'ko': '활동명', 'en': 'Display name'},
+    'trDisplayNameHint': {'ko': '고객에게 보이는 이름', 'en': 'The name clients see'},
+    'trBio': {'ko': '소개', 'en': 'About you'},
+    'trBioHint': {
+      'ko': '어떤 운동을 누구에게 어떻게 가르치는지 적어 주세요.',
+      'en': 'Say what you coach, for whom, and how.'
+    },
+    'trSpecialties': {'ko': '전문 분야', 'en': 'Specialties'},
+    'trCerts': {'ko': '자격증', 'en': 'Certifications'},
+    'trCertAdd': {'ko': '자격증 추가', 'en': 'Add certification'},
+    'trCertName': {'ko': '자격증 이름', 'en': 'Certification'},
+    'trCertIssuer': {'ko': '발급 기관', 'en': 'Issuer'},
+    'trCertVerified': {'ko': '확인됨', 'en': 'Verified'},
+    'trCertNone': {'ko': '등록된 자격증이 없습니다', 'en': 'No certifications yet'},
+    'trPhotos': {'ko': '사진', 'en': 'Photos'},
+    'trPhotoAdd': {'ko': '사진 추가', 'en': 'Add photo'},
+    'trPhotoNone': {
+      'ko': '사진이 없습니다. 첫 장이 목록의 대표 사진이 됩니다.',
+      'en': 'No photos yet. The first one becomes your cover.'
+    },
+    'trPhotoDelete': {'ko': '이 사진을 지울까요?', 'en': 'Delete this photo?'},
+    'trPhotoFailed': {
+      'ko': '사진을 올리지 못했습니다. 연결을 확인해 주세요.',
+      'en': 'Could not upload the photo. Check your connection.'
+    },
+    'trPlans': {'ko': '가격표', 'en': 'Price list'},
+    'trPlansSub': {
+      'ko': '가격은 트레이너가 직접 정합니다.',
+      'en': 'You set your own prices.'
+    },
+    'trPlanAdd': {'ko': '플랜 추가', 'en': 'Add plan'},
+    'trPlanNone': {'ko': '등록된 플랜이 없습니다', 'en': 'No plans yet'},
+    'trPlanTitle': {'ko': '플랜 이름', 'en': 'Plan name'},
+    'trPlanTitleHint': {'ko': '예) 4주 코칭', 'en': 'e.g. 4-week coaching'},
+    'trPlanDesc': {'ko': '설명', 'en': 'Description'},
+    'trPlanPrice': {'ko': '가격 (원)', 'en': 'Price (KRW)'},
+    'trPlanWeeks': {'ko': '기간 (주)', 'en': 'Weeks'},
+    'trPlanSessions': {
+      'ko': '횟수 (비우면 무제한)',
+      'en': 'Sessions (blank = unlimited)'
+    },
+    'trPlanActive': {'ko': '판매 중', 'en': 'On sale'},
+    'trPlanDelete': {'ko': '이 플랜을 지울까요?', 'en': 'Delete this plan?'},
+    'trWeeks': {'ko': '{n}주', 'en': '{n} weeks'},
+    'trSessions': {'ko': '{n}회', 'en': '{n} sessions'},
+    'trUnlimited': {'ko': '횟수 무제한', 'en': 'Unlimited'},
+    'trSaved': {'ko': '저장했습니다', 'en': 'Saved'},
+    'trSaveFailed': {
+      'ko': '저장하지 못했습니다. 연결을 확인해 주세요.',
+      'en': 'Could not save. Check your connection.'
+    },
+    'trNameRequired': {
+      'ko': '활동명을 입력해 주세요.',
+      'en': 'Please enter a display name.'
+    },
+    'trRegister': {'ko': '트레이너 등록', 'en': 'Register as a trainer'},
+    'trRegisterNote': {
+      'ko': '등록하면 「검토 중」으로 시작합니다. 관리자 승인 후 목록에 나타납니다.',
+      'en': 'You start under review. An admin approval puts you in the list.'
+    },
+    'trReviewBodyHidden': {
+      'ko': '리뷰 본문은 고객에게만 보입니다. 트레이너에게는 점수 · 등급 · 리뷰 수만 표시됩니다.',
+      'en': 'Review text is for the client only — you see the score, tier and count.'
+    },
+    // trainer detail
+    'trDetailTitle': {'ko': '트레이너', 'en': 'Trainer'},
+    'trAbout': {'ko': '소개', 'en': 'About'},
+    'trStart': {'ko': '이 트레이너와 시작하기', 'en': 'Start with this trainer'},
+    'trStartPending': {
+      'ko': '결제 연동 준비 중 — 2단계',
+      'en': 'Payments arrive in phase 2'
+    },
+    'trStartMade': {
+      'ko': '신청이 접수되었습니다. 결제 연동 준비 중 — 2단계',
+      'en': 'Request noted. Payments arrive in phase 2.'
+    },
+    'trStartFailed': {
+      'ko': '신청하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+      'en': 'Could not send the request. Please try again later.'
+    },
+    'trPickPlan': {'ko': '플랜을 선택해 주세요.', 'en': 'Pick a plan first.'},
   };
 }

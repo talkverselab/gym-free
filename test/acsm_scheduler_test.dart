@@ -136,8 +136,22 @@ void main() {
   test('a 3-way split over six days reaches the ACSM 2x per week', () {
     expect(config(split: SplitType.split3).meetsAcsmFrequency, isTrue);
     expect(config(split: SplitType.split3).weeklyFrequency, 2.0);
-    expect(config(split: SplitType.split4).meetsAcsmFrequency, isFalse);
-    expect(config(split: SplitType.split5).meetsAcsmFrequency, isFalse);
+    // 4- and 5-way splits reach 2x through a secondary part on another day
+    expect(config(split: SplitType.split4).meetsAcsmFrequency, isTrue);
+    expect(config(split: SplitType.split4).weeklyFrequency, 3.0);
+    expect(config(split: SplitType.split5).meetsAcsmFrequency, isTrue);
+    expect(config(split: SplitType.split5).weeklyFrequency, 2.4);
+  });
+
+  test('every body part appears on exactly two template days of a 4/5 split', () {
+    for (final split in [SplitType.split4, SplitType.split5]) {
+      final tmpl = AcsmScheduler.template(split);
+      for (final part in BodyPart.values) {
+        if (part == BodyPart.cardio) continue;
+        final n = tmpl.where((t) => t.parts.contains(part) || t.secondary.contains(part)).length;
+        expect(n, 2, reason: '$split: $part appears on $n days');
+      }
+    }
   });
 
   test('the second variant of a split day prefers different exercises', () {

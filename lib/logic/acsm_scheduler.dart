@@ -25,29 +25,42 @@ import 'level_model.dart';
 /// last two logged sessions and the next schedule nudges the target up.
 class AcsmScheduler {
   /// Body parts trained on each day of a split, with its title string key.
-  static List<({String titleKey, List<BodyPart> parts})> template(
-      SplitType split) {
+  ///
+  /// [parts] are the day's focus and get most of the exercises. [secondary]
+  /// parts get one exercise each: over the six-day rotation a 4- or 5-way
+  /// split alone would train each part only 1.5 / 1.2 times a week, short of
+  /// ACSM 2026's "every major muscle group 2+ times". Giving every part a
+  /// second, lighter appearance on another day fixes that (each part now
+  /// shows up on exactly two template days) without turning the split back
+  /// into a full-body plan. A 3-way split already hits 2×.
+  static List<({String titleKey, List<BodyPart> parts, List<BodyPart> secondary})>
+      template(SplitType split) {
     switch (split) {
       case SplitType.split3:
         return const [
-          (titleKey: 'dayPush', parts: [BodyPart.chest, BodyPart.shoulders, BodyPart.triceps]),
-          (titleKey: 'dayPull', parts: [BodyPart.back, BodyPart.biceps]),
-          (titleKey: 'dayLegsCore', parts: [BodyPart.legs, BodyPart.glutes, BodyPart.core]),
+          (titleKey: 'dayPush', parts: [BodyPart.chest, BodyPart.shoulders, BodyPart.triceps], secondary: []),
+          (titleKey: 'dayPull', parts: [BodyPart.back, BodyPart.biceps], secondary: []),
+          (titleKey: 'dayLegsCore', parts: [BodyPart.legs, BodyPart.glutes, BodyPart.core], secondary: []),
         ];
+      // Secondary parts are placed so that no part lands on two consecutive
+      // days (48 h rule, wrap-around included): with four days the only
+      // non-adjacent pairs are (1,3) and (2,4), so days 1/3 mirror each
+      // other and so do 2/4.
       case SplitType.split4:
         return const [
-          (titleKey: 'dayChestTri', parts: [BodyPart.chest, BodyPart.triceps]),
-          (titleKey: 'dayBackBi', parts: [BodyPart.back, BodyPart.biceps]),
-          (titleKey: 'dayShoulderCore', parts: [BodyPart.shoulders, BodyPart.core]),
-          (titleKey: 'dayLegs', parts: [BodyPart.legs, BodyPart.glutes]),
+          (titleKey: 'dayChestTri', parts: [BodyPart.chest, BodyPart.triceps], secondary: [BodyPart.shoulders, BodyPart.core]),
+          (titleKey: 'dayBackBi', parts: [BodyPart.back, BodyPart.biceps], secondary: [BodyPart.legs, BodyPart.glutes]),
+          (titleKey: 'dayShoulderCore', parts: [BodyPart.shoulders, BodyPart.core], secondary: [BodyPart.chest, BodyPart.triceps]),
+          (titleKey: 'dayLegs', parts: [BodyPart.legs, BodyPart.glutes], secondary: [BodyPart.back, BodyPart.biceps]),
         ];
+      // Five days: every part's two appearances are at least one day apart.
       case SplitType.split5:
         return const [
-          (titleKey: 'dayChest', parts: [BodyPart.chest]),
-          (titleKey: 'dayBack', parts: [BodyPart.back]),
-          (titleKey: 'dayShoulder', parts: [BodyPart.shoulders]),
-          (titleKey: 'dayLegs', parts: [BodyPart.legs, BodyPart.glutes]),
-          (titleKey: 'dayArmsCore', parts: [BodyPart.biceps, BodyPart.triceps, BodyPart.core]),
+          (titleKey: 'dayChest', parts: [BodyPart.chest], secondary: [BodyPart.shoulders]),
+          (titleKey: 'dayBack', parts: [BodyPart.back], secondary: [BodyPart.legs, BodyPart.glutes, BodyPart.triceps]),
+          (titleKey: 'dayShoulder', parts: [BodyPart.shoulders], secondary: [BodyPart.biceps, BodyPart.core]),
+          (titleKey: 'dayLegs', parts: [BodyPart.legs, BodyPart.glutes], secondary: [BodyPart.chest]),
+          (titleKey: 'dayArmsCore', parts: [BodyPart.biceps, BodyPart.triceps, BodyPart.core], secondary: [BodyPart.back]),
         ];
     }
   }
@@ -139,12 +152,15 @@ class AcsmScheduler {
     // repeated.
     for (var i = 0; i < tmpl.length * rotationVariants; i++) {
       final t = tmpl[i % tmpl.length];
-      final picks = _pickForDay(cfg, basePool, t.parts, used, prefs);
+      final picks = _pickForDay(cfg, basePool, t.parts, used, prefs,
+          secondary: t.secondary);
       days.add(ScheduleDay(
         index: i + 1,
         weekday: 0,
         titleKey: t.titleKey,
-        parts: t.parts,
+        // secondary parts count as trained on this day too, so carry-overs
+        // for them can attach here
+        parts: [...t.parts, ...t.secondary],
         items: picks.map((e) => prescribe(e, cfg, factor)).toList(),
         warmupMin: cfg.minutesPerSession >= 45 ? 10 : 6,
         cardioMin: remaining <= 0 ? 0 : perDayCardio.clamp(10, 40),
@@ -240,8 +256,9 @@ class AcsmScheduler {
     List<ExerciseDef> basePool,
     List<BodyPart> parts,
     Set<String> used,
-    ExercisePrefs prefs,
-  ) {
+    ExercisePrefs prefs, {
+    List<BodyPart> secondary = const [],
+  }) {
     final order = _orderWith(prefs);
     // what you have trained long enough to be trusted with
     final maxDifficulty = cfg.experienceLevel + 1;
@@ -280,7 +297,9 @@ class AcsmScheduler {
         return order(a, b);
       });
 
-    final want = exerciseCount(cfg);
+    // secondary parts take one slot each off the top; the focus parts share
+    // the rest (never fewer than the floor)
+    final want = math.max(_minExercises, exerciseCount(cfg) - secondary.length);
     final picked = <ExerciseDef>[];
 
     void take(ExerciseDef? e) {
@@ -347,6 +366,21 @@ class AcsmScheduler {
             (e) => !picked.any((p) => p.id == e.id) && !used.contains(e.id));
         if (bw != null) picked[picked.length - 1] = bw;
       }
+    }
+
+    // One exercise per secondary part — the lighter second touch that keeps
+    // every part at 2+ sessions a week on 4- and 5-way splits. Fresh ones
+    // first, then anything that fits.
+    for (final part in secondary) {
+      final options = [
+        ...basePool.where((e) => fits(e) && e.part == part),
+        ..._fallback.where((e) =>
+            fits(e) && e.part == part && !basePool.any((b) => b.id == e.id)),
+      ]..sort(order);
+      final pick = firstOf(options,
+              (e) => !picked.any((p) => p.id == e.id) && !used.contains(e.id)) ??
+          firstOf(options, (e) => !picked.any((p) => p.id == e.id));
+      take(pick);
     }
 
     for (final e in picked) {

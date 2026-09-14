@@ -114,9 +114,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: S.t('remakeSchedule'),
               subtitle: S.t('remakeScheduleSub'),
               onTap: () async {
+                final nav = Navigator.of(context);
                 final s = await Storage.loadSchedule();
                 if (!mounted) return;
-                await Navigator.of(context).push(MaterialPageRoute(
+                await nav.push(MaterialPageRoute(
                     builder: (_) => ScheduleSetupScreen(initial: s?.config)));
               },
             ),

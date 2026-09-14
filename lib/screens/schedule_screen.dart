@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/side_activities.dart';
 import '../data/storage.dart';
+import '../logic/acsm_scheduler.dart';
 import '../logic/rotation.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
@@ -382,6 +383,33 @@ class ScheduleScreenState extends State<ScheduleScreen> {
               ],
             ),
           ),
+          // the two things people reach for on a given day: skip strength
+          // today (rest / run / hike) and let the plan re-fit to the logs
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                        foregroundColor: GfColors.cyan,
+                        side: const BorderSide(color: GfColors.cyan)),
+                    icon: const Icon(Icons.self_improvement, size: 18),
+                    label: Text(S.t('restOrSide')),
+                    onPressed: _loggedToday ? null : () => _restOrSide(s),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.auto_awesome, size: 18),
+                    label: Text(S.t('aiUpdate')),
+                    onPressed: () => _aiUpdate(s),
+                  ),
+                ),
+              ],
+            ),
+          ),
           if (_offDay) _offDayCard(s) else _todayCard(s),
           // the wizard again — tracks, split, machines, side activities.
           // Was only the tune icon in the app bar, which nobody found.
@@ -475,6 +503,9 @@ class ScheduleScreenState extends State<ScheduleScreen> {
             if (!cfg.meetsAcsmFrequency) ...[
               const SizedBox(height: 6),
               _note(Icons.info_outline, S.t('freqLowNote')),
+            ] else if (cfg.split != SplitType.split3) ...[
+              const SizedBox(height: 6),
+              _note(Icons.info_outline, S.t('freqSecondaryNote')),
             ],
             if (s.makeups.isNotEmpty) ...[
               const SizedBox(height: 6),
@@ -675,6 +706,188 @@ class ScheduleScreenState extends State<ScheduleScreen> {
         .showSnackBar(SnackBar(content: Text(S.t('logSaved'))));
   }
 
+  /// Today becomes a rest day or a side activity (a one-off); the strength
+  /// rotation simply continues tomorrow.
+  Future<void> _restOrSide(TrainingSchedule s) async {
+    final ko = S.isKo;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: GfColors.surface,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          children: [
+            Text(S.t('restOrSide'),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 6),
+            Text(S.t('restOrSideBody'),
+                style: const TextStyle(
+                    color: GfColors.textDim, fontSize: 13, height: 1.4)),
+            const SizedBox(height: 12),
+            Card(
+              color: GfColors.surfaceHi,
+              child: ListTile(
+                leading: const Icon(Icons.bedtime_outlined, color: GfColors.cyan),
+                title: Text(S.t('restOnly'),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                onTap: () => Navigator.pop(ctx, 'rest'),
+              ),
+            ),
+            for (final a in kSideActivities)
+              Card(
+                color: GfColors.surfaceHi,
+                child: ListTile(
+                  leading: Icon(a.icon, color: GfColors.cyan),
+                  title: Text(a.name(ko),
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text('${a.defaultMinutes}${S.t('minutes')}',
+                      style: const TextStyle(
+                          color: GfColors.textDim, fontSize: 12)),
+                  onTap: () => Navigator.pop(ctx, a.id),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null) return;
+    final def = sideActivityById(picked);
+    await Storage.saveSchedule(
+        s.withSideOn(
+            _today,
+            SideSession(
+                activityId: picked,
+                weekday: _today.weekday,
+                minutes: def?.defaultMinutes ?? 0)),
+        reason: picked == 'rest' ? 'rest day' : 'side day');
+    _trainAnyway = false;
+    await reload();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(S.t('sideTodaySet').replaceFirst(
+            '{name}', def?.name(ko) ?? S.t('restShort')))));
+  }
+
+  /// Regenerate the plan from the same settings, with the recent logs
+  /// steering reps and exercise choice. Keeps the place in the rotation and
+  /// any carry-overs, so nothing the user is in the middle of is lost.
+  Future<void> _aiUpdate(TrainingSchedule s) async {
+    final recent = await Storage.recentLogs();
+    final fresh = AcsmScheduler.generate(s.config, recent: recent, prefs: _prefs);
+    final factor = AcsmScheduler.progressionFactor(recent);
+    final next = fresh.copyWith(
+      nextIndex: fresh.wrap(s.nextIndex),
+      makeups: s.makeups,
+    );
+    await Storage.saveSchedule(next, reason: 'ai update');
+    await reload();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(S
+            .t('aiUpdated')
+            .replaceFirst('{f}', factor.toStringAsFixed(2)))));
+  }
+
+  /// A past day: edit its log, or — if nothing was logged — say what was
+  /// done that day (a session of the rotation or a side activity).
+  Future<void> _logPastDay(TrainingSchedule s, DateTime date) async {
+    final ko = S.isKo;
+    final existing = _logs[dateKeyOf(date)];
+    if (existing != null && !existing.isSide && existing.dayIndex > 0) {
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => ScheduleLogScreen(
+              day: s.days[s.wrap(existing.dayIndex - 1)], date: date)));
+      await reload();
+      return;
+    }
+    final picked = await showModalBottomSheet<Object>(
+      context: context,
+      backgroundColor: GfColors.surface,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (ctx) => SafeArea(
+        child: ConstrainedBox(
+          constraints:
+              BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            children: [
+              Text(
+                  S.t('logPastDay').replaceFirst(
+                      '{date}', '${date.month}/${date.day}'),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text(S.t('pickSessionForDay'),
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 13)),
+              const SizedBox(height: 12),
+              for (var i = 0; i < s.days.length; i++)
+                Card(
+                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  color: GfColors.surfaceHi,
+                  child: ListTile(
+                    onTap: () => Navigator.pop(ctx, i),
+                    title: Text(_sessionLabel(s, i),
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    subtitle: Text(
+                      s.days[i].items
+                          .map((it) =>
+                              exerciseByIdOrNull(it.exerciseId)?.name(ko) ??
+                              it.exerciseId)
+                          .join(' · '),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: GfColors.textDim, fontSize: 12),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(S.t('swapSideHeader'),
+                  style: const TextStyle(
+                      color: GfColors.cyan,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800)),
+              for (final a in kSideActivities)
+                Card(
+                  margin: const EdgeInsets.symmetric(vertical: 4),
+                  color: GfColors.surfaceHi,
+                  child: ListTile(
+                    leading: Icon(a.icon, color: GfColors.cyan),
+                    title: Text(a.name(ko),
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    onTap: () => Navigator.pop(ctx, a),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    if (picked is int) {
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => ScheduleLogScreen(day: s.days[picked], date: date)));
+    } else if (picked is SideActivityDef) {
+      final log = PerformanceLog.forSide(
+          SideSession(
+              activityId: picked.id,
+              weekday: date.weekday,
+              minutes: picked.defaultMinutes),
+          date)
+        ..cardioMin = picked.defaultMinutes;
+      await Storage.saveLog(log);
+    }
+    await reload();
+  }
+
   /// The week at a glance: three days back, today, three days ahead — what
   /// was done (or skipped), what is planned, where the off day falls. Tapping
   /// opens the full week view.
@@ -769,7 +982,13 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: Container(
+                      // past days open their log (or let you add one)
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: c.date.isBefore(_today)
+                            ? () => _logPastDay(s, c.date)
+                            : null,
+                        child: Container(
                         padding: const EdgeInsets.symmetric(
                             vertical: 8, horizontal: 2),
                         decoration: BoxDecoration(
@@ -815,6 +1034,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                           ],
                         ),
                       ),
+                        ),
                     ),
                   ),
               ],
