@@ -5,8 +5,10 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/side_activities.dart';
 import '../data/storage.dart';
+import '../data/advisor_state.dart';
 import '../logic/acsm_scheduler.dart';
 import '../logic/rotation.dart';
+import '../logic/schedule_advisor.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
 import '../widgets/day_log_panel.dart';
@@ -788,21 +790,83 @@ class ScheduleScreenState extends State<ScheduleScreen> {
   /// Regenerate the plan from the same settings, with the recent logs
   /// steering reps and exercise choice. Keeps the place in the rotation and
   /// any carry-overs, so nothing the user is in the middle of is lost.
+  /// "AI 일정": the rule engine in [ScheduleAdvisor] reads the last four
+  /// weeks and proposes the next rotation; the user sees every rule that
+  /// fired and confirms before it replaces the plan.
   Future<void> _aiUpdate(TrainingSchedule s) async {
-    final recent = await Storage.recentLogs();
-    final fresh = AcsmScheduler.generate(s.config, recent: recent, prefs: _prefs);
-    final factor = AcsmScheduler.progressionFactor(recent);
-    final next = fresh.copyWith(
-      nextIndex: fresh.wrap(s.nextIndex),
-      makeups: s.makeups,
+    final logs = await Storage.loadLogs();
+    final lastDeload = await AdvisorState.lastDeload();
+    ScheduleAdvisor.korean = S.isKo;
+    final report = ScheduleAdvisor.run(
+      current: s,
+      logs: logs,
+      today: _today,
+      prefs: _prefs,
+      lastDeload: lastDeload,
     );
-    await Storage.saveSchedule(next, reason: 'ai update');
+    if (!mounted) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog.adaptive(
+        backgroundColor: GfColors.surface,
+        title: Text(S.t('advTitle')),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(S.t('advIntro'),
+                  style: const TextStyle(
+                      color: GfColors.textDim, fontSize: 12, height: 1.4)),
+              const SizedBox(height: 10),
+              for (final a in report.advices)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                          a.applied
+                              ? Icons.check_circle
+                              : Icons.lightbulb_outline,
+                          size: 18,
+                          color: a.applied ? GfColors.neon : GfColors.orange),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          a.params.entries.fold(
+                              S.t(a.key),
+                              (txt, e) =>
+                                  txt.replaceAll('{${e.key}}', e.value)),
+                          style: const TextStyle(fontSize: 13, height: 1.4),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(S.t('cancel'))),
+          if (report.changed)
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(S.t('advApply'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await Storage.saveSchedule(report.schedule, reason: 'ai update');
+    if (report.deloadApplied) await AdvisorState.markDeload(_today);
     await reload();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(S
             .t('aiUpdated')
-            .replaceFirst('{f}', factor.toStringAsFixed(2)))));
+            .replaceFirst('{f}', report.factor.toStringAsFixed(2)))));
   }
 
   /// A past day: edit its log, or — if nothing was logged — say what was

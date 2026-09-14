@@ -562,6 +562,28 @@ class S {
       'en': 'Schedule refreshed from your recent logs (target reps ×{f})'
     },
     'logPastDay': {'ko': '{date} 기록', 'en': 'Log {date}'},
+    'advTitle': {'ko': 'AI 일정 판단', 'en': 'AI schedule review'},
+    'advIntro': {
+      'ko': '최근 4주 기록을 보고 아래 규칙이 적용됐습니다. 전구 표시는 제안이라 직접 바꿔야 합니다.',
+      'en': 'From the last four weeks of logs these rules fired. Bulb items are suggestions for you to act on.'
+    },
+    'advApply': {'ko': '이대로 적용', 'en': 'Apply'},
+    'advNoChange': {'ko': '바꿀 이유가 없습니다. 지금 계획을 그대로 이어갑니다.', 'en': 'Nothing to change — keep going as planned.'},
+    'advGap': {'ko': '{d}일 쉬었습니다 → 복귀 모드: 종목은 그대로, 세트 1개씩 줄여 시작', 'en': '{d} days off → returning mode: same exercises, one set fewer to start'},
+    'advBackOnTrack': {'ko': '3주째 꾸준히 했습니다 → 복귀 모드 해제, 원래 세트 수로', 'en': 'Three steady weeks → returning mode off, full sets again'},
+    'advPain': {'ko': '이번 주 메모에 통증이 있습니다 → 횟수 10% 줄이고 여유(RIR) 1회 더 남기기', 'en': 'Pain in this week\'s notes → reps down 10%, one more rep in reserve'},
+    'advDeload': {'ko': '3주 연속 잘 했습니다 → 디로드 주: 세트 1개 줄이고 횟수 15% 낮춤 (회복 뒤 더 올라갑니다)', 'en': 'Three hard weeks → deload week: one set fewer, reps down 15% (you come back stronger)'},
+    'advProgress': {'ko': '목표를 계속 넘겼습니다 → 목표 횟수 ×{f}', 'en': 'Beating the targets → target reps ×{f}'},
+    'advAddLoad': {'ko': '2회 연속 2회 이상 초과: {list} → 무게를 올릴 때입니다', 'en': 'Cleared by 2+ reps twice: {list} → time to add load'},
+    'advStruggle': {'ko': '최근 2주 이행률 {a}% → 세트 1개 줄여 다시 습관부터', 'en': 'Adherence {a}% in two weeks → one set fewer, rebuild the habit'},
+    'advTimePressure': {'ko': '4번 연속 뒤쪽 세트를 못 채웠습니다(횟수는 정상) → 종목 1개 줄임', 'en': 'Four sessions cut short (reps fine) → one exercise fewer'},
+    'advCardioLow': {'ko': '최근 7일 유산소 {m}분 / 목표 {t}분 → 운동일마다 유산소 10분 추가', 'en': 'Cardio {m} of {t} min this week → +10 min on training days'},
+    'advCardioCovered': {'ko': '다른 활동으로 유산소 {m}분을 이미 채웠습니다 → 운동일 유산소 제외', 'en': 'Other activities already cover {m} min of cardio → none on training days'},
+    'advNeglected': {'ko': '{part}을(를) {d}일째 안 했습니다 → 다음 세션을 {part} 날로', 'en': '{part} untrained for {d} days → next session is a {part} day'},
+    'advSwapped': {'ko': '2번 이상 건너뛴 종목: {list} → 다른 종목으로 교체', 'en': 'Skipped twice or more: {list} → swapped out'},
+    'advPlateau': {'ko': '4번 연속 딱 목표만큼만: {list} → 목표 횟수 +1', 'en': 'Exactly on target four times: {list} → target reps +1'},
+    'advSplitDown': {'ko': '실제로는 주 {n}회 훈련 → 3분할로 바꿔 부위별 주 2회를 지킵니다', 'en': 'Really training {n}×/week → 3-day split so each part still gets twice a week'},
+    'advSplitUp': {'ko': '주 {n}회나 하고 있습니다 → 4·5분할로 늘려도 됩니다(설정에서)', 'en': 'Training {n}×/week → a 4- or 5-day split would fit (in setup)'},
     'pickSessionForDay': {'ko': '그날 무엇을 했나요?', 'en': 'What did you do that day?'},
     'freqSecondaryNote': {
       'ko': '4·5분할은 세션마다 보조 부위 운동을 1개씩 넣어 모든 부위가 주 2회 이상 자극되게 짭니다 (ACSM 2026).',
