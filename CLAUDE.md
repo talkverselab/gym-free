@@ -15,6 +15,13 @@
   트레이너–고객 온라인 연결에 수수료, 가격은 트레이너가 정함, 엄지 4단계(투썸다운은 점수 제외·5개↑ 목록 숨김)→10점,
   등급 기본/좋은 평판/마스터, 트레이너는 리뷰 못 봄, 계약 중 고객 스케줄 읽기 + 제안만(컨펌은 고객),
   유료는 세션 풀 영상 촬영 + AI 횟수·고객 수정 횟수 병기. 쇼핑몰(기구·영양제)은 2차.
+  - **1단계 앱 구현 완료(2026-09-14)**: 하단 5번째 탭 「트레이너」(`screens/trainers_screen.dart` ·
+    `trainer_detail_screen.dart`)와 프로필·설정의 「트레이너로 활동하기」(`trainer_profile_screen.dart`),
+    공용 조각 `trainer_common.dart`, 모델 `models/trainer.dart`, 질의 `services/trainer_service.dart`,
+    사진 버킷 SQL `supabase/migrations/20260914_trainer_storage.sql`, 테스트 `test/trainer_test.dart`.
+    사진은 `image_picker` → `trainer-photos/<user_id>/`. **SQL 2개를 Supabase에 아직 안 돌려서**
+    화면은 「준비 중」으로 뜬다. 결제·계약 관리는 2단계 스텁(`contracts` 행만 `pending_payment`로 생성).
+    자세한 구현 상태는 문서 11절.
 
 ## 기술 스택
 - **Flutter** (Android 우선, 개발 PC가 Windows라 iOS 빌드 불가), 패키지명 `com.gymfree.gymfree`

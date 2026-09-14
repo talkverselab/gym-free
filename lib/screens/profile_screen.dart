@@ -11,6 +11,7 @@ import '../services/update_service.dart';
 import 'login_screen.dart';
 import 'onboarding_screen.dart';
 import 'schedule_setup_screen.dart';
+import 'trainer_profile_screen.dart';
 import 'update_screen.dart';
 
 /// Profile card on top, then the settings the user can actually change and
@@ -120,6 +121,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 await nav.push(MaterialPageRoute(
                     builder: (_) => ScheduleSetupScreen(initial: s?.config)));
               },
+            ),
+            // paid tier: the same account can grow a trainer role
+            _tile(
+              icon: Icons.sports_gymnastics,
+              title: S.t('trBecomeTitle'),
+              subtitle: S.t('trBecomeSub'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => const TrainerProfileScreen())),
             ),
             _languageTile(),
             // Android installs release APKs itself; on iOS the update path is

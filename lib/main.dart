@@ -14,6 +14,7 @@ import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/schedule_screen.dart';
+import 'screens/trainers_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -116,6 +117,7 @@ class _MainShellState extends State<MainShell> {
   final _homeKey = GlobalKey<HomeScreenState>();
   final _historyKey = GlobalKey<HistoryScreenState>();
   final _scheduleKey = GlobalKey<ScheduleScreenState>();
+  final _trainersKey = GlobalKey<TrainersScreenState>();
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +129,7 @@ class _MainShellState extends State<MainShell> {
           ScheduleScreen(key: _scheduleKey),
           const GuideScreen(),
           HistoryScreen(key: _historyKey),
+          TrainersScreen(key: _trainersKey),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -138,6 +141,7 @@ class _MainShellState extends State<MainShell> {
           if (i == 0) _homeKey.currentState?.reload();
           if (i == 1) _scheduleKey.currentState?.reload();
           if (i == 3) _historyKey.currentState?.reload();
+          if (i == 4) _trainersKey.currentState?.reload();
         },
         destinations: [
           NavigationDestination(
@@ -157,6 +161,11 @@ class _MainShellState extends State<MainShell> {
               icon: const Icon(Icons.bar_chart_outlined),
               selectedIcon: const Icon(Icons.bar_chart, color: GfColors.neon),
               label: S.t('tabHistory')),
+          // paid tier entry point — the marketplace list
+          NavigationDestination(
+              icon: const Icon(Icons.people_alt_outlined),
+              selectedIcon: const Icon(Icons.people_alt, color: GfColors.neon),
+              label: S.t('tabTrainers')),
         ],
       ),
     );

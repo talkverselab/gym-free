@@ -108,3 +108,41 @@ score = (Σ 반영점수 + 7.5 × 3) / (반영 리뷰 수 + 3)      → 소수 �
 | 3 | 유료 세션 풀 영상 녹화·업로드(R2) + AI/수정 횟수 병기 + 트레이너 뷰어 | |
 | 4 | 평가·점수·등급 배치·자동 숨김 | |
 | 5 | 쇼핑몰(제휴 링크 → 자체) | |
+
+## 11. 앱 구현 상태 (2026-09-14, 1단계)
+
+1단계를 앱에 넣었다. **SQL 두 개는 아직 프로젝트에 적용되지 않았고**, 그 전까지 모든 트레이너
+화면은 「준비 중입니다」 상태로 뜬다(크래시 없음). 적용 순서:
+`supabase/migrations/20260913_trainer_marketplace.sql` → `supabase/migrations/20260914_trainer_storage.sql`.
+
+### 들어간 것
+
+| 파일 | 내용 |
+|---|---|
+| `lib/models/trainer.dart` | `Trainer` · `TrainerCert` · `TrainerPhoto` · `TrainerPlan` · `TrainerScore` · `TrainerListing` · `TrainerDetail`, 전문 분야 태그 목록. **`Review` 모델은 일부러 없다** |
+| `lib/services/trainer_service.dart` | Supabase 질의 전부. 실패는 예외가 아니라 `Fetched.failed`로 나온다(로그아웃 · 오프라인 · 테이블 없음 구분 없이 화면이 살아 있음) |
+| `lib/screens/trainers_screen.dart` | 5번째 탭 「트레이너 찾기」 — 카드 목록(대표 사진 · 이름 · 등급 배지 · 점수 · 리뷰 수 · 최저가), 등급→점수 정렬, 전문 분야 필터 칩, 당겨서 새로고침 |
+| `lib/screens/trainer_detail_screen.dart` | 사진 슬라이드(점 인디케이터) · 소개 · 전문 분야 · 자격증 · 플랜 선택 · 점수/등급 · 「이 트레이너와 시작하기」 |
+| `lib/screens/trainer_profile_screen.dart` | 「트레이너로 활동하기」 — 등록/수정, 사진 여러 장 업로드·삭제, 플랜 CRUD(별도 편집 페이지), 상태·등급·점수 카드 |
+| `lib/screens/trainer_common.dart` | 등급 배지(회색/라임/골드), 금액·점수 표기, 빈 상태 뷰, 사진 박스 |
+| `supabase/migrations/20260914_trainer_storage.sql` | `trainer-photos` 버킷(공개 읽기) + 폴더 주인만 쓰기 정책 |
+| `test/trainer_test.dart` | 모델 왕복 · 정렬 · 라벨 · 탭의 로그아웃 상태 위젯 테스트 |
+
+진입점: 홈 상단 사람 아이콘 → 프로필 · 설정 → **트레이너로 활동하기**, 그리고 하단 5번째 탭 **트레이너**.
+사진은 `image_picker`(Android 13+ 시스템 포토 피커라 매니페스트 권한 추가 없음)로 골라
+`trainer-photos/<user_id>/<랜덤>.jpg`에 올린다.
+
+### 지켜진 규칙
+
+- 트레이너에게는 **점수 · 등급 · 반영 리뷰 수만** 보인다. `reviews`를 읽는 코드 경로가 앱에 아예 없다.
+- 신규 등록은 `pending`. 앱에는 승인 버튼이 없고 「검토 중」 안내만 뜬다(승인은 관리자 SQL).
+- 목록은 RLS가 active만 내려주고, 클라이언트에서 한 번 더 걸러 숨김·검토 중 트레이너를 막는다.
+- 가격은 트레이너가 정한다 — 앱은 `price_krw >= 0` 말고 아무것도 강제하지 않는다.
+
+### 2단계로 미뤄둔 것 (스텁)
+
+- **결제**: 「이 트레이너와 시작하기」는 `contracts` 행을 `pending_payment`로 만들고
+  「결제 연동 준비 중 — 2단계」만 띄운다. PG 호출·상태 전이·환불 없음.
+- **계약 관리 화면 없음**: 내 트레이너 목록, 스케줄 제안·컨펌, 영상 업로드/뷰어, 평가 화면 전부 미구현.
+- 등급 배치(`recompute_trainer_tiers()`)는 아직 pg_cron에 걸려 있지 않다.
+- 사진 순서 바꾸기(드래그)와 대표 사진 지정은 없다 — 올린 순서가 곧 순서다.
