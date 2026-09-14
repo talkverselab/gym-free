@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Animate the key-frame plates with an AI image-to-video model (start + end frame).
+
+``interpolate.py`` morphs the plates with optical flow, which ghosts when two
+plates differ a lot (burpee, bicycle crunch).  This tool instead asks a video
+model to travel from plate N to plate N+1 in a 5 s clip, samples that clip for
+in-betweens and bakes the same ``anim.webp`` the app already plays.  Assets and
+the widget do not change; only the in-betweens come from a different source.
+
+Backends (pick with ``--backend``):
+  fal-kling   fal.ai  Kling 2.1 Pro image-to-video   $0.49 / clip   env FAL_KEY
+  fal-luma    fal.ai  Luma Ray 2 540p                $0.50 / clip   env FAL_KEY
+  kling       Kling official API, pro mode           ~$0.42 / clip  env KLING_ACCESS_KEY + KLING_SECRET_KEY
+
+Keys live in environment variables only - never in the repo.
+
+Usage
+-----
+    python tools/art/ai_animate.py --backend fal-kling squat pullup burpee   # pilot
+    python tools/art/ai_animate.py --backend fal-kling --dry-run squat        # cost only
+    python tools/art/ai_animate.py --backend fal-kling --install squat        # copy into assets/
+
+Clips are cached in ``build/ai-anim/<id>/pair-N.<backend>.mp4`` so a re-run
+never pays twice; delete a clip to regenerate that pair.  Previews
+(``anim.webp`` + ``anim.gif``) land next to the clips; ``--install`` copies the
+WebP over ``assets/exercises/<id>/anim.webp``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import shutil
+import sys
+import time
+
+import cv2
+import numpy as np
+import requests
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import interpolate as interp  # noqa: E402  (shares plate loading + WebP timing)
+
+REPO = interp.REPO
+ASSETS = interp.ASSETS
+OUT = os.path.join(REPO, 'build', 'ai-anim')
+
+WIDTH = interp.WIDTH
+STEPS = 10           # in-betweens sampled per pair (clip has ~120 frames; 10 keeps WebP small)
+QUALITY = interp.QUALITY
+METHOD = interp.METHOD
+
+COST = {'fal-kling': 0.49, 'fal-luma': 0.50, 'kling': 0.42}
+
+# One-line motion descriptions for the prompt; anything missing falls back to the id.
+NAMES = {
+    'squat': 'a bodyweight squat',
+    'pullup': 'a pull-up on a bar',
+    'burpee': 'a burpee',
+    'pushup': 'a push-up',
+    'plank': 'a plank hold',
+    'lunge': 'a forward lunge',
+    'situp': 'a sit-up',
+    'leg_raise': 'a lying leg raise',
+}
+
+STYLE = ('Hand-drawn instructional fitness illustration: a woman wearing a cap, '
+         'black-and-white muscle line art on light grey paper, the working muscles '
+         'shaded red, a thin red baseline under the feet. ')
+NEGATIVE = ('blur, smear, distortion, extra limbs, extra people, changing face, colour shift, '
+            'camera movement, zoom, pan, new objects, text, watermark, photo-realistic, 3d render')
+
+
+def prompt_for(exercise: str) -> str:
+    what = NAMES.get(exercise, exercise.replace('m_', 'a machine ').replace('_', ' '))
+    return (STYLE + f'She performs one slow, controlled repetition of {what}, moving smoothly '
+            'from the first pose to the last pose. Fixed camera, no camera motion, background, '
+            'paper texture, outfit and drawing style stay exactly the same throughout.')
+
+
+# ---------------------------------------------------------------- image helpers
+
+def plate_path(exercise: str, n: int) -> str:
+    return os.path.join(ASSETS, exercise, f'frame-{n}.jpg')
+
+
+def data_uri(path: str) -> str:
+    with open(path, 'rb') as fh:
+        return 'data:image/jpeg;base64,' + base64.b64encode(fh.read()).decode()
+
+
+def raw_b64(path: str) -> str:
+    with open(path, 'rb') as fh:
+        return base64.b64encode(fh.read()).decode()
+
+
+# ---------------------------------------------------------------- fal.ai queue
+
+FAL_MODELS = {
+    'fal-kling': 'fal-ai/kling-video/v2.1/pro/image-to-video',
+    'fal-luma': 'fal-ai/luma-dream-machine/ray-2/image-to-video',
+}
+
+
+def fal_key() -> str:
+    key = os.environ.get('FAL_KEY')
+    if not key:
+        raise SystemExit('FAL_KEY is not set (get one at fal.ai/dashboard/keys)')
+    return key
+
+
+def fal_submit(backend: str, exercise: str, a: str, b: str) -> dict:
+    model = FAL_MODELS[backend]
+    if backend == 'fal-kling':
+        body = {
+            'prompt': prompt_for(exercise),
+            'negative_prompt': NEGATIVE,
+            'image_url': data_uri(a),
+            'tail_image_url': data_uri(b),
+            'duration': '5',
+            'cfg_scale': 0.5,
+        }
+    else:
+        body = {
+            'prompt': prompt_for(exercise),
+            'image_url': data_uri(a),
+            'end_image_url': data_uri(b),
+            'duration': '5s',
+            'resolution': '540p',
+            'aspect_ratio': '3:4',
+            'loop': False,
+        }
+    headers = {'Authorization': 'Key ' + fal_key(), 'Content-Type': 'application/json'}
+    r = requests.post(f'https://queue.fal.run/{model}', headers=headers, json=body, timeout=120)
+    if r.status_code >= 300:
+        raise SystemExit(f'fal submit failed {r.status_code}: {r.text[:400]}')
+    return r.json()
+
+
+def fal_wait(job: dict) -> str:
+    headers = {'Authorization': 'Key ' + fal_key()}
+    t0 = time.time()
+    while True:
+        s = requests.get(job['status_url'], headers=headers, timeout=60).json()
+        st = s.get('status')
+        if st == 'COMPLETED':
+            break
+        if st not in ('IN_QUEUE', 'IN_PROGRESS'):
+            raise SystemExit('fal job failed: ' + json.dumps(s)[:400])
+        if time.time() - t0 > 900:
+            raise SystemExit('fal job timed out after 15 min')
+        print('.', end='', flush=True)
+        time.sleep(6)
+    res = requests.get(job['response_url'], headers=headers, timeout=60).json()
+    print()
+    return res['video']['url']
+
+
+# ---------------------------------------------------------------- Kling official
+
+KLING_BASE = 'https://api-singapore.klingai.com'
+
+
+def kling_token() -> str:
+    try:
+        import jwt  # PyJWT
+    except ImportError as e:  # pragma: no cover
+        raise SystemExit('pip install pyjwt') from e
+    ak, sk = os.environ.get('KLING_ACCESS_KEY'), os.environ.get('KLING_SECRET_KEY')
+    if not ak or not sk:
+        raise SystemExit('KLING_ACCESS_KEY / KLING_SECRET_KEY are not set (klingai.com/dev)')
+    now = int(time.time())
+    return jwt.encode({'iss': ak, 'exp': now + 1800, 'nbf': now - 5}, sk,
+                      algorithm='HS256', headers={'alg': 'HS256', 'typ': 'JWT'})
+
+
+def kling_submit(exercise: str, a: str, b: str, model: str) -> dict:
+    body = {
+        'model_name': model,
+        'mode': 'pro',            # image_tail (end frame) needs pro mode
+        'duration': '5',
+        'image': raw_b64(a),
+        'image_tail': raw_b64(b),
+        'prompt': prompt_for(exercise),
+        'negative_prompt': NEGATIVE,
+        'cfg_scale': 0.5,
+    }
+    headers = {'Authorization': 'Bearer ' + kling_token(), 'Content-Type': 'application/json'}
+    r = requests.post(KLING_BASE + '/v1/videos/image2video', headers=headers, json=body, timeout=120)
+    js = r.json()
+    if r.status_code >= 300 or js.get('code') != 0:
+        raise SystemExit(f'kling submit failed {r.status_code}: {r.text[:400]}')
+    return js['data']
+
+
+def kling_wait(task: dict) -> str:
+    t0 = time.time()
+    while True:
+        headers = {'Authorization': 'Bearer ' + kling_token()}
+        js = requests.get(KLING_BASE + f"/v1/videos/image2video/{task['task_id']}",
+                          headers=headers, timeout=60).json()
+        d = js.get('data', {})
+        st = d.get('task_status')
+        if st == 'succeed':
+            print()
+            return d['task_result']['videos'][0]['url']
+        if st == 'failed':
+            raise SystemExit('kling task failed: ' + str(d.get('task_status_msg')))
+        if time.time() - t0 > 900:
+            raise SystemExit('kling task timed out after 15 min')
+        print('.', end='', flush=True)
+        time.sleep(8)
+
+
+# ---------------------------------------------------------------- pipeline
+
+def fetch_clip(backend: str, exercise: str, i: int, model: str) -> str:
+    """Return the cached mp4 for pair i (plates i, i+1), generating it if needed."""
+    out_dir = os.path.join(OUT, exercise)
+    os.makedirs(out_dir, exist_ok=True)
+    mp4 = os.path.join(out_dir, f'pair-{i}.{backend}.mp4')
+    if os.path.exists(mp4) and os.path.getsize(mp4) > 0:
+        return mp4
+    a, b = plate_path(exercise, i), plate_path(exercise, i + 1)
+    print(f'  {exercise} {i}->{i + 1} via {backend} ', end='', flush=True)
+    if backend.startswith('fal-'):
+        url = fal_wait(fal_submit(backend, exercise, a, b))
+    else:
+        url = kling_wait(kling_submit(exercise, a, b, model))
+    data = requests.get(url, timeout=300).content
+    with open(mp4, 'wb') as fh:
+        fh.write(data)
+    with open(mp4 + '.json', 'w') as fh:
+        json.dump({'url': url, 'prompt': prompt_for(exercise), 'backend': backend,
+                   'model': model if backend == 'kling' else FAL_MODELS[backend]}, fh, indent=1)
+    print(f'{len(data) // 1024} KB')
+    return mp4
+
+
+def fit(frame: np.ndarray, width: int, height: int) -> np.ndarray:
+    """Resize to the plate's width, then centre-crop or pad to the plate's height."""
+    h, w = frame.shape[:2]
+    scale = width / w
+    fr = cv2.resize(frame, (width, round(h * scale)), interpolation=cv2.INTER_AREA)
+    h2 = fr.shape[0]
+    if h2 > height:
+        top = (h2 - height) // 2
+        return fr[top:top + height]
+    if h2 < height:
+        pad = height - h2
+        paper = np.median(fr[:8], axis=(0, 1)).astype(np.uint8)
+        return cv2.copyMakeBorder(fr, pad // 2, pad - pad // 2, 0, 0,
+                                  cv2.BORDER_CONSTANT, value=paper.tolist())
+    return fr
+
+
+def sample(mp4: str, steps: int, width: int, height: int) -> list[np.ndarray]:
+    cap = cv2.VideoCapture(mp4)
+    frames = []
+    while True:
+        ok, fr = cap.read()
+        if not ok:
+            break
+        frames.append(fr)
+    cap.release()
+    if len(frames) < steps + 2:
+        raise SystemExit(f'clip too short: {mp4} ({len(frames)} frames)')
+    # evenly spaced, excluding the first and last frame (the plates stand in for those)
+    idx = np.linspace(0, len(frames) - 1, steps + 2)[1:-1]
+    return [fit(frames[int(round(k))], width, height) for k in idx]
+
+
+def build(backend: str, exercise: str, keys: int, model: str):
+    plates = [interp.load(exercise, i + 1, WIDTH) for i in range(keys)]
+    h = plates[0].shape[0]
+    seq: list[tuple[np.ndarray, bool]] = []
+    drift = []
+    for i in range(1, keys):
+        mp4 = fetch_clip(backend, exercise, i, model)
+        mids = sample(mp4, STEPS, WIDTH, h)
+        # how far the clip's last frame wandered from plate i+1 (0 = perfect landing)
+        cap = cv2.VideoCapture(mp4)
+        n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(n - 1, 0))
+        ok, tail = cap.read()
+        cap.release()
+        if not ok:
+            raise SystemExit('could not read last frame of ' + mp4)
+        last = fit(tail, WIDTH, h)
+        d = float(np.mean(np.abs(last.astype(np.int16) - plates[i].astype(np.int16))))
+        d0 = float(np.mean(np.abs(plates[i - 1].astype(np.int16) - plates[i].astype(np.int16))))
+        drift.append(d / max(d0, 1e-6))
+        seq.append((plates[i - 1], True))
+        seq.extend((m, False) for m in mids)
+    seq.append((plates[-1], True))
+    return seq, drift
+
+
+def write_outputs(exercise: str, seq) -> tuple[str, int]:
+    out_dir = os.path.join(OUT, exercise)
+    frames = interp.pingpong(seq)
+    webp = os.path.join(out_dir, 'anim.webp')
+    size = interp.encode(frames, webp, QUALITY, METHOD)
+    pil = [Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)) for f, _ in frames]
+    pil[0].save(os.path.join(out_dir, 'anim.gif'), save_all=True, append_images=pil[1:],
+                loop=0, duration=[interp.KEY_MS if k else interp.TWEEN_MS for _, k in frames])
+    return webp, size
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('exercises', nargs='+')
+    ap.add_argument('--backend', choices=sorted(COST), default='fal-kling')
+    ap.add_argument('--model', default='kling-v2-1', help='official Kling model_name (kling backend only)')
+    ap.add_argument('--dry-run', action='store_true', help='print the clip count and cost, do nothing')
+    ap.add_argument('--install', action='store_true', help='copy the WebP into assets/exercises/<id>/')
+    args = ap.parse_args()
+
+    raster = interp.read_raster_frames()
+    unknown = [e for e in args.exercises if e not in raster]
+    if unknown:
+        raise SystemExit('not in rasterFrames: ' + ', '.join(unknown))
+
+    todo = []
+    for e in args.exercises:
+        for i in range(1, raster[e]):
+            cached = os.path.join(OUT, e, f'pair-{i}.{args.backend}.mp4')
+            if not os.path.exists(cached):
+                todo.append((e, i))
+    cost = len(todo) * COST[args.backend]
+    pairs = sum(raster[e] - 1 for e in args.exercises)
+    print(f'{len(args.exercises)} exercises, {pairs} pairs, {len(todo)} clips to generate '
+          f'via {args.backend} = ~${cost:.2f}')
+    if args.dry_run:
+        return 0
+
+    for e in args.exercises:
+        t0 = time.time()
+        seq, drift = build(args.backend, e, raster[e], args.model)
+        webp, size = write_outputs(e, seq)
+        drift_txt = ' '.join(f'{d:.2f}' for d in drift)
+        print(f'{e}: {len(interp.pingpong(seq))} frames {size // 1024} KB, landing drift [{drift_txt}] '
+              f'({time.time() - t0:.0f}s) -> {webp}')
+        if args.install:
+            shutil.copyfile(webp, os.path.join(ASSETS, e, 'anim.webp'))
+            print(f'  installed into assets/exercises/{e}/anim.webp')
+    print('previews: build/ai-anim/<id>/anim.gif  (landing drift ~0 = clip ends on the next plate; '
+          '>0.5 = it wandered, consider regenerating)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
