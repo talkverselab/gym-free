@@ -51,6 +51,8 @@
 	<string>운동 자세를 카메라로 분석합니다. 영상은 저장하지 않고 관절 움직임만 기록합니다. / Gym Free tracks your exercise form with the camera. No video is stored - only joint motion data.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>주머니 모드에서 가속도계로 운동 횟수를 셉니다. / Pocket mode counts reps with the accelerometer.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>트레이너 프로필 사진을 고를 때만 사진첩을 엽니다. / Gym Free opens your photo library only to pick trainer profile photos.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
