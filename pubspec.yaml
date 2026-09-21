@@ -100,6 +100,11 @@ flutter:
     - assets/exercises/hollow_hold/
     - assets/exercises/incline_pushup/
     - assets/exercises/inverted_row/
+    - assets/exercises/kb_deadlift/
+    - assets/exercises/kb_goblet_squat/
+    - assets/exercises/kb_press/
+    - assets/exercises/kb_row/
+    - assets/exercises/kb_swing/
     - assets/exercises/legraise/
     - assets/exercises/lunge/
     - assets/exercises/m_ab_crunch/

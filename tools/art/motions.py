@@ -265,6 +265,42 @@ MOTIONS: dict[str, dict] = {
             'She finishes the row with the dumbbell at the side of the ribs and the elbow above the back. Torso, supporting hand and knee do not move.',
         ],
     },
+    # ---------------------------------------------------------------- kettlebell
+    'kb_swing': {
+        'muscles': 'glutes, hamstrings, lower back',
+        'pairs': [
+            'Standing with the kettlebell hanging between her thighs, she snaps her hips forward and the kettlebell swings up to waist height on straight arms.',
+            'The swing continues up to shoulder height, arms straight, hips fully locked out, standing tall. Feet stay planted.',
+        ],
+    },
+    'kb_goblet_squat': {
+        'muscles': 'quadriceps, glutes, hamstrings',
+        'pairs': [
+            'Holding the kettlebell at her chest with both hands, she sits back and down into a half squat, heels flat.',
+            'She continues down to a full squat with thighs parallel to the floor, elbows inside the knees, chest up. The kettlebell stays at the chest.',
+        ],
+    },
+    'kb_deadlift': {
+        'muscles': 'hamstrings, glutes, lower back',
+        'pairs': [
+            'Bent over holding the kettlebell on the floor between her feet with a flat back, she begins to lift it, hips rising slightly.',
+            'She stands all the way up with the kettlebell hanging in front of her thighs, hips and knees locked out, shoulders back.',
+        ],
+    },
+    'kb_press': {
+        'muscles': 'front and side shoulders, triceps',
+        'pairs': [
+            'With the kettlebell racked at her right shoulder and left hand on her hip, she presses it up until the elbow is at ninety degrees beside her head.',
+            'She finishes the press with the arm fully locked out overhead, kettlebell above the shoulder. Torso and legs stay still.',
+        ],
+    },
+    'kb_row': {
+        'muscles': 'latissimus dorsi, rhomboids, rear shoulders, biceps',
+        'pairs': [
+            'Left hand and knee on the bench, torso flat, the kettlebell hanging from her straight right arm, she rows it up toward her hip, elbow driving back.',
+            'She finishes the row with the kettlebell at the side of the ribs and the elbow above the back. Torso and supporting limbs do not move.',
+        ],
+    },
     # ---------------------------------------------------------------- machines
     'm_ab_crunch': {
         'muscles': 'abdominals',

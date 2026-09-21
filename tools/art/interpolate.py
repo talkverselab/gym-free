@@ -87,6 +87,9 @@ KEEP_LINE = {
     'db_goblet_squat', 'm_deadlift', 'm_rdl', 'm_calf_raise',
     'm_smith_squat', 'm_smith_deadlift', 'm_smith_lunge',
     'kb_swing', 'kb_deadlift', 'kb_goblet_squat',
+    # 2026-09-21 catalogue expansion, standing leg work
+    'sumo_squat', 'jump_squat', 'pistol_squat', 'reverse_lunge', 'side_lunge', 'step_up',
+    'band_squat', 'db_lunge', 'db_rdl', 'db_step_up', 'db_thruster',
 }
 
 
