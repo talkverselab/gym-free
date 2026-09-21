@@ -77,11 +77,48 @@ def read_raster_frames() -> dict[str, int]:
     return {m[1]: int(m[2]) for m in re.finditer(r"'([^']+)'\s*:\s*(\d+)", body.group(1))}
 
 
-def load(exercise: str, n: int, width: int) -> np.ndarray:
+# The thin red plumb line the plates were drawn with only means something
+# for standing movements where balance or the bar path matters. Everywhere
+# else (seated, lying, hanging, machines, push-up and row families) it is
+# noise, so it is painted out before the loops and thumbnails are made
+# (user decision 2026-09-21). The source plates are left untouched.
+KEEP_LINE = {
+    'squat', 'lunge', 'good_morning_bw', 'calf_raise_bw', 'bulgarian_split_squat',
+    'db_goblet_squat', 'm_deadlift', 'm_rdl', 'm_calf_raise',
+    'm_smith_squat', 'm_smith_deadlift', 'm_smith_lunge',
+    'kb_swing', 'kb_deadlift', 'kb_goblet_squat',
+}
+
+
+def strip_redline(img: np.ndarray) -> np.ndarray:
+    """Paint out thin red vertical / horizontal guide lines, leaving the red
+    muscle shading (large blobs) alone. Inpaints from the paper around it."""
+    b, g, r = cv2.split(img.astype(int))
+    red = ((r - np.maximum(g, b)) > 30) & (r > 110)
+    m = red.astype(np.uint8) * 255
+    vert = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((40, 1), np.uint8))
+    horz = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((1, 40), np.uint8))
+    lines = cv2.bitwise_or(vert, horz)
+    blobs = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+    blobs = cv2.dilate(blobs, np.ones((15, 15), np.uint8))
+    mask = cv2.bitwise_and(lines, cv2.bitwise_not(blobs))
+    if not mask.any():
+        return img
+    mask = cv2.dilate(mask, np.ones((7, 7), np.uint8))
+    return cv2.inpaint(img, mask, 4, cv2.INPAINT_TELEA)
+
+
+def load_plate(exercise: str, n: int) -> np.ndarray:
+    """The full-size plate, guide line removed unless the exercise keeps it."""
     path = os.path.join(PLATES, exercise, f'frame-{n}.jpg')
     im = cv2.imread(path, cv2.IMREAD_COLOR)
     if im is None:
         raise SystemExit('missing plate ' + path)
+    return im if exercise in KEEP_LINE else strip_redline(im)
+
+
+def load(exercise: str, n: int, width: int) -> np.ndarray:
+    im = load_plate(exercise, n)
     return cv2.resize(im, (width, round(width * im.shape[0] / im.shape[1])),
                       interpolation=cv2.INTER_AREA)
 

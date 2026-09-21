@@ -52,8 +52,12 @@
   위젯의 `rasterFrames`에 `'id': 원화수`를 등록해야 그림이 붙고, 등록 안 된 종목은 플레이스홀더 아이콘.
   새 종목을 넣을 때: jpg를 `art/plates/<id>/`에 복사 → `thumb` 생성(PIL, 높이 360, `assets/exercises/<id>/`) →
   pubspec `assets:`에 폴더 추가 → `rasterFrames`에 한 줄 → 애니메이션 굽기(아래) → `publish_anims.py`.
+  **빨간 수직선(2026-09-21 사용자 결정)**: 서서 균형·바 경로가 중요한 종목(`interpolate.KEEP_LINE`: 스쿼트·런지·굿모닝·
+  카프레이즈·데드리프트·RDL·스미스 스쿼트/데드리프트/런지·케틀벨 등)에만 남기고, 나머지는 `strip_redline()`이
+  썸네일·루프·Kling 입력에서 지운다(원화 파일은 그대로). 썸네일 재생성은 `python tools/art/thumbs.py`.
   타사 그림(Everkinetic CC BY-SA)은 2026-09-11에 전부 제거해 출처 표기 의무가 없다.
-  생성 프롬프트와 라운드별 판정표는 `docs/grok-prompt-round2.md` ~ `round15.md`. 2026-09-12 15차로 마감:
+  생성 프롬프트와 라운드별 판정표는 `docs/grok-prompt-round2.md` ~ `round17.md`. 16·17차(2026-09-21)로 푸시업 손·풀업 철봉·버피 빨강·
+  머신 ③ 구도 등 10종목 수정 완료. 2026-09-12 15차로 1차 마감:
   유산소 5종(아이콘)과 포기 3건(어시스트 풀업, 다이아몬드 푸시업 ③, 스미스 슈러그 ③ — 2프레임) 빼고
   전 종목(80종목) 완료. 이후 재작업은 실제로 쓰다가 이상한 것만 개별 요청.
   Grok 원본 저장소: `talkverselab/yonder-pilot-lagoon-lark`(private, gh 로그인으로 읽힘),

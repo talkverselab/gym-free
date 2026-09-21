@@ -60,7 +60,7 @@ METHOD = interp.METHOD
 COST = {'fal-kling': 0.49, 'fal-luma': 0.50, 'kling': 0.084}  # kling: per second at 720p
 
 STYLE = ('Hand-drawn fitness illustration: a woman wearing a cap, black-and-white muscle '
-         'line art on light grey paper, the working muscles shaded red, a thin red guide line. '
+         'line art on light grey paper, the working muscles shaded red{line}. '
          'Fixed camera, no zoom, no pan. The paper background, outfit, line style and red shading '
          'stay identical in every frame. One slow, controlled movement. ')
 
@@ -72,7 +72,8 @@ def prompt_for(exercise: str, pair: int) -> str:
         raise SystemExit(f'{exercise}: no entry in tools/art/motions.py')
     if not 1 <= pair <= len(m['pairs']):
         raise SystemExit(f'{exercise}: pair {pair} out of range (has {len(m["pairs"])})')
-    return (STYLE
+    line = ', a thin red vertical guide line that stays fixed' if exercise in interp.KEEP_LINE else ''
+    return (STYLE.replace('{line}', line)
             + f"The red shading stays on exactly the same muscle groups in every frame: {m['muscles']}. "
             + m['pairs'][pair - 1] + ' ' + STILL
             + ' She ends exactly in the pose of the last frame.')
@@ -81,7 +82,15 @@ def prompt_for(exercise: str, pair: int) -> str:
 # ---------------------------------------------------------------- image helpers
 
 def plate_path(exercise: str, n: int) -> str:
-    return os.path.join(PLATES, exercise, f'frame-{n}.jpg')
+    """The plate as the video model should see it: guide line painted out
+    unless the exercise keeps it. Written once under build/ai-anim/<id>/."""
+    out_dir = os.path.join(OUT, exercise)
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, f'plate-{n}.jpg')
+    src = os.path.join(PLATES, exercise, f'frame-{n}.jpg')
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
+        cv2.imwrite(out, interp.load_plate(exercise, n), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    return out
 
 
 def data_uri(path: str) -> str:
