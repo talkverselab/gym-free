@@ -90,6 +90,8 @@ KEEP_LINE = {
     # 2026-09-21 catalogue expansion, standing leg work
     'sumo_squat', 'jump_squat', 'pistol_squat', 'reverse_lunge', 'side_lunge', 'step_up',
     'band_squat', 'db_lunge', 'db_rdl', 'db_step_up', 'db_thruster',
+    'squat_hold', 'box_jump', 'broad_jump', 'db_sumo_deadlift', 'db_goblet_lunge', 'db_snatch',
+    'kb_clean', 'kb_snatch', 'band_pull_through', 'band_deadlift',
 }
 
 
