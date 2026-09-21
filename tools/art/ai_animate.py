@@ -169,9 +169,26 @@ def fal_wait(job: dict) -> str:
 KLING_BASE = 'https://api-singapore.klingai.com'
 
 
+KEYS_ENV = os.path.join(os.environ.get('APIS_DIR', os.path.expanduser('~/OneDrive/APIs')), '_KEYS.env')
+
+
+def _from_keys_env(name: str) -> str | None:
+    """The user's single source of API keys (OneDrive/APIs/_KEYS.env, KEY=value lines)."""
+    try:
+        with open(KEYS_ENV, encoding='utf-8') as fh:
+            for line in fh:
+                line = line.strip()
+                if line.startswith(name + '='):
+                    return line.split('=', 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return None
+
+
 def kling_token() -> str:
-    # the dev console can hand out a plain API key that works as a bearer token
-    direct = os.environ.get('KLING_API_KEY')
+    # the dev console can hand out a plain API key that works as a bearer token;
+    # env var first, then the shared _KEYS.env
+    direct = os.environ.get('KLING_API_KEY') or _from_keys_env('KLING_API_KEY')
     if direct:
         return direct
     try:
@@ -180,7 +197,7 @@ def kling_token() -> str:
         raise SystemExit('pip install pyjwt') from e
     ak, sk = os.environ.get('KLING_ACCESS_KEY'), os.environ.get('KLING_SECRET_KEY')
     if not ak or not sk:
-        raise SystemExit('KLING_API_KEY or KLING_ACCESS_KEY / KLING_SECRET_KEY are not set (klingai.com/dev)')
+        raise SystemExit(f'KLING_API_KEY not set — put KLING_API_KEY=... in {KEYS_ENV} or the environment')
     now = int(time.time())
     return jwt.encode({'iss': ak, 'exp': now + 1800, 'nbf': now - 5}, sk,
                       algorithm='HS256', headers={'alg': 'HS256', 'typ': 'JWT'})
