@@ -79,6 +79,24 @@ def prompt_for(exercise: str, pair: int) -> str:
             + ' She ends exactly in the pose of the last frame.')
 
 
+# ---------------------------------------------------------------- http with retries
+
+def http(method: str, url: str, *, tries: int = 6, **kw):
+    """requests.<method> with retries on connection/SSL hiccups (the link here
+    drops mid-batch); waits 5, 10, 20... s between attempts."""
+    delay = 5
+    for attempt in range(1, tries + 1):
+        try:
+            return getattr(requests, method)(url, **kw)
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.SSLError,
+                requests.exceptions.ChunkedEncodingError) as e:
+            if attempt == tries:
+                raise
+            print(f' [net {type(e).__name__}, retry {attempt}/{tries - 1} in {delay}s]', end='', flush=True)
+            time.sleep(delay)
+            delay = min(delay * 2, 60)
+
+
 # ---------------------------------------------------------------- image helpers
 
 def plate_path(exercise: str, n: int) -> str:
@@ -139,7 +157,7 @@ def fal_submit(backend: str, exercise: str, pair: int, a: str, b: str) -> dict:
             'loop': False,
         }
     headers = {'Authorization': 'Key ' + fal_key(), 'Content-Type': 'application/json'}
-    r = requests.post(f'https://queue.fal.run/{model}', headers=headers, json=body, timeout=120)
+    r = http('post', f'https://queue.fal.run/{model}', headers=headers, json=body, timeout=120)
     if r.status_code >= 300:
         raise SystemExit(f'fal submit failed {r.status_code}: {r.text[:400]}')
     return r.json()
@@ -220,7 +238,7 @@ def kling_submit(exercise: str, pair: int, a: str, b: str, model: str, seconds: 
         'options': {'watermark_info': {'enabled': False}},
     }
     headers = {'Authorization': 'Bearer ' + kling_token(), 'Content-Type': 'application/json'}
-    r = requests.post(KLING_BASE + f'/image-to-video/{model}', headers=headers, json=body, timeout=120)
+    r = http('post', KLING_BASE + f'/image-to-video/{model}', headers=headers, json=body, timeout=120)
     js = r.json()
     if r.status_code >= 300 or js.get('code') != 0:
         raise SystemExit(f'kling submit failed {r.status_code}: {r.text[:400]}')
@@ -231,8 +249,13 @@ def kling_wait(task: dict) -> str:
     t0 = time.time()
     while True:
         headers = {'Authorization': 'Bearer ' + kling_token()}
-        js = requests.get(KLING_BASE + '/tasks', params={'task_ids': task['id']},
-                          headers=headers, timeout=60).json()
+        try:
+            js = http('get', KLING_BASE + '/tasks', params={'task_ids': task['id']},
+                      headers=headers, timeout=60).json()
+        except (requests.RequestException, ValueError):
+            # keep polling: the task id is ours, a lost poll must not re-submit
+            time.sleep(8)
+            continue
         rows = js.get('data') or []
         d = rows[0] if rows else {}
         st = d.get('status')
@@ -263,7 +286,7 @@ def fetch_clip(backend: str, exercise: str, i: int, model: str, seconds: int) ->
         url = fal_wait(fal_submit(backend, exercise, i, a, b))
     else:
         url = kling_wait(kling_submit(exercise, i, a, b, model, seconds))
-    data = requests.get(url, timeout=300).content
+    data = http('get', url, timeout=300).content
     with open(mp4, 'wb') as fh:
         fh.write(data)
     with open(mp4 + '.json', 'w') as fh:
