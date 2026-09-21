@@ -80,31 +80,86 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/exercises/band_chest_press/
+    - assets/exercises/band_curl/
+    - assets/exercises/band_deadlift/
+    - assets/exercises/band_face_pull/
+    - assets/exercises/band_glute_bridge/
+    - assets/exercises/band_lat_pulldown/
     - assets/exercises/band_press/
+    - assets/exercises/band_pull_through/
     - assets/exercises/band_pullapart/
     - assets/exercises/band_row/
+    - assets/exercises/band_squat/
+    - assets/exercises/band_triceps_ext/
+    - assets/exercises/bear_crawl_hold/
     - assets/exercises/bicycle_crunch/
+    - assets/exercises/bicycle_hold/
     - assets/exercises/bird_dog/
+    - assets/exercises/bird_dog_crunch/
+    - assets/exercises/box_jump/
+    - assets/exercises/bridge_march/
+    - assets/exercises/broad_jump/
     - assets/exercises/bulgarian_split_squat/
     - assets/exercises/burpee/
     - assets/exercises/calf_raise_bw/
     - assets/exercises/chair_dip/
+    - assets/exercises/chin_up/
+    - assets/exercises/clap_pushup/
+    - assets/exercises/crab_walk/
+    - assets/exercises/crunch/
+    - assets/exercises/db_arnold_press/
     - assets/exercises/db_curl/
+    - assets/exercises/db_floor_press/
+    - assets/exercises/db_front_raise/
+    - assets/exercises/db_goblet_lunge/
     - assets/exercises/db_goblet_squat/
+    - assets/exercises/db_hammer_curl/
+    - assets/exercises/db_lateral_raise/
+    - assets/exercises/db_lunge/
     - assets/exercises/db_press/
+    - assets/exercises/db_pullover/
+    - assets/exercises/db_rdl/
+    - assets/exercises/db_renegade_row/
     - assets/exercises/db_row/
+    - assets/exercises/db_snatch/
+    - assets/exercises/db_step_up/
+    - assets/exercises/db_sumo_deadlift/
+    - assets/exercises/db_thruster/
+    - assets/exercises/db_triceps_kickback/
     - assets/exercises/dead_bug/
+    - assets/exercises/dead_hang/
+    - assets/exercises/decline_pushup/
     - assets/exercises/diamond_pushup/
+    - assets/exercises/fire_hydrant/
+    - assets/exercises/flutter_kick/
     - assets/exercises/glute_bridge/
+    - assets/exercises/glute_kickback_bw/
     - assets/exercises/good_morning_bw/
+    - assets/exercises/handstand_hold/
+    - assets/exercises/hanging_knee_raise/
+    - assets/exercises/hanging_leg_raise/
+    - assets/exercises/high_knees/
+    - assets/exercises/hindu_pushup/
+    - assets/exercises/hip_thrust_bw/
     - assets/exercises/hollow_hold/
+    - assets/exercises/inchworm/
     - assets/exercises/incline_pushup/
     - assets/exercises/inverted_row/
+    - assets/exercises/jump_squat/
+    - assets/exercises/jumping_jack/
+    - assets/exercises/kb_clean/
     - assets/exercises/kb_deadlift/
     - assets/exercises/kb_goblet_squat/
+    - assets/exercises/kb_halo/
     - assets/exercises/kb_press/
     - assets/exercises/kb_row/
+    - assets/exercises/kb_snatch/
     - assets/exercises/kb_swing/
+    - assets/exercises/kb_turkish_getup/
+    - assets/exercises/kb_windmill/
+    - assets/exercises/knee_pushup/
+    - assets/exercises/l_sit/
     - assets/exercises/legraise/
     - assets/exercises/lunge/
     - assets/exercises/m_ab_crunch/
@@ -155,16 +210,28 @@ flutter:
     - assets/exercises/mountain_climber/
     - assets/exercises/pike_pushup/
     - assets/exercises/plank/
+    - assets/exercises/plank_shoulder_tap/
     - assets/exercises/pullup/
     - assets/exercises/pushup/
+    - assets/exercises/reverse_crunch/
+    - assets/exercises/reverse_lunge/
+    - assets/exercises/russian_twist/
+    - assets/exercises/side_lunge/
     - assets/exercises/side_plank/
     - assets/exercises/single_leg_bridge/
     - assets/exercises/situp/
+    - assets/exercises/skater_jump/
     - assets/exercises/squat/
+    - assets/exercises/squat_hold/
+    - assets/exercises/step_up/
+    - assets/exercises/sumo_squat/
     - assets/exercises/superman/
+    - assets/exercises/superman_hold/
     - assets/exercises/towel_row/
+    - assets/exercises/tuck_jump/
     - assets/exercises/underhand_row/
     - assets/exercises/wall_sit/
+    - assets/exercises/wide_pushup/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

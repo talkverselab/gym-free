@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat
 https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat-2.jpg
 (A안 스쿼트 ①②. 인물·복장·카메라 거리·배경·인물 크기의 기준이야.)
 
-지금까지와 같은 조건: 캡 모자를 쓴 같은 여성, 탱크톱+숏팬츠, 흑백 근육 라인아트, 밝은 회색 종이 배경,
+지금까지와 같은 조건: 캡 모자를 쓴 같은 여성, 탱크톱+숏팬츠, 흑백 근육 라인아트, 무늬 없는 단색 밝은 회색(#E8E7E4) 배경,
 바닥 그림자, 글자·숫자·워터마크 없음. 720×1080 세로. 덤벨은 검은 육각 덤벨, 케틀벨은 검은 무쇠 케틀벨, 밴드는 검은 탄력 밴드.
 
 ## 꼭 지켜야 하는 것
@@ -22,6 +22,9 @@ https://raw.githubusercontent.com/talkverselab/gym-free-releases/main/refs/squat
 4. 빨간색은 종목마다 적은 근육에만, 세 장 모두 똑같이.
 5. 폴더 이름은 종목 id 그대로, 파일은 frame-1.jpg, frame-2.jpg, frame-3.jpg. 끝나면 git push 하고
    폴더 목록과 커밋 해시를 알려줘.
+6. 배경은 **무늬 없는 단색 밝은 회색(#E8E7E4) 한 가지**로 채워. 종이 질감·얼룩·그라데이션·벽 그림자 금지.
+   바닥 그림자(인물 발 밑의 옅은 타원)만 남기고 나머지는 전부 같은 색. 세 장의 배경이 완전히 같아야 해.
+   (일부 결과물이 배경이 진하고 무늬가 있었어. 영상으로 만들 때 배경이 흔들려서 안 돼.)
 
 ### 덤벨
 - db_bent_row (옆모습, 빨강: 광배근·능형근·이두): 상체 45도, 등 평평. ① 두 팔 곧게 아래, 덤벨 무릎 앞 ② 팔꿈치 90도 ③ 덤벨이 옆구리, 팔꿈치가 등 위.

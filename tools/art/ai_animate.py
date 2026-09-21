@@ -296,8 +296,11 @@ def fetch_clip(backend: str, exercise: str, i: int, model: str, seconds: int) ->
     return mp4
 
 
-def fit(frame: np.ndarray, width: int, height: int) -> np.ndarray:
-    """Resize to the plate's width, then centre-crop or pad to the plate's height."""
+def fit(frame: np.ndarray, width: int, height: int, exercise: str | None = None) -> np.ndarray:
+    """Resize to the plate's width, then centre-crop or pad to the plate's height.
+    With [exercise] the frame is first cleaned like a plate (flat paper, guide line)."""
+    if exercise is not None:
+        frame = interp.clean_frame(frame, exercise)
     h, w = frame.shape[:2]
     scale = width / w
     fr = cv2.resize(frame, (width, round(h * scale)), interpolation=cv2.INTER_AREA)
@@ -313,7 +316,7 @@ def fit(frame: np.ndarray, width: int, height: int) -> np.ndarray:
     return fr
 
 
-def sample(mp4: str, steps: int, width: int, height: int) -> list[np.ndarray]:
+def sample(mp4: str, steps: int, width: int, height: int, exercise: str | None = None) -> list[np.ndarray]:
     cap = cv2.VideoCapture(mp4)
     frames = []
     while True:
@@ -326,7 +329,7 @@ def sample(mp4: str, steps: int, width: int, height: int) -> list[np.ndarray]:
         raise SystemExit(f'clip too short: {mp4} ({len(frames)} frames)')
     # evenly spaced, excluding the first and last frame (the plates stand in for those)
     idx = np.linspace(0, len(frames) - 1, steps + 2)[1:-1]
-    return [fit(frames[int(round(k))], width, height) for k in idx]
+    return [fit(frames[int(round(k))], width, height, exercise) for k in idx]
 
 
 def build(backend: str, exercise: str, keys: int, model: str, seconds: int, steps: int = STEPS):
@@ -336,7 +339,7 @@ def build(backend: str, exercise: str, keys: int, model: str, seconds: int, step
     drift = []
     for i in range(1, keys):
         mp4 = fetch_clip(backend, exercise, i, model, seconds)
-        mids = sample(mp4, steps, WIDTH, h)
+        mids = sample(mp4, steps, WIDTH, h, exercise)
         # how far the clip's last frame wandered from plate i+1 (0 = perfect landing)
         cap = cv2.VideoCapture(mp4)
         n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -345,7 +348,7 @@ def build(backend: str, exercise: str, keys: int, model: str, seconds: int, step
         cap.release()
         if not ok:
             raise SystemExit('could not read last frame of ' + mp4)
-        last = fit(tail, WIDTH, h)
+        last = fit(tail, WIDTH, h, exercise)
         d = float(np.mean(np.abs(last.astype(np.int16) - plates[i].astype(np.int16))))
         d0 = float(np.mean(np.abs(plates[i - 1].astype(np.int16) - plates[i].astype(np.int16))))
         drift.append(d / max(d0, 1e-6))

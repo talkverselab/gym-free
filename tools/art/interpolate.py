@@ -113,13 +113,71 @@ def strip_redline(img: np.ndarray) -> np.ndarray:
     return cv2.inpaint(img, mask, 4, cv2.INPAINT_TELEA)
 
 
+PAPER_BGR = (228, 231, 232)   # ExerciseIllustration.paper #E8E7E4
+
+
+def normalize_paper(img: np.ndarray) -> np.ndarray:
+    """Some Grok plates come out on a darker sheet than the reference. Scale
+    each channel so the border (pure paper) lands on the app's paper colour;
+    the figure keeps its contrast because the scale is per channel and mild."""
+    h, w = img.shape[:2]
+    b = max(4, int(min(h, w) * 0.03))
+    border = np.concatenate([img[:b].reshape(-1, 3), img[-b:].reshape(-1, 3),
+                             img[:, :b].reshape(-1, 3), img[:, -b:].reshape(-1, 3)])
+    med = np.median(border, axis=0)
+    if np.all(np.abs(med - np.array(PAPER_BGR)) < 6):
+        return img
+    gain = np.array(PAPER_BGR) / np.maximum(med, 1)
+    gain = np.clip(gain, 0.8, 1.35)
+    return np.clip(img.astype(np.float32) * gain, 0, 255).astype(np.uint8)
+
+
+# Plates whose background is a drawn surface (a wall) rather than paper;
+# flattening would eat the wall, so they keep their texture.
+NO_FLATTEN = {'wall_sit'}
+
+
+def flatten_paper(img: np.ndarray, feather: int = 3) -> np.ndarray:
+    """Replace the paper texture with one flat colour (user decision
+    2026-09-22: a solid, pattern-free background — steadier for the video
+    model, smaller WebPs, identical across plates). Background = light pixels
+    connected to the image border, so highlights enclosed by the figure's
+    outline are left alone; the floor shadow (darker) stays too."""
+    g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (5, 5), 0)
+    h, w = g.shape
+    b = max(4, int(min(h, w) * 0.03))
+    med = float(np.median(np.concatenate(
+        [g[:b].ravel(), g[-b:].ravel(), g[:, :b].ravel(), g[:, -b:].ravel()])))
+    thresh = min(196.0, med - 10)   # darker sheets: still take the sheet, keep the figure
+    light = (g > thresh).astype(np.uint8)
+    _, lab = cv2.connectedComponents(light, connectivity=4)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    if not border:
+        return img
+    mask = np.isin(lab, list(border)).astype(np.uint8) * 255
+    k = 2 * feather + 1
+    a = cv2.GaussianBlur(mask, (k, k), 0).astype(np.float32)[..., None] / 255.0
+    paper = np.empty_like(img)
+    paper[:] = PAPER_BGR
+    return (img.astype(np.float32) * (1 - a) + paper.astype(np.float32) * a).astype(np.uint8)
+
+
+def clean_frame(img: np.ndarray, exercise: str) -> np.ndarray:
+    """Everything a plate or a video frame goes through before it is baked:
+    paper brightness, flat background, guide line."""
+    img = normalize_paper(img)
+    if exercise not in NO_FLATTEN:
+        img = flatten_paper(img)
+    return img if exercise in KEEP_LINE else strip_redline(img)
+
+
 def load_plate(exercise: str, n: int) -> np.ndarray:
-    """The full-size plate, guide line removed unless the exercise keeps it."""
+    """The full-size plate, cleaned (see [clean_frame])."""
     path = os.path.join(PLATES, exercise, f'frame-{n}.jpg')
     im = cv2.imread(path, cv2.IMREAD_COLOR)
     if im is None:
         raise SystemExit('missing plate ' + path)
-    return im if exercise in KEEP_LINE else strip_redline(im)
+    return clean_frame(im, exercise)
 
 
 def load(exercise: str, n: int, width: int) -> np.ndarray:

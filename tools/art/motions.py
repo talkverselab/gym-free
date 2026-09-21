@@ -301,6 +301,253 @@ MOTIONS: dict[str, dict] = {
             'She finishes the row with the kettlebell at the side of the ribs and the elbow above the back. Torso and supporting limbs do not move.',
         ],
     },
+    # ---------------------------------------------------------------- 2026-09-21 expansion (Grok 19-22)
+    'knee_pushup': {'muscles': 'chest, front shoulders, triceps', 'pairs': [
+        'Kneeling with feet lifted and hands under the shoulders, arms straight, she bends her elbows and lowers her chest halfway to the floor, body straight from knees to head.',
+        'She lowers the rest of the way until the chest is a hand-width from the floor, elbows bent. Knees and hands do not move.']},
+    'wide_pushup': {'muscles': 'outer chest, front shoulders, triceps', 'pairs': [
+        'In a straight-arm plank with hands set wide, she bends her elbows out to the sides and lowers her chest halfway.',
+        'She lowers until the chest is a hand-width from the floor, elbows flared wide. Hands and toes stay planted.']},
+    'decline_pushup': {'muscles': 'upper chest, front shoulders, triceps', 'pairs': [
+        'Feet on the chair behind her, hands on the floor, arms straight, she bends her elbows and lowers her body halfway.',
+        'She lowers until her forehead is a hand-width from the floor. Feet stay on the chair, hands stay planted.']},
+    'archer_pushup': {'muscles': 'chest, triceps, front shoulders', 'pairs': [
+        'Hands set very wide in a plank, she keeps the left arm straight out to the side and bends the right elbow, lowering the chest toward the right hand.',
+        'She lowers fully over the right hand, chest a hand-width from the floor, the left arm still straight. Both hands stay on the floor.']},
+    'plank_shoulder_tap': {'muscles': 'abdominals, obliques, shoulders', 'pairs': [
+        'In a straight-arm plank with feet wide, she lifts the right hand and taps the left shoulder, hips staying level.',
+        'She returns the right hand to the floor and taps the right shoulder with the left hand. Hips do not rock.']},
+    'bear_crawl_hold': {'muscles': 'abdominals, shoulders, quadriceps', 'pairs': [
+        'On hands and knees, she lifts both knees a few centimetres off the floor, back flat.',
+        'She holds the knees a hand-width off the floor, back flat, weight on hands and toes. Almost no movement.']},
+    'handstand_hold': {'muscles': 'shoulders, triceps, core', 'pairs': [
+        'Hands on the floor facing away from the wall, she walks her feet up the wall until her body is at forty-five degrees.',
+        'She walks the feet higher until she is in a vertical handstand against the wall, arms locked, body straight.']},
+    'crunch': {'muscles': 'upper abdominals', 'pairs': [
+        'Lying with knees bent and hands by her ears, she curls her shoulder blades a few centimetres off the floor, lower back staying down.',
+        'She curls up a hand-width, chin toward the chest, lower back still on the floor. Feet stay flat.']},
+    'reverse_crunch': {'muscles': 'lower abdominals', 'pairs': [
+        'Lying on her back with thighs vertical and knees bent, she curls the pelvis and draws the knees toward the chest.',
+        'She lifts the hips off the floor so the knees come over the chest, then holds. Shoulders stay down.']},
+    'v_up': {'muscles': 'abdominals, hip flexors', 'pairs': [
+        'Lying extended on her back, she lifts her straight arms and legs together to forty-five degrees.',
+        'She folds into a V, hands reaching the toes, only the hips on the floor.']},
+    'russian_twist': {'muscles': 'obliques, abdominals', 'pairs': [
+        'Seated leaning back with feet lifted and hands together in front, she rotates her torso to the right until the hands are beside the right hip.',
+        'She rotates through the centre to the left until the hands are beside the left hip. Feet stay lifted.']},
+    'flutter_kick': {'muscles': 'lower abdominals, hip flexors', 'pairs': [
+        'Lying on her back with straight legs a hand-width off the floor, she raises the right leg higher while the left stays low.',
+        'She switches: the right leg lowers and the left leg rises, in a small scissor kick. Upper body stays flat.']},
+    'hanging_knee_raise': {'muscles': 'lower abdominals, hip flexors, forearms', 'pairs': [
+        'Hanging from the bar with straight legs, she bends her knees and raises them to hip height.',
+        'She draws the knees up in front of the chest and holds. The bar and hands do not move; no swinging.']},
+    'hanging_leg_raise': {'muscles': 'abdominals, hip flexors, forearms', 'pairs': [
+        'Hanging from the bar, she raises her straight legs to forty-five degrees.',
+        'She raises the straight legs until they are parallel to the floor and holds. Bar and hands stay fixed.']},
+    'dead_hang': {'muscles': 'forearms, grip, shoulder stabilisers', 'pairs': [
+        'Hanging from the bar with shoulders shrugged up by the ears, she pulls the shoulders down so the neck lengthens.',
+        'She holds the hang with shoulders packed down and bends the knees slightly. Almost no movement.']},
+    'hip_thrust_bw': {'muscles': 'glutes, hamstrings', 'pairs': [
+        'Upper back on the bench and feet flat, hips a hand-width off the floor, she drives through the heels and lifts the hips halfway to knee height.',
+        'She lifts until the hips are at knee height and the torso is parallel to the floor, glutes squeezed. Feet and shoulders stay put.']},
+    'fire_hydrant': {'muscles': 'gluteus medius', 'pairs': [
+        'On hands and knees, she lifts the right knee out to the side about twenty degrees, knee bent.',
+        'She lifts the bent right leg out to the side to hip height and holds. Hands and left knee do not move.']},
+    'glute_kickback_bw': {'muscles': 'glutes, hamstrings', 'pairs': [
+        'On hands and knees, she lifts the bent right leg back until the thigh is parallel to the floor, sole facing the ceiling.',
+        'She kicks the leg higher until the thigh is in line with the torso, sole to the ceiling. Hands and left knee stay planted.']},
+    'sumo_squat': {'muscles': 'adductors, glutes, quadriceps', 'pairs': [
+        'Standing wide with toes turned out, she sits down into a squat until the knees reach ninety degrees, knees tracking over the toes.',
+        'She continues down until the thighs are parallel to the floor, chest up, hands together at the chest. Feet stay planted.']},
+    'jump_squat': {'muscles': 'quadriceps, glutes, calves', 'pairs': [
+        'From a squat with knees at ninety degrees, she drives up and leaves the floor, body extending straight in the air.',
+        'She lands softly and sinks back into the squat with knees at ninety degrees, arms forward. Feet land where they left.']},
+    'pistol_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Standing on the right leg with the left leg extended forward and arms forward, she bends the right knee to ninety degrees.',
+        'She continues down until the hips are beside the right heel, the left leg still straight out in front, arms forward for balance.']},
+    'reverse_lunge': {'muscles': 'glutes, quadriceps, hamstrings', 'pairs': [
+        'Standing with hands on hips, she steps the right foot back a long stride and bends both knees to forty-five degrees.',
+        'She lowers until the rear knee is just above the floor and the front knee is at ninety degrees, torso upright.']},
+    'side_lunge': {'muscles': 'adductors, glutes, quadriceps', 'pairs': [
+        'Standing tall, she steps the right foot far out to the side and bends the right knee to forty-five degrees, arms forward.',
+        'She sits into the right knee to ninety degrees while the left leg stays straight with the foot flat. Torso stays upright.']},
+    'step_up': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Right foot on the chair, left foot on the floor, she drives through the right foot and rises halfway, knee at ninety degrees.',
+        'She stands fully on the chair, both feet on it, body upright. The chair does not move.']},
+    'nordic_curl': {'muscles': 'hamstrings', 'pairs': [
+        'Kneeling upright with the ankles anchored, she leans the whole body forward to thirty degrees, hands in front of the chest, knees on the floor.',
+        'She leans to sixty degrees, hands about to reach the floor, knees still on the floor and ankles anchored.']},
+    'jumping_jack': {'muscles': 'calves, quadriceps, shoulders', 'pairs': [
+        'From standing with feet together and arms at the sides, she jumps the feet to shoulder width and raises the arms to shoulder height.',
+        'She jumps the feet wider and brings the hands together above her head. Lands lightly on the balls of the feet.']},
+    'high_knees': {'muscles': 'hip flexors, quadriceps, calves', 'pairs': [
+        'Standing, she drives the right knee up to hip height while the left arm swings forward, running on the spot.',
+        'She switches: the right foot drops and the left knee drives up to hip height with the right arm forward.']},
+    'skater_jump': {'muscles': 'gluteus medius, quadriceps', 'pairs': [
+        'Standing on the right foot with the left leg crossed behind, she pushes off sideways and is in the air moving to the left.',
+        'She lands on the left foot with the right leg sweeping behind, arms swinging for balance.']},
+    'chin_up': {'muscles': 'biceps, latissimus dorsi, upper back', 'pairs': [
+        'Hanging from the bar with an underhand grip and straight arms, seen from behind, she pulls up until the elbows are at ninety degrees and the eyes reach the bar.',
+        'She pulls until the chin is above the bar, elbows down and back. The bar stays fixed; the body rises.']},
+    'band_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Standing on the band with the ends held at the shoulders, she sits back into a squat with the knees at ninety degrees; the band slackens.',
+        'She continues down until the thighs are parallel to the floor, chest up, band still held at the shoulders.']},
+    'band_lateral_walk': {'muscles': 'gluteus medius', 'pairs': [
+        'In a quarter squat with the band above the knees, she steps the right foot out to the side until the band is taut.',
+        'She brings the left foot in to shoulder width again, the whole body one step further to the right, band under tension.']},
+    'band_glute_bridge': {'muscles': 'glutes, gluteus medius', 'pairs': [
+        'Lying on her back with the band above the knees, she drives through the heels and lifts the hips a hand-width off the floor, knees pressing outward.',
+        'She lifts until shoulders, hips and knees form a straight line, knees pushed out against the band. Feet and shoulders stay down.']},
+    'band_face_pull': {'muscles': 'rear shoulders, mid trapezius', 'pairs': [
+        'Holding the band anchored at face height with arms straight forward, she pulls it toward her face, elbows bending to ninety degrees.',
+        'She finishes with the hands beside the ears and the elbows behind the shoulders, band taut. Torso stays still.']},
+    'band_lat_pulldown': {'muscles': 'latissimus dorsi, biceps', 'pairs': [
+        'Kneeling under the band looped over the bar with arms straight up, she pulls the elbows down until the hands reach shoulder height.',
+        'She finishes with the elbows at the ribs and the hands at chest height, chest up. Knees stay on the floor.']},
+    'band_chest_press': {'muscles': 'chest, triceps, front shoulders', 'pairs': [
+        'With the band around her back and hands beside the chest, she presses both hands forward until the elbows reach ninety degrees.',
+        'She presses until both arms are fully extended in front of the chest, band taut. Feet and torso stay fixed.']},
+    'band_curl': {'muscles': 'biceps, forearms', 'pairs': [
+        'Standing on the band with arms straight down, she curls the hands up until the elbows are at ninety degrees, elbows pinned to the sides.',
+        'She curls until the hands are in front of the shoulders, elbows still at the sides. Torso stays still.']},
+    'band_triceps_ext': {'muscles': 'triceps', 'pairs': [
+        'Holding the band anchored overhead with elbows at ninety degrees at the sides, she pushes the hands down until the elbows open to one hundred thirty-five degrees.',
+        'She extends the arms fully down beside the thighs, elbows staying at the sides. Band taut at the bottom.']},
+    'db_lunge': {'muscles': 'quadriceps, glutes, hamstrings', 'pairs': [
+        'Standing with a dumbbell in each hand, she steps the right foot forward a long stride and bends both knees to forty-five degrees.',
+        'She lowers until the front knee is at ninety degrees and the rear knee is just above the floor, torso upright, dumbbells at the sides.']},
+    'db_rdl': {'muscles': 'hamstrings, glutes, lower back', 'pairs': [
+        'Standing with dumbbells in front of the thighs, she pushes the hips back and hinges the flat torso forward to forty-five degrees, dumbbells sliding to knee height.',
+        'She hinges until the torso is nearly parallel to the floor and the dumbbells reach mid-shin, back flat, knees soft.']},
+    'db_step_up': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Right foot on the box holding dumbbells, she drives through the right foot and rises halfway, knee at ninety degrees.',
+        'She stands fully on the box with both feet, dumbbells at the sides. The box does not move.']},
+    'db_floor_press': {'muscles': 'chest, triceps, front shoulders', 'pairs': [
+        'Lying on the floor with knees bent and elbows on the floor holding dumbbells beside the chest, she presses them up until the elbows open to one hundred thirty-five degrees.',
+        'She presses until both arms are fully extended with the dumbbells over the shoulders. Head and hips stay on the floor.']},
+    'db_lateral_raise': {'muscles': 'side shoulders', 'pairs': [
+        'Standing with dumbbells at her sides, she raises the arms out to the sides to forty-five degrees, elbows slightly bent.',
+        'She raises until the arms are parallel to the floor in a T, then holds. Torso stays still.']},
+    'db_front_raise': {'muscles': 'front shoulders', 'pairs': [
+        'Standing with dumbbells in front of the thighs, she raises the straight arms forward to forty-five degrees.',
+        'She raises until the arms are at shoulder height straight in front, then holds. No leaning back.']},
+    'db_hammer_curl': {'muscles': 'biceps, brachialis, forearms', 'pairs': [
+        'Standing with dumbbells at her sides and palms facing in, she curls until the elbows are at ninety degrees, elbows at the sides.',
+        'She curls until the dumbbells are in front of the shoulders, palms still facing in. Torso stays still.']},
+    'db_triceps_kickback': {'muscles': 'triceps', 'pairs': [
+        'Hinged forward with the upper arm pinned at her side and the elbow at ninety degrees, she extends the forearm back until the elbow opens to one hundred thirty-five degrees.',
+        'She extends the arm fully straight behind her, dumbbell at hip height. The upper arm does not move.']},
+    'db_shrug': {'muscles': 'upper trapezius', 'pairs': [
+        'Standing with dumbbells at her sides, she shrugs the shoulders halfway up toward the ears, arms straight.',
+        'She shrugs the shoulders as high as they go and holds. Arms stay straight, dumbbells at the sides.']},
+    'db_thruster': {'muscles': 'quadriceps, glutes, shoulders, triceps', 'pairs': [
+        'From a squat with dumbbells racked at the shoulders, she stands up, the dumbbells rising to chin height as she straightens.',
+        'She presses the dumbbells overhead to fully locked arms while standing tall. Feet stay planted.']},
+    'db_renegade_row': {'muscles': 'latissimus dorsi, abdominals, shoulders', 'pairs': [
+        'In a plank on two dumbbells with feet wide, she rows the right dumbbell up until the elbow is at ninety degrees, hips staying level.',
+        'She finishes the row with the dumbbell at the ribs and the elbow above the back. Left hand and feet stay planted.']},
+    'squat_hold': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Holding a squat with the knees at about one hundred degrees, she sinks a little lower to ninety degrees, thighs parallel.',
+        'She holds the parallel squat and extends the arms forward for balance. Almost no movement.']},
+    'side_plank_hip_dip': {'muscles': 'obliques, gluteus medius', 'pairs': [
+        'In a forearm side plank, she lowers the hip until it is a hand-width from the floor.',
+        'She lifts the hip back up past the straight line, a hand-width above it. Forearm and feet stay planted.']},
+    'inchworm': {'muscles': 'abdominals, shoulders, hamstrings', 'pairs': [
+        'Bent over with the hands on the floor in front of the feet, she walks the hands forward two steps into a high inverted V.',
+        'She walks the hands further until she is in a straight-arm plank. Feet stay where they were.']},
+    'bird_dog_crunch': {'muscles': 'abdominals, glutes', 'pairs': [
+        'On hands and knees with the right arm and left leg extended, she draws the elbow and knee halfway toward each other under the body.',
+        'She brings the elbow and knee together under the belly, back rounding. Supporting hand and knee stay planted.']},
+    'crab_walk': {'muscles': 'triceps, glutes, core', 'pairs': [
+        'Sitting with hands behind her and hips lifted a hand-width, she steps the right hand and left foot forward.',
+        'She steps the left hand and right foot forward, hips still lifted. The body moves one step forward.']},
+    'box_jump': {'muscles': 'quadriceps, glutes, calves', 'pairs': [
+        'From a squat in front of the box with arms swung back, she jumps up, knees tucking toward the chest above the box.',
+        'She lands on top of the box with both feet and knees softly bent, then stands.']},
+    'broad_jump': {'muscles': 'glutes, quadriceps, hamstrings', 'pairs': [
+        'From a squat with arms swung back, she leaps forward, body extended at forty-five degrees in the air.',
+        'She lands a body length forward with knees bent, absorbing the landing, arms forward.']},
+    'hindu_pushup': {'muscles': 'chest, shoulders, triceps', 'pairs': [
+        'From a high inverted V, she dives the head forward and down until it is a hand-width from the floor between the hands, elbows at ninety degrees.',
+        'She pushes through to straight arms with the chest lifted and hips low, like a cobra.']},
+    'clap_pushup': {'muscles': 'chest, triceps', 'pairs': [
+        'From the bottom of a push-up, she presses up explosively so the hands leave the floor and meet in a clap under the chest.',
+        'She lands with the hands back on the floor and the elbows bending to absorb it, body straight.']},
+    'l_sit': {'muscles': 'abdominals, hip flexors, triceps', 'pairs': [
+        'Sitting with hands on the floor beside the hips and knees bent, she presses down and lifts the hips a hand-width off the floor.',
+        'She straightens the legs out in front, parallel to the floor, holding the L on locked arms.']},
+    'muscle_up': {'muscles': 'latissimus dorsi, chest, triceps', 'pairs': [
+        'Hanging from the bar, seen from behind, she pulls explosively until the chest reaches bar height with the elbows behind her.',
+        'She rolls the wrists over the bar and presses to straight arms, the waist now at bar height, body above the bar.']},
+    'tuck_jump': {'muscles': 'quadriceps, hip flexors', 'pairs': [
+        'From a slight knee bend, she jumps up and pulls both knees to the chest in the air, hands touching the knees.',
+        'She lands on the balls of the feet with the knees bent, absorbing the landing.']},
+    'superman_hold': {'muscles': 'lower back, glutes', 'pairs': [
+        'Lying face down with arms extended, she lifts the arms, chest and legs a few centimetres off the floor.',
+        'She lifts them a hand-width and holds, only the hips on the floor.']},
+    'plank_leg_lift': {'muscles': 'abdominals, glutes', 'pairs': [
+        'In a forearm plank, she lifts the straight right leg a hand-width off the floor, hips level.',
+        'She lifts the straight leg to hip height and holds. Forearms and left foot stay planted.']},
+    'pilates_hundred': {'muscles': 'abdominals', 'pairs': [
+        'Lying with head and shoulders lifted and legs at forty-five degrees, she pumps the straight arms up a hand-width higher.',
+        'She pumps the arms back down a hand-width, head and legs holding still.']},
+    'bridge_march': {'muscles': 'glutes, hamstrings', 'pairs': [
+        'Holding a glute bridge, she lifts the right knee toward the chest to forty-five degrees, hips staying level.',
+        'She lifts the right thigh to vertical with the shin parallel to the floor. Hips stay high.']},
+    'bicycle_hold': {'muscles': 'lower abdominals', 'pairs': [
+        'Lying on her back, she lifts the right leg to tabletop, knee bent at ninety degrees.',
+        'She lifts the left leg to join it, both shins parallel to the floor, lower back pressed down.']},
+    'db_bent_row': {'muscles': 'latissimus dorsi, rhomboids, biceps', 'pairs': [
+        'Hinged to forty-five degrees with a flat back and dumbbells hanging from straight arms, she rows them up until the elbows are at ninety degrees.',
+        'She finishes with the dumbbells at the ribs and elbows above the back. Torso and legs stay fixed.']},
+    'db_arnold_press': {'muscles': 'shoulders, triceps', 'pairs': [
+        'With dumbbells in front of the chest and palms facing her, she presses them up to ear height while rotating the palms outward.',
+        'She presses to fully locked arms overhead with the palms facing forward. Torso stays still.']},
+    'db_fly_floor': {'muscles': 'chest', 'pairs': [
+        'Lying on the floor with dumbbells together over the chest, she opens the arms outward to forty-five degrees with soft elbows.',
+        'She opens until the elbows touch the floor and the arms form a T, dumbbells at shoulder level.']},
+    'db_pullover': {'muscles': 'latissimus dorsi, chest', 'pairs': [
+        'Lying with one dumbbell held over the chest in both hands, she lowers it back over the head to forty-five degrees, elbows slightly bent.',
+        'She lowers the dumbbell behind the head close to the floor, ribs staying down.']},
+    'db_sumo_deadlift': {'muscles': 'glutes, adductors, hamstrings', 'pairs': [
+        'In a wide stance holding one dumbbell between the legs on the floor, knees at ninety degrees, she lifts it to knee height, back flat.',
+        'She stands fully, the dumbbell hanging between the thighs, hips locked out.']},
+    'db_goblet_lunge': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Holding a dumbbell upright at the chest, she steps the right foot forward and bends both knees to forty-five degrees.',
+        'She lowers until the front knee is at ninety degrees and the rear knee is just above the floor, dumbbell still at the chest.']},
+    'db_snatch': {'muscles': 'glutes, hamstrings, shoulders', 'pairs': [
+        'From a squat holding the dumbbell on the floor in the right hand, back flat, she drives up and pulls the dumbbell to chest height with the elbow high.',
+        'She punches the dumbbell overhead to a fully locked arm while standing tall.']},
+    'kb_clean': {'muscles': 'glutes, hamstrings, forearms', 'pairs': [
+        'From the hinge with the kettlebell behind the legs in the right hand, she snaps the hips and the bell rises to navel height, elbow tucked.',
+        'The bell rolls into the rack position at the right shoulder, resting on the outside of the forearm, standing tall.']},
+    'kb_snatch': {'muscles': 'glutes, hamstrings, shoulders', 'pairs': [
+        'From the hinge with the kettlebell behind the legs in the right hand, she snaps the hips and the bell rises to chest height, elbow high.',
+        'She punches the bell overhead to a locked arm, the bell resting on the back of the wrist, standing tall.']},
+    'kb_turkish_getup': {'muscles': 'core, shoulders, glutes', 'pairs': [
+        'Lying on her back with the kettlebell pressed to the ceiling in the right hand, she rolls up onto the left elbow, bell still pointing up.',
+        'She pushes onto the left hand, lifts the hips and posts the right foot, the arm holding the bell still vertical.']},
+    'kb_halo': {'muscles': 'shoulders, triceps, core', 'pairs': [
+        'Holding the kettlebell upside down at the chest with both hands, she circles it to beside the right ear.',
+        'She continues the circle until the bell is behind the head, elbows pointing up. Torso stays still.']},
+    'kb_windmill': {'muscles': 'obliques, shoulders, hamstrings', 'pairs': [
+        'With the kettlebell locked out overhead in the right hand, she pushes the hips to the right and slides the left hand down to the knee, eyes on the bell.',
+        'She slides the left hand down to the ankle, the right arm still vertical, eyes on the bell.']},
+    'band_pull_through': {'muscles': 'glutes, hamstrings', 'pairs': [
+        'Standing with the band anchored low behind her and held between the legs, she pushes the hips back and hinges to forty-five degrees.',
+        'She hinges until the torso is nearly parallel to the floor, hands behind the knees, band taut.']},
+    'band_woodchop': {'muscles': 'obliques', 'pairs': [
+        'With the band anchored high to her right and both hands above the right shoulder, she pulls it diagonally to the centre of the chest, torso turning.',
+        'She pulls through to beside the left knee, torso rotated left, band taut. Feet stay planted.']},
+    'band_upright_row': {'muscles': 'side shoulders, upper trapezius', 'pairs': [
+        'Standing on the band with hands together in front of the thighs, she lifts the elbows out to the sides halfway to shoulder height.',
+        'She pulls until the hands reach chest height with the elbows above the shoulders, band taut.']},
+    'band_lateral_raise': {'muscles': 'side shoulders', 'pairs': [
+        'Standing on the band holding the ends at her sides, she raises the arms out to forty-five degrees.',
+        'She raises until the arms are at shoulder height in a T, band taut. Torso stays still.']},
+    'band_deadlift': {'muscles': 'hamstrings, glutes, lower back', 'pairs': [
+        'Hinged to forty-five degrees standing on the band with the hands at the knees, she begins to stand, torso rising to twenty degrees.',
+        'She stands fully upright with the band taut, hips locked out.']},
     # ---------------------------------------------------------------- machines
     'm_ab_crunch': {
         'muscles': 'abdominals',
