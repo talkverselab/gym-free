@@ -176,12 +176,17 @@ def _from_keys_env(name: str) -> str | None:
     """The user's single source of API keys (OneDrive/APIs/_KEYS.env, KEY=value lines)."""
     try:
         with open(KEYS_ENV, encoding='utf-8') as fh:
-            for line in fh:
-                line = line.strip()
-                if line.startswith(name + '='):
-                    return line.split('=', 1)[1].strip().strip('"').strip("'")
+            lines = [ln.strip() for ln in fh if '=' in ln and not ln.lstrip().startswith('#')]
     except OSError:
-        pass
+        return None
+    # exact name first, then any 'kling…_API_KEY' style line (the file names
+    # keys by account, e.g. kling_<mail>_API_KEY)
+    stem = name.split('_')[0].lower()
+    for pick in (lambda k: k == name, lambda k: k.lower().startswith(stem) and k.upper().endswith('API_KEY')):
+        for ln in lines:
+            k, v = ln.split('=', 1)
+            if pick(k.strip()):
+                return v.strip().strip('"').strip("'")
     return None
 
 
