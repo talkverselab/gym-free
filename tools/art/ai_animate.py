@@ -79,6 +79,8 @@ def prompt_for(exercise: str, pair: int) -> str:
             + ' She ends exactly in the pose of the last frame.')
 
 
+KLING_BASE = 'https://api-singapore.klingai.com'
+
 # ---------------------------------------------------------------- http with retries
 
 def http(method: str, url: str, *, tries: int = 6, **kw):
@@ -184,7 +186,6 @@ def fal_wait(job: dict) -> str:
 
 # ---------------------------------------------------------------- Kling official
 
-KLING_BASE = 'https://api-singapore.klingai.com'
 
 
 KEYS_ENV = os.path.join(os.environ.get('APIS_DIR', os.path.expanduser('~/OneDrive/APIs')), '_KEYS.env')
@@ -208,12 +209,58 @@ def _from_keys_env(name: str) -> str | None:
     return None
 
 
+_KLING_TOKEN: str | None = None
+
+
+def _kling_candidates() -> list[tuple[str, str]]:
+    """All (name, key) pairs: env var first, then every kling…_API_KEY line in _KEYS.env."""
+    out = []
+    if os.environ.get('KLING_API_KEY'):
+        out.append(('env', os.environ['KLING_API_KEY']))
+    try:
+        with open(KEYS_ENV, encoding='utf-8') as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if '=' in ln and not ln.startswith('#'):
+                    k, v = ln.split('=', 1)
+                    if k.strip().lower().startswith('kling') and k.strip().upper().endswith('API_KEY'):
+                        out.append((k.strip(), v.strip().strip('"').strip("'")))
+    except OSError:
+        pass
+    return out
+
+
+def kling_units(key: str) -> float:
+    """Units left on this key's online resource packs (0 on any error)."""
+    try:
+        now = int(time.time() * 1000)
+        r = http('get', KLING_BASE + '/account/costs',
+                 params={'start_time': now - 30 * 86400000, 'end_time': now},
+                 headers={'Authorization': 'Bearer ' + key}, timeout=30, tries=2).json()
+        return sum(float(p.get('remaining_quantity', 0))
+                   for p in r.get('data', {}).get('resource_pack_subscribe_infos', [])
+                   if p.get('status') == 'online')
+    except Exception:
+        return 0.0
+
+
 def kling_token() -> str:
-    # the dev console can hand out a plain API key that works as a bearer token;
-    # env var first, then the shared _KEYS.env
-    direct = os.environ.get('KLING_API_KEY') or _from_keys_env('KLING_API_KEY')
-    if direct:
-        return direct
+    """The key with the most units left among the accounts on file (the user
+    buys trial packs on several accounts), chosen once per run."""
+    global _KLING_TOKEN
+    if _KLING_TOKEN:
+        return _KLING_TOKEN
+    cands = _kling_candidates()
+    if cands:
+        if len(cands) == 1:
+            _KLING_TOKEN = cands[0][1]
+            return _KLING_TOKEN
+        scored = [(kling_units(k), name, k) for name, k in cands]
+        scored.sort(reverse=True)
+        units, name, key = scored[0]
+        print(f'  [kling account {name}: {units:.1f} units]', flush=True)
+        _KLING_TOKEN = key
+        return key
     try:
         import jwt  # PyJWT
     except ImportError as e:  # pragma: no cover
