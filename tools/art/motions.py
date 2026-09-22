@@ -477,8 +477,7 @@ MOTIONS: dict[str, dict] = {
         'Sitting with hands on the floor beside the hips and knees bent, she presses down and lifts the hips a hand-width off the floor.',
         'She straightens the legs out in front, parallel to the floor, holding the L on locked arms.']},
     'muscle_up': {'muscles': 'latissimus dorsi, chest, triceps', 'pairs': [
-        'Hanging from the bar, seen from behind, she pulls explosively until the chest reaches bar height with the elbows behind her.',
-        'She rolls the wrists over the bar and presses to straight arms, the waist now at bar height, body above the bar.']},
+        'Hanging from the bar, seen from behind, she pulls explosively until the chin passes the bar with the elbows driving behind her.']},
     'tuck_jump': {'muscles': 'quadriceps, hip flexors', 'pairs': [
         'From a slight knee bend, she jumps up and pulls both knees to the chest in the air, hands touching the knees.',
         'She lands on the balls of the feet with the knees bent, absorbing the landing.']},

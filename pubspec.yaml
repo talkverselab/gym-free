@@ -80,18 +80,23 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/exercises/archer_pushup/
     - assets/exercises/band_chest_press/
     - assets/exercises/band_curl/
     - assets/exercises/band_deadlift/
     - assets/exercises/band_face_pull/
     - assets/exercises/band_glute_bridge/
     - assets/exercises/band_lat_pulldown/
+    - assets/exercises/band_lateral_raise/
+    - assets/exercises/band_lateral_walk/
     - assets/exercises/band_press/
     - assets/exercises/band_pull_through/
     - assets/exercises/band_pullapart/
     - assets/exercises/band_row/
     - assets/exercises/band_squat/
     - assets/exercises/band_triceps_ext/
+    - assets/exercises/band_upright_row/
+    - assets/exercises/band_woodchop/
     - assets/exercises/bear_crawl_hold/
     - assets/exercises/bicycle_crunch/
     - assets/exercises/bicycle_hold/
@@ -109,8 +114,10 @@ flutter:
     - assets/exercises/crab_walk/
     - assets/exercises/crunch/
     - assets/exercises/db_arnold_press/
+    - assets/exercises/db_bent_row/
     - assets/exercises/db_curl/
     - assets/exercises/db_floor_press/
+    - assets/exercises/db_fly_floor/
     - assets/exercises/db_front_raise/
     - assets/exercises/db_goblet_lunge/
     - assets/exercises/db_goblet_squat/
@@ -122,6 +129,7 @@ flutter:
     - assets/exercises/db_rdl/
     - assets/exercises/db_renegade_row/
     - assets/exercises/db_row/
+    - assets/exercises/db_shrug/
     - assets/exercises/db_snatch/
     - assets/exercises/db_step_up/
     - assets/exercises/db_sumo_deadlift/
@@ -208,8 +216,13 @@ flutter:
     - assets/exercises/m_triceps_extension/
     - assets/exercises/m_triceps_pushdown/
     - assets/exercises/mountain_climber/
+    - assets/exercises/muscle_up/
+    - assets/exercises/nordic_curl/
     - assets/exercises/pike_pushup/
+    - assets/exercises/pilates_hundred/
+    - assets/exercises/pistol_squat/
     - assets/exercises/plank/
+    - assets/exercises/plank_leg_lift/
     - assets/exercises/plank_shoulder_tap/
     - assets/exercises/pullup/
     - assets/exercises/pushup/
@@ -218,6 +231,7 @@ flutter:
     - assets/exercises/russian_twist/
     - assets/exercises/side_lunge/
     - assets/exercises/side_plank/
+    - assets/exercises/side_plank_hip_dip/
     - assets/exercises/single_leg_bridge/
     - assets/exercises/situp/
     - assets/exercises/skater_jump/
@@ -230,6 +244,7 @@ flutter:
     - assets/exercises/towel_row/
     - assets/exercises/tuck_jump/
     - assets/exercises/underhand_row/
+    - assets/exercises/v_up/
     - assets/exercises/wall_sit/
     - assets/exercises/wide_pushup/
 
