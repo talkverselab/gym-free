@@ -453,7 +453,7 @@ MOTIONS: dict[str, dict] = {
         'In a forearm side plank, she lowers the hip until it is a hand-width from the floor.',
         'She lifts the hip back up past the straight line, a hand-width above it. Forearm and feet stay planted.']},
     'inchworm': {'muscles': 'abdominals, shoulders, hamstrings', 'pairs': [
-        'Bent over with the hands on the floor in front of the feet, she walks the hands forward two steps into a high inverted V.',
+        'Bent over with the hands on the floor in front of the feet, she walks the feet back two steps so the hips rise into an inverted V; hands stay planted.',
         'She walks the hands further until she is in a straight-arm plank. Feet stay where they were.']},
     'bird_dog_crunch': {'muscles': 'abdominals, glutes', 'pairs': [
         'On hands and knees with the right arm and left leg extended, she draws the elbow and knee halfway toward each other under the body.',
@@ -471,7 +471,7 @@ MOTIONS: dict[str, dict] = {
         'From a high inverted V, she dives the head forward and down until it is a hand-width from the floor between the hands, elbows at ninety degrees.',
         'She pushes through to straight arms with the chest lifted and hips low, like a cobra.']},
     'clap_pushup': {'muscles': 'chest, triceps', 'pairs': [
-        'From the bottom of a push-up, she presses up explosively so the hands leave the floor and meet in a clap under the chest.',
+        'From the bottom of a push-up, she presses up explosively so the whole body leaves the floor, the hands lifting off and spreading wide at shoulder height.',
         'She lands with the hands back on the floor and the elbows bending to absorb it, body straight.']},
     'l_sit': {'muscles': 'abdominals, hip flexors, triceps', 'pairs': [
         'Sitting with hands on the floor beside the hips and knees bent, she presses down and lifts the hips a hand-width off the floor.',
@@ -479,7 +479,7 @@ MOTIONS: dict[str, dict] = {
     'muscle_up': {'muscles': 'latissimus dorsi, chest, triceps', 'pairs': [
         'Hanging from the bar, seen from behind, she pulls explosively until the chin passes the bar with the elbows driving behind her.']},
     'tuck_jump': {'muscles': 'quadriceps, hip flexors', 'pairs': [
-        'From a slight knee bend, she jumps up and pulls both knees to the chest in the air, hands touching the knees.',
+        'From a slight knee bend, she jumps up and pulls both knees to the chest in the air, hands held open beside the knees.',
         'She lands on the balls of the feet with the knees bent, absorbing the landing.']},
     'superman_hold': {'muscles': 'lower back, glutes', 'pairs': [
         'Lying face down with arms extended, she lifts the arms, chest and legs a few centimetres off the floor.',
@@ -488,11 +488,11 @@ MOTIONS: dict[str, dict] = {
         'In a forearm plank, she lifts the straight right leg a hand-width off the floor, hips level.',
         'She lifts the straight leg to hip height and holds. Forearms and left foot stay planted.']},
     'pilates_hundred': {'muscles': 'abdominals', 'pairs': [
-        'Lying with head and shoulders lifted and legs at forty-five degrees, she pumps the straight arms up a hand-width higher.',
-        'She pumps the arms back down a hand-width, head and legs holding still.']},
+        'Lying with head and shoulders lifted and legs at forty-five degrees, she raises the straight arms from the floor to about seventy degrees.',
+        'She raises the arms further to vertical, pointing at the ceiling; head and legs hold still.']},
     'bridge_march': {'muscles': 'glutes, hamstrings', 'pairs': [
         'Holding a glute bridge, she lifts the right knee toward the chest to forty-five degrees, hips staying level.',
-        'She lifts the right thigh to vertical with the shin parallel to the floor. Hips stay high.']},
+        'She straightens the lifted leg to point at the ceiling, knee locked. Hips stay high.']},
     'bicycle_hold': {'muscles': 'lower abdominals', 'pairs': [
         'Lying on her back, she lifts the right leg to tabletop, knee bent at ninety degrees.',
         'She lifts the left leg to join it, both shins parallel to the floor, lower back pressed down.']},
