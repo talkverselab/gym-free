@@ -283,7 +283,7 @@ MOTIONS: dict[str, dict] = {
     'kb_deadlift': {
         'muscles': 'hamstrings, glutes, lower back',
         'pairs': [
-            'Bent over holding the kettlebell on the floor between her feet with a flat back, she begins to lift it, hips rising slightly.',
+            'Bent over holding the kettlebell on the floor between her feet with a flat back, she tightens her back and pulls the slack out of the bell, hips rising a few centimetres, the kettlebell still on the floor. Almost no movement.',
             'She stands all the way up with the kettlebell hanging in front of her thighs, hips and knees locked out, shoulders back.',
         ],
     },
@@ -297,7 +297,7 @@ MOTIONS: dict[str, dict] = {
     'kb_row': {
         'muscles': 'latissimus dorsi, rhomboids, rear shoulders, biceps',
         'pairs': [
-            'Left hand and knee on the bench, torso flat, the kettlebell hanging from her straight right arm, she rows it up toward her hip, elbow driving back.',
+            'Left hand braced on the bench, feet staggered on the floor and torso flat, the kettlebell hanging from her straight right arm, she rows it up toward her hip, elbow driving back.',
             'She finishes the row with the kettlebell at the side of the ribs and the elbow above the back. Torso and supporting limbs do not move.',
         ],
     },
@@ -318,8 +318,8 @@ MOTIONS: dict[str, dict] = {
         'In a straight-arm plank with feet wide, she lifts the right hand and taps the left shoulder, hips staying level.',
         'She returns the right hand to the floor and taps the right shoulder with the left hand. Hips do not rock.']},
     'bear_crawl_hold': {'muscles': 'abdominals, shoulders, quadriceps', 'pairs': [
-        'On hands and knees, she lifts both knees a few centimetres off the floor, back flat.',
-        'She holds the knees a hand-width off the floor, back flat, weight on hands and toes. Almost no movement.']},
+        'On hands and knees with the toes tucked, she braces the core and shifts her weight slightly forward onto her hands, knees still touching the floor. Almost no movement.',
+        'She lifts both knees a hand-width off the floor, back flat, weight on hands and toes.']},
     'handstand_hold': {'muscles': 'shoulders, triceps, core', 'pairs': [
         'Hands on the floor facing away from the wall, she walks her feet up the wall until her body is at forty-five degrees.',
         'She walks the feet higher until she is in a vertical handstand against the wall, arms locked, body straight.']},
@@ -336,14 +336,14 @@ MOTIONS: dict[str, dict] = {
         'Seated leaning back with feet lifted and hands together in front, she rotates her torso to the right until the hands are beside the right hip.',
         'She rotates through the centre to the left until the hands are beside the left hip. Feet stay lifted.']},
     'flutter_kick': {'muscles': 'lower abdominals, hip flexors', 'pairs': [
-        'Lying on her back with straight legs a hand-width off the floor, she raises the right leg higher while the left stays low.',
-        'She switches: the right leg lowers and the left leg rises, in a small scissor kick. Upper body stays flat.']},
+        'Lying on her back with straight legs on the floor, she raises both legs off the floor, the far leg a little higher than the near one, upper body flat.',
+        'She lowers both straight legs until they hover a hand-width above the floor, feet close together. Upper body stays flat.']},
     'hanging_knee_raise': {'muscles': 'lower abdominals, hip flexors, forearms', 'pairs': [
         'Hanging from the bar with straight legs, she bends her knees and raises them to hip height.',
         'She draws the knees up in front of the chest and holds. The bar and hands do not move; no swinging.']},
     'hanging_leg_raise': {'muscles': 'abdominals, hip flexors, forearms', 'pairs': [
-        'Hanging from the bar, she raises her straight legs to forty-five degrees.',
-        'She raises the straight legs until they are parallel to the floor and holds. Bar and hands stay fixed.']},
+        'Hanging from the bar, she raises her straight legs until they are parallel to the floor.',
+        'She raises the straight legs higher toward the bar, past parallel, and holds. Bar and hands stay fixed.']},
     'dead_hang': {'muscles': 'forearms, grip, shoulder stabilisers', 'pairs': [
         'Hanging from the bar with shoulders shrugged up by the ears, she pulls the shoulders down so the neck lengthens.',
         'She holds the hang with shoulders packed down and bends the knees slightly. Almost no movement.']},
