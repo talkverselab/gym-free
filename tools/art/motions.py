@@ -547,6 +547,16 @@ MOTIONS: dict[str, dict] = {
     'band_deadlift': {'muscles': 'hamstrings, glutes, lower back', 'pairs': [
         'Hinged to forty-five degrees standing on the band with the hands at the knees, she begins to stand, torso rising to twenty degrees.',
         'She stands fully upright with the band taut, hips locked out.']},
+    # ---------------------------------------------------------------- cardio machines (Grok 24)
+    'm_treadmill': {'muscles': 'quadriceps, hamstrings, calves', 'pairs': [
+        'Running on the treadmill, the right foot lands in front on the belt while the left leg trails behind, left arm forward; she moves into mid-stride with both feet under the body.',
+        'The left foot swings through and lands in front while the right leg trails behind, right arm forward. The treadmill stays fixed.']},
+    'm_bike': {'muscles': 'quadriceps, hamstrings, calves', 'pairs': [
+        'Seated on the exercise bike holding the handlebars, she pedals: the right pedal moves from the top of the circle to the front, the left from the bottom to the back.',
+        'The right pedal continues down to the bottom of the circle and the left comes up to the top. Torso and hands stay still.']},
+    'm_rowing': {'muscles': 'latissimus dorsi, quadriceps, glutes, biceps', 'pairs': [
+        'At the catch on the rowing machine, knees bent and arms straight to the handle, she drives with the legs until they are half extended, torso coming upright, arms still straight.',
+        'She finishes the stroke: legs fully extended, torso leaning slightly back, handle pulled to the lower chest with the elbows behind her.']},
     # ---------------------------------------------------------------- machines
     'm_ab_crunch': {
         'muscles': 'abdominals',
