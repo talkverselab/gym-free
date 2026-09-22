@@ -426,8 +426,8 @@ MOTIONS: dict[str, dict] = {
         'Lying on the floor with knees bent and elbows on the floor holding dumbbells beside the chest, she presses them up until the elbows open to one hundred thirty-five degrees.',
         'She presses until both arms are fully extended with the dumbbells over the shoulders. Head and hips stay on the floor.']},
     'db_lateral_raise': {'muscles': 'side shoulders', 'pairs': [
-        'Standing with dumbbells at her sides, she raises the arms out to the sides to forty-five degrees, elbows slightly bent.',
-        'She raises until the arms are parallel to the floor in a T, then holds. Torso stays still.']},
+        'Standing with dumbbells at her sides, she raises the upper arms out to the sides with the elbows bent to ninety degrees, bringing the dumbbells up to shoulder height.',
+        'She opens the elbows and raises until the straight arms are parallel to the floor in a T, then holds. Torso stays still.']},
     'db_front_raise': {'muscles': 'front shoulders', 'pairs': [
         'Standing with dumbbells in front of the thighs, she raises the straight arms forward to forty-five degrees.',
         'She raises until the arms are at shoulder height straight in front, then holds. No leaning back.']},
