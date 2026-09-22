@@ -124,7 +124,7 @@ void main() {
 
   testWidgets('an exercise without plates shows a placeholder', (t) async {
     await t.pumpWidget(const MaterialApp(
-      home: Scaffold(body: ExerciseIllustration(exerciseId: 'm_treadmill')),
+      home: Scaffold(body: ExerciseIllustration(exerciseId: 'no_such_exercise')),
     ));
     await t.pump();
     expect(find.byType(Image), findsNothing);
