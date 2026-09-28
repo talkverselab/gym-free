@@ -188,15 +188,28 @@ def fal_wait(job: dict) -> str:
 
 
 
-KEYS_ENV = os.path.join(os.environ.get('APIS_DIR', os.path.expanduser('~/OneDrive/APIs')), '_KEYS.env')
+APIS_DIR = os.environ.get('APIS_DIR', os.path.expanduser('~/OneDrive/APIs'))
+KEYS_ENV = os.path.join(APIS_DIR, '_KEYS.env')
+# paid keys (Kling, fal) were split out of _KEYS.env on 2026-09-23
+KEYS_PAID = os.path.join(APIS_DIR, '_KEYS_paid.env')
+
+
+def _key_lines() -> list[str]:
+    """KEY=value lines of the paid key file, then the general one."""
+    lines = []
+    for path in (KEYS_PAID, KEYS_ENV):
+        try:
+            with open(path, encoding='utf-8') as fh:
+                lines += [ln.strip() for ln in fh if '=' in ln and not ln.lstrip().startswith('#')]
+        except OSError:
+            pass
+    return lines
 
 
 def _from_keys_env(name: str) -> str | None:
-    """The user's single source of API keys (OneDrive/APIs/_KEYS.env, KEY=value lines)."""
-    try:
-        with open(KEYS_ENV, encoding='utf-8') as fh:
-            lines = [ln.strip() for ln in fh if '=' in ln and not ln.lstrip().startswith('#')]
-    except OSError:
+    """The user's single source of API keys (OneDrive/APIs/_KEYS_paid.env and _KEYS.env, KEY=value lines)."""
+    lines = _key_lines()
+    if not lines:
         return None
     # exact name first, then any 'kling…_API_KEY' style line (the file names
     # keys by account, e.g. kling_<mail>_API_KEY)
@@ -213,20 +226,14 @@ _KLING_TOKEN: str | None = None
 
 
 def _kling_candidates() -> list[tuple[str, str]]:
-    """All (name, key) pairs: env var first, then every kling…_API_KEY line in _KEYS.env."""
+    """All (name, key) pairs: env var first, then every kling…_API_KEY line in the key files."""
     out = []
     if os.environ.get('KLING_API_KEY'):
         out.append(('env', os.environ['KLING_API_KEY']))
-    try:
-        with open(KEYS_ENV, encoding='utf-8') as fh:
-            for ln in fh:
-                ln = ln.strip()
-                if '=' in ln and not ln.startswith('#'):
-                    k, v = ln.split('=', 1)
-                    if k.strip().lower().startswith('kling') and k.strip().upper().endswith('API_KEY'):
-                        out.append((k.strip(), v.strip().strip('"').strip("'")))
-    except OSError:
-        pass
+    for ln in _key_lines():
+        k, v = ln.split('=', 1)
+        if k.strip().lower().startswith('kling') and k.strip().upper().endswith('API_KEY'):
+            out.append((k.strip(), v.strip().strip('"').strip("'")))
     return out
 
 
@@ -267,7 +274,7 @@ def kling_token() -> str:
         raise SystemExit('pip install pyjwt') from e
     ak, sk = os.environ.get('KLING_ACCESS_KEY'), os.environ.get('KLING_SECRET_KEY')
     if not ak or not sk:
-        raise SystemExit(f'KLING_API_KEY not set — put KLING_API_KEY=... in {KEYS_ENV} or the environment')
+        raise SystemExit(f'KLING_API_KEY not set — put KLING_API_KEY=... in {KEYS_PAID} or the environment')
     now = int(time.time())
     return jwt.encode({'iss': ak, 'exp': now + 1800, 'nbf': now - 5}, sk,
                       algorithm='HS256', headers={'alg': 'HS256', 'typ': 'JWT'})

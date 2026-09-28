@@ -330,7 +330,7 @@ MOTIONS: dict[str, dict] = {
         'Lying on her back with the legs straight up, she bends the knees to ninety degrees, shins parallel to the floor.',
         'She curls the pelvis off the floor and draws the knees over the chest. Shoulders and arms stay down.']},
     'v_up': {'muscles': 'abdominals, hip flexors', 'pairs': [
-        'Lying extended on her back, she lifts her straight arms and legs together to forty-five degrees.',
+        'Lying extended on her back with arms overhead, she lifts her straight legs about thirty degrees off the floor while the arms stay overhead.',
         'She folds into a V, hands reaching the toes, only the hips on the floor.']},
     'russian_twist': {'muscles': 'obliques, abdominals', 'pairs': [
         'Seated leaning back with feet lifted and hands together in front, she rotates her torso to the right until the hands are beside the right hip.',
@@ -364,7 +364,7 @@ MOTIONS: dict[str, dict] = {
         'She lands softly and sinks back into the squat with knees at ninety degrees, arms forward. Feet land where they left.']},
     'pistol_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
         'Standing on the right leg with the left leg extended forward and arms forward, she bends the right knee to ninety degrees.',
-        'She continues down until the hips are beside the right heel, the left leg still straight out in front, arms forward for balance.']},
+        'She continues down into a deep single-leg squat, hips low just above the right heel, the left leg still straight out in front, arms forward for balance.']},
     'reverse_lunge': {'muscles': 'glutes, quadriceps, hamstrings', 'pairs': [
         'Standing with hands on hips, she steps the right foot back a long stride and bends both knees to forty-five degrees.',
         'She lowers until the rear knee is just above the floor and the front knee is at ninety degrees, torso upright.']},
@@ -518,7 +518,7 @@ MOTIONS: dict[str, dict] = {
         'From a squat holding the dumbbell on the floor in the right hand, back flat, she drives up and pulls the dumbbell to chest height with the elbow high.',
         'She punches the dumbbell overhead to a fully locked arm while standing tall.']},
     'kb_clean': {'muscles': 'glutes, hamstrings, forearms', 'pairs': [
-        'From the hinge with the kettlebell behind the legs in the right hand, she snaps the hips and the bell rises to navel height, elbow tucked.',
+        'From the hinge with the kettlebell hanging at the shins in the right hand, she pulls the bell up close to the body to hip height, elbow bent and tucked, torso still hinged.',
         'The bell rolls into the rack position at the right shoulder, resting on the outside of the forearm, standing tall.']},
     'kb_snatch': {'muscles': 'glutes, hamstrings, shoulders', 'pairs': [
         'From the hinge with the kettlebell behind the legs in the right hand, she snaps the hips and the bell rises to chest height, elbow high.',
@@ -542,7 +542,7 @@ MOTIONS: dict[str, dict] = {
         'Standing on the band with hands together in front of the thighs, she lifts the elbows out to the sides halfway to shoulder height.',
         'She pulls until the hands reach chest height with the elbows above the shoulders, band taut.']},
     'band_lateral_raise': {'muscles': 'side shoulders', 'pairs': [
-        'Standing on the band holding the ends at her sides, she raises the arms out to forty-five degrees.',
+        'Standing on the band holding the ends at her sides, she raises the arms out to about thirty degrees.',
         'She raises until the arms are at shoulder height in a T, band taut. Torso stays still.']},
     'band_deadlift': {'muscles': 'hamstrings, glutes, lower back', 'pairs': [
         'Hinged to forty-five degrees standing on the band with the hands at the knees, she begins to stand, torso rising to twenty degrees.',

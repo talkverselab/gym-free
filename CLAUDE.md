@@ -79,7 +79,7 @@
 ### 부드러운 재생 2 — AI 영상 (`tools/art/ai_animate.py`, 2026-09-14 파일럿)
 원화 쌍의 **시작 프레임 + 끝 프레임**을 Kling 3.0 API(`/image-to-video/kling-3.0`, 720p, 무음, 3초)에 보내
 받은 mp4에서 중간 프레임을 뽑아 같은 규격의 `anim.webp`로 굽는다. 원화는 그대로 키프레임.
-- 백엔드 `--backend kling`(공식, `KLING_API_KEY` 환경변수 — 저장소에 절대 넣지 않음) · `fal-kling` · `fal-luma`.
+- 백엔드 `--backend kling`(공식, `KLING_API_KEY` 환경변수 또는 `_KEYS_paid.env`의 `kling_<계정>_API_KEY` — 저장소에 절대 넣지 않음) · `fal-kling` · `fal-luma`.
   가격·예산은 `docs/ai-video-budget.md`. 공식 Kling은 kling.ai/dev/pricing 「비디오 API → 체험 플랜」
   $9.8/100유닛(30일)으로 충분(3초 720p = 1.8유닛 ≈ $0.25/클립, 160클립 ≈ $40 이하). `klingai.com/dev`는 중국 콘솔이니 주의.
 - 출력 규격: **360 px 폭, q45, 쌍당 중간 16장×125 ms(한 동작 2초), 원화 400 ms 유지**. 3원화 종목 약 370 KB.
@@ -88,10 +88,12 @@
   원화 3장의 구도·인물 크기 일치, 빨간 근육이 `motions.py`의 `muscles`와 일치하는지, 기준선 규칙(`KEEP_LINE`), `pairs` 문장이
   두 원화 사이 동작과 맞는지 검토시키고 통과한 종목만 돌린다(유닛 낭비 방지). 순서: Grok → 원화 통합 → 리뷰 에이전트 → Kling →
   `review_sheet.py` 클립 검토 → `publish_anims.py`.
-- 진행 상황(2026-09-22 저녁): 그림 170종목(남은 것 일립티컬·스텝 머신), AI 애니메이션 64종목(`art/anim/<id>/ai.json`), 나머지는 광학 흐름.
-  리뷰 게이트 4회(에이전트) 통과율 약 30% — 탈락 60종목은 Grok 25~28차(`docs/grok-prompt-round25~28.md`)로 원화 수정 대기.
-  Kling 유닛 잔여 25.4(두 계정 합산). 다음 Kling 대상: 25~28차 원화 수정분 60 + 기구 40종목 → 새 팩 필요.
-  (이전 2026-09-21 메모) AI 37종목. 클립이 두 번 실패한 종목(한다리 브릿지 2→3)은
+- 진행 상황(2026-09-29): **그림 172종목 전부 완료**(일립티컬·스텝 머신 포함), AI 애니메이션 68종목(`art/anim/<id>/ai.json`), 나머지는 광학 흐름.
+  팩 rev 18, 빌드 54. Grok 25~28차(62종목) 중 48종목 반영, 다섯 번째 리뷰 게이트(39종목) 통과 9 —
+  4종목(pistol_squat·v_up·kb_clean·kb_goblet_squat)은 Kling 완료, **게이트 통과했지만 유닛이 없어 대기 중인 5종목**:
+  band_squat·band_curl·db_hammer_curl·bicycle_hold·band_lateral_raise. 탈락·유지분 49종목은 Grok 29~32차(`docs/grok-prompt-round29~32.md`) 대기.
+  Kling 유닛 잔여 3.0(두 계정 합산) → 새 팩 필요. Kling 키는 2026-09-23부터 `OneDrive\APIs\_KEYS_paid.env`(도구가 이 파일을 먼저 읽음).
+  (이전 2026-09-22 메모) 리뷰 게이트 4회 통과율 약 30%. (이전 2026-09-21 메모) AI 37종목. 클립이 두 번 실패한 종목(한다리 브릿지 2→3)은
   광학 흐름으로 되돌림. 구간별 동작 문장은 `tools/art/motions.py`(rasterFrames와 개수 대조). 두 번째 계정 트라이얼 팩 잔여 ≈24유닛.
   남은 Kling 대상(출시 전): 기구 ~40종목, 신규 80종목(Grok 19~22차 원화 후).
   **출시 후 업그레이드 목록**(사용자 결정 2026-09-21, 유료 유닛 아까움): ① 선 제거 전에 만든 17종목 재생성(플랭크·런지·윗몸일으키기·
