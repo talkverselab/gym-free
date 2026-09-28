@@ -185,6 +185,7 @@ flutter:
     - assets/exercises/m_deadlift/
     - assets/exercises/m_decline_press/
     - assets/exercises/m_dip_machine/
+    - assets/exercises/m_elliptical/
     - assets/exercises/m_glute_kickback/
     - assets/exercises/m_hack_squat/
     - assets/exercises/m_high_row/
@@ -214,6 +215,7 @@ flutter:
     - assets/exercises/m_smith_row/
     - assets/exercises/m_smith_shrug/
     - assets/exercises/m_smith_squat/
+    - assets/exercises/m_stepper/
     - assets/exercises/m_tbar_row/
     - assets/exercises/m_treadmill/
     - assets/exercises/m_triceps_extension/

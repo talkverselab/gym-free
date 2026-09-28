@@ -327,8 +327,8 @@ MOTIONS: dict[str, dict] = {
         'Lying with knees bent and hands by her ears, she curls her shoulder blades a few centimetres off the floor, lower back staying down.',
         'She curls up a hand-width, chin toward the chest, lower back still on the floor. Feet stay flat.']},
     'reverse_crunch': {'muscles': 'lower abdominals', 'pairs': [
-        'Lying on her back with thighs vertical and knees bent, she curls the pelvis and draws the knees toward the chest.',
-        'She lifts the hips off the floor so the knees come over the chest, then holds. Shoulders stay down.']},
+        'Lying on her back with the legs straight up, she bends the knees to ninety degrees, shins parallel to the floor.',
+        'She curls the pelvis off the floor and draws the knees over the chest. Shoulders and arms stay down.']},
     'v_up': {'muscles': 'abdominals, hip flexors', 'pairs': [
         'Lying extended on her back, she lifts her straight arms and legs together to forty-five degrees.',
         'She folds into a V, hands reaching the toes, only the hips on the floor.']},
@@ -466,7 +466,7 @@ MOTIONS: dict[str, dict] = {
         'She lands on top of the box with both feet and knees softly bent, then stands.']},
     'broad_jump': {'muscles': 'glutes, quadriceps, hamstrings', 'pairs': [
         'From a squat with arms swung back, she leaps forward, body extended at forty-five degrees in the air.',
-        'She lands a body length forward with knees bent, absorbing the landing, arms forward.']},
+        'She lands with knees bent in a squat, absorbing the landing, arms swinging back.']},
     'hindu_pushup': {'muscles': 'chest, shoulders, triceps', 'pairs': [
         'From a high inverted V, she dives the head forward and down until it is a hand-width from the floor between the hands, elbows at ninety degrees.',
         'She pushes through to straight arms with the chest lifted and hips low, like a cobra.']},
@@ -503,8 +503,8 @@ MOTIONS: dict[str, dict] = {
         'With dumbbells in front of the chest and palms facing her, she presses them up to ear height while rotating the palms outward.',
         'She presses to fully locked arms overhead with the palms facing forward. Torso stays still.']},
     'db_fly_floor': {'muscles': 'chest', 'pairs': [
-        'Lying on the floor with dumbbells together over the chest, she opens the arms outward to forty-five degrees with soft elbows.',
-        'She opens until the elbows touch the floor and the arms form a T, dumbbells at shoulder level.']},
+        'Lying on the floor with dumbbells together over the chest, she opens the arms wide with soft elbows until the upper arms rest on the floor in a T.',
+        'She squeezes the chest and brings the dumbbells back together over the chest, arms straight up.']},
     'db_pullover': {'muscles': 'latissimus dorsi, chest', 'pairs': [
         'Lying with one dumbbell held over the chest in both hands, she lowers it back over the head to forty-five degrees, elbows slightly bent.',
         'She lowers the dumbbell behind the head close to the floor, ribs staying down.']},
@@ -533,8 +533,8 @@ MOTIONS: dict[str, dict] = {
         'With the kettlebell locked out overhead in the right hand, she pushes the hips to the right and slides the left hand down to the knee, eyes on the bell.',
         'She slides the left hand down to the ankle, the right arm still vertical, eyes on the bell.']},
     'band_pull_through': {'muscles': 'glutes, hamstrings', 'pairs': [
-        'Standing with the band anchored low behind her and held between the legs, she pushes the hips back and hinges to forty-five degrees.',
-        'She hinges until the torso is nearly parallel to the floor, hands behind the knees, band taut.']},
+        'Standing tall holding the band that is fixed low at her feet, hands at the hips, she pushes the hips back and hinges to forty-five degrees.',
+        'She hinges until the torso is nearly parallel to the floor, hands at the knees, back flat.']},
     'band_woodchop': {'muscles': 'obliques', 'pairs': [
         'With the band anchored high to her right and both hands above the right shoulder, she pulls it diagonally to the centre of the chest, torso turning.',
         'She pulls through to beside the left knee, torso rotated left, band taut. Feet stay planted.']},
@@ -557,6 +557,12 @@ MOTIONS: dict[str, dict] = {
     'm_rowing': {'muscles': 'latissimus dorsi, quadriceps, glutes, biceps', 'pairs': [
         'At the catch on the rowing machine, knees bent and arms straight to the handle, she drives with the legs until they are half extended, torso coming upright, arms still straight.',
         'She finishes the stroke: legs fully extended, torso leaning slightly back, handle pulled to the lower chest with the elbows behind her.']},
+    'm_elliptical': {'muscles': 'quadriceps, glutes, calves', 'pairs': [
+        'On the elliptical holding the handles with one foot plate ahead of the other, she glides so the two plates pass each other and come level under her body.',
+        'The front plate travels forward and up, that knee lifting, while the rear plate goes back and down. The machine frame stays fixed.']},
+    'm_stepper': {'muscles': 'quadriceps, glutes, calves', 'pairs': [
+        'On the stair stepper holding the rails, one foot on the upper step with the knee bent, she presses through that leg and rises, the rear foot lifting off the lower step.',
+        'She lowers under control until the rear foot is back on the lower step and the front knee is bent again. Hands stay on the rails.']},
     # ---------------------------------------------------------------- machines
     'm_ab_crunch': {
         'muscles': 'abdominals',
