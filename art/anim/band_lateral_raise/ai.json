@@ -1,0 +1,7 @@
+{
+ "backend": "kling",
+ "model": "kling-3.0",
+ "seconds": 3,
+ "steps": 16,
+ "date": "2026-09-30"
+}
