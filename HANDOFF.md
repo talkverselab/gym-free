@@ -1,4 +1,16 @@
-# HANDOFF — Gym Free 그림·애니메이션 파이프라인 (2026-10-02)
+# HANDOFF — Gym Free 그림·애니메이션 파이프라인 (2026-10-02, 10-10 갱신)
+
+## 0. 2026-10-10 갱신 (아래 1~3절보다 우선)
+- **Grok 29~32차 반영 완료**(Grok 커밋 dab1849·4c344f8·af72056·b91ce91, 51종목): 35종목·68프레임 채택, 16종목 기존 유지.
+  판정·채택 목록은 `docs/grok-prompt-round33.md` 머리말과 `build/grok29_32_accept.txt`. 커밋 `ff42c08`.
+- **푸시 완료**(9924ac2·d6af720·ff42c08·8b837c9), **애니메이션 팩 rev 19 게시**(Kling 7차 5종목 + 이번 35종목).
+- **CI 테스트 수정**(`8b837c9`): `exercise_illustration_test`의 원화/애니 수정 시각 비교가 checkout 순서 때문에 무작위로 실패했다(run 74). 30초 여유를 둠.
+- **다음 할 일**: ① Grok 33차 전송(`docs/grok-prompt-round33.md`, 19종목) ② 반영한 35종목으로 리뷰 게이트 → Kling(팩 10-30 만료)
+  ③ 헬스기구 ~40종목 게이트.
+- **맥 gh 계정**: talkverselab·gpyungbusan 둘 다 로그인돼 있고 다른 세션이 활성 계정을 gpyungbusan 으로 바꿔 둘 때가 있다.
+  전역 전환 대신 명령마다 `GH_TOKEN=$(gh auth token --user talkverselab) git push …`(publish_anims.py·gh release 도 같은 방식).
+- **맥 Flutter 3.47.6**(Homebrew, 프로젝트 고정 3.41.7 아님): `flutter analyze` 는 되지만 `flutter test` 는 objective_c 훅 컴파일
+  (`dartaotruntime`)이 시작하자마자 멈춘다(샌드박스 밖에서도). 테스트·APK 는 CI(또는 노트북)로 확인. 디스크 여유 ≈48GB.
 
 이 문서는 세션(노트북 ↔ 맥미니)을 옮겨 다니며 이어서 작업하기 위한 인수인계 메모다.
 배경 지식은 `CLAUDE.md`(「부드러운 재생 2 — AI 영상」 절)와 `docs/grok-prompt-round29.md` 머리말에 있다.
