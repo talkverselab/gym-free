@@ -45,10 +45,13 @@ void main() {
       expect(String.fromCharCodes(head.sublist(8, 12)), 'WEBP');
       expect(String.fromCharCodes(head.sublist(12, 16)), 'VP8X',
           reason: '${e.key} anim.webp is not an animated (extended) WebP');
-      // it must be newer than the key frames it was morphed from
+      // it must be newer than the key frames it was morphed from. A fresh git
+      // checkout writes every file within a second or two in no fixed order,
+      // so allow that much slack (CI failed at random without it).
+      final baked = anim.lastModifiedSync().add(const Duration(seconds: 30));
       for (var frame = 1; frame <= e.value; frame++) {
         final src = File(ExerciseIllustration.framePath(e.key, frame));
-        expect(src.lastModifiedSync().isAfter(anim.lastModifiedSync()), isFalse,
+        expect(src.lastModifiedSync().isAfter(baked), isFalse,
             reason: '${e.key} frame-$frame.jpg is newer than anim.webp — '
                 'run python tools/art/interpolate.py');
       }
