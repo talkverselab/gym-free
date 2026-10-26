@@ -2,8 +2,9 @@
 
 Writes ``~/talkverse-uk/public/gym-free-review/data.json`` and copies the
 bundled thumbnails into its ``img/``. The page itself (index.html, kept in the
-talkverse-uk repo) reads the data and saves verdicts to Supabase
-``gymfree_review`` (insert-only, one row per verdict).
+talkverse-uk repo) reads the data and saves verdicts through ``/api/gymfree-review``
+(talkverse-uk Worker → D1 ``gymfree-db`` table ``gymfree_review``, insert-only,
+one row per verdict; moved off Supabase 2026-10-26).
 
 Groups:
 - ``gate``  — plates integrated from Grok and not yet animated by Kling: the

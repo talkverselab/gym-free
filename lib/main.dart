@@ -35,9 +35,9 @@ Future<void> main() async {
   try {
     await AuthService.init();
     // During development the app signs itself in, so records always reach
-    // Supabase and survive a reinstall without anyone logging in.
+    // the server and survive a reinstall without anyone logging in.
     await AuthService.signInAsDeveloper();
-    // Supabase is the source of truth: pull the signed-in user's records
+    // The server is the source of truth: pull the signed-in user's records
     // down before the first screen reads local storage.
     if (AuthService.signedIn) await Storage.syncDown();
   } catch (_) {}

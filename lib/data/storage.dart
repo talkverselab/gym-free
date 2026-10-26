@@ -12,10 +12,10 @@ import '../services/sync_service.dart';
 /// Local persistence: profile + plan in SharedPreferences, sessions and pose
 /// recordings as files under app documents.
 ///
-/// Every save also goes up to Supabase (see [SyncService]). A change is first
+/// Every save also goes up to the server (see [SyncService]). A change is first
 /// written to an outbox and only crossed off once the upload succeeds, so a
 /// save made offline — or before signing in — is sent the next time the app
-/// can reach Supabase, and is never overwritten by an older copy coming down.
+/// can reach the server, and is never overwritten by an older copy coming down.
 /// `sync: false` is for data that just came *down*, so it is not echoed back.
 class Storage {
   static const _kProfile = 'profile';
@@ -101,7 +101,7 @@ class Storage {
     if (await push()) await _done(key);
   }
 
-  /// Changes still waiting to reach Supabase.
+  /// Changes still waiting to reach the server.
   static Future<int> pendingSyncCount() async => (await _outbox()).length;
 
   /// Re-sends everything queued, from the current local copy. True when the
@@ -237,7 +237,7 @@ class Storage {
     }
   }
 
-  /// [reason] is recorded in the schedule change history on Supabase.
+  /// [reason] is recorded in the schedule change history on the server.
   static Future<void> saveSchedule(
     TrainingSchedule s, {
     String reason = 'updated',
@@ -322,11 +322,11 @@ class Storage {
     return all.where((l) => l.date.isAfter(cutoff)).toList();
   }
 
-  // ---------- Supabase ----------
+  // ---------- server sync ----------
 
   /// Pulls the signed-in user's records and makes them the local copy.
   ///
-  /// During development Supabase wins: whatever it holds replaces what is on
+  /// During development the server wins: whatever it holds replaces what is on
   /// the device. The one exception is a first sign-in against an empty
   /// account — then the device's records are pushed *up* instead of being
   /// wiped, so nothing collected so far is lost.

@@ -13,7 +13,7 @@ import 'trainer_detail_screen.dart';
 ///
 /// Active trainers only, ordered master → good reputation → basic and by
 /// score inside a tier, filterable by specialty. Everything the marketplace
-/// needs lives on Supabase, so this screen has three empty-handed states and
+/// needs lives on the server, so this screen has three empty-handed states and
 /// each of them has to look deliberate: signed out, backend not there yet,
 /// and nobody registered yet.
 class TrainersScreen extends StatefulWidget {

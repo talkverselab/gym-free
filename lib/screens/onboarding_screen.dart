@@ -199,7 +199,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ),
         const SizedBox(height: 28),
-        // After a reinstall the records live in Supabase: sign in here and
+        // After a reinstall the records live on the server: sign in here and
         // they come straight back, no need to fill the questionnaire again.
         Center(
           child: TextButton.icon(

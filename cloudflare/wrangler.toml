@@ -1,0 +1,10 @@
+# Gym Free 앱 API — Supabase(gym-free 프로젝트) 대신. 배포: cd cloudflare && npx wrangler deploy
+name = "gymfree-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gymfree-db"
+database_id = "c0e4fb51-7873-4e5c-ad26-cc810a7c2021"

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
+import '../services/api_client.dart';
 import '../services/auth_service.dart';
 
 /// Sign in with an ID and password. Optional — the app works without it.
@@ -43,9 +43,9 @@ class _LoginScreenState extends State<LoginScreen> {
       await Storage.syncDown();
       if (!mounted) return;
       Navigator.pop(context, true);
-    } on AuthException catch (e) {
+    } on ApiException catch (e) {
       if (!mounted) return;
-      setState(() => _error = e.statusCode == '400'
+      setState(() => _error = e.status == 401
           ? S.t('loginWrong')
           : '${S.t('loginFailed')} (${e.message})');
     } catch (e) {

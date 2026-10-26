@@ -40,7 +40,6 @@ dependencies:
   path_provider: ^2.1.6
   intl: ^0.20.3
   package_info_plus: ^8.1.1
-  supabase_flutter: ^2.8.0
   sensors_plus: ^6.1.1
   wakelock_plus: ^1.2.8
   # trainer profile photos (paid tier). Android 13+ uses the system photo
