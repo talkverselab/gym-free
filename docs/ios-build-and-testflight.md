@@ -84,7 +84,7 @@ App Store Connect → Gym Free → TestFlight → Internal Testing 그룹 → �
 | 주머니 모드(가속도계) | 준비됨 | `sensors_plus`는 iOS에서 추가 권한 없음(문구는 넣어 둠) |
 | 진동 | 준비됨 | `HapticFeedback`은 iOS에서 Taptic으로 동작. `vibrate()`는 iOS에서 무시될 수 있어 `heavyImpact`가 주 신호 |
 | 화면 켜짐 유지 | 준비됨 | `wakelock_plus` iOS 지원 |
-| Supabase 로그인·동기화 | 준비됨 | 개발용 자동 로그인(`devAutoLogin`)은 iOS 빌드에도 들어감 — 외부 배포 전 끌 것 |
+| 로그인·동기화(Worker `gymfree-api`, 2026-10-26 Supabase 에서 이관) | 준비됨 | 개발용 자동 로그인(`devAutoLogin`)은 iOS 빌드에도 들어감 — 외부 배포 전 끌 것 |
 | 앱 내 업데이트 | iOS 비활성 | TestFlight 안내로 대체 |
 | 배경음악 유지 | 확인 필요 | `camera` `enableAudio:false`는 넣었지만 iOS 오디오 세션은 별도 — TestFlight 빌드에서 확인 |
 

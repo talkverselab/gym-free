@@ -11,22 +11,24 @@
   가속도계(`logic/motion_rep_counter.dart`, 중력축 투영 → 내려감→올라감 한 사이클 = 1회)로 세며
   진동으로 알린다(1회=짧게, 세트 완료=길게 2번, 운동 완료=3번). 화면은 잠기고 길게 눌러 해제.
 - 기록 데이터로 **다음 운동계획을 자동 조정**(규칙 기반, 추후 AI/트레이너로 교체 가능한 구조).
-- **유료 버전 = 트레이너 마켓플레이스**(`docs/paid-trainer-marketplace.md`, 스키마 `supabase/migrations/20260913_trainer_marketplace.sql` — 아직 미적용):
+- **유료 버전 = 트레이너 마켓플레이스**(`docs/paid-trainer-marketplace.md`, 스키마 원본은 git `3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql` — 서버에 만든 적 없음):
   트레이너–고객 온라인 연결에 수수료, 가격은 트레이너가 정함, 엄지 4단계(투썸다운은 점수 제외·5개↑ 목록 숨김)→10점,
   등급 기본/좋은 평판/마스터, 트레이너는 리뷰 못 봄, 계약 중 고객 스케줄 읽기 + 제안만(컨펌은 고객),
   유료는 세션 풀 영상 촬영 + AI 횟수·고객 수정 횟수 병기. 쇼핑몰(기구·영양제)은 2차.
   - **1단계 앱 구현 완료(2026-09-14)**: 하단 5번째 탭 「트레이너」(`screens/trainers_screen.dart` ·
     `trainer_detail_screen.dart`)와 프로필·설정의 「트레이너로 활동하기」(`trainer_profile_screen.dart`),
     공용 조각 `trainer_common.dart`, 모델 `models/trainer.dart`, 질의 `services/trainer_service.dart`,
-    사진 버킷 SQL `supabase/migrations/20260914_trainer_storage.sql`, 테스트 `test/trainer_test.dart`.
-    사진은 `image_picker` → `trainer-photos/<user_id>/`. **SQL 2개를 Supabase에 아직 안 돌려서**
+    테스트 `test/trainer_test.dart`. 사진은 `image_picker` → `trainer-photos/<user_id>/`(예정: R2).
+    **2026-10-26 Supabase → Cloudflare 이관 때 `trainer_service.dart` 를 「준비 중」 스텁으로 바꿨다** — 켤 때 Worker 경로·D1 표·R2 를 새로 만든다.
     화면은 「준비 중」으로 뜬다. 결제·계약 관리는 2단계 스텁(`contracts` 행만 `pending_payment`로 생성).
     자세한 구현 상태는 문서 11절.
 
 ## 기술 스택
 - **Flutter** (Android 우선, 개발 PC가 Windows라 iOS 빌드 불가), 패키지명 `com.gymfree.gymfree`
 - `google_mlkit_pose_detection`(온디바이스 BlazePose), `camera`, `shared_preferences`, `path_provider`, `intl`
-- **로컬 저장만** (서버 없음). SharedPreferences + JSON/gzip 파일.
+- **로컬 우선** — SharedPreferences + JSON/gzip 파일. 로그인하면 서버에 동기화:
+  **Worker `gymfree-api` + D1 `gymfree-db`**(`cloudflare/`, 2026-10-26 Supabase 에서 이관 — `docs/CLOUDFLARE_MIGRATION.md`). Supabase 는 더 쓰지 않는다.
+  Worker 배포 `cd cloudflare && npx wrangler deploy`, 표 변경 `npx wrangler d1 execute gymfree-db --remote --file …`.
 - 디자인: 다크 + 네온 라임(#C6FF4A). 한국어/영어 커스텀 i18n(`lib/core/strings.dart`의 `S` 클래스).
 
 ## 코드 구조 (`lib/`)
@@ -219,6 +221,11 @@ flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
    (`RELEASE_TOKEN` secret이 생기기 전까지는 CI 업로드가 실패하므로 `gh release upload --clobber`로 직접)
 3. 폰이 adb로 연결돼 있으면 `adb install -r`로 바로 설치 (같은 서명이라 기록 유지).
    삭제 후 재설치는 로컬 기록을 지우므로 하지 말 것.
+- **Zealot 앱이름: Gym Free** — 맥미니에서 빌드한 뒤 `tools/zealot_push.sh ["변경 한 줄"]`(가장 최근 release APK 를
+  `~/bin/zealot-upload` 로 올림, 변경 내용이 없으면 최근 커밋 제목). 설치 페이지 `https://apps.talkverse.uk`.
+- 덮어 설치 조건(2026-10-11 확인): 맥 `android/key.properties` + `android/app/upload-keystore.jks`(별칭 `upload`)의 인증서가
+  배포된 빌드 54 APK 와 같다(SHA-256 `72d0419d…a873`) → 맥 빌드로 덮어 설치 가능. `pubspec.yaml` 은 `1.0.0+1` 고정이라
+  **빌드할 때 `--build-number` 를 반드시 줄 것**(배포본 54, CI 실행 번호는 70번대 — 그보다 큰 수).
 - `latest.json`처럼 한글이 들어가는 파일은 셸 heredoc 말고 에디터로 쓸 것 — 셸이 cp949로 깨뜨린다.
 
 ## 다음 작업 후보

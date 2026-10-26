@@ -5,7 +5,7 @@ import 'auth_service.dart';
 
 /// Server access for the paid tier's trainer marketplace — **not wired up**.
 ///
-/// The marketplace schema (`supabase/migrations/20260913_trainer_marketplace.sql`,
+/// The marketplace schema (`3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql`,
 /// `20260914_trainer_storage.sql`) was never applied, and on 2026-10-26 the app
 /// left Supabase for the Gym Free API Worker (`cloudflare/`, D1 `gymfree-db`).
 /// Until the marketplace gets its own Worker routes (+ R2 bucket for photos),

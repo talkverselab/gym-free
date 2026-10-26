@@ -1,6 +1,6 @@
 /// Paid tier — trainer marketplace models.
 ///
-/// These mirror `supabase/migrations/20260913_trainer_marketplace.sql` one to
+/// These mirror `3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql` one to
 /// one, so every field name here is the column name. Design notes live in
 /// `docs/paid-trainer-marketplace.md`.
 ///

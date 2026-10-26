@@ -1,3 +1,70 @@
+# Supabase → Cloudflare 이관 끝 (2026-10-26) — 아래 옛 서술보다 우선
+
+- **Gym Free 는 Supabase 를 더 쓰지 않는다.** 서버 = Worker `gymfree-api`(`cloudflare/`, https://gymfree-api.talkverse-lab.workers.dev) + D1 `gymfree-db`. 자세한 것은 `docs/CLOUDFLARE_MIGRATION.md`.
+- 원화 리뷰 기록도 같은 D1 의 `gymfree_review` — 읽기 `curl https://talkverse.uk/api/gymfree-review`(talkverse-uk Worker, 종목별 최신 행이 유효). 페이지는 talkverse.uk 세션이 배포함.
+- `supabase/` 폴더는 지웠다. 트레이너 마켓플레이스 스키마 원본이 필요하면 `git show 3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql`.
+- Supabase 프로젝트 `gym-free`(fxblyawzjtchsdzujawp, 일시 중지)는 되살리지 않는다(사용자 결정) — 대시보드에서 삭제해도 된다. 공용 `jqtwqz…` 의 Gym Free 몫도 없음.
+
+---
+
+# Zealot 설정 — 확인 필요 (2026-10-11)
+
+- 설정만 끝남(`tools/zealot_push.sh`, 앱이름 "Gym Free", `CLAUDE.md` 릴리스 루틴에 기록). 빌드·업로드는 아직 안 했다.
+- **빌드 번호 정하기**: `pubspec.yaml` 은 `1.0.0+1` 고정이고 번호는 CI 실행 번호를 써 왔다(배포본 54, 최근 CI 실행 78). 맥에서 빌드해 Zealot 에 올릴 때 쓸 번호 규칙을 정해야 한다 — 제안: 그때의 최근 CI 실행 번호 + 1(지금이면 79). 폰에 깔린 54 보다 크기만 하면 덮어 설치된다.
+- **맥 Flutter 는 3.47.6, CI 는 3.41.7**: 맥 빌드본을 그대로 Zealot 에 올릴지, CI 가 만든 APK 를 받아 올릴지. 맥에서는 `flutter test` 가 멈추는 문제가 있어 시험은 CI 에 맡기고 있다.
+- 서명 키는 확인 끝 — 맥의 키와 배포된 빌드 54 가 같은 인증서라 덮어 설치에 문제 없음.
+
+---
+
+# 다음에 할 내용 (2026-10-11)
+
+## 현재 상태
+- **원화**: 172종목 전부 있음. Grok 29~33차까지 반영 — 29~32차 35종목·68프레임(`ff42c08`), 33차 7종목·16프레임(`3bdd52b`).
+  판정 근거는 `docs/grok-prompt-round33.md`·`round34.md` 머리말, 비교 시트 `build/grok29_32_sheets/`·`build/grok33_sheets/`(git 밖).
+- **애니메이션**: Kling(AI) 73종목, 나머지 99종목 광학 흐름. **팩 rev 20 게시됨**(Kling 7차 5종목 + 이번 42종목 광학 흐름 재생성).
+- **git**: gym-free `main` = origin 과 같음(마지막 커밋 = `build_review_page.py` + `gymfree_review` 마이그레이션). 커밋 안 한 것:
+  `analysis_options.yaml`·`ios/Flutter/Debug.xcconfig`·`Release.xcconfig`(이 세션 작업 아님 — 그대로 둠), `.claude/`·`RELAY_from_mac_control.md`(맥제어 세션이 둔 것).
+- **APK**: 마지막 릴리스는 **빌드 54 그대로**. 그 뒤 썸네일 84장이 바뀌었는데 새 APK 는 안 나감(아래 "대기 중" 1번). CI run 76 에서 analyze·test·APK 빌드는 통과.
+- **CI 테스트 수정**(`8b837c9`): 원화/애니 수정 시각 비교에 30초 여유(checkout 순서 때문에 무작위 실패하던 것).
+- **리뷰 페이지**(신규, 한자 리뷰와 같은 방식): `~/talkverse-uk/public/gym-free-review/`(index.html·data.json·img/, talkverse-uk 로컬 커밋 `71aee47`) —
+  **아직 배포 안 됨**. 구역 4개: Kling 전 게이트 39 / Grok 대기 12 / 광학 흐름 48 / Kling 완료 73. 리뷰완료·재작업+사유 → D1 `gymfree_review`(10-26 이관, 위 맨 위 절).
+  데이터 재생성 = `~/.venvs/gymart/bin/python tools/art/build_review_page.py`(원화·Grok 라운드가 바뀌면 스크립트 안 `GATE`·`GROK`·`NOTES`·`GROK_ROUND` 갱신 후 실행).
+- **Grok 34차 프롬프트**: `docs/grok-prompt-round34.md`(12종목, "남는 프레임을 복사해 한 부위만 바꿔" 방식). 노트북 바탕화면·`C:\Users\Johnjeon\gym-free\docs\` 에도 복사해 둠. **전송 여부 미확인.**
+- **Kling 유닛**: 10-02 기준 talkverse.lab 키 975.6(1,000유닛 팩, **10-30 만료**, 한자와 공용 — gym-free 몫 450~530). 그 뒤 실측 안 함.
+
+## 남은 일 (순서대로)
+1. 사용자가 리뷰 페이지 배포(아래 대기 2번) → 게이트 39종목 리뷰 → `gymfree_review` 에서 `status=ok` 인 종목 읽기
+   (`curl https://talkverse.uk/api/gymfree-review` — 종목별 최신 행이 유효).
+2. 리뷰완료 종목만 Kling: 배치 전 유닛 실측 → `motions.py` 의 `pairs` 가 새 원화와 맞는지 확인(원화가 바뀐 종목은 문장 수정 필요할 수 있음) →
+   `APIS_DIR=~/apis-tools ~/.venvs/gymart/bin/python tools/art/ai_animate.py --backend kling --install <ids>`(2종목씩) → `review_sheet.py` 로 클립 검토 → `publish_anims.py` → 커밋·푸시.
+   사용자 리뷰가 없으면 CLAUDE.md 의 기존 방식(Opus 리뷰 에이전트 2개 게이트)으로 대신할 수 있음.
+3. 재작업으로 표시된 종목 + Grok 34차 결과(커밋 해시를 사용자가 알려 줌) → 지금까지와 같은 순서:
+   `build/grok29_32_src`(Grok 저장소 sparse clone)에서 `git pull` → 비교 시트 → 나은 프레임만 `art/plates/` → `thumbs.py`·`interpolate.py --force` → 커밋·푸시 → `publish_anims.py` → `build_review_page.py` 재실행.
+4. 헬스기구 ~40종목(리뷰 페이지 3구역)도 같은 게이트 → Kling. 팩 만료(10-30) 전에 쓸 수 있는 만큼.
+5. APK: `RELEASE_TOKEN` 이 생기면 푸시만으로 CI 가 올림. 없으면 대기 1번의 다른 방법.
+
+## 주의할 점
+- (10-26 이후 Supabase 를 안 쓴다 — `.claude/settings.local.json` 의 Supabase MCP 차단은 남아 있어도 무해.)
+- **`npx wrangler deploy`(talkverse-uk)는 자동 모드가 막는다**(Production Deploy) — 사용자가 실행. talkverse-uk 는 origin 보다 46커밋 앞서 있고 대부분 다른 세션 것이라 **푸시하지 않았다**.
+- **gh 계정**: 맥에 talkverselab·gpyungbusan 둘 다 로그인, 활성 계정이 gpyungbusan 일 때가 있다 → 전역 전환 말고 명령마다
+  `GH_TOKEN=$(gh auth token --user talkverselab) git push …`(`publish_anims.py`·`gh release`·Grok 저장소 pull 도 같은 방식). 이 토큰에는 **`workflow` 권한이 없어** `.github/workflows/` 변경은 푸시가 거부된다.
+- **맥 Flutter 3.47.6**(프로젝트 고정은 3.41.7): `flutter analyze` 는 되고(기존 코드에 `onReorder` deprecated info 1건), `flutter test` 는 objective_c 훅 컴파일에서 멈춘다(샌드박스 밖에서도) → 테스트는 CI 로 확인.
+  `flutter` 를 돌리면 `ios/Flutter/*.xcconfig` 가 바뀌니 커밋에 섞지 말 것.
+- zsh 에서 `$IDS` 같은 공백 문자열 변수는 한 덩어리로 넘어간다 → 배열(`IDS=(${(f)"$(…)"})`)로. macOS 에는 `timeout` 명령이 없다.
+- 원화를 바꿀 때는 그 종목에 `art/anim/<id>/ai.json` 이 있는지 먼저 확인(있으면 Kling 클립과 원화가 어긋남). 이번 42종목은 모두 없었음.
+- 게이트에서 다시 볼 것으로 적어 둔 종목(리뷰 페이지 사유 칸에 미리 넣음): broad_jump·band_pull_through(빨간 선 위치), db_shrug ③(삼각근 빨강),
+  kb_turkish_getup ③(왼다리 굽음), fire_hydrant ①②·sumo_squat ③·side_plank_hip_dip·db_renegade_row(차이 작음), db_snatch ②(컬 자세), band_woodchop ③.
+
+## 대기 중인 사용자 확인 사항
+1. **APK 릴리스 방법**(둘 중 하나): ① gym-free 저장소 시크릿 `RELEASE_TOKEN` 등록(`gym-free-releases` Contents 읽기·쓰기만 가진 fine-grained PAT)
+   ② 맥에서 `gh auth refresh -h github.com -u talkverselab -s workflow` → 워크플로에 APK 산출물 보관 단계를 넣고 받아서 수동 업로드.
+2. **리뷰 페이지 배포**: `cd ~/talkverse-uk && npx wrangler deploy` → `https://talkverse.uk/gym-free-review/`.
+3. ~~시험 행 삭제~~ — 10-26 D1 이관으로 필요 없어짐.
+4. **Grok 34차 전송** 후 커밋 해시 알려 주기.
+5. 게이트 39종목 리뷰(리뷰완료/재작업) — 끝나면 Kling 시작.
+
+---
+
 # HANDOFF — Gym Free 그림·애니메이션 파이프라인 (2026-10-02, 10-10 갱신)
 
 ## 0. 2026-10-10 갱신 (아래 1~3절보다 우선)

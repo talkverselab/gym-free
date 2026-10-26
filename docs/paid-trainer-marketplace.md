@@ -45,7 +45,7 @@ score = (Σ 반영점수 + 7.5 × 3) / (반영 리뷰 수 + 3)      → 소수 �
 ## 4. 트레이너 등록·프로필
 
 - 앱 안 "트레이너로 활동하기" → `trainers` 행 생성(같은 auth 계정, 역할 추가).
-- 프로필: 이름/닉네임, 소개, 전문 분야(태그: 맨몸·기구·재활·다이어트…), 자격증(선택, 관리자 확인 시 배지), **사진 여러 장**(Supabase Storage `trainer-photos/<trainer_id>/…`, 공개 읽기), 가격표.
+- 프로필: 이름/닉네임, 소개, 전문 분야(태그: 맨몸·기구·재활·다이어트…), 자격증(선택, 관리자 확인 시 배지), **사진 여러 장**(R2 `trainer-photos/<trainer_id>/…`, 공개 읽기 — 예정), 가격표.
 - **가격은 트레이너가 정한다**: `trainer_plans` — 예) "4주 코칭 89,000원", "1회 자세 리뷰 15,000원". 기간·회수·설명 자유.
 - 상태: 대기(관리자 승인 전) → 활동 → 숨김(투썸 다운 ≥5 자동 / 본인 휴식 / 관리자).
 
@@ -61,11 +61,13 @@ score = (Σ 반영점수 + 7.5 × 3) / (반영 리뷰 수 + 3)      → 소수 �
 
 - 무료 앱의 원칙(영상 저장 안 함, 관절 좌표만)은 유지. **트레이너 연결을 켜면 그 사용자에 한해 세션을 풀 영상으로 녹화**한다. 켤 때 한 번 명시 동의(무엇이 누구에게 보이는지).
 - 화면에는 **AI가 센 횟수와 고객이 수정한 횟수가 나란히** 나온다 — 영상 오버레이와 트레이너 화면 둘 다: `AI 12 · 고객 수정 11`. 트레이너가 어느 쪽이 맞는지 판단할 근거.
-- 저장: Supabase Storage(또는 Cloudflare R2 — 대용량은 이쪽이 훨씬 싸다 **[제안]**) `session-videos/<user_id>/<session_id>.mp4`, 720p, 세션당 수백 MB 예상. 보존 기간 **[제안]** 계약 종료 후 30일, 그 뒤 자동 삭제.
+- 저장: Cloudflare R2(대용량이라 Supabase Storage 보다 훨씬 싸다) `session-videos/<user_id>/<session_id>.mp4`, 720p, 세션당 수백 MB 예상. 보존 기간 **[제안]** 계약 종료 후 30일, 그 뒤 자동 삭제.
 - 업로드는 Wi-Fi에서 백그라운드로(이미 있는 DownloadManager 경험과 대칭, WorkManager 사용).
 - 카메라 세션 화면 변경점: 유료 사용자는 프라이버시(실루엣) 모드가 **표시**에만 적용되고 저장은 원본 영상. 시작 전에 "이번 세션은 트레이너에게 영상이 전달됩니다" 배너.
 
-## 7. 데이터 모델 (Supabase) — `supabase/migrations/20260913_trainer_marketplace.sql`
+## 7. 데이터 모델 — 원래 Supabase 용(`git show 3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql`)
+
+> 2026-10-26 앱이 Supabase 를 떠나 Cloudflare(Worker `gymfree-api` + D1 `gymfree-db`)로 옮겼다. 마켓플레이스를 켤 때는 아래 모델을 D1 표 + Worker 권한 검사 + R2(사진·영상)로 다시 만든다(`docs/CLOUDFLARE_MIGRATION.md` 2-2).
 
 | 테이블 | 역할 | 접근 |
 |---|---|---|
@@ -113,19 +115,19 @@ score = (Σ 반영점수 + 7.5 × 3) / (반영 리뷰 수 + 3)      → 소수 �
 
 1단계를 앱에 넣었다. **SQL 두 개는 아직 프로젝트에 적용되지 않았고**, 그 전까지 모든 트레이너
 화면은 「준비 중입니다」 상태로 뜬다(크래시 없음). 적용 순서:
-`supabase/migrations/20260913_trainer_marketplace.sql` → `supabase/migrations/20260914_trainer_storage.sql`.
+(옛 Supabase SQL — git `3f29d2e` 의 `supabase/migrations/20260913_trainer_marketplace.sql` → `20260914_trainer_storage.sql`, 지금은 쓰지 않음.)
 
 ### 들어간 것
 
 | 파일 | 내용 |
 |---|---|
 | `lib/models/trainer.dart` | `Trainer` · `TrainerCert` · `TrainerPhoto` · `TrainerPlan` · `TrainerScore` · `TrainerListing` · `TrainerDetail`, 전문 분야 태그 목록. **`Review` 모델은 일부러 없다** |
-| `lib/services/trainer_service.dart` | Supabase 질의 전부. 실패는 예외가 아니라 `Fetched.failed`로 나온다(로그아웃 · 오프라인 · 테이블 없음 구분 없이 화면이 살아 있음) |
+| `lib/services/trainer_service.dart` | 2026-10-26부터 「준비 중」 스텁(옛 Supabase 질의는 git `3f29d2e`). 실패는 예외가 아니라 `Fetched.failed`로 나온다(로그아웃 · 오프라인 · 테이블 없음 구분 없이 화면이 살아 있음) |
 | `lib/screens/trainers_screen.dart` | 5번째 탭 「트레이너 찾기」 — 카드 목록(대표 사진 · 이름 · 등급 배지 · 점수 · 리뷰 수 · 최저가), 등급→점수 정렬, 전문 분야 필터 칩, 당겨서 새로고침 |
 | `lib/screens/trainer_detail_screen.dart` | 사진 슬라이드(점 인디케이터) · 소개 · 전문 분야 · 자격증 · 플랜 선택 · 점수/등급 · 「이 트레이너와 시작하기」 |
 | `lib/screens/trainer_profile_screen.dart` | 「트레이너로 활동하기」 — 등록/수정, 사진 여러 장 업로드·삭제, 플랜 CRUD(별도 편집 페이지), 상태·등급·점수 카드 |
 | `lib/screens/trainer_common.dart` | 등급 배지(회색/라임/골드), 금액·점수 표기, 빈 상태 뷰, 사진 박스 |
-| `supabase/migrations/20260914_trainer_storage.sql` | `trainer-photos` 버킷(공개 읽기) + 폴더 주인만 쓰기 정책 |
+| (삭제됨) `supabase/migrations/20260914_trainer_storage.sql` | `trainer-photos` 버킷(공개 읽기) + 폴더 주인만 쓰기 정책 |
 | `test/trainer_test.dart` | 모델 왕복 · 정렬 · 라벨 · 탭의 로그아웃 상태 위젯 테스트 |
 
 진입점: 홈 상단 사람 아이콘 → 프로필 · 설정 → **트레이너로 활동하기**, 그리고 하단 5번째 탭 **트레이너**.

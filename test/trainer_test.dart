@@ -173,7 +173,7 @@ void main() {
   });
 
   testWidgets('trainers tab asks for sign-in instead of crashing', (t) async {
-    // Supabase was never initialized here, exactly like a cold launch with no
+    // Nobody is signed in here, exactly like a cold launch with no
     // network: the tab has to render a normal screen anyway.
     S.lang.value = 'ko';
     await t.pumpWidget(
