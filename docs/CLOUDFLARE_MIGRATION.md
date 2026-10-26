@@ -5,7 +5,7 @@
 - **D1 `gymfree-db`**(`c0e4fb51-7873-4e5c-ad26-cc810a7c2021`): 리뷰 표 `gymfree_review`(talkverse-uk 세션) + 앱 표 `cloudflare/schema_0002_app.sql`(users·tokens·login_fail·profiles·schedules·exercise_prefs·schedule_changes·performance_logs·workout_sessions). 개발 계정 1명(비밀번호는 PBKDF2 해시만 저장).
 - **Worker `gymfree-api`** `https://gymfree-api.talkverse-lab.workers.dev` — `cloudflare/src/index.js`, 배포 `cd cloudflare && npx wrangler deploy`. 경로: `POST /auth/login`, `POST /me/logout`, `GET /me/all`, `PUT /me/profile|prefs|schedule`, `DELETE /me/schedule`, `PUT|DELETE /me/logs/:dateKey`, `PUT /me/sessions/:id`. 실서버에서 로그인·틀린 비밀번호 401·토큰 없음 401·쓰기·읽기·삭제·로그아웃 확인.
 - **앱**: `supabase_flutter` 제거, `services/api_client.dart`(dart:io), `auth_service.dart`(토큰을 shared_preferences 에 보관), `sync_service.dart`(같은 push/pull, 401 이면 토큰 버림), `trainer_service.dart` 는 "준비 중" 스텁(마켓플레이스는 원래 미적용 — 옛 Supabase 코드는 `3f29d2e`). 새 서버가 비어 있으면 앱이 첫 실행 때 폰의 기록을 올린다(`Storage._seedRemoteFromLocal`, 기존 로직) → 폰 기록은 그대로 이어짐.
-- `supabase/migrations/` 는 기록용으로 남김(이제 쓰지 않음).
+- `supabase/` 폴더는 지움(`16d93cd`, 원본은 git `3f29d2e`). Supabase 프로젝트 `gym-free` 는 **2026-10-26 사용자가 삭제**.
 
 ## (이하 이관 전 조사·설계 기록)
 

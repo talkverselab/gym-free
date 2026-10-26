@@ -3,7 +3,7 @@
 - **Gym Free 는 Supabase 를 더 쓰지 않는다.** 서버 = Worker `gymfree-api`(`cloudflare/`, https://gymfree-api.talkverse-lab.workers.dev) + D1 `gymfree-db`. 자세한 것은 `docs/CLOUDFLARE_MIGRATION.md`.
 - 원화 리뷰 기록도 같은 D1 의 `gymfree_review` — 읽기 `curl https://talkverse.uk/api/gymfree-review`(talkverse-uk Worker, 종목별 최신 행이 유효). 페이지는 talkverse.uk 세션이 배포함.
 - `supabase/` 폴더는 지웠다. 트레이너 마켓플레이스 스키마 원본이 필요하면 `git show 3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql`.
-- Supabase 프로젝트 `gym-free`(fxblyawzjtchsdzujawp, 일시 중지)는 되살리지 않는다(사용자 결정) — 대시보드에서 삭제해도 된다. 공용 `jqtwqz…` 의 Gym Free 몫도 없음.
+- Supabase 프로젝트 `gym-free`(fxblyawzjtchsdzujawp)는 **2026-10-26 사용자가 삭제함**(옛 서버 기록·스케줄 변경 이력은 버림, 폰 기록은 새 서버로 다시 올라감). 공용 `jqtwqz…` 의 Gym Free 몫도 없음.
 
 ---
 
