@@ -3,6 +3,8 @@
 - **Gym Free 는 Supabase 를 더 쓰지 않는다.** 서버 = Worker `gymfree-api`(`cloudflare/`, https://gymfree-api.talkverse-lab.workers.dev) + D1 `gymfree-db`. 자세한 것은 `docs/CLOUDFLARE_MIGRATION.md`.
 - 원화 리뷰 기록도 같은 D1 의 `gymfree_review` — 읽기 `curl https://talkverse.uk/api/gymfree-review`(talkverse-uk Worker, 종목별 최신 행이 유효). 페이지는 talkverse.uk 세션이 배포함.
 - `supabase/` 폴더는 지웠다. 트레이너 마켓플레이스 스키마 원본이 필요하면 `git show 3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql`.
+- **빌드 79 배포(10-26, M6 빌드)**: Zealot `https://apps.talkverse.uk/VB8OX/130`, `gym-free-releases` latest(app-latest.apk·latest.json), PC `D:\OneDrive\app project\gym-free\`. CI 79·80 은 analyze·test·APK 빌드 통과, 업로드 단계만 `RELEASE_TOKEN` 없음으로 실패(예전과 같음).
+- **M6 빌드 멈춤 해결(10-26)**: Flutter 캐시의 `impellerc` 가 실행 시작(`_dyld_start`)에서 멈췄다 — 같은 바이트의 새 파일로 바꿔 끼우니(`cp -p` 후 `mv`) 풀림. `flutter test` 멈춤도 같은 증상이면 그 바이너리(예: `dartaotruntime`)에 같은 처방.
 - Supabase 프로젝트 `gym-free`(fxblyawzjtchsdzujawp)는 **2026-10-26 사용자가 삭제함**(옛 서버 기록·스케줄 변경 이력은 버림, 폰 기록은 새 서버로 다시 올라감). 공용 `jqtwqz…` 의 Gym Free 몫도 없음.
 
 ---

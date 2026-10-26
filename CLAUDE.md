@@ -224,8 +224,8 @@ flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
 - **Zealot 앱이름: Gym Free** — 맥미니에서 빌드한 뒤 `tools/zealot_push.sh ["변경 한 줄"]`(가장 최근 release APK 를
   `~/bin/zealot-upload` 로 올림, 변경 내용이 없으면 최근 커밋 제목). 설치 페이지 `https://apps.talkverse.uk`.
 - 덮어 설치 조건(2026-10-11 확인): 맥 `android/key.properties` + `android/app/upload-keystore.jks`(별칭 `upload`)의 인증서가
-  배포된 빌드 54 APK 와 같다(SHA-256 `72d0419d…a873`) → 맥 빌드로 덮어 설치 가능. `pubspec.yaml` 은 `1.0.0+1` 고정이라
-  **빌드할 때 `--build-number` 를 반드시 줄 것**(배포본 54, CI 실행 번호는 70번대 — 그보다 큰 수).
+  배포된 APK 와 같다(SHA-256 `72d0419d…a873`) → 맥 빌드로 덮어 설치 가능. `pubspec.yaml` 은 `1.0.0+1` 고정이라
+  **빌드할 때 `--build-number` 를 반드시 줄 것** — 규칙: 그때의 최근 CI 실행 번호(배포본 2026-10-26 = 79, M6 빌드).
 - `latest.json`처럼 한글이 들어가는 파일은 셸 heredoc 말고 에디터로 쓸 것 — 셸이 cp949로 깨뜨린다.
 
 ## 다음 작업 후보
