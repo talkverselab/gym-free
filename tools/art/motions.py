@@ -524,8 +524,8 @@ MOTIONS: dict[str, dict] = {
         'From the hinge with the kettlebell behind the legs in the right hand, she snaps the hips and the bell rises to chest height, elbow high.',
         'She punches the bell overhead to a locked arm, the bell resting on the back of the wrist, standing tall.']},
     'kb_turkish_getup': {'muscles': 'core, shoulders, glutes', 'pairs': [
-        'Lying on her back with the kettlebell pressed to the ceiling in the right hand, she rolls up onto the left elbow, bell still pointing up.',
-        'She pushes onto the left hand, lifts the hips and posts the right foot, the arm holding the bell still vertical.']},
+        'Lying on her back with the kettlebell pressed to the ceiling in the right hand, she rolls up onto the left elbow and straightens the left leg along the floor, bell still pointing up.',
+        'She pushes onto the left hand, bends the left leg back in and plants both feet, lifting the hips, the arm holding the bell still vertical.']},
     'kb_halo': {'muscles': 'shoulders, triceps, core', 'pairs': [
         'Holding the kettlebell upside down at the chest with both hands, she circles it to beside the right ear.',
         'She continues the circle until the bell is behind the head, elbows pointing up. Torso stays still.']},
