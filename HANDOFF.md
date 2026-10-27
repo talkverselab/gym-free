@@ -18,6 +18,16 @@
 - **Kling 유닛**: 10-27 실측 talkverse.lab 847.6(이번에 약 11 사용), **10-30 만료**. jhaha84 0. 키는 Doppler `keys/prd` `KLING_TALKVERSE_LAB_API_KEY`
   (`KLING_API_KEY=$(doppler secrets get … --plain) APIS_DIR=/nonexistent python tools/art/ai_animate.py --backend kling --install <ids>`).
 - 리뷰 페이지 `build_review_page.py` 의 `GATE` 목록은 안 고침 — 완료 판정은 `ai.json` 으로 자동(다시 돌릴 때 GATE 에서 22종목 빼기).
+- **원화 재요청 35~37차 결과(10-27~28)**: Grok 이미지 편집(`tools/art/grok/plates_batch.py plates_r3N.json` → `gate_notes.py` → 리뷰 에이전트 → `install_plates.py`)으로
+  19종목 중 **7종목 반영** — l_sit·band_lat_pulldown·crunch·band_glute_bridge·db_thruster·m_elliptical(Kling 루프) + m_stepper(Kling 이 기구를 두 번 녹여서 새 원화로 광학 흐름).
+  **팩 rev 24**, 커밋 da03778·e6fcc4d.
+- **남은 12종목은 보류(옛 애니메이션 그대로)**: db_shrug·fire_hydrant·nordic_curl·side_lunge·bird_dog_crunch·side_plank_hip_dip·db_step_up·kb_windmill·
+  band_woodchop·broad_jump·skater_jump·crab_walk. 3회 연속 게이트 0~부분 통과 — Grok 편집은 입력을 그대로 돌려주거나(슈러그·힙딥·크랩워크 ③), 다른 운동으로 바꾸거나
+  (노르딕 → 선 자세, 버드독 팔다리 3개), 상자·고정점·발 위치를 옮긴다. 37차 판정 요지와 부분 통과(woodchop ②, broad_jump ②, skater_jump ②, kb_windmill 자세)는
+  `build/grok-plates/<id>/f*-0.jpg`(37차)·`f*-r36.jpg`. woodchop 문장은 좌우가 반대(기둥은 그녀 왼쪽 뒤, 오른쪽 아래로 찍음) — 다시 할 때 고칠 것.
+- **Kling 한 장 방식 시험(실패)**: `tools/art/kling_rep.py`(처음=끝=원화 ①, `reps.json` 동작) — db_shrug 는 사이드 레터럴 레이즈로 바뀌고
+  side_plank_hip_dip 은 엉덩이가 거의 안 움직이고 크기가 변함. Grok 영상과 같은 한계라 더 쓰지 않음. 이번에 Kling 약 30유닛 사용.
+- **Grok 페이지 바뀜(10-27)**: 입력창 Enter·마우스 클릭으로 제출이 안 된다 → `img_edit.py`·`full_clip.py` 는 JS `button[type=submit].click()` 으로 제출.
 
 ---
 
