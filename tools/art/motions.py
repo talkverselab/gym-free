@@ -402,7 +402,7 @@ MOTIONS: dict[str, dict] = {
         'Holding the band anchored at face height with arms straight forward, she pulls it toward her face, elbows bending to ninety degrees.',
         'She finishes with the hands beside the ears and the elbows behind the shoulders, band taut. Torso stays still.']},
     'band_lat_pulldown': {'muscles': 'latissimus dorsi, biceps', 'pairs': [
-        'Kneeling under the band looped over the bar with arms straight up, she pulls the elbows down until the hands reach shoulder height.',
+        'Kneeling under the band looped over the bar with arms straight up, she pulls the elbows down and out until the hands are level with her head.',
         'She finishes with the elbows at the ribs and the hands at chest height, chest up. Knees stay on the floor.']},
     'band_chest_press': {'muscles': 'chest, triceps, front shoulders', 'pairs': [
         'With the band around her back and hands beside the chest, she presses both hands forward until the elbows reach ninety degrees.',
@@ -474,7 +474,7 @@ MOTIONS: dict[str, dict] = {
         'From the bottom of a push-up, she presses up explosively so the whole body leaves the floor, the hands lifting off and spreading wide at shoulder height.',
         'She lands with the hands back on the floor and the elbows bending to absorb it, body straight.']},
     'l_sit': {'muscles': 'abdominals, hip flexors, triceps', 'pairs': [
-        'Sitting with hands on the floor beside the hips and knees bent, she presses down and lifts the hips a hand-width off the floor.',
+        'Sitting with hands on the floor beside the hips and knees bent, she presses down through straight arms and lifts the feet just off the floor, hips hovering.',
         'She straightens the legs out in front, parallel to the floor, holding the L on locked arms.']},
     'muscle_up': {'muscles': 'latissimus dorsi, chest, triceps', 'pairs': [
         'Hanging from the bar, seen from behind, she pulls explosively until the chin passes the bar with the elbows driving behind her.']},
