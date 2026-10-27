@@ -1,3 +1,26 @@
+# Grok 애니메이션 시험 → 반영 (2026-10-27) — 아래 옛 서술보다 우선
+
+- **방식**: Grok Imagine 영상(720p·6초·2:3)에 **원화 ①만** 넣고 "한 동작 하고 ①로 돌아와 끝" 프롬프트 → 루프 하나를 `anim.webp` 로 굽는다.
+  도구 `tools/art/grok/`: `batch.sh [ids]`(클립+굽기+시트 `build/grok-sheets/`) → 리뷰 에이전트 검토 → `install.py <ids>`(`ai.json` backend grok) → `publish_anims.py`.
+  종목별 동작 문장 `tools/art/grok/reps.json`. 크롬은 **Gym Free 전용 :9223**(프로필 `~/chrome-grok-gymfree`) — 한자 세션의 :9222 는 건드리지 말 것.
+  두 장(시작+끝)을 넣는 모드는 끝 프레임을 안 지켜서 안 씀.
+- **결과**: 게이트 대기 41종목 중 Grok 통과 19(handstand_hold·reverse_crunch·reverse_lunge·sumo_squat·hindu_pushup·kb_halo·kb_snatch·squat_hold·
+  band_chest_press·band_deadlift·band_face_pull·band_upright_row·db_floor_press·db_goblet_lunge·db_renegade_row·db_snatch·db_sumo_deadlift·
+  band_pull_through·db_arnold_press) + Kling 3(kb_turkish_getup·db_front_raise·db_fly_floor — 게이트 통과, 동작 문장 수정). **팩 rev 22**, AI 애니 95종목(Kling 76·Grok 19).
+- **Grok 이 못 하는 것**: 옆으로 벌리기·슈러그처럼 "흔한 동작과 헷갈리는" 동작(다른 운동으로 바꿔 버림), 기구 모양 유지(일립티컬·스테퍼가 녹음),
+  위로 큰 동작의 화면 밖 이탈, 빨강 번짐. 프롬프트를 세게 고친 2차도 14 중 1만 통과.
+- **남은 19종목 = 원화부터 다시**(Kling 게이트 탈락, 사유 `build/kling-gate8/`·`kling-gate9/` 의 에이전트 판정 — 요지):
+  broad_jump(선 위치·공중 자세) · skater_jump(옆 점프가 아님) · crab_walk(손이 안 움직임·코어 빨강 ①만 없음) · crunch(①높이 어긋남·②③ 같음) ·
+  fire_hydrant(①②같음·③ 뒤차기) · nordic_curl(각도 작음·엉덩이 접힘) · side_lunge(발 미끄러짐·빨강 바뀜) · bird_dog_crunch(③ 다른 자세) ·
+  side_plank_hip_dip(엉덩이 높이 같음) · l_sit(엉덩이가 안 뜸) · band_glute_bridge(빨강 번짐·②③ 같음) · db_shrug(자세 같음·빨강 바뀜) ·
+  db_step_up(③ 상자 바뀜) · db_thruster(선·빨강·크기) · m_elliptical(빨강) · m_stepper(세 장 같음) · kb_windmill(배경·빨강) ·
+  band_lat_pulldown(고정점 바뀜) · band_woodchop(기둥 바뀜·자세). → Grok 이미지로 원화 재요청 → 게이트 → Kling(또는 Grok 영상).
+- **Kling 유닛**: 10-27 실측 talkverse.lab 847.6(이번에 약 11 사용), **10-30 만료**. jhaha84 0. 키는 Doppler `keys/prd` `KLING_TALKVERSE_LAB_API_KEY`
+  (`KLING_API_KEY=$(doppler secrets get … --plain) APIS_DIR=/nonexistent python tools/art/ai_animate.py --backend kling --install <ids>`).
+- 리뷰 페이지 `build_review_page.py` 의 `GATE` 목록은 안 고침 — 완료 판정은 `ai.json` 으로 자동(다시 돌릴 때 GATE 에서 22종목 빼기).
+
+---
+
 # Supabase → Cloudflare 이관 끝 (2026-10-26) — 아래 옛 서술보다 우선
 
 - **Gym Free 는 Supabase 를 더 쓰지 않는다.** 서버 = Worker `gymfree-api`(`cloudflare/`, https://gymfree-api.talkverse-lab.workers.dev) + D1 `gymfree-db`. 자세한 것은 `docs/CLOUDFLARE_MIGRATION.md`.

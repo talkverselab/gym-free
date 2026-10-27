@@ -429,8 +429,8 @@ MOTIONS: dict[str, dict] = {
         'Standing with dumbbells at her sides, she raises the upper arms out to the sides with the elbows bent to ninety degrees, bringing the dumbbells up to shoulder height.',
         'She opens the elbows and raises until the straight arms are parallel to the floor in a T, then holds. Torso stays still.']},
     'db_front_raise': {'muscles': 'front shoulders', 'pairs': [
-        'Standing with dumbbells in front of the thighs, she raises the straight arms forward to forty-five degrees.',
-        'She raises until the arms are at shoulder height straight in front, then holds. No leaning back.']},
+        'Standing with dumbbells in front of the thighs, she raises the straight arms forward to just below shoulder height.',
+        'She raises the arms slightly above shoulder height straight in front, then holds. No leaning back.']},
     'db_hammer_curl': {'muscles': 'biceps, brachialis, forearms', 'pairs': [
         'Standing with dumbbells at her sides and palms facing in, she curls until the elbows are at ninety degrees, elbows at the sides.',
         'She curls until the dumbbells are in front of the shoulders, palms still facing in. Torso stays still.']},
@@ -503,8 +503,8 @@ MOTIONS: dict[str, dict] = {
         'With dumbbells in front of the chest and palms facing her, she presses them up to ear height while rotating the palms outward.',
         'She presses to fully locked arms overhead with the palms facing forward. Torso stays still.']},
     'db_fly_floor': {'muscles': 'chest', 'pairs': [
-        'Lying on the floor with dumbbells together over the chest, she opens the arms wide with soft elbows until the upper arms rest on the floor in a T.',
-        'She squeezes the chest and brings the dumbbells back together over the chest, arms straight up.']},
+        'Lying on the floor with dumbbells together over the chest, she opens the arms wide with soft elbows, halfway down toward the floor.',
+        'She keeps lowering until the upper arms rest on the floor in a T.']},
     'db_pullover': {'muscles': 'latissimus dorsi, chest', 'pairs': [
         'Lying with one dumbbell held over the chest in both hands, she lowers it back over the head to forty-five degrees, elbows slightly bent.',
         'She lowers the dumbbell behind the head close to the floor, ribs staying down.']},
