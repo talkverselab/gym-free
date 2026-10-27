@@ -325,7 +325,7 @@ MOTIONS: dict[str, dict] = {
         'She walks the feet higher until she is in a vertical handstand against the wall, arms locked, body straight.']},
     'crunch': {'muscles': 'upper abdominals', 'pairs': [
         'Lying with knees bent and hands by her ears, she curls her shoulder blades a few centimetres off the floor, lower back staying down.',
-        'She curls up a hand-width, chin toward the chest, lower back still on the floor. Feet stay flat.']},
+        'She curls further up until the upper back is clearly off the floor, chin toward the chest, lower back still on the floor. Feet stay flat.']},
     'reverse_crunch': {'muscles': 'lower abdominals', 'pairs': [
         'Lying on her back with the legs straight up, she bends the knees to ninety degrees, shins parallel to the floor.',
         'She curls the pelvis off the floor and draws the knees over the chest. Shoulders and arms stay down.']},
@@ -369,8 +369,8 @@ MOTIONS: dict[str, dict] = {
         'Standing with hands on hips, she steps the right foot back a long stride and bends both knees to forty-five degrees.',
         'She lowers until the rear knee is just above the floor and the front knee is at ninety degrees, torso upright.']},
     'side_lunge': {'muscles': 'adductors, glutes, quadriceps', 'pairs': [
-        'Standing tall, she steps the right foot far out to the side and bends the right knee to forty-five degrees, arms forward.',
-        'She sits into the right knee to ninety degrees while the left leg stays straight with the foot flat. Torso stays upright.']},
+        'Standing tall with arms forward, she steps the left foot far out to the side into a wide stance, both legs straight.',
+        'She bends the right knee to ninety degrees and sits her hips toward the right, the left leg straight with the foot flat. Torso stays upright.']},
     'step_up': {'muscles': 'quadriceps, glutes', 'pairs': [
         'Right foot on the chair, left foot on the floor, she drives through the right foot and rises halfway, knee at ninety degrees.',
         'She stands fully on the chair, both feet on it, body upright. The chair does not move.']},
@@ -384,8 +384,8 @@ MOTIONS: dict[str, dict] = {
         'Standing, she drives the right knee up to hip height while the left arm swings forward, running on the spot.',
         'She switches: the right foot drops and the left knee drives up to hip height with the right arm forward.']},
     'skater_jump': {'muscles': 'gluteus medius, quadriceps', 'pairs': [
-        'Standing on the right foot with the left leg crossed behind, she pushes off sideways and is in the air moving to the left.',
-        'She lands on the left foot with the right leg sweeping behind, arms swinging for balance.']},
+        'Facing the camera on one foot with the other leg crossed behind, she pushes off sideways and is in the air moving to the viewer\'s right.',
+        'She lands on one foot further to the viewer\'s right, knee bent, the other leg sweeping behind, arms swinging for balance.']},
     'chin_up': {'muscles': 'biceps, latissimus dorsi, upper back', 'pairs': [
         'Hanging from the bar with an underhand grip and straight arms, seen from behind, she pulls up until the elbows are at ninety degrees and the eyes reach the bar.',
         'She pulls until the chin is above the bar, elbows down and back. The bar stays fixed; the body rises.']},
@@ -450,8 +450,8 @@ MOTIONS: dict[str, dict] = {
         'Holding a squat with the knees at about one hundred degrees, she sinks a little lower to ninety degrees, thighs parallel.',
         'She holds the parallel squat and extends the arms forward for balance. Almost no movement.']},
     'side_plank_hip_dip': {'muscles': 'obliques, gluteus medius', 'pairs': [
-        'In a forearm side plank, she lowers the hip until it is a hand-width from the floor.',
-        'She lifts the hip back up past the straight line, a hand-width above it. Forearm and feet stay planted.']},
+        'In a straight-arm side plank, she lowers the hip until it sags close to the floor.',
+        'She lifts the hip back up past the straight line, a hand-width above it. Supporting hand and feet stay planted.']},
     'inchworm': {'muscles': 'abdominals, shoulders, hamstrings', 'pairs': [
         'Bent over with the hands on the floor in front of the feet, she walks the feet back two steps so the hips rise into an inverted V; hands stay planted.',
         'She walks the hands further until she is in a straight-arm plank. Feet stay where they were.']},
@@ -465,8 +465,8 @@ MOTIONS: dict[str, dict] = {
         'From a squat in front of the box with arms swung back, she jumps up, knees tucking toward the chest above the box.',
         'She lands on top of the box with both feet and knees softly bent, then stands.']},
     'broad_jump': {'muscles': 'glutes, quadriceps, hamstrings', 'pairs': [
-        'From a squat with arms swung back, she leaps forward, body extended at forty-five degrees in the air.',
-        'She lands with knees bent in a squat, absorbing the landing, arms swinging back.']},
+        'From a squat with arms swung back, she leaps forward in the direction she faces, body extended in a long diagonal in the air.',
+        'She lands clearly further forward with knees bent in a squat, absorbing the landing, arms swinging back.']},
     'hindu_pushup': {'muscles': 'chest, shoulders, triceps', 'pairs': [
         'From a high inverted V, she dives the head forward and down until it is a hand-width from the floor between the hands, elbows at ninety degrees.',
         'She pushes through to straight arms with the chest lifted and hips low, like a cobra.']},
@@ -530,8 +530,8 @@ MOTIONS: dict[str, dict] = {
         'Holding the kettlebell upside down at the chest with both hands, she circles it to beside the right ear.',
         'She continues the circle until the bell is behind the head, elbows pointing up. Torso stays still.']},
     'kb_windmill': {'muscles': 'obliques, shoulders, hamstrings', 'pairs': [
-        'With the kettlebell locked out overhead in the right hand, she pushes the hips to the right and slides the left hand down to the knee, eyes on the bell.',
-        'She slides the left hand down to the ankle, the right arm still vertical, eyes on the bell.']},
+        'With the kettlebell locked out overhead, she pushes the hips to the side and slides the free hand down the opposite leg to the knee, eyes on the bell.',
+        'She slides the free hand down to the ankle, the kettlebell arm still vertical, eyes on the bell.']},
     'band_pull_through': {'muscles': 'glutes, hamstrings', 'pairs': [
         'Standing tall holding the band that is fixed low at her feet, hands at the hips, she pushes the hips back and hinges to forty-five degrees.',
         'She hinges until the torso is nearly parallel to the floor, hands at the knees, back flat.']},
@@ -561,8 +561,8 @@ MOTIONS: dict[str, dict] = {
         'On the elliptical holding the handles with one foot plate ahead of the other, she glides so the two plates pass each other and come level under her body.',
         'The front plate travels forward and up, that knee lifting, while the rear plate goes back and down. The machine frame stays fixed.']},
     'm_stepper': {'muscles': 'quadriceps, glutes, calves', 'pairs': [
-        'On the stair stepper holding the rails, one foot on the upper step with the knee bent, she presses through that leg and rises, the rear foot lifting off the lower step.',
-        'She lowers under control until the rear foot is back on the lower step and the front knee is bent again. Hands stay on the rails.']},
+        'On the stair stepper holding the rails, she presses through the front leg on the upper step, the rear heel and foot lifting a little off the lower step. The machine, its steps and rails stay completely fixed; she does not step over or swap legs.',
+        'She presses a little higher through the front leg, the rear foot lifting clearly above the lower step. The machine, its steps and rails stay completely fixed; she does not swap legs. Hands stay on the rails.']},
     # ---------------------------------------------------------------- machines
     'm_ab_crunch': {
         'muscles': 'abdominals',
