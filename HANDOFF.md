@@ -1,3 +1,9 @@
+# 그림 갤러리 + 원화 리뷰 = 한 페이지 (2026-11-02)
+
+- **https://talkverse.uk/gym-free-gallery/** — 172종목 원화·애니메이션(앱과 같은 릴리스 팩) 보기 + 종목을 눌러 리뷰완료/재작업+사유 저장(D1 `gymfree_review`, Kling 종목은 kind `clip`, 나머지 `plates`).
+  옛 `/gym-free-review/` 는 이 주소로 넘어가는 껍데기만 남김. 데이터 재생성 = `~/.venvs/gymart/bin/python tools/art/build_gallery_page.py` → `cd ~/talkverse-uk && npx wrangler deploy`.
+  `build_review_page.py` 는 삭제(GATE·GROK 목록은 낡아서 버림 — 아래 옛 서술의 그 이름은 이 스크립트로 읽을 것).
+
 # Grok 애니메이션 시험 → 반영 (2026-10-27) — 아래 옛 서술보다 우선
 
 - **방식**: Grok Imagine 영상(720p·6초·2:3)에 **원화 ①만** 넣고 "한 동작 하고 ①로 돌아와 끝" 프롬프트 → 루프 하나를 `anim.webp` 로 굽는다.
@@ -93,7 +99,7 @@
 ## 대기 중인 사용자 확인 사항
 1. **APK 릴리스 방법**(둘 중 하나): ① gym-free 저장소 시크릿 `RELEASE_TOKEN` 등록(`gym-free-releases` Contents 읽기·쓰기만 가진 fine-grained PAT)
    ② 맥에서 `gh auth refresh -h github.com -u talkverselab -s workflow` → 워크플로에 APK 산출물 보관 단계를 넣고 받아서 수동 업로드.
-2. **리뷰 페이지 배포**: `cd ~/talkverse-uk && npx wrangler deploy` → `https://talkverse.uk/gym-free-review/`.
+2. ~~리뷰 페이지 배포~~ — 11-02 `/gym-free-gallery/` 로 합쳐 배포함.
 3. ~~시험 행 삭제~~ — 10-26 D1 이관으로 필요 없어짐.
 4. **Grok 34차 전송** 후 커밋 해시 알려 주기.
 5. 게이트 39종목 리뷰(리뷰완료/재작업) — 끝나면 Kling 시작.
