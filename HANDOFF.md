@@ -1,3 +1,7 @@
+# 릴리스 규칙 (2026-11-07, 한국어앱 세션이 전달한 사용자 지시 — 모든 앱 공통)
+
+- 앱을 고치면 안드로이드(Zealot)와 iOS(TestFlight)를 **항상 한 번에** 개발·빌드·업로드한다("IOS 안드 항상 한번에 개발 testflight푸쉬까지 항상"). 안드로이드만 올리고 iOS 를 미루지 말 것. 보고에는 Zealot 주소와 TestFlight 빌드 번호를 함께 적는다.
+
 # 그림 갤러리 + 원화 리뷰 = 한 페이지 (2026-11-02)
 
 - **https://talkverse.uk/gym-free-gallery/** — 172종목 원화·애니메이션(앱과 같은 릴리스 팩) 보기 + 종목을 눌러 리뷰완료/재작업+사유 저장(D1 `gymfree_review`, Kling 종목은 kind `clip`, 나머지 `plates`).
