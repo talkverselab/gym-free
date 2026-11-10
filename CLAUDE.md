@@ -19,8 +19,13 @@
     `trainer_detail_screen.dart`)와 프로필·설정의 「트레이너로 활동하기」(`trainer_profile_screen.dart`),
     공용 조각 `trainer_common.dart`, 모델 `models/trainer.dart`, 질의 `services/trainer_service.dart`,
     테스트 `test/trainer_test.dart`. 사진은 `image_picker` → `trainer-photos/<user_id>/`(예정: R2).
-    **2026-10-26 Supabase → Cloudflare 이관 때 `trainer_service.dart` 를 「준비 중」 스텁으로 바꿨다** — 켤 때 Worker 경로·D1 표·R2 를 새로 만든다.
-    화면은 「준비 중」으로 뜬다. 결제·계약 관리는 2단계 스텁(`contracts` 행만 `pending_payment`로 생성).
+    **2026-11-10 서버를 켰다(빌드 86)** — Worker `cloudflare/src/trainers.js`(`/trainers`, `/trainers/:id`, `/trainers/:id/contracts|review`,
+    `/me/trainer`, `/me/trainer/photos|plans|score|contracts`, 공개 `GET /trainer-photos/<uid>/<파일>`), D1 표 `cloudflare/schema_0003_trainers.sql`
+    (trainers·trainer_photos·trainer_plans·contracts·reviews), 사진 R2 `gymfree-files`. 진입점은 프로필·설정(탭 아님, 2026-11-10 기초 UX).
+    **후기란**: 트레이너 상세 맨 아래. 쓰기는 「신청 → 트레이너 수락」된 고객만(결제 연동 전의 임시 관문), 고객당 1건, 엄지 4단계 + 본문.
+    다른 고객에게는 아이디 앞 두 글자만, **트레이너 본인 계정에는 본문을 서버가 내려주지 않는다**. 투썸다운 5개↑면 목록에서 빠짐(조회 때 계산).
+    **승인은 `tools/trainer_admin.sh list|approve|hide|pending <user_id>|requests`**(앱에 관리자 화면 없음, 신규 등록은 `pending`).
+    아직 없는 것: 결제(PG), 회원가입(계정은 개발용 자동 로그인 1개뿐 → 실제 후기 흐름은 계정이 둘 이상 생겨야 돈다), 등급 배치, 스케줄 제안, 영상.
     자세한 구현 상태는 문서 11절.
 
 ## 기술 스택

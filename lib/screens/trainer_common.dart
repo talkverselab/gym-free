@@ -163,3 +163,37 @@ class TrainerPhotoBox extends StatelessWidget {
     );
   }
 }
+
+String thumbLabel(int thumb) => switch (thumb) {
+      2 => S.t('trThumbUp2'),
+      1 => S.t('trThumbUp1'),
+      -1 => S.t('trThumbDown1'),
+      _ => S.t('trThumbDown2'),
+    };
+
+String contractLabel(ContractStatus s) => switch (s) {
+      ContractStatus.requested => S.t('trCsRequested'),
+      ContractStatus.active => S.t('trCsActive'),
+      ContractStatus.ended => S.t('trCsEnded'),
+      ContractStatus.declined => S.t('trCsDeclined'),
+      ContractStatus.cancelled => S.t('trCsCancelled'),
+    };
+
+/// One or two thumbs, up (lime) or down (red) — the review scale as a picture.
+class ThumbIcons extends StatelessWidget {
+  final int thumb;
+  final double size;
+
+  const ThumbIcons(this.thumb, {super.key, this.size = 18});
+
+  @override
+  Widget build(BuildContext context) {
+    final up = thumb > 0;
+    final icon = Icon(up ? Icons.thumb_up_alt : Icons.thumb_down_alt,
+        size: size, color: up ? GfColors.neon : GfColors.danger);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [icon, if (thumb.abs() == 2) ...[const SizedBox(width: 2), icon]],
+    );
+  }
+}

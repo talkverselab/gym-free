@@ -718,10 +718,10 @@ class S {
       'ko': '트레이너 기능은 로그인한 계정에 연결됩니다. 프로필 · 설정에서 로그인해 주세요.',
       'en': 'Trainer features are tied to a signed-in account. Sign in from Profile & settings.'
     },
-    'trNotReady': {'ko': '준비 중입니다', 'en': 'Not available yet'},
+    'trNotReady': {'ko': '불러오지 못했습니다', 'en': 'Could not load'},
     'trNotReadySub': {
-      'ko': '트레이너 마켓플레이스 서버가 아직 준비되지 않았습니다. 잠시 후 다시 시도해 주세요.',
-      'en': 'The marketplace backend is not up yet. Please try again later.'
+      'ko': '트레이너 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+      'en': 'Could not reach the trainer server. Check your connection and try again.'
     },
     'trRetry': {'ko': '다시 시도', 'en': 'Try again'},
     'trEmpty': {'ko': '아직 등록된 트레이너가 없습니다', 'en': 'No trainers yet'},
@@ -828,21 +828,60 @@ class S {
       'en': 'You start under review. An admin approval puts you in the list.'
     },
     'trReviewBodyHidden': {
-      'ko': '리뷰 본문은 고객에게만 보입니다. 트레이너에게는 점수 · 등급 · 리뷰 수만 표시됩니다.',
-      'en': 'Review text is for the client only — you see the score, tier and count.'
+      'ko': '후기 본문은 고객에게만 보입니다. 트레이너 본인에게는 점수 · 등급 · 후기 수만 표시됩니다.',
+      'en': 'Review text is for clients only — you see the score, tier and count.'
     },
     // trainer detail
     'trDetailTitle': {'ko': '트레이너', 'en': 'Trainer'},
     'trAbout': {'ko': '소개', 'en': 'About'},
     'trStart': {'ko': '이 트레이너와 시작하기', 'en': 'Start with this trainer'},
     'trStartPending': {
-      'ko': '결제 연동 준비 중 — 2단계',
-      'en': 'Payments arrive in phase 2'
+      'ko': '아직 결제는 없습니다 — 트레이너가 수락하면 연결됩니다',
+      'en': 'No payment yet — you are connected once the trainer accepts'
     },
     'trStartMade': {
-      'ko': '신청이 접수되었습니다. 결제 연동 준비 중 — 2단계',
-      'en': 'Request noted. Payments arrive in phase 2.'
+      'ko': '신청했습니다. 트레이너가 수락하면 연결됩니다.',
+      'en': 'Request sent. You are connected once the trainer accepts.'
     },
+    'trRequested': {'ko': '신청함 · 수락 대기 중', 'en': 'Requested · waiting'},
+    'trRequestedSub': {
+      'ko': '트레이너가 수락하면 연결되고, 후기를 쓸 수 있습니다',
+      'en': 'Once accepted you are connected and can write a review'
+    },
+    'trConnected': {'ko': '이 트레이너와 연결되어 있습니다', 'en': 'You are connected with this trainer'},
+    // reviews
+    'trReviewsTitle': {'ko': '후기', 'en': 'Reviews'},
+    'trReviewNone': {'ko': '아직 후기가 없습니다.', 'en': 'No reviews yet.'},
+    'trReviewNeedContract': {
+      'ko': '후기는 이 트레이너와 연결된(신청이 수락된) 고객만 쓸 수 있습니다.',
+      'en': 'Only clients this trainer has accepted can write a review.'
+    },
+    'trReviewWrite': {'ko': '후기 쓰기', 'en': 'Write a review'},
+    'trReviewEdit': {'ko': '내 후기 고치기', 'en': 'Edit my review'},
+    'trReviewDelete': {'ko': '후기 지우기', 'en': 'Delete review'},
+    'trReviewHint': {
+      'ko': '어떤 점이 좋았고 아쉬웠는지 적어 주세요 (선택)',
+      'en': 'What went well, what did not (optional)'
+    },
+    'trReviewPrivacy': {
+      'ko': '후기는 다른 고객에게 아이디 앞 두 글자만 보이고, 트레이너에게는 본문이 보이지 않습니다.',
+      'en': 'Other clients see only the first two letters of your ID; the trainer never sees the text.'
+    },
+    'trThumbUp2': {'ko': '강력 추천', 'en': 'Highly recommend'},
+    'trThumbUp1': {'ko': '만족', 'en': 'Satisfied'},
+    'trThumbDown1': {'ko': '불만', 'en': 'Unsatisfied'},
+    'trThumbDown2': {'ko': '매우 불만', 'en': 'Very unsatisfied'},
+    // trainer side: requests from customers
+    'trCustomers': {'ko': '고객 · 연결 요청', 'en': 'Clients · requests'},
+    'trCustomersNone': {'ko': '아직 들어온 신청이 없습니다.', 'en': 'No requests yet.'},
+    'trAccept': {'ko': '수락', 'en': 'Accept'},
+    'trDecline': {'ko': '거절', 'en': 'Decline'},
+    'trEndContract': {'ko': '종료', 'en': 'End'},
+    'trCsRequested': {'ko': '신청 들어옴', 'en': 'Requested'},
+    'trCsActive': {'ko': '연결 중', 'en': 'Active'},
+    'trCsEnded': {'ko': '종료', 'en': 'Ended'},
+    'trCsDeclined': {'ko': '거절함', 'en': 'Declined'},
+    'trCsCancelled': {'ko': '취소됨', 'en': 'Cancelled'},
     'trStartFailed': {
       'ko': '신청하지 못했습니다. 잠시 후 다시 시도해 주세요.',
       'en': 'Could not send the request. Please try again later.'

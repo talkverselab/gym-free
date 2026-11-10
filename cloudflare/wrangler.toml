@@ -8,3 +8,8 @@ workers_dev = true
 binding = "DB"
 database_name = "gymfree-db"
 database_id = "c0e4fb51-7873-4e5c-ad26-cc810a7c2021"
+
+# 트레이너 사진(trainer-photos/<user_id>/…). 만들기: npx wrangler r2 bucket create gymfree-files
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "gymfree-files"

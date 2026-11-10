@@ -5,6 +5,8 @@
 // bearer token whose SHA-256 is kept in `tokens`. Every /me/* route reads and
 // writes only the token's user_id — that is what Supabase's "own rows" RLS did.
 
+import { trainers, myTrainer, photo } from './trainers.js';
+
 const PBKDF2_ITER = 100000; // Workers' WebCrypto upper limit
 const FAIL_WINDOW_MIN = 15;
 const FAIL_LIMIT = 10;
@@ -116,10 +118,12 @@ const upsertOne = (env, table, uid, data) =>
      on conflict (user_id) do update set data = excluded.data, updated_at = excluded.updated_at`)
     .bind(uid, JSON.stringify(data), now());
 
-async function me(env, req, user, parts) {
+async function me(env, req, user, parts, url) {
   const uid = user.id;
   const [what, key] = parts;
   const m = req.method;
+
+  if (what === 'trainer') return myTrainer(env, req, user, parts.slice(1), url);
 
   if (what === 'all' && m === 'GET') return json(await all(env, uid));
   if (what === 'logout' && m === 'POST') {
@@ -191,7 +195,13 @@ export default {
       if (parts[0] === 'me') {
         const user = await userOf(env, req);
         if (!user) return json({ error: 'unauthorized' }, 401);
-        return await me(env, req, user, parts.slice(1));
+        return await me(env, req, user, parts.slice(1), url);
+      }
+      if (parts[0] === 'trainer-photos' && req.method === 'GET') return await photo(env, parts);
+      if (parts[0] === 'trainers') {
+        const user = await userOf(env, req);
+        if (!user) return json({ error: 'unauthorized' }, 401);
+        return await trainers(env, req, user, parts.slice(1));
       }
       return json({ error: 'not found' }, 404);
     } catch (e) {

@@ -148,3 +148,28 @@ score = (Σ 반영점수 + 7.5 × 3) / (반영 리뷰 수 + 3)      → 소수 �
 - **계약 관리 화면 없음**: 내 트레이너 목록, 스케줄 제안·컨펌, 영상 업로드/뷰어, 평가 화면 전부 미구현.
 - 등급 배치(`recompute_trainer_tiers()`)는 아직 pg_cron에 걸려 있지 않다.
 - 사진 순서 바꾸기(드래그)와 대표 사진 지정은 없다 — 올린 순서가 곧 순서다.
+
+## 12. 서버 가동 (2026-11-10, 빌드 86) — 소개·가입·후기
+
+Supabase 대신 Cloudflare 에 다시 만들었다. 11절의 「준비 중」 상태는 끝났다.
+
+| 무엇 | 어디 |
+|---|---|
+| 표 | `cloudflare/schema_0003_trainers.sql` — `trainers`·`trainer_photos`·`trainer_plans`·`contracts`·`reviews` (D1 `gymfree-db`) |
+| 경로 | `cloudflare/src/trainers.js` — 찾기 `GET /trainers`, 소개 `GET /trainers/:id`, 신청 `POST /trainers/:id/contracts`, 후기 `PUT|DELETE /trainers/:id/review`, 내 트레이너 쪽 `/me/trainer`(+`photos`·`plans`·`score`·`contracts`), 사진 공개 읽기 `GET /trainer-photos/<uid>/<파일>` |
+| 사진 | R2 `gymfree-files`, 키 `trainer-photos/<user_id>/<랜덤>.jpg`, 3MB·8장까지, jpeg/png/webp 만 |
+| 승인 | `tools/trainer_admin.sh approve <user_id>` (신규 등록은 `pending`, 앱에 관리자 화면 없음) |
+
+### 정한 것 (바꾸면 됨)
+- **후기란은 고객에게 공개, 트레이너 본인에게는 비공개.** 2절의 "트레이너는 본문을 못 본다"를 서버가 지킨다(본인 계정 요청에는 빈 목록).
+  다만 트레이너가 다른 계정으로 보면 볼 수 있다 — 막으려면 후기를 "계약한 고객끼리만" 보이게 좁혀야 한다.
+- **후기 자격 = 트레이너가 신청을 수락한 고객**(`contracts.status` active·ended). 결제가 붙으면 "결제된 계약"으로 바꾼다.
+  흐름: 고객 「이 트레이너와 시작하기」(requested) → 트레이너 프로필 화면 「고객 · 연결 요청」에서 수락(active)·거절·종료.
+- 고객 한 명이 트레이너 한 명에게 후기 1건(고쳐 쓰기·지우기 가능). 작성자는 아이디 앞 두 글자 + `***`.
+- 점수는 2절 식 그대로 조회 때 계산(뷰 대신 SQL). 투썸다운 5개 이상이면 목록·상세에서 빠진다(`status` 는 안 바꿈 — 후기가 지워지면 돌아옴).
+- status·tier·수수료율·자격증 `verified` 는 앱에서 못 바꾼다(서버가 무시).
+
+### 아직 없는 것
+- **회원가입** — 계정은 개발용 자동 로그인 하나뿐이라, 지금은 모든 폰이 같은 사람이다. 본인은 자기에게 신청·후기를 못 쓰므로
+  후기 흐름을 실제로 돌리려면 가입(또는 시험 계정)이 먼저다. 가입을 열면 `devAutoLogin` 도 꺼야 한다.
+- 결제(PG)·정산, 등급 배치(`tier` 는 전부 basic), 스케줄 제안·컨펌, 세션 영상, 고객 쪽 「내 트레이너」 목록, 신청 취소.

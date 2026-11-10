@@ -36,6 +36,7 @@ class _TrainerProfileScreenState extends State<TrainerProfileScreen> {
   TrainerScore? _score;
   List<TrainerPhoto> _photos = const [];
   List<TrainerPlan> _plans = const [];
+  List<TrainerContract> _contracts = const [];
   final _specialties = <String>{};
   final _certs = <TrainerCert>[];
 
@@ -84,7 +85,9 @@ class _TrainerProfileScreenState extends State<TrainerProfileScreen> {
       final photos = await TrainerService.photos(t.userId);
       final plans = await TrainerService.plans(t.userId);
       final score = await TrainerService.scoreOf(t.userId);
+      final contracts = await TrainerService.myContracts();
       if (!mounted) return;
+      _contracts = contracts.value ?? const [];
       _photos = photos.value ?? const [];
       _plans = plans.value ?? const [];
       _score = score.value;
@@ -118,6 +121,64 @@ class _TrainerProfileScreenState extends State<TrainerProfileScreen> {
   void _say(String text) => ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(text), backgroundColor: GfColors.surfaceHi),
       );
+
+  // ---------------- customers ----------------
+
+  Future<void> _moveContract(TrainerContract c, String action) async {
+    final ok = await TrainerService.moveContract(c.id, action);
+    if (!mounted) return;
+    if (!ok) {
+      _say(S.t('trSaveFailed'));
+      return;
+    }
+    final res = await TrainerService.myContracts();
+    if (!mounted) return;
+    setState(() => _contracts = res.value ?? _contracts);
+  }
+
+  Widget _contractTile(TrainerContract c) {
+    final open = c.status == ContractStatus.requested;
+    final live = c.status == ContractStatus.active;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${c.customer} · ${c.planTitle}',
+                      style: const TextStyle(fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 4),
+                  Text('${contractLabel(c.status)} · ${wonText(c.priceKrw)}',
+                      style: TextStyle(
+                          color: open ? GfColors.neon : GfColors.textDim,
+                          fontSize: 13)),
+                ],
+              ),
+            ),
+            if (open) ...[
+              TextButton(
+                onPressed: () => _moveContract(c, 'decline'),
+                child: Text(S.t('trDecline'),
+                    style: const TextStyle(color: GfColors.textDim)),
+              ),
+              FilledButton(
+                onPressed: () => _moveContract(c, 'accept'),
+                child: Text(S.t('trAccept')),
+              ),
+              const SizedBox(width: 8),
+            ] else if (live)
+              TextButton(
+                onPressed: () => _moveContract(c, 'end'),
+                child: Text(S.t('trEndContract')),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 
   // ---------------- photos ----------------
 
@@ -356,6 +417,11 @@ class _TrainerProfileScreenState extends State<TrainerProfileScreen> {
               label: Text(S.t('trPlanAdd')),
             ),
           ),
+          _sectionTitle(S.t('trCustomers')),
+          if (_contracts.isEmpty)
+            _dimLine(S.t('trCustomersNone'))
+          else
+            for (final c in _contracts) _contractTile(c),
         ],
       ],
     );

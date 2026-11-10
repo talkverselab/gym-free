@@ -1,12 +1,12 @@
 /// Paid tier — trainer marketplace models.
 ///
-/// These mirror `3f29d2e:supabase/migrations/20260913_trainer_marketplace.sql` one to
-/// one, so every field name here is the column name. Design notes live in
-/// `docs/paid-trainer-marketplace.md`.
+/// These mirror `cloudflare/schema_0003_trainers.sql` (D1, 2026-11-10; first
+/// drafted for Supabase in `3f29d2e`), so every field name here is the column
+/// name. Design notes live in `docs/paid-trainer-marketplace.md`.
 ///
-/// One rule is baked into the types: **a trainer never sees review bodies.**
-/// There is no `Review` model in this file at all — trainers only ever get
-/// [TrainerScore], which is the read-only `trainer_scores` view.
+/// One rule holds across the stack: **a trainer never sees review bodies.**
+/// [TrainerReview] exists for customers browsing a trainer; the Worker sends an
+/// empty list to the trainer's own account, which only ever gets [TrainerScore].
 library;
 
 /// Registered → waiting for an admin, visible in the list, or off the list
@@ -309,20 +309,108 @@ class TrainerListing {
   }
 }
 
-/// Everything the detail screen shows. Note what is missing: review text.
-/// The customer who wrote a review can read it; nobody else can, and the app
-/// has no screen that would.
+/// The four thumbs a customer can give, as stored in `reviews.thumb`.
+/// Two-down is left out of the score and counted apart (5 hide the trainer).
+const kThumbs = <int>[2, 1, -1, -2];
+
+/// One review as other customers see it. [author] is already masked by the
+/// server ("jh***"); there is no customer id on this side at all.
+class TrainerReview {
+  final int thumb;
+  final String body;
+  final String author;
+  final DateTime? at;
+
+  const TrainerReview({
+    required this.thumb,
+    this.body = '',
+    this.author = '',
+    this.at,
+  });
+
+  factory TrainerReview.fromJson(Map<String, dynamic> j) => TrainerReview(
+        thumb: _toInt(j['thumb'], 1),
+        body: (j['body'] ?? '') as String,
+        author: (j['author'] ?? '') as String,
+        at: DateTime.tryParse('${j['at'] ?? ''}'),
+      );
+}
+
+/// requested (customer asked) → active (trainer accepted) → ended; or
+/// declined / cancelled. Payments are not wired, so "active" means "the
+/// trainer said yes", nothing more.
+enum ContractStatus { requested, active, ended, declined, cancelled }
+
+ContractStatus contractStatusFrom(String? s) => switch (s) {
+      'active' => ContractStatus.active,
+      'ended' => ContractStatus.ended,
+      'declined' => ContractStatus.declined,
+      'cancelled' => ContractStatus.cancelled,
+      _ => ContractStatus.requested,
+    };
+
+/// A row of `contracts` as the trainer sees it: which plan, what state, and a
+/// masked customer label.
+class TrainerContract {
+  final int id;
+  final ContractStatus status;
+  final String planTitle;
+  final int priceKrw;
+  final String customer;
+  final DateTime? createdAt;
+
+  const TrainerContract({
+    required this.id,
+    required this.status,
+    this.planTitle = '',
+    this.priceKrw = 0,
+    this.customer = '',
+    this.createdAt,
+  });
+
+  factory TrainerContract.fromJson(Map<String, dynamic> j) => TrainerContract(
+        id: _toInt(j['id']),
+        status: contractStatusFrom(j['status'] as String?),
+        planTitle: (j['plan_title'] ?? '') as String,
+        priceKrw: _toInt(j['price_krw']),
+        customer: (j['customer'] ?? '') as String,
+        createdAt: DateTime.tryParse('${j['created_at'] ?? ''}'),
+      );
+}
+
+/// Everything the detail screen shows, plus where the signed-in user stands
+/// with this trainer ([myContract], [myReview], [canReview]).
 class TrainerDetail {
   final Trainer trainer;
   final TrainerScore score;
   final List<String> photoUrls;
   final List<TrainerPlan> plans;
 
+  /// Empty when the viewer is the trainer — the server never sends them.
+  final List<TrainerReview> reviews;
+
+  /// The viewer is this trainer.
+  final bool isMe;
+
+  /// The viewer's latest contract with this trainer, if any.
+  final ContractStatus? myContract;
+
+  /// The viewer's own review, if written.
+  final TrainerReview? myReview;
+
+  /// True once the trainer accepted a contract with the viewer.
+  final bool canReview;
+
   const TrainerDetail({
     required this.trainer,
     required this.score,
     this.photoUrls = const [],
     this.plans = const [],
+    this.reviews = const [],
+    this.isMe = false,
+    this.myContract,
+    this.myReview,
+    this.canReview = false,
   });
 
   int? get lowestPriceKrw {

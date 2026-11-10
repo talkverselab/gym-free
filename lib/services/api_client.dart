@@ -11,21 +11,29 @@ class ApiClient {
   /// Bearer token of the signed-in user, set by [AuthService].
   static String? token;
 
-  /// Sends one request. Returns the decoded JSON body on 2xx and throws
+  /// Sends one request ([bytes] + [contentType] for a file, else [body] as
+  /// JSON). Returns the decoded JSON body on 2xx and throws
   /// [ApiException] otherwise (including no network).
   static Future<dynamic> call(String method, String path,
-      {Object? body, bool auth = true}) async {
+      {Object? body, List<int>? bytes, String? contentType, bool auth = true}) async {
     final client = HttpClient()
       ..connectionTimeout = const Duration(seconds: 15);
     try {
       final req = await client
           .openUrl(method, Uri.parse('$base$path'))
           .timeout(const Duration(seconds: 20));
-      req.headers.contentType = ContentType.json;
+      req.headers.contentType =
+          contentType == null ? ContentType.json : ContentType.parse(contentType);
       if (auth && token != null) {
         req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
       }
-      if (body != null) req.add(utf8.encode(jsonEncode(body)));
+      if (bytes != null) {
+        // a file (trainer photo): sent as is, not as JSON
+        req.contentLength = bytes.length;
+        req.add(bytes);
+      } else if (body != null) {
+        req.add(utf8.encode(jsonEncode(body)));
+      }
       final res = await req.close().timeout(const Duration(seconds: 30));
       final text = await res.transform(utf8.decoder).join();
       final decoded = text.isEmpty ? null : jsonDecode(text);
