@@ -706,6 +706,14 @@ class S {
     },
     // ---------------- paid tier: trainer marketplace (phase 1) ----------------
     'tabTrainers': {'ko': '트레이너', 'en': 'Trainers'},
+    'poseSend': {'ko': '관절 기록 보내기 (개발용)', 'en': 'Send joint recordings (dev)'},
+    'poseSendSub': {
+      'ko': '이 폰의 운동 관절 기록을 내 계정 서버로 보냅니다. 영상은 없고 관절 좌표뿐입니다. 횟수 세기 개선에 씁니다.',
+      'en': 'Sends this phone\'s joint recordings to your account. Joints only, no video. Used to improve counting.'
+    },
+    'poseSending': {'ko': '보내는 중 {d} / {t}', 'en': 'Sending {d} / {t}'},
+    'poseSent': {'ko': '새로 보낸 것 {n}개 · 폰에 있는 기록 {t}개', 'en': '{n} newly sent · {t} on this phone'},
+    'poseSendFailed': {'ko': '보내지 못했습니다. 로그인과 인터넷 연결을 확인해 주세요.', 'en': 'Could not send. Check sign-in and connection.'},
     'trFindTitle': {'ko': '트레이너 찾기', 'en': 'Find a trainer'},
     'trBecomeTitle': {'ko': '트레이너로 활동하기', 'en': 'Become a trainer'},
     'trBecomeSub': {

@@ -6,6 +6,7 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
 import '../models/models.dart';
+import '../services/pose_upload.dart';
 import '../services/auth_service.dart';
 import '../services/update_service.dart';
 import 'login_screen.dart';
@@ -184,10 +185,43 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   .replaceFirst('{s}', '$_sessions')
                   .replaceFirst('{l}', '$_logs'),
             ),
+            _tile(
+              icon: Icons.cloud_upload_outlined,
+              title: S.t('poseSend'),
+              subtitle: _poseNote ?? S.t('poseSendSub'),
+              onTap: _poseBusy ? null : _sendPoses,
+            ),
           ]),
         ],
       ),
     );
+  }
+
+  String? _poseNote;
+  bool _poseBusy = false;
+
+  /// Sends the joint recordings on this phone to the server (research data
+  /// for the counting algorithms). Nothing is sent unless this is tapped.
+  Future<void> _sendPoses() async {
+    setState(() {
+      _poseBusy = true;
+      _poseNote = S.t('poseSending').replaceFirst('{d}', '0').replaceFirst('{t}', '…');
+    });
+    final res = await PoseUpload.sendAll(onProgress: (d, t) {
+      if (!mounted) return;
+      setState(() => _poseNote =
+          S.t('poseSending').replaceFirst('{d}', '$d').replaceFirst('{t}', '$t'));
+    });
+    if (!mounted) return;
+    setState(() {
+      _poseBusy = false;
+      _poseNote = res == null
+          ? S.t('poseSendFailed')
+          : S
+              .t('poseSent')
+              .replaceFirst('{n}', '${res.$1}')
+              .replaceFirst('{t}', '${res.$2}');
+    });
   }
 
   Widget _accountTile() {

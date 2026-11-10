@@ -118,12 +118,39 @@ const upsertOne = (env, table, uid, data) =>
      on conflict (user_id) do update set data = excluded.data, updated_at = excluded.updated_at`)
     .bind(uid, JSON.stringify(data), now());
 
+// Joint-coordinate recordings (.gfpose: gzip JSON, no video) the user chose to send
+// from Profile — research data for the counting algorithms. R2 poses/<user_id>/<name>.
+const MAX_POSE = 8 * 1024 * 1024;
+async function poses(env, req, uid, name) {
+  const prefix = `poses/${uid}/`;
+  if (req.method === 'GET' && !name) {
+    const names = [];
+    let cursor;
+    do {
+      const page = await env.FILES.list({ prefix, cursor });
+      for (const o of page.objects) names.push(o.key.slice(prefix.length));
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor);
+    return json({ names });
+  }
+  if (req.method === 'PUT' && name && /^\d{10,16}_[a-z0-9_]{1,60}\.gfpose$/.test(name)) {
+    if (Number(req.headers.get('content-length') || 0) > MAX_POSE) return json({ error: 'too large' }, 413);
+    const buf = new Uint8Array(await req.arrayBuffer());
+    if (buf.length > MAX_POSE) return json({ error: 'too large' }, 413);
+    if (buf.length < 20 || buf[0] !== 0x1f || buf[1] !== 0x8b) return json({ error: 'not a recording' }, 400);
+    await env.FILES.put(prefix + name, buf, { httpMetadata: { contentType: 'application/gzip' } });
+    return json({ ok: true });
+  }
+  return json({ error: 'not found' }, 404);
+}
+
 async function me(env, req, user, parts, url) {
   const uid = user.id;
   const [what, key] = parts;
   const m = req.method;
 
   if (what === 'trainer') return myTrainer(env, req, user, parts.slice(1), url);
+  if (what === 'poses') return poses(env, req, uid, key);
 
   if (what === 'all' && m === 'GET') return json(await all(env, uid));
   if (what === 'logout' && m === 'POST') {
