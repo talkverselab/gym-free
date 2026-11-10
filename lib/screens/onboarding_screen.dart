@@ -513,5 +513,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 20),
         _numField(S.t('obMaxPushups'), _maxPushups),
         _numField(S.t('obMaxSquats'), _maxSquats),
+        // optional: the plan starts from the defaults and the rule engine
+        // adjusts it from the first logged weeks anyway
+        Center(
+          child: TextButton(
+            onPressed: _finish,
+            child: Text(S.t('obTestSkip'),
+                style: const TextStyle(color: GfColors.textDim)),
+          ),
+        ),
       ]);
 }

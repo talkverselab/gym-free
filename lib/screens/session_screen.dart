@@ -98,6 +98,9 @@ class _SessionScreenState extends State<SessionScreen> {
   /// exercise on screen; the previous pick is offered first.
   _CountWith? _countWith;
   _CountWith _lastCountWith = _CountWith.camera;
+  // asked once per session; later exercises reuse the pick (the top bar
+  // has a button to change it while an exercise is still in "ready")
+  bool _countChosen = false;
   final MotionRepCounter _motion = MotionRepCounter();
   StreamSubscription<AccelerometerEvent>? _accel;
 
@@ -248,6 +251,16 @@ class _SessionScreenState extends State<SessionScreen> {
     _motion.reset();
     _stopMotion();
     if (!_sessionWatch.isRunning) _sessionWatch.start();
+    if (_countChosen) {
+      _lastCountWith == _CountWith.pocket ? _choosePocket() : _chooseCamera();
+    }
+  }
+
+  /// Back to the camera / pocket question for the exercise about to start.
+  void _reaskCountWith() {
+    _pocketTimer?.cancel();
+    _pocketCountdown = 0;
+    setState(() => _countWith = null);
   }
 
   // ------------------------------------------------------------ pocket mode
@@ -259,6 +272,7 @@ class _SessionScreenState extends State<SessionScreen> {
   Future<void> _chooseCamera() async {
     _countWith = _CountWith.camera;
     _lastCountWith = _CountWith.camera;
+    _countChosen = true;
     setState(() {});
     // the previous exercise may have switched the camera off
     if (_camera == null) {
@@ -273,6 +287,7 @@ class _SessionScreenState extends State<SessionScreen> {
   Future<void> _choosePocket() async {
     _countWith = _CountWith.pocket;
     _lastCountWith = _CountWith.pocket;
+    _countChosen = true;
     _pocketCountdown = 5;
     setState(() {});
     // camera off: nothing to see, and it saves the battery
@@ -749,6 +764,16 @@ class _SessionScreenState extends State<SessionScreen> {
                               : S.t('privacyOff'))));
                     },
                   ),
+                  if (_phase == _Phase.ready && _countWith != null) ...[
+                    const SizedBox(width: 8),
+                    IconButton(
+                      tooltip: S.t('countWithChange'),
+                      style: IconButton.styleFrom(
+                          backgroundColor: Colors.black54),
+                      icon: const Icon(Icons.swap_horiz, color: Colors.white),
+                      onPressed: _reaskCountWith,
+                    ),
+                  ],
                   const SizedBox(width: 8),
                   Expanded(
                     child: Container(

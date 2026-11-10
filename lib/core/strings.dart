@@ -15,7 +15,7 @@ class S {
 
   static const Map<String, Map<String, String>> _table = {
     'appName': {'ko': 'Gym Free', 'en': 'Gym Free'},
-    'tabHome': {'ko': '홈', 'en': 'Home'},
+    'tabHome': {'ko': '오늘', 'en': 'Today'},
     'tabPlan': {'ko': '계획', 'en': 'Plan'},
     'tabGuide': {'ko': '가이드', 'en': 'Guide'},
     'tabHistory': {'ko': '기록', 'en': 'History'},
@@ -223,8 +223,21 @@ class S {
     'saved': {'ko': '저장되었습니다', 'en': 'Saved'},
     'edit': {'ko': '수정', 'en': 'Edit'},
     // ---------- ACSM schedule ----------
-    'tabSchedule': {'ko': '스케줄', 'en': 'Schedule'},
-    'scheduleTitle': {'ko': 'ACSM 스케줄', 'en': 'ACSM schedule'},
+    'tabSchedule': {'ko': '계획', 'en': 'Plan'},
+    'scheduleTitle': {'ko': '계획', 'en': 'Plan'},
+    // base UX (2026-11-10): one job per tab — today runs, plan adjusts, history shows
+    'noPhoneDid': {'ko': '폰 없이 했어요 · 직접 기록', 'en': 'Did it without the phone · log by hand'},
+    'noPhoneTitle': {'ko': '직접 기록', 'en': 'Log by hand'},
+    'noPhoneBody': {
+      'ko': '카메라·주머니로 세지 않고 운동한 날, 한 세트만 체크하고 횟수를 적으세요.',
+      'en': 'For a day you trained without the camera or pocket counter: tick the sets and enter the reps.',
+    },
+    'planTodayHint': {'ko': '운동과 기록은 「오늘」 탭에서 합니다.', 'en': 'Train and log from the Today tab.'},
+    'histAuto': {'ko': '자동', 'en': 'Auto'},
+    'histManual': {'ko': '직접 기록', 'en': 'By hand'},
+    'histSide': {'ko': '다른 활동', 'en': 'Side'},
+    'obTestSkip': {'ko': '잘 모르겠어요 · 건너뛰기', 'en': "Not sure · skip"},
+    'countWithChange': {'ko': '세는 방법 바꾸기', 'en': 'Change how to count'},
     'acsmBadge': {'ko': 'ACSM 2026 권고 기반', 'en': 'Based on ACSM 2026'},
     'noScheduleTitle': {'ko': '아직 스케줄이 없습니다', 'en': 'No schedule yet'},
     'noScheduleBody': {

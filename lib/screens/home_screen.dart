@@ -11,6 +11,7 @@ import '../models/models.dart';
 import '../models/schedule.dart';
 import 'exercise_detail_screen.dart';
 import 'exercise_swap.dart';
+import 'manual_log_screen.dart';
 import 'profile_screen.dart';
 import 'schedule_common.dart';
 import 'schedule_setup_screen.dart';
@@ -31,6 +32,8 @@ class HomeScreenState extends State<HomeScreen> {
   TrainingSchedule? _schedule;
   ExercisePrefs _prefs = const ExercisePrefs();
   Map<String, PerformanceLog> _logs = {};
+  // "train anyway" on a rest / side day shows the strength session instead
+  bool _trainAnyway = false;
 
   DateTime get _today => dateOnly(DateTime.now());
 
@@ -75,6 +78,12 @@ class HomeScreenState extends State<HomeScreen> {
     reload();
   }
 
+  Future<void> _openManualLog() async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const ManualLogScreen()));
+    reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = _schedule;
@@ -110,7 +119,9 @@ class HomeScreenState extends State<HomeScreen> {
               _noScheduleCard()
             else if (_todayLog != null && _todayLog!.isSide)
               _sideDoneCard(_todayLog!)
-            else if (_todayLog == null && Rotation.offDayDue(_today, _logs))
+            else if (_todayLog == null &&
+                !_trainAnyway &&
+                (Rotation.offDayDue(_today, _logs) || s.sideFor(_today) != null))
               _offDayCard(s)
             else
               _todayCard(s),
@@ -130,7 +141,9 @@ class HomeScreenState extends State<HomeScreen> {
           _statCard(S.t('level'), 'Lv.${p.level}', GfColors.neon),
           const SizedBox(width: 10),
           _statCard(S.t('last7Adherence'),
-              '$done / ${ScheduleConfig.sessionsPerWeek} ${S.t('sessions')}',
+              // the goal is the weekly count the user gave in onboarding,
+              // not the rotation's fixed six
+              '$done / ${p.daysPerWeek.clamp(1, ScheduleConfig.sessionsPerWeek)} ${S.t('sessions')}',
               GfColors.cyan),
         ],
       ),
@@ -184,29 +197,85 @@ class HomeScreenState extends State<HomeScreen> {
         ),
       );
 
-  Widget _offDayCard(TrainingSchedule s) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(S.t('offDayTitle'),
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 8),
-              Text(
-                  S.t('offDayBody').replaceFirst(
-                      '{n}', '${Rotation.streakBefore(_today, _logs)}'),
-                  style: const TextStyle(color: GfColors.textDim, height: 1.5)),
-              const SizedBox(height: 14),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.fitness_center, size: 18),
-                label: Text(S.t('trainAnyway')),
-                onPressed: () => _startSession(s, s.nextIndex),
+  /// Six days trained in a row, or a side activity pinned to today.
+  Widget _offDayCard(TrainingSchedule s) {
+    final ko = S.isKo;
+    final pinned = s.sideFor(_today);
+    final suggestions = <SideActivityDef>[
+      if (pinned != null) ?sideActivityById(pinned.activityId),
+      for (final side in s.sideSessions)
+        if (side.activityId != pinned?.activityId)
+          ?sideActivityById(side.activityId),
+    ];
+    if (suggestions.isEmpty) {
+      suggestions.addAll(kSideActivities.where(
+          (a) => const {'walking', 'yoga', 'dance', 'hiking'}.contains(a.id)));
+    }
+    final streak = Rotation.streakBefore(_today, _logs);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.self_improvement, color: GfColors.cyan),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(S.t('offDayTitle'),
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.w800)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              pinned != null
+                  ? S.t('offDayPinned')
+                  : S.t('offDayBody').replaceFirst('{n}', '$streak'),
+              style: const TextStyle(
+                  color: GfColors.textDim, fontSize: 13, height: 1.5),
+            ),
+            const SizedBox(height: 12),
+            for (final a in suggestions)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(a.icon,
+                    color: GfColors.neon),
+                title: Text(a.name(ko),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(a.desc(ko),
+                    style: const TextStyle(
+                        color: GfColors.textDim, fontSize: 12, height: 1.4)),
+                trailing: TextButton(
+                  onPressed: () => _logSide(a, pinned?.minutes ?? a.defaultMinutes),
+                  child: Text(S.t('didIt')),
+                ),
               ),
-            ],
-          ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.fitness_center, size: 18),
+              label: Text(S.t('trainAnyway')),
+              onPressed: () => setState(() => _trainAnyway = true),
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
+
+  Future<void> _logSide(SideActivityDef a, int minutes) async {
+    final log = PerformanceLog.forSide(
+        SideSession(activityId: a.id, weekday: _today.weekday, minutes: minutes),
+        _today)
+      ..cardioMin = minutes;
+    await Storage.saveLog(log);
+    await reload();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(S.t('logSaved'))));
+  }
 
   Widget _sideDoneCard(PerformanceLog log) {
     final ko = S.isKo;
@@ -341,6 +410,18 @@ class HomeScreenState extends State<HomeScreen> {
                 icon: Icon(done ? Icons.replay : Icons.play_arrow),
                 label: Text(done ? S.t('trainAgain') : S.t('startWorkout')),
                 onPressed: () => _startSession(s, s.wrap(slot)),
+              ),
+            ),
+            // the fallback, kept visually light: counting with the camera or
+            // the pocket is the main path
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: GfColors.textDim,
+                    visualDensity: VisualDensity.compact),
+                onPressed: _openManualLog,
+                child: Text(done ? S.t('editLog') : S.t('noPhoneDid'),
+                    style: const TextStyle(fontSize: 13)),
               ),
             ),
           ],

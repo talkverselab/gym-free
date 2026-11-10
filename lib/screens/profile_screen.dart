@@ -12,6 +12,7 @@ import 'login_screen.dart';
 import 'onboarding_screen.dart';
 import 'schedule_setup_screen.dart';
 import 'trainer_profile_screen.dart';
+import 'trainers_screen.dart';
 import 'update_screen.dart';
 
 /// Profile card on top, then the settings the user can actually change and
@@ -121,6 +122,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 await nav.push(MaterialPageRoute(
                     builder: (_) => ScheduleSetupScreen(initial: s?.config)));
               },
+            ),
+            // paid tier: the marketplace list lives here until it opens
+            // (it was a fifth bottom tab that showed "coming soon")
+            _tile(
+              icon: Icons.people_alt_outlined,
+              title: S.t('trFindTitle'),
+              subtitle: S.t('trNotReady'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => const TrainersScreen())),
             ),
             // paid tier: the same account can grow a trainer role
             _tile(

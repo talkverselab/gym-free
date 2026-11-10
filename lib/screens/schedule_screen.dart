@@ -11,7 +11,6 @@ import '../logic/rotation.dart';
 import '../logic/schedule_advisor.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
-import '../widgets/day_log_panel.dart';
 import 'exercise_picker_screen.dart';
 import 'exercise_swap.dart';
 import 'schedule_common.dart';
@@ -37,12 +36,8 @@ class ScheduleScreenState extends State<ScheduleScreen> {
   UserProfile? _profile;
   ExercisePrefs _prefs = const ExercisePrefs();
   Map<String, PerformanceLog> _logs = {};
-  PerformanceLog? _draft;
-  List<MakeupItem> _attached = [];
   bool _loggedToday = false;
-  bool _trainAnyway = false;
   bool _loading = true;
-  bool _saving = false;
 
   DateTime get _today => dateOnly(DateTime.now());
 
@@ -64,36 +59,16 @@ class ScheduleScreenState extends State<ScheduleScreen> {
       _profile = profile;
       _prefs = prefs;
       _logs = byDate;
-      _buildDraft();
+      final saved = byDate[dateKeyOf(_today)];
+      _loggedToday = saved != null && !saved.isSide;
       _loading = false;
     });
   }
 
-  /// Today's editable log: what was saved today, or a fresh one for the next
-  /// session in the rotation with any carried-over exercises attached.
-  void _buildDraft() {
-    final s = _schedule;
-    if (s == null || s.days.isEmpty) {
-      _draft = null;
-      return;
-    }
-    final saved = _logs[dateKeyOf(_today)];
-    _loggedToday = saved != null && !saved.isSide;
-    if (_loggedToday) {
-      _draft = PerformanceLog.fromJson(saved!.toJson());
-      _attached = const [];
-      return;
-    }
-    final session = s.nextSession;
-    _attached = s.makeupsFor(session);
-    final log = PerformanceLog.forDay(session, _today);
-    log.items.addAll(_attached.map((m) => LoggedItem.fromScheduleItem(m.item)));
-    _draft = log;
-  }
-
+  /// A rest / side day: six trained in a row, or one pinned to today.
   bool get _offDay {
     final s = _schedule;
-    if (s == null || _loggedToday || _trainAnyway) return false;
+    if (s == null || _loggedToday) return false;
     return Rotation.offDayDue(_today, _logs) || s.sideFor(_today) != null;
   }
 
@@ -102,36 +77,12 @@ class ScheduleScreenState extends State<ScheduleScreen> {
       builder: (_) => ScheduleSetupScreen(initial: _schedule?.config),
     ));
     if (created == true) {
-      _trainAnyway = false;
       await reload();
       if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(S.t('scheduleCreated'))));
       }
     }
-  }
-
-  Future<void> _saveToday() async {
-    final s = _schedule;
-    final log = _draft;
-    if (s == null || log == null) return;
-    setState(() => _saving = true);
-    await Storage.saveLog(log);
-    final next = Rotation.applyLog(s, log, attached: _attached);
-    if (next.nextIndex != s.nextIndex ||
-        next.makeups.length != s.makeups.length) {
-      await Storage.saveSchedule(next,
-          reason: log.skipped ? 'skipped' : 'performed');
-    }
-    final carried = Rotation.carryOver(log).length;
-    await reload();
-    if (!mounted) return;
-    setState(() => _saving = false);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(carried > 0
-          ? S.t('logSavedCarried').replaceFirst('{n}', '$carried')
-          : S.t('logSaved')),
-    ));
   }
 
   Future<void> _swapToday() async {
@@ -263,7 +214,6 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   weekday: _today.weekday,
                   minutes: picked.defaultMinutes)),
           reason: 'side day');
-      _trainAnyway = false;
       await reload();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -278,16 +228,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
         ? s.withoutSideOn(_today)
         : s;
     await Storage.saveSchedule(base.swappedTo(picked), reason: 'swapped');
-    _trainAnyway = true;
     await reload();
-  }
-
-  Future<void> _swapExercise(int itemIndex) async {
-    final s = _schedule;
-    if (s == null) return;
-    final ok = await showExerciseSwap(context,
-        schedule: s, slot: s.nextIndex, itemIndex: itemIndex, prefs: _prefs);
-    if (ok) await reload();
   }
 
   /// "Push A", "Legs B" — the variant letter tells the two apart.
@@ -386,37 +327,6 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     style: _actionStyle(),
-                    icon: const Icon(Icons.fact_check_outlined, size: 18),
-                    label: Text(S.t('logHistory')),
-                    onPressed: () async {
-                      await Navigator.of(context).push(MaterialPageRoute(
-                          builder: (_) => const ScheduleLogHistoryScreen()));
-                      reload();
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // the two things people reach for on a given day: skip strength
-          // today (rest / run / hike) and let the plan re-fit to the logs
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    style: _actionStyle(color: GfColors.cyan),
-                    icon: const Icon(Icons.self_improvement, size: 18),
-                    label: Text(S.t('restOrSide')),
-                    onPressed: _loggedToday ? null : () => _restOrSide(s),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    style: _actionStyle(),
                     icon: const Icon(Icons.auto_awesome, size: 18),
                     label: Text(S.t('aiUpdate')),
                     onPressed: () => _aiUpdate(s),
@@ -425,7 +335,8 @@ class ScheduleScreenState extends State<ScheduleScreen> {
               ],
             ),
           ),
-          if (_offDay) _offDayCard(s) else _todayCard(s),
+          // today in one line — training and logging live on the Today tab
+          _todayLine(s),
           // the wizard again — tracks, split, machines, side activities.
           // Was only the tune icon in the app bar, which nobody found.
           Padding(
@@ -456,8 +367,11 @@ class ScheduleScreenState extends State<ScheduleScreen> {
 
   Widget _summaryCard(TrainingSchedule s) {
     final cfg = s.config;
-    final adherence = Rotation.weekAdherence(_today, _logs);
+    // measured against the weekly count from onboarding, not the rotation's six
     final sessions = Rotation.sessionsInWindow(_today, _logs);
+    final goal = (_profile?.daysPerWeek ?? ScheduleConfig.sessionsPerWeek)
+        .clamp(1, ScheduleConfig.sessionsPerWeek);
+    final adherence = (sessions / goal).clamp(0.0, 1.0);
     final cardio = Rotation.cardioInWindow(_today, _logs);
     final freq = cfg.weeklyFrequency;
     final freqText = freq == freq.roundToDouble()
@@ -491,8 +405,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                     style: const TextStyle(fontWeight: FontWeight.w700)),
                 const Spacer(),
                 Text(
-                  '$sessions/${ScheduleConfig.sessionsPerWeek}'
-                  '  ${(adherence * 100).round()}%',
+                  '$sessions/$goal  ${(adherence * 100).round()}%',
                   style: const TextStyle(
                       color: GfColors.neon,
                       fontWeight: FontWeight.w800,
@@ -533,15 +446,29 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     );
   }
 
-  Widget _todayCard(TrainingSchedule s) {
-    final log = _draft;
-    if (log == null) return const SizedBox.shrink();
-    final slot = Rotation.todaySlot(s, _loggedToday ? log : null);
-    final session = s.days[s.wrap(slot)];
-    final pct = (log.adherence * 100).round();
+  /// What today is, and the two ways to change it. No sets, no saving: the
+  /// workout itself is started (or logged by hand) from the Today tab.
+  Widget _todayLine(TrainingSchedule s) {
+    final ko = S.isKo;
+    final saved = _logs[dateKeyOf(_today)];
+    final pinned = s.sideFor(_today);
+    String title;
+    Color color = GfColors.neon;
+    if (saved != null && saved.isSide) {
+      title = sideActivityById(saved.sideActivityId ?? '')?.name(ko) ??
+          S.t('sideActivity');
+      color = GfColors.cyan;
+    } else if (_offDay) {
+      title = pinned == null
+          ? S.t('offDayShort')
+          : (sideActivityById(pinned.activityId)?.name(ko) ?? S.t('restShort'));
+      color = GfColors.cyan;
+    } else {
+      title = _sessionLabel(s, s.wrap(Rotation.todaySlot(s, saved)));
+    }
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -551,7 +478,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: GfColors.neon,
+                    color: color,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(S.t('todayLabel'),
@@ -562,163 +489,60 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(_sessionLabel(s, s.wrap(slot)),
+                  child: Text(title,
                       style: const TextStyle(
                           fontSize: 18, fontWeight: FontWeight.w800)),
                 ),
-                if (!_loggedToday) ...[
-                  IconButton(
-                    tooltip: S.t('editSession'),
-                    visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.tune, size: 20),
-                    onPressed: () async {
-                      final changed = await showSessionEditor(context,
-                          schedule: s, slot: s.nextIndex, prefs: _prefs);
-                      if (changed) reload();
-                    },
-                  ),
-                  TextButton.icon(
-                    style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact),
-                    icon: const Icon(Icons.swap_horiz, size: 18),
-                    label: Text(S.t('swapToday')),
-                    onPressed: _swapToday,
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(
-              '${S.t('warmup')} ${session.warmupMin}${S.t('minutes')}'
-              ' · RIR ${session.items.isEmpty ? 2 : session.items.first.rir} '
-              '(${S.t('rirHint').replaceFirst('{n}', '${session.items.isEmpty ? 2 : session.items.first.rir}')})',
-              style: const TextStyle(color: GfColors.textDim, fontSize: 12.5),
-            ),
-            if (_loggedToday) ...[
-              const SizedBox(height: 8),
-              Text(
-                '${statusLabel(log.status)} · ${S.t('adherence')} $pct%',
-                style: TextStyle(
-                    color: statusColor(log.status),
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13),
-              ),
-            ],
-            const SizedBox(height: 4),
-            DayLogPanel(
-              key: ValueKey('${log.dateKey}-${log.dayIndex}-${log.items.length}'),
-              log: log,
-              makeupFrom: log.items.length - _attached.length,
-              onChanged: () => setState(() {}),
-              onSwap: _loggedToday ? null : _swapExercise,
-            ),
-            const SizedBox(height: 14),
-            FilledButton.icon(
-              icon: _saving
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2.4, color: Colors.black))
-                  : const Icon(Icons.check),
-              label: Text(_loggedToday ? S.t('editLog') : S.t('saveLog')),
-              onPressed: _saving ? null : _saveToday,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Six days trained in a row, or a side activity pinned to today.
-  Widget _offDayCard(TrainingSchedule s) {
-    final ko = S.isKo;
-    final pinned = s.sideFor(_today);
-    final suggestions = <SideActivityDef>[
-      if (pinned != null) ?sideActivityById(pinned.activityId),
-      for (final side in s.sideSessions)
-        if (side.activityId != pinned?.activityId)
-          ?sideActivityById(side.activityId),
-    ];
-    if (suggestions.isEmpty) {
-      suggestions.addAll(kSideActivities.where(
-          (a) => const {'walking', 'yoga', 'dance', 'hiking'}.contains(a.id)));
-    }
-    final streak = Rotation.streakBefore(_today, _logs);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.self_improvement, color: GfColors.cyan),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(S.t('offDayTitle'),
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w800)),
-                ),
+                if (saved != null)
+                  Text(statusLabel(saved.status),
+                      style: TextStyle(
+                          color: statusColor(saved.status),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13)),
               ],
             ),
             const SizedBox(height: 6),
-            Text(
-              pinned != null
-                  ? S.t('offDayPinned')
-                  : S.t('offDayBody').replaceFirst('{n}', '$streak'),
-              style: const TextStyle(
-                  color: GfColors.textDim, fontSize: 13, height: 1.5),
-            ),
-            const SizedBox(height: 12),
-            for (final a in suggestions)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(a.icon,
-                    color: GfColors.neon),
-                title: Text(a.name(ko),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(a.desc(ko),
-                    style: const TextStyle(
-                        color: GfColors.textDim, fontSize: 12, height: 1.4)),
-                trailing: TextButton(
-                  onPressed: () => _logSide(a, pinned?.minutes ?? a.defaultMinutes),
-                  child: Text(S.t('didIt')),
+            Text(S.t('planTodayHint'),
+                style: const TextStyle(color: GfColors.textDim, fontSize: 12.5)),
+            if (saved == null) ...[
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: _actionStyle(),
+                      icon: const Icon(Icons.swap_horiz, size: 18),
+                      label: Text(S.t('swapToday')),
+                      onPressed: _swapToday,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: _actionStyle(color: GfColors.cyan),
+                      icon: const Icon(Icons.self_improvement, size: 18),
+                      label: Text(S.t('restOrSide')),
+                      onPressed: () => _restOrSide(s),
+                    ),
+                  ),
+                ],
+              ),
+              // a one-off side day picked here can be undone
+              if (pinned?.isOneOff == true)
+                TextButton(
+                  onPressed: () async {
+                    await Storage.saveSchedule(s.withoutSideOn(_today),
+                        reason: 'side day undone');
+                    await reload();
+                  },
+                  child: Text(S.t('sideTodayUndo'),
+                      style: const TextStyle(color: GfColors.textDim)),
                 ),
-              ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.fitness_center, size: 18),
-              label: Text(S.t('trainAnyway')),
-              onPressed: () => setState(() => _trainAnyway = true),
-            ),
-            // a one-off side day picked from the swap sheet can be undone
-            if (pinned?.isOneOff == true)
-              TextButton(
-                onPressed: () async {
-                  await Storage.saveSchedule(s.withoutSideOn(_today),
-                      reason: 'side day undone');
-                  await reload();
-                },
-                child: Text(S.t('sideTodayUndo'),
-                    style: const TextStyle(color: GfColors.textDim)),
-              ),
+            ],
           ],
         ),
       ),
     );
-  }
-
-  Future<void> _logSide(SideActivityDef a, int minutes) async {
-    final log = PerformanceLog.forSide(
-        SideSession(activityId: a.id, weekday: _today.weekday, minutes: minutes),
-        _today)
-      ..cardioMin = minutes;
-    await Storage.saveLog(log);
-    await reload();
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(S.t('logSaved'))));
   }
 
   /// Today becomes a rest day or a side activity (a one-off); the strength
@@ -779,7 +603,6 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                 weekday: _today.weekday,
                 minutes: def?.defaultMinutes ?? 0)),
         reason: picked == 'rest' ? 'rest day' : 'side day');
-    _trainAnyway = false;
     await reload();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -1483,121 +1306,3 @@ class _WeeklyScheduleScreenState extends State<WeeklyScheduleScreen> {
 }
 
 /// Flat list of every performance log the user has written.
-class ScheduleLogHistoryScreen extends StatefulWidget {
-  const ScheduleLogHistoryScreen({super.key});
-
-  @override
-  State<ScheduleLogHistoryScreen> createState() =>
-      _ScheduleLogHistoryScreenState();
-}
-
-class _ScheduleLogHistoryScreenState extends State<ScheduleLogHistoryScreen> {
-  List<PerformanceLog> _logs = [];
-  TrainingSchedule? _schedule;
-  bool _loading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final logs = await Storage.loadLogs();
-    final schedule = await Storage.loadSchedule();
-    if (!mounted) return;
-    setState(() {
-      _logs = logs;
-      _schedule = schedule;
-      _loading = false;
-    });
-  }
-
-  Future<void> _edit(PerformanceLog log) async {
-    final s = _schedule;
-    if (s == null || log.isSide || log.dayIndex <= 0) return;
-    final day = s.days[s.wrap(log.dayIndex - 1)];
-    await Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => ScheduleLogScreen(day: day, date: log.date)));
-    _load();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final ko = S.isKo;
-    return Scaffold(
-      appBar: AppBar(
-          title: Text(S.t('logHistory'),
-              style: const TextStyle(fontWeight: FontWeight.w800))),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _logs.isEmpty
-              ? Center(
-                  child: Text(S.t('noLogs'),
-                      style: const TextStyle(color: GfColors.textDim)))
-              : ListView(
-                  padding: const EdgeInsets.only(bottom: 24),
-                  children: [
-                    for (final log in _logs)
-                      Card(
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(16),
-                          onTap: () => _edit(log),
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Text(
-                                        '${log.dateKey} (${weekdayLabel(log.date.weekday)})',
-                                        style: const TextStyle(
-                                            fontWeight: FontWeight.w700)),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: Text(
-                                          log.isSide
-                                              ? sideActivityById(
-                                                          log.sideActivityId ??
-                                                              '')
-                                                      ?.name(ko) ??
-                                                  ''
-                                              : S.t(log.titleKey),
-                                          style: const TextStyle(
-                                              color: GfColors.textDim,
-                                              fontSize: 13)),
-                                    ),
-                                    Text(statusLabel(log.status),
-                                        style: TextStyle(
-                                            color: statusColor(log.status),
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700)),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  log.isSide
-                                      ? '${log.cardioMin}${S.t('minutes')}'
-                                      : '${S.t('adherence')} ${(log.adherence * 100).round()}%'
-                                          '  ·  ${log.completedSets}/${log.plannedSets} ${S.t('sets')}'
-                                          '${log.totalVolumeKg > 0 ? '  ·  ${S.t('totalVolume')} ${log.totalVolumeKg.round()}kg' : ''}',
-                                  style: const TextStyle(
-                                      color: GfColors.textDim, fontSize: 12.5),
-                                ),
-                                if (log.note.isNotEmpty) ...[
-                                  const SizedBox(height: 8),
-                                  Text(log.note,
-                                      style: const TextStyle(
-                                          fontSize: 13, height: 1.4)),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-    );
-  }
-}
