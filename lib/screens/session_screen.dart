@@ -53,6 +53,9 @@ class _SessionScreenState extends State<SessionScreen> {
   bool _busy = false;
   String? _error;
 
+  /// Why the last camera frame could not be read by the pose model, if it could not.
+  String? _poseError;
+
   _Phase _phase = _Phase.ready;
   int _exerciseIdx = 0;
   int _setIdx = 0;
@@ -154,10 +157,13 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   CameraDescription _pickLens() {
-    final want =
-        _useFront ? CameraLensDirection.front : CameraLensDirection.back;
-    return _cameras.firstWhere((c) => c.lensDirection == want,
-        orElse: () => _cameras.first);
+    final want = _useFront
+        ? CameraLensDirection.front
+        : CameraLensDirection.back;
+    return _cameras.firstWhere(
+      (c) => c.lensDirection == want,
+      orElse: () => _cameras.first,
+    );
   }
 
   /// (Re)opens the camera on the chosen lens and applies the zoom, clamped to
@@ -201,15 +207,19 @@ class _SessionScreenState extends State<SessionScreen> {
   /// The front lens on most phones stops at 1x; the way to get more of the
   /// body in is the rear ultra-wide.
   void _explainZoomLimit() {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      duration: const Duration(seconds: 3),
-      content: Text(_useFront && _cameras.length >= 2
-          ? S.t('zoomLimitFront')
-          : S.t('zoomLimit')),
-      action: _useFront && _cameras.length >= 2
-          ? SnackBarAction(label: S.t('flipShort'), onPressed: _flipCamera)
-          : null,
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 3),
+        content: Text(
+          _useFront && _cameras.length >= 2
+              ? S.t('zoomLimitFront')
+              : S.t('zoomLimit'),
+        ),
+        action: _useFront && _cameras.length >= 2
+            ? SnackBarAction(label: S.t('flipShort'), onPressed: _flipCamera)
+            : null,
+      ),
+    );
   }
 
   Future<void> _setZoom(double z) async {
@@ -324,8 +334,8 @@ class _SessionScreenState extends State<SessionScreen> {
     _motion.reset();
     _buzz(1);
     _accel ??= accelerometerEventStream(
-            samplingPeriod: SensorInterval.gameInterval)
-        .listen(_onAccel);
+      samplingPeriod: SensorInterval.gameInterval,
+    ).listen(_onAccel);
   }
 
   void _onAccel(AccelerometerEvent e) {
@@ -432,13 +442,11 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   PoseDetector _makeDetector({required bool accurate}) => PoseDetector(
-        options: PoseDetectorOptions(
-          model: accurate
-              ? PoseDetectionModel.accurate
-              : PoseDetectionModel.base,
-          mode: PoseDetectionMode.stream,
-        ),
-      );
+    options: PoseDetectorOptions(
+      model: accurate ? PoseDetectionModel.accurate : PoseDetectionModel.base,
+      mode: PoseDetectionMode.stream,
+    ),
+  );
 
   /// Rolling check of inference time; swaps to the base model once it is
   /// clear the accurate one is too slow here.
@@ -453,8 +461,10 @@ class _SessionScreenState extends State<SessionScreen> {
       final old = _detector;
       _detector = _makeDetector(accurate: false);
       old.close();
-      debugPrint('[pose] accurate model averaged ${avg.round()} ms, '
-          'switching to base');
+      debugPrint(
+        '[pose] accurate model averaged ${avg.round()} ms, '
+        'switching to base',
+      );
     }
   }
 
@@ -463,11 +473,15 @@ class _SessionScreenState extends State<SessionScreen> {
     _busy = true;
     try {
       final input = _toInputImage(image);
-      if (input == null) return;
+      if (input == null) {
+        _poseError ??= 'image format ${image.format.raw}';
+        return;
+      }
       final t0 = DateTime.now();
       final poses = await _detector.processImage(input);
       _noteInference(DateTime.now().difference(t0).inMilliseconds);
       final pose = poses.isEmpty ? null : poses.first;
+      _poseError = null;
 
       final rotDeg = input.metadata!.rotation.rawValue;
       final rotated = rotDeg == 90 || rotDeg == 270;
@@ -499,7 +513,10 @@ class _SessionScreenState extends State<SessionScreen> {
         case _Phase.working:
           if (pose != null) {
             _recorder ??= PoseRecorder(
-                imageW: w, imageH: h, exerciseId: _exercise.id);
+              imageW: w,
+              imageH: h,
+              exerciseId: _exercise.id,
+            );
             _recorder!.addFrame(pose, resting: false);
             if (_isTimeMode) {
               _holdCounter.update(pose);
@@ -521,8 +538,12 @@ class _SessionScreenState extends State<SessionScreen> {
           break;
       }
       if (mounted) setState(() {});
-    } catch (_) {
-      // drop frame
+    } catch (e) {
+      // drop the frame, but keep the reason: a detector that fails on every
+      // frame otherwise looks exactly like "nobody in view"
+      if (_poseError == null && mounted) {
+        setState(() => _poseError = e.toString().split('\n').first);
+      }
     } finally {
       _busy = false;
     }
@@ -541,8 +562,9 @@ class _SessionScreenState extends State<SessionScreen> {
           ? _holdCounter.heldSec.round()
           : (_repCounter?.reps ?? _planned.targetReps);
     }
-    _currentSets.add(SetRecord(
-        reps: reps, durationSec: dur, restAfterSec: 0)); // rest patched later
+    _currentSets.add(
+      SetRecord(reps: reps, durationSec: dur, restAfterSec: 0),
+    ); // rest patched later
     _repCounter?.reset();
     _holdCounter.reset();
     _motion.reset();
@@ -565,13 +587,17 @@ class _SessionScreenState extends State<SessionScreen> {
     // patch rest time into the previous set record
     final restSec = _rest.restStartedAt == null
         ? 0.0
-        : DateTime.now().difference(_rest.restStartedAt!).inMilliseconds / 1000.0;
+        : DateTime.now().difference(_rest.restStartedAt!).inMilliseconds /
+              1000.0;
     if (_currentSets.isNotEmpty) {
       final last = _currentSets.removeLast();
-      _currentSets.add(SetRecord(
+      _currentSets.add(
+        SetRecord(
           reps: last.reps,
           durationSec: last.durationSec,
-          restAfterSec: restSec));
+          restAfterSec: restSec,
+        ),
+      );
     }
     _phase = _Phase.working;
     _setStartedAt = DateTime.now();
@@ -585,12 +611,14 @@ class _SessionScreenState extends State<SessionScreen> {
       poseFile = saved.$1;
       _motionBytes += saved.$2;
     }
-    _results.add(ExerciseResult(
-      exerciseId: _exercise.id,
-      targetReps: _isTimeMode ? _planned.targetTimeSec : _planned.targetReps,
-      sets: List.of(_currentSets),
-      poseFile: poseFile,
-    ));
+    _results.add(
+      ExerciseResult(
+        exerciseId: _exercise.id,
+        targetReps: _isTimeMode ? _planned.targetTimeSec : _planned.targetReps,
+        sets: List.of(_currentSets),
+        poseFile: poseFile,
+      ),
+    );
 
     if (_exerciseIdx + 1 >= widget.day.items.length) {
       await _finishWorkout();
@@ -646,10 +674,11 @@ class _SessionScreenState extends State<SessionScreen> {
       return Scaffold(
         appBar: AppBar(),
         body: Center(
-            child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(_error!, textAlign: TextAlign.center),
-        )),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(_error!, textAlign: TextAlign.center),
+          ),
+        ),
       );
     }
     if (_phase == _Phase.done) return _summary();
@@ -664,20 +693,30 @@ class _SessionScreenState extends State<SessionScreen> {
             _pocketPanel()
           else if (cam == null || !cam.value.isInitialized)
             const Center(child: CircularProgressIndicator())
-          else if (_privacy)
-            const ColoredBox(color: GfColors.bg)
-          else
+          else ...[
+            // The preview stays in the tree in both modes so the camera keeps
+            // delivering frames on every device; silhouette mode covers it.
             Center(child: CameraPreview(cam)),
+            if (_privacy) const ColoredBox(color: GfColors.bg),
+          ],
           // privacy mode: a solid human figure drawn from the same joints
           if (_privacy && _overlay.isNotEmpty)
             CustomPaint(painter: BodySilhouettePainter(points: _overlay)),
+          if (_privacy &&
+              !_pocket &&
+              cam != null &&
+              _overlay.isEmpty &&
+              _phase != _Phase.resting)
+            _noBodyHint(),
           // skeleton overlay (thinner over the silhouette so the body reads)
           if (_overlay.isNotEmpty)
             CustomPaint(
-                painter: SkeletonPainter(
-                    points: _overlay,
-                    strokeWidth: _privacy ? 2.5 : 4,
-                    glow: !_privacy)),
+              painter: SkeletonPainter(
+                points: _overlay,
+                strokeWidth: _privacy ? 2.5 : 4,
+                glow: !_privacy,
+              ),
+            ),
           // zoom rail — always there, so its limits can be explained
           if (_camera != null && !_pocket)
             Positioned(
@@ -686,31 +725,38 @@ class _SessionScreenState extends State<SessionScreen> {
               child: Column(
                 children: [
                   _zoomButton(
-                      Icons.add,
-                      _canZoomIn
-                          ? () => _setZoom(_zoom + _zoomStep)
-                          : _explainZoomLimit,
-                      dim: !_canZoomIn),
+                    Icons.add,
+                    _canZoomIn
+                        ? () => _setZoom(_zoom + _zoomStep)
+                        : _explainZoomLimit,
+                    dim: !_canZoomIn,
+                  ),
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 4),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.black54,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Text('${_zoom.toStringAsFixed(1)}x',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700)),
+                    child: Text(
+                      '${_zoom.toStringAsFixed(1)}x',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                   _zoomButton(
-                      Icons.remove,
-                      _canZoomOut
-                          ? () => _setZoom(_zoom - _zoomStep)
-                          : _explainZoomLimit,
-                      dim: !_canZoomOut),
+                    Icons.remove,
+                    _canZoomOut
+                        ? () => _setZoom(_zoom - _zoomStep)
+                        : _explainZoomLimit,
+                    dim: !_canZoomOut,
+                  ),
                   const SizedBox(height: 10),
                   if (_cameras.length >= 2)
                     _zoomButton(Icons.cameraswitch, _flipCamera),
@@ -724,7 +770,9 @@ class _SessionScreenState extends State<SessionScreen> {
               child: Row(
                 children: [
                   IconButton(
-                    style: IconButton.styleFrom(backgroundColor: Colors.black54),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.black54,
+                    ),
                     icon: const Icon(Icons.close, color: Colors.white),
                     onPressed: _confirmExit,
                   ),
@@ -733,43 +781,22 @@ class _SessionScreenState extends State<SessionScreen> {
                     IconButton(
                       tooltip: S.t('lockScreen'),
                       style: IconButton.styleFrom(
-                          backgroundColor: Colors.black54),
+                        backgroundColor: Colors.black54,
+                      ),
                       icon: const Icon(Icons.lock_outline, color: Colors.white),
                       onPressed: _phase == _Phase.ready
                           ? null
                           : () => setState(() => _locked = true),
                     )
                   else
-                  TextButton.icon(
-                    style: TextButton.styleFrom(
-                        backgroundColor:
-                            _privacy ? GfColors.neon : Colors.black54,
-                        foregroundColor:
-                            _privacy ? Colors.black : Colors.white,
-                        visualDensity: VisualDensity.compact,
-                        padding: const EdgeInsets.symmetric(horizontal: 10)),
-                    icon: Icon(
-                        _privacy ? Icons.visibility_off : Icons.visibility,
-                        size: 18),
-                    label: Text(_privacy ? S.t('silhouetteOn') : S.t('cameraOn'),
-                        style: const TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w700)),
-                    onPressed: () {
-                      setState(() => _privacy = !_privacy);
-                      Storage.savePrivacyMode(_privacy);
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          duration: const Duration(seconds: 2),
-                          content: Text(_privacy
-                              ? S.t('privacyOn')
-                              : S.t('privacyOff'))));
-                    },
-                  ),
+                    _viewSwitch(),
                   if (_phase == _Phase.ready && _countWith != null) ...[
                     const SizedBox(width: 8),
                     IconButton(
                       tooltip: S.t('countWithChange'),
                       style: IconButton.styleFrom(
-                          backgroundColor: Colors.black54),
+                        backgroundColor: Colors.black54,
+                      ),
                       icon: const Icon(Icons.swap_horiz, color: Colors.white),
                       onPressed: _reaskCountWith,
                     ),
@@ -778,7 +805,9 @@ class _SessionScreenState extends State<SessionScreen> {
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 8),
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.black54,
                         borderRadius: BorderRadius.circular(12),
@@ -786,9 +815,10 @@ class _SessionScreenState extends State<SessionScreen> {
                       child: Text(
                         '${_exercise.name(S.isKo)}  ·  ${S.t('sets')} ${_setIdx + 1}/${_planned.sets}',
                         style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 15),
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -836,12 +866,13 @@ class _SessionScreenState extends State<SessionScreen> {
           color: Colors.black.withValues(alpha: 0.68),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-              color: hit
-                  ? GfColors.cyan
-                  : _phase == _Phase.working
-                      ? GfColors.neon
-                      : GfColors.textDim,
-              width: 1.5),
+            color: hit
+                ? GfColors.cyan
+                : _phase == _Phase.working
+                ? GfColors.neon
+                : GfColors.textDim,
+            width: 1.5,
+          ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -851,20 +882,24 @@ class _SessionScreenState extends State<SessionScreen> {
             Row(
               children: [
                 Expanded(
-                  child: Text(_exercise.name(ko),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15)),
+                  child: Text(
+                    _exercise.name(ko),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                    ),
+                  ),
                 ),
                 Text(
                   '${S.t('set')} ${_setIdx + 1} / ${_planned.sets}',
                   style: const TextStyle(
-                      color: GfColors.textDim,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13),
+                    color: GfColors.textDim,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
                 ),
               ],
             ),
@@ -872,49 +907,62 @@ class _SessionScreenState extends State<SessionScreen> {
             // 7 / 12
             if (ready && _pocket)
               Text(
-                  S
-                      .t('pocketStartsIn')
-                      .replaceFirst('{n}', '$_pocketCountdown'),
-                  style: const TextStyle(
-                      color: GfColors.neon,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800))
+                S.t('pocketStartsIn').replaceFirst('{n}', '$_pocketCountdown'),
+                style: const TextStyle(
+                  color: GfColors.neon,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              )
             else if (ready)
-              Text(S.t('getInFrame'),
-                  style: const TextStyle(
-                      color: GfColors.neon,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800))
+              Text(
+                S.t('getInFrame'),
+                style: const TextStyle(
+                  color: GfColors.neon,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              )
             else
               Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text('$current',
-                      style: TextStyle(
-                          color: hit ? GfColors.cyan : GfColors.neon,
-                          fontSize: 72,
-                          fontWeight: FontWeight.w900,
-                          height: 1)),
-                  Text(' / $target',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 34,
-                          fontWeight: FontWeight.w800,
-                          height: 1)),
+                  Text(
+                    '$current',
+                    style: TextStyle(
+                      color: hit ? GfColors.cyan : GfColors.neon,
+                      fontSize: 72,
+                      fontWeight: FontWeight.w900,
+                      height: 1,
+                    ),
+                  ),
+                  Text(
+                    ' / $target',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w800,
+                      height: 1,
+                    ),
+                  ),
                   const SizedBox(width: 6),
-                  Text(unit,
-                      style: const TextStyle(
-                          color: GfColors.textDim,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700)),
+                  Text(
+                    unit,
+                    style: const TextStyle(
+                      color: GfColors.textDim,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                   const Spacer(),
                   OutlinedButton(
-                    onPressed:
-                        _phase == _Phase.working ? _completeSet : null,
+                    onPressed: _phase == _Phase.working ? _completeSet : null,
                     style: OutlinedButton.styleFrom(
                       visualDensity: VisualDensity.compact,
-                      side: BorderSide(color: hit ? GfColors.cyan : GfColors.textDim),
+                      side: BorderSide(
+                        color: hit ? GfColors.cyan : GfColors.textDim,
+                      ),
                       foregroundColor: hit ? GfColors.cyan : Colors.white,
                     ),
                     child: Text(S.t('setDone')),
@@ -929,19 +977,22 @@ class _SessionScreenState extends State<SessionScreen> {
                 minHeight: 6,
                 backgroundColor: Colors.white12,
                 valueColor: AlwaysStoppedAnimation(
-                    hit ? GfColors.cyan : GfColors.neon),
+                  hit ? GfColors.cyan : GfColors.neon,
+                ),
               ),
             ),
             if (!ready && _pocket) ...[
               const SizedBox(height: 6),
-              Text(S.t('pocketMissedHint'),
-                  style: const TextStyle(
-                      color: GfColors.textDim, fontSize: 12)),
+              Text(
+                S.t('pocketMissedHint'),
+                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+              ),
             ] else if (!ready && _repCounter == null && !_isTimeMode) ...[
               const SizedBox(height: 6),
-              Text(S.t('manualCountHint'),
-                  style: const TextStyle(
-                      color: GfColors.textDim, fontSize: 12)),
+              Text(
+                S.t('manualCountHint'),
+                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+              ),
             ],
           ],
         ),
@@ -963,31 +1014,39 @@ class _SessionScreenState extends State<SessionScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(S.t('resting'),
-                style: const TextStyle(
-                    color: GfColors.cyan,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800)),
+            Text(
+              S.t('resting'),
+              style: const TextStyle(
+                color: GfColors.cyan,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
             const SizedBox(height: 12),
             Text(
               '${restSec ~/ 60}:${(restSec % 60).toString().padLeft(2, '0')}',
               style: TextStyle(
-                  color: rested ? GfColors.neon : Colors.white,
-                  fontSize: 72,
-                  fontWeight: FontWeight.w900),
+                color: rested ? GfColors.neon : Colors.white,
+                fontSize: 72,
+                fontWeight: FontWeight.w900,
+              ),
             ),
-            Text(rested ? S.t('restReady') : S.t('restTarget'),
-                style: TextStyle(
-                    color: rested ? GfColors.neon : GfColors.textDim,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700)),
+            Text(
+              rested ? S.t('restReady') : S.t('restTarget'),
+              style: TextStyle(
+                color: rested ? GfColors.neon : GfColors.textDim,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 8),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Text(S.t('restKeepGoing'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: GfColors.textDim, fontSize: 12)),
+              child: Text(
+                S.t('restKeepGoing'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+              ),
             ),
             const SizedBox(height: 8),
             Text(
@@ -998,10 +1057,11 @@ class _SessionScreenState extends State<SessionScreen> {
               const SizedBox(height: 12),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: Text(S.t('pocketRestHint'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                        color: GfColors.textDim, fontSize: 13)),
+                child: Text(
+                  S.t('pocketRestHint'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: GfColors.textDim, fontSize: 13),
+                ),
               ),
             ],
             const SizedBox(height: 24),
@@ -1011,6 +1071,99 @@ class _SessionScreenState extends State<SessionScreen> {
                 if (_pocket) _buzz(1);
               },
               child: Text(S.t('working')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _setPrivacy(bool on) {
+    if (_privacy == on) return;
+    setState(() => _privacy = on);
+    Storage.savePrivacyMode(on);
+  }
+
+  /// 「카메라 | 실루엣」 — what the screen shows. Counting and recording are the
+  /// same in both; nothing but joint positions is ever stored.
+  Widget _viewSwitch() {
+    Widget seg(bool privacy, IconData icon, String label) {
+      final on = _privacy == privacy;
+      return GestureDetector(
+        onTap: () => _setPrivacy(privacy),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: on ? GfColors.neon : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 16, color: on ? Colors.black : Colors.white70),
+              const SizedBox(width: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: on ? Colors.black : Colors.white70,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: Colors.black54,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          seg(false, Icons.videocam, S.t('cameraOn')),
+          seg(true, Icons.accessibility_new, S.t('silhouetteOn')),
+        ],
+      ),
+    );
+  }
+
+  /// Silhouette mode with nobody found: say so instead of a blank screen.
+  Widget _noBodyHint() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.accessibility_new,
+              size: 56,
+              color: GfColors.textDim,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              S.t('noBodyTitle'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _poseError == null
+                  ? S.t('noBodySub')
+                  : '${S.t('poseErr')}\n$_poseError',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: GfColors.textDim, fontSize: 13),
+            ),
+            const SizedBox(height: 14),
+            FilledButton.icon(
+              onPressed: () => _setPrivacy(false),
+              icon: const Icon(Icons.videocam),
+              label: Text(S.t('noBodyShowCamera')),
             ),
           ],
         ),
@@ -1028,13 +1181,19 @@ class _SessionScreenState extends State<SessionScreen> {
         color: GfColors.surfaceHi,
         child: ListTile(
           onTap: pocket ? _choosePocket : _chooseCamera,
-          leading: Icon(pocket ? Icons.vibration : Icons.videocam,
-              color: GfColors.neon, size: 30),
-          title: Text(S.t(pocket ? 'countWithPocket' : 'countWithCamera'),
-              style: const TextStyle(fontWeight: FontWeight.w800)),
+          leading: Icon(
+            pocket ? Icons.vibration : Icons.videocam,
+            color: GfColors.neon,
+            size: 30,
+          ),
+          title: Text(
+            S.t(pocket ? 'countWithPocket' : 'countWithCamera'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
           subtitle: Text(
-              S.t(pocket ? 'countWithPocketSub' : 'countWithCameraSub'),
-              style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
+            S.t(pocket ? 'countWithPocketSub' : 'countWithCameraSub'),
+            style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+          ),
           trailing: const Icon(Icons.chevron_right, color: GfColors.textDim),
         ),
       );
@@ -1058,15 +1217,22 @@ class _SessionScreenState extends State<SessionScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_exercise.name(ko),
-                  style: const TextStyle(
-                      color: GfColors.textDim,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700)),
+              Text(
+                _exercise.name(ko),
+                style: const TextStyle(
+                  color: GfColors.textDim,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(S.t('countWithTitle'),
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.w800)),
+              Text(
+                S.t('countWithTitle'),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               const SizedBox(height: 10),
               for (final w in order) option(w),
             ],
@@ -1089,45 +1255,56 @@ class _SessionScreenState extends State<SessionScreen> {
           padding: const EdgeInsets.fromLTRB(24, 90, 24, 24),
           child: Column(
             children: [
-              Icon(Icons.vibration,
-                  color: ready ? GfColors.neon : GfColors.textDim, size: 40),
+              Icon(
+                Icons.vibration,
+                color: ready ? GfColors.neon : GfColors.textDim,
+                size: 40,
+              ),
               const SizedBox(height: 10),
               Text(
-                  ready
-                      ? S.t('pocketPutAway')
-                      : S.t(_isTimeMode ? 'pocketTiming' : 'pocketCounting'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: GfColors.textDim,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700)),
+                ready
+                    ? S.t('pocketPutAway')
+                    : S.t(_isTimeMode ? 'pocketTiming' : 'pocketCounting'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: GfColors.textDim,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               const SizedBox(height: 24),
               if (ready)
-                Text('$_pocketCountdown',
-                    style: const TextStyle(
-                        color: GfColors.neon,
-                        fontSize: 120,
-                        fontWeight: FontWeight.w900,
-                        height: 1))
+                Text(
+                  '$_pocketCountdown',
+                  style: const TextStyle(
+                    color: GfColors.neon,
+                    fontSize: 120,
+                    fontWeight: FontWeight.w900,
+                    height: 1,
+                  ),
+                )
               else
-                Text('$current',
-                    style: TextStyle(
-                        color: current >= target
-                            ? GfColors.cyan
-                            : GfColors.neon,
-                        fontSize: 120,
-                        fontWeight: FontWeight.w900,
-                        height: 1)),
+                Text(
+                  '$current',
+                  style: TextStyle(
+                    color: current >= target ? GfColors.cyan : GfColors.neon,
+                    fontSize: 120,
+                    fontWeight: FontWeight.w900,
+                    height: 1,
+                  ),
+                ),
               const SizedBox(height: 8),
               Text(
-                  '${_exercise.name(ko)} · ${S.t('target')} $target'
-                  '${_isTimeMode ? S.t('seconds') : ''}',
-                  style: const TextStyle(color: GfColors.textDim)),
+                '${_exercise.name(ko)} · ${S.t('target')} $target'
+                '${_isTimeMode ? S.t('seconds') : ''}',
+                style: const TextStyle(color: GfColors.textDim),
+              ),
               const SizedBox(height: 16),
-              Text(S.t('pocketDoneHint'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: GfColors.textDim, fontSize: 12)),
+              Text(
+                S.t('pocketDoneHint'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+              ),
             ],
           ),
         ),
@@ -1138,29 +1315,32 @@ class _SessionScreenState extends State<SessionScreen> {
   /// Swallows every tap while the phone is in a pocket; a long press
   /// brings the controls back.
   Widget _lockOverlay() => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onLongPress: () => setState(() => _locked = false),
-        child: Align(
-          alignment: Alignment.bottomCenter,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.lock, color: GfColors.textDim, size: 16),
-                  const SizedBox(width: 6),
-                  Text(S.t('holdToUnlock'),
-                      style: const TextStyle(
-                          color: GfColors.textDim,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700)),
-                ],
+    behavior: HitTestBehavior.opaque,
+    onLongPress: () => setState(() => _locked = false),
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.lock, color: GfColors.textDim, size: 16),
+              const SizedBox(width: 6),
+              Text(
+                S.t('holdToUnlock'),
+                style: const TextStyle(
+                  color: GfColors.textDim,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   Future<void> _confirmExit() async {
     final leave = await showDialog<bool>(
@@ -1170,11 +1350,13 @@ class _SessionScreenState extends State<SessionScreen> {
         title: Text(S.t('finishWorkout')),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(S.t('back'))),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(S.t('back')),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(S.t('finishWorkout'))),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(S.t('finishWorkout')),
+          ),
         ],
       ),
     );
@@ -1189,15 +1371,18 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   Widget _summary() {
-    final totalReps =
-        _results.fold(0, (a, e) => a + e.sets.fold(0, (b, s) => b + s.reps));
+    final totalReps = _results.fold(
+      0,
+      (a, e) => a + e.sets.fold(0, (b, s) => b + s.reps),
+    );
     final rests = _results
         .expand((e) => e.sets)
         .map((s) => s.restAfterSec)
         .where((r) => r > 0)
         .toList();
-    final avgRest =
-        rests.isEmpty ? 0.0 : rests.reduce((a, b) => a + b) / rests.length;
+    final avgRest = rests.isEmpty
+        ? 0.0
+        : rests.reduce((a, b) => a + b) / rests.length;
     final min = _sessionWatch.elapsed.inMinutes;
     final sec = _sessionWatch.elapsed.inSeconds % 60;
     final kb = (_motionBytes / 1024).toStringAsFixed(0);
@@ -1212,15 +1397,24 @@ class _SessionScreenState extends State<SessionScreen> {
               const Spacer(),
               const Icon(Icons.emoji_events, color: GfColors.neon, size: 72),
               const SizedBox(height: 16),
-              Text(S.t('workoutComplete'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontSize: 28, fontWeight: FontWeight.w900)),
+              Text(
+                S.t('workoutComplete'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
               const SizedBox(height: 32),
-              _summaryRow(S.t('totalTime'), '$min:${sec.toString().padLeft(2, '0')}'),
+              _summaryRow(
+                S.t('totalTime'),
+                '$min:${sec.toString().padLeft(2, '0')}',
+              ),
               _summaryRow(S.t('totalReps'), '$totalReps'),
               _summaryRow(
-                  S.t('avgRest'), '${avgRest.toStringAsFixed(0)}${S.t('seconds')}'),
+                S.t('avgRest'),
+                '${avgRest.toStringAsFixed(0)}${S.t('seconds')}',
+              ),
               _summaryRow(S.t('motionDataSize'), '$kb KB'),
               const Spacer(),
               if (_savedSession != null)
@@ -1260,15 +1454,23 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   Widget _summaryRow(String label, String value) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label, style: const TextStyle(color: GfColors.textDim, fontSize: 16)),
-            Text(value,
-                style: const TextStyle(
-                    fontSize: 18, fontWeight: FontWeight.w800, color: GfColors.neon)),
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(color: GfColors.textDim, fontSize: 16),
         ),
-      );
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: GfColors.neon,
+          ),
+        ),
+      ],
+    ),
+  );
 }

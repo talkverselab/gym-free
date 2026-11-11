@@ -142,6 +142,10 @@ class S {
       'en': 'No auto-count for this move — tap Set done when you reach the target.'
     },
     'silhouetteOn': {'ko': '실루엣', 'en': 'Silhouette'},
+    'noBodyTitle': {'ko': '몸이 아직 안 잡혔어요', 'en': 'No body found yet'},
+    'noBodySub': {'ko': '머리부터 발끝까지 보이게 폰을 세우고 2~3걸음 물러서세요. 실루엣 모드는 몸이 잡혀야 그림이 나옵니다.', 'en': 'Prop the phone up and step back until you fit head to toe. The silhouette appears once your body is found.'},
+    'noBodyShowCamera': {'ko': '카메라 화면으로 보기', 'en': 'Show the camera view'},
+    'poseErr': {'ko': '자세 인식이 동작하지 않습니다', 'en': 'Pose detection is not working'},
     'cameraOn': {'ko': '카메라', 'en': 'Camera'},
     'flipShort': {'ko': '전환', 'en': 'Flip'},
     'zoomLimitFront': {
