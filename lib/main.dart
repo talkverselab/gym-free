@@ -10,11 +10,8 @@ import 'data/storage.dart';
 import 'services/anim_pack.dart';
 import 'services/auth_service.dart';
 import 'services/update_service.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
-import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
-import 'screens/schedule_screen.dart';
+import 'screens/shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -105,65 +102,6 @@ class _GymFreeAppState extends State<GymFreeApp> {
             ? const MainShell()
             : OnboardingScreen(
                 onDone: () => setState(() => _onboarded = true)),
-      ),
-    );
-  }
-}
-
-class MainShell extends StatefulWidget {
-  const MainShell({super.key});
-
-  @override
-  State<MainShell> createState() => _MainShellState();
-}
-
-class _MainShellState extends State<MainShell> {
-  int _tab = 0;
-  final _homeKey = GlobalKey<HomeScreenState>();
-  final _historyKey = GlobalKey<HistoryScreenState>();
-  final _scheduleKey = GlobalKey<ScheduleScreenState>();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(
-        index: _tab,
-        children: [
-          HomeScreen(key: _homeKey),
-          ScheduleScreen(key: _scheduleKey),
-          const GuideScreen(),
-          HistoryScreen(key: _historyKey),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        backgroundColor: GfColors.surface,
-        indicatorColor: GfColors.neon.withValues(alpha: 0.2),
-        onDestinationSelected: (i) {
-          setState(() => _tab = i);
-          if (i == 0) _homeKey.currentState?.reload();
-          if (i == 1) _scheduleKey.currentState?.reload();
-          if (i == 3) _historyKey.currentState?.reload();
-        },
-        destinations: [
-          NavigationDestination(
-              icon: const Icon(Icons.bolt_outlined),
-              selectedIcon: const Icon(Icons.bolt, color: GfColors.neon),
-              label: S.t('tabHome')),
-          NavigationDestination(
-              icon: const Icon(Icons.event_note_outlined),
-              selectedIcon:
-                  const Icon(Icons.event_note, color: GfColors.neon),
-              label: S.t('tabSchedule')),
-          NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              selectedIcon: const Icon(Icons.menu_book, color: GfColors.neon),
-              label: S.t('tabGuide')),
-          NavigationDestination(
-              icon: const Icon(Icons.bar_chart_outlined),
-              selectedIcon: const Icon(Icons.bar_chart, color: GfColors.neon),
-              label: S.t('tabHistory')),
-        ],
       ),
     );
   }

@@ -37,6 +37,9 @@
 - 디자인: 다크 + 네온 라임(#C6FF4A). 한국어/영어 커스텀 i18n(`lib/core/strings.dart`의 `S` 클래스).
 
 ## 코드 구조 (`lib/`)
+- **화면 뼈대(2026-11-22 전면 개편, 빌드 89)**: 탭 3개 오늘·운동·나 — `screens/shell.dart`(MainShell), `today_screen.dart`, `briefing_screen.dart`(운동 시작 전, 카메라/주머니 선택),
+  `guide_screen.dart`(운동), `me_screen.dart`. 계획(`schedule_screen.dart`)·전체 기록·프로필은 눌러서 들어가는 화면. 자세한 것은 `docs/uxui/03-base-ux.md` 11절.
+  화면 그림 확인: `flutter test test/ux_shell_test.dart --update-goldens` → `test/goldens/`.
 - `core/` — theme.dart(디자인 토큰), strings.dart(ko/en)
 - `models/` — models.dart(프로필·운동·계획·세션 기록)
 - `data/` — exercise_catalog.dart(운동 카탈로그), storage.dart(로컬 저장)
@@ -230,7 +233,7 @@ flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
   `~/bin/zealot-upload` 로 올림, 변경 내용이 없으면 최근 커밋 제목). 설치 페이지 `https://apps.talkverse.uk`.
 - 덮어 설치 조건(2026-10-11 확인): 맥 `android/key.properties` + `android/app/upload-keystore.jks`(별칭 `upload`)의 인증서가
   배포된 APK 와 같다(SHA-256 `72d0419d…a873`) → 맥 빌드로 덮어 설치 가능. `pubspec.yaml` 은 `1.0.0+1` 고정이라
-  **빌드할 때 `--build-number` 를 반드시 줄 것** — 규칙: 그때의 최근 CI 실행 번호보다 큰 수(배포본 2026-11-11 = 88, M6 빌드).
+  **빌드할 때 `--build-number` 를 반드시 줄 것** — 규칙: 그때의 최근 CI 실행 번호보다 큰 수(배포본 2026-11-22 = 89, M6 빌드).
 - **iOS(2026-11-10)**: `BUILD_NUMBER=<안드로이드와 같은 수> bash tools/ios_release.sh` — 맥에서 아카이브 → 자동 서명 export → App Store Connect 업로드(인터벌 카메라 표준 스크립트 복사본). 안드로이드와 항상 같이 올린다.
 - PC 백업 폴더 `D:\OneDrive\app project\gym_free\`(`gym_free-latest.apk` + 판별 파일, iOS 는 `ios\`).
 - `latest.json`처럼 한글이 들어가는 파일은 셸 heredoc 말고 에디터로 쓸 것 — 셸이 cp949로 깨뜨린다.

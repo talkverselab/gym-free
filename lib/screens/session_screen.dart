@@ -32,7 +32,11 @@ enum _CountWith { camera, pocket }
 
 class SessionScreen extends StatefulWidget {
   final PlanDay day;
-  const SessionScreen({super.key, required this.day});
+
+  /// Counting method picked before the session (the briefing screen):
+  /// true = pocket, false = camera, null = ask on the first exercise.
+  final bool? startPocket;
+  const SessionScreen({super.key, required this.day, this.startPocket});
 
   @override
   State<SessionScreen> createState() => _SessionScreenState();
@@ -246,7 +250,15 @@ class _SessionScreenState extends State<SessionScreen> {
     await _openCamera(zoomHint: 0);
   }
 
+  bool _startApplied = false;
+
   void _startExercise() {
+    if (!_startApplied && widget.startPocket != null) {
+      _startApplied = true;
+      _countChosen = true;
+      _lastCountWith =
+          widget.startPocket! ? _CountWith.pocket : _CountWith.camera;
+    }
     final spec = _exercise.repSpec;
     _repCounter = spec == null ? null : RepCounter(spec);
     _holdCounter.reset();
@@ -1394,29 +1406,75 @@ class _SessionScreenState extends State<SessionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Spacer(),
-              const Icon(Icons.emoji_events, color: GfColors.neon, size: 72),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               Text(
                 S.t('workoutComplete'),
-                textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 28,
+                  fontSize: 34,
+                  height: 1.15,
                   fontWeight: FontWeight.w900,
+                  letterSpacing: -0.5,
                 ),
               ),
-              const SizedBox(height: 32),
-              _summaryRow(
-                S.t('totalTime'),
-                '$min:${sec.toString().padLeft(2, '0')}',
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  _summaryTile(S.t('totalTime'),
+                      '$min:${sec.toString().padLeft(2, '0')}'),
+                  const SizedBox(width: 10),
+                  _summaryTile(S.t('totalReps'), '$totalReps'),
+                  const SizedBox(width: 10),
+                  _summaryTile(S.t('avgRest'),
+                      '${avgRest.toStringAsFixed(0)}${S.t('seconds')}'),
+                ],
               ),
-              _summaryRow(S.t('totalReps'), '$totalReps'),
-              _summaryRow(
-                S.t('avgRest'),
-                '${avgRest.toStringAsFixed(0)}${S.t('seconds')}',
+              const SizedBox(height: 22),
+              Text(S.t('sumByMove'),
+                  style: const TextStyle(
+                      color: GfColors.textDim,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Expanded(
+                child: ListView(
+                  children: [
+                    for (final r in _results)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                  exerciseByIdOrNull(r.exerciseId)
+                                          ?.name(S.isKo) ??
+                                      r.exerciseId,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                            Text(r.sets.map((x) => '${x.reps}').join(' · '),
+                                style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800,
+                                    color: GfColors.neon)),
+                            if (r.targetReps > 0)
+                              Text('  / ${r.targetReps}',
+                                  style: const TextStyle(
+                                      color: GfColors.textDim, fontSize: 13)),
+                          ],
+                        ),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text('${S.t('motionDataSize')} $kb KB',
+                          style: const TextStyle(
+                              color: GfColors.textDim, fontSize: 12)),
+                    ),
+                  ],
+                ),
               ),
-              _summaryRow(S.t('motionDataSize'), '$kb KB'),
-              const Spacer(),
               if (_savedSession != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
@@ -1444,7 +1502,7 @@ class _SessionScreenState extends State<SessionScreen> {
                 // the launcher gets the session, so a schedule day can be
                 // marked as done from what the camera counted
                 onPressed: () => Navigator.of(context).pop(_savedSession),
-                child: Text(S.t('backToHome')),
+                child: Text(S.t('sumDone')),
               ),
             ],
           ),
@@ -1453,24 +1511,31 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
-  Widget _summaryRow(String label, String value) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(color: GfColors.textDim, fontSize: 16),
-        ),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: GfColors.neon,
+  Widget _summaryTile(String label, String value) => Expanded(
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: GfColors.surface,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value,
+                style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: GfColors.neon)),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }

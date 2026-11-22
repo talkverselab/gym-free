@@ -21,19 +21,55 @@ class GuideScreen extends StatefulWidget {
 
 class _GuideScreenState extends State<GuideScreen> {
   Equipment? _filter;
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
-    final list = _filter == null
-        ? kAllExercises
-        : kAllExercises.where((e) => e.equipment == _filter).toList();
+    final q = _query.trim().toLowerCase();
+    final list = kAllExercises
+        .where((e) => _filter == null || e.equipment == _filter)
+        .where((e) =>
+            q.isEmpty ||
+            e.nameKo.toLowerCase().contains(q) ||
+            e.nameEn.toLowerCase().contains(q))
+        .toList();
     return Scaffold(
-      appBar: AppBar(
-        title:
-            Text(S.t('guideTitle'), style: const TextStyle(fontWeight: FontWeight.w800)),
-      ),
-      body: Column(
+      body: SafeArea(
+        bottom: false,
+        child: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(S.t('tabMoves'),
+                    style: const TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.5)),
+                const SizedBox(width: 10),
+                Text('${list.length}',
+                    style: const TextStyle(
+                        color: GfColors.textDim,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: TextField(
+              onChanged: (v) => setState(() => _query = v),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                isDense: true,
+                hintText: S.t('mvSearch'),
+                prefixIcon: const Icon(Icons.search, size: 20),
+              ),
+            ),
+          ),
           SizedBox(
             height: 48,
             child: ListView(
@@ -66,6 +102,12 @@ class _GuideScreenState extends State<GuideScreen> {
             ),
           ),
           const _AnimPackBanner(),
+          if (list.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 48),
+              child: Text(S.t('mvNone'),
+                  style: const TextStyle(color: GfColors.textDim)),
+            ),
           Expanded(
             child: GridView.builder(
               padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
@@ -74,13 +116,14 @@ class _GuideScreenState extends State<GuideScreen> {
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,
                 // picture is square; the caption strip sits under it
-                childAspectRatio: 1 / 1.28,
+                childAspectRatio: 1 / 1.34,
               ),
               itemCount: list.length,
               itemBuilder: (ctx, i) => _GuideTile(list[i]),
             ),
           ),
         ],
+      ),
       ),
     );
   }
