@@ -1,0 +1,43 @@
+# 운동 애니메이션 — 로컬 영상 모델(LTX) 파이프라인 (2026-11-22~)
+
+Kling 대신 PC 3090 의 **ComfyUI + LTX-2.5 22B distilled int8**(문법 영상 세션이 설치·운영)로 운동 루프를 만든다.
+사용자 판정(2026-11-22): 프레임 화질은 Kling 보다 낫고, **인클라인 푸시업 D 클립 수준이 합격선**
+("D_bottom_mid_top 인정해 이정도 퀄리티가 나올 수 있도록").
+
+## 구조 — 종목마다 같은 6단계
+| 단계 | 명령 / 담당 | 산출물 |
+|---|---|---|
+| 0a. 원화 다시 그리기(Grok, **M4 에서만** — 사용자 지시 2026-11-22) | M4 `~/gym-free-grok/batch/run_batch.sh`(작업 목록 `jobs.json`, 종목마다 기준 원화 1장 → 나머지 자세를 Grok Imagine 이미지 편집으로, 후보 2장씩). 크롬 하나(포트 9243)를 켜고 끝나면 끔, 답 3분 제한, 한도 문구가 뜨면 멈춤(`out/status.txt`), 다시 실행하면 이어서 | M4 `~/gym-free-grok/batch/out/<id>/f<N>-<k>.jpg` |
+| 0b. 좌표 맞추기 | `python3 tools/art/keyframes_pull.py [id…]` — M4 결과를 `build/grok-plates/` 로 받아 후보마다 `align_keyframe.py`(두 자세 사이에 안 움직이는 부분 = 발·바닥·벤치·기구만으로 SIFT 매칭 → RANSAC 이동·크기·회전), 균형 수직선은 기준 원화의 것을 그대로 옮겨 심음, 가장 잘 맞는 후보를 고름 | `build/grok-plates/<id>/f<N>-best.jpg`, `keyframes.jpg`(새 세트 / 옛 원화), `summary.json` |
+| 0c. 원화 점검 | 리뷰 에이전트(새 컨텍스트)가 원화 2~3장을 봄: 인물 크기·위치 동일, 빨간 근육이 `motions.py` `muscles` 와 일치하고 장마다 같음, 몸 일직선, 손·발 위치 동일 | 불합격이면 Grok 으로 원화부터 다시 |
+| 1. 생성 | `python3 tools/art/ltx_animate.py render <id> --seeds 11,23` | `build/ltx-anim/<id>/s11.mp4`·`s23.mp4`, `prompt.txt` |
+| 2. 시트 | (생성이 같이 만듦) 12프레임, 인물만 잘라 확대, 번호·초 표시 | `build/ltx-anim/<id>/X_s11.jpg` … |
+| 3. 리뷰 | 리뷰 에이전트(새 컨텍스트) — 아래 8기준, PASS / ACCEPTABLE / FAIL | `build/ltx-anim/<id>/review.md` |
+| 4. 굽기 | `python3 tools/art/bake_ltx_loop.py <id> build/ltx-anim/<id>/<변형>.mp4 --keys <시작>,<먼 자세> --install` | `art/anim/<id>/anim.webp`(360px, 12fps, 끝 정지 구간 잘라냄, 원화 번호 배지) + `ai.json` |
+| 5. 배포 | `python3 tools/art/publish_anims.py` | 릴리스 `anim-<id>.webp`, manifest rev +1 |
+| 6. 비우기 | `python3 tools/art/ltx_animate.py free` 후 문법 세션·uk 에 「3090 끝」 | |
+
+ACCEPTABLE 이상만 굽는다. FAIL 이면 리뷰가 적은 고칠 점을 `RECIPES`(시작 원화·먼 자세)·시드·지시문에 반영해 1단계부터 다시,
+원화 문제면 0단계로.
+
+## 생성 방식 (`ltx_animate.py`)
+- **시작 = 끝 = 같은 원화** → 끊김 없이 반복. 기본은 원화 1(준비 자세), `RECIPES` 로 종목별 변경(인클라인 푸시업 = 원화 3에서 시작).
+- **먼 자세를 가운데(2초)에 강도 0.8 로 고정.** 고정하지 않으면 모델이 엉뚱한 경로를 지어냄(엉덩이 들림, 벤치 위로 쏠림).
+- 원화가 3장이면 가운데 원화를 1초·3초에 강도 0.5 로 추가 고정(경로 붙잡기 — 2026-11-22 첫 적용, 효과 확인 중).
+- 원화 주변에 종이 여백(위·왼쪽 21%)을 붙여 머리가 화면 밖으로 나가지 않게.
+- 480×736, 4초(97프레임, 24fps), 시드 2개. 한 클립 4~6분.
+- 지시문 = 공통 틀(그림체 고정, 빨간 근육 고정, 바른 자세, 손발 고정, 물체 관통 금지, 고정 카메라, 무음) + `motions.py` 문장.
+
+## 리뷰 8기준 (시트 프레임 번호로 지적)
+1. 몸 일직선(엉덩이 들림·처짐, 허리 꺾임, 목 빠짐) 2. 가동 범위 3. 손·발·기구 고정 4. 몸과 기구·책상 겹침·관통, 화면 밖 잘림
+5. 신체 비율 일정(위·아래에서 몸 크기 변화) 6. 그림체·배경 유지 7. 빨간 근육이 지정 부위에만, 처음부터 끝까지 같음 8. 반복 이음새·속도
+
+## 3090 사용 규칙
+- ComfyUI 는 문법 영상 세션 것(`PC D:\comfy\ComfyUI`, `127.0.0.1:8188`). M6 에서는 터널 `ssh -fN -L 8188:127.0.0.1:8188 Administrator@100.127.143.37`.
+- 순서(사용자 2026-11-22): **짐프리 → 문법 → 음성.** 시작 전 문법 세션·uk 에 한 줄, 끝나면 `free` 후 「3090 끝」.
+- 한 번에 한 건. 남이 렌더 중이면(`/queue` 비어 있지 않으면) 생성 명령이 멈춘다. 끄지 말 것(ComfyUI 프로세스).
+- `tools/art/ltx/ltx_flf.py`·`wan_flf.py` 는 문법 세션 `~/talkverse/grammar-anim/tools/` 의 복사본(Pillow 만 필요).
+
+## 기록
+- 2026-11-22 인클라인 푸시업: 시험 8클립(A~H). 리뷰 1차 전부 FAIL, D 가 최선(아래 시작·위 고정). 위 원화의 복부 빨강을 회색으로 지운 뒤 G = ACCEPTABLE →
+  굽기·배포(rev 25). 남은 문제는 원화에서 옴: 위·아래 원화의 몸 크기 차이(약 17%), 위 원화의 허리 꺾임, 앞어깨가 빨갛지 않음 → Grok 재작화 대상.
