@@ -41,3 +41,7 @@ ACCEPTABLE 이상만 굽는다. FAIL 이면 리뷰가 적은 고칠 점을 `RECI
 ## 기록
 - 2026-11-22 인클라인 푸시업: 시험 8클립(A~H). 리뷰 1차 전부 FAIL, D 가 최선(아래 시작·위 고정). 위 원화의 복부 빨강을 회색으로 지운 뒤 G = ACCEPTABLE →
   굽기·배포(rev 25). 남은 문제는 원화에서 옴: 위·아래 원화의 몸 크기 차이(약 17%), 위 원화의 허리 꺾임, 앞어깨가 빨갛지 않음 → Grok 재작화 대상.
+- 2026-11-22~23 Kling 16종목 재작업(보정 원화 + 704×1088): 480×736 은 Kling 보다 약 40% 흐려(사용자 지적) 원화 크기로 올리고, 굽기에서 추가 여백을 잘라내고 약하게 선명화 → Kling 보다 선명.
+  지금 앱 것과 나란히 비교한 리뷰로 **반영 11종목**: band_press, bicycle_hold, db_front_raise, db_goblet_squat, db_press, db_rdl, kb_clean, kb_deadlift,
+  inverted_row, kb_press, towel_row (+ 앞서 incline_pushup). **유지·재시도 5종목**(다른 시드 필요): db_thruster(빨간 조각), dead_bug, l_sit, m_assisted_dip, superman(뒤집힘).
+- 원화는 새로 그리지 않는다(사용자 2026-11-22 "굳이?" → 그래그래): 옛 원화를 `align_old_plates.py` 로 좌표만 맞춤. Grok 은 원화가 틀린 종목의 끝 자세 한 장만.

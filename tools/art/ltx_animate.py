@@ -36,7 +36,9 @@ from motions import MOTIONS  # noqa: E402
 
 COMFY = os.environ.get('COMFY_URL', 'http://127.0.0.1:8188')
 OUT = os.path.join(interp.REPO, 'build', 'ltx-anim')
-W, H, SEC = 480, 736, 4          # 32-multiples, roughly the plate's 2:3; 4 s = 97 frames at 24 fps
+W, H, SEC = 704, 1088, 4         # 32-multiples ~ the plate size (720x1080); 480x736 came out ~40% softer than Kling
+# 4 s = 97 frames at 24 fps
+TAG = ''
 PAD_TOP, PAD_LEFT = 0.21, 0.21   # extra paper around the plate so heads and feet stay in frame
 
 # Per-exercise choices that differ from the default (start = plate 1, far = last plate).
@@ -64,9 +66,14 @@ def plate_count(ex):
     return len([f for f in os.listdir(d) if f.startswith('frame-') and f.endswith('.jpg')])
 
 
+ALIGNED = os.path.join(interp.REPO, 'build', 'aligned-plates')
+
+
 def padded_plate(ex, n, tmp):
-    """Cleaned plate with extra paper on top and left, as a temp jpg."""
-    im = interp.load_plate(ex, n)
+    """Cleaned plate with extra paper on top and left, as a temp jpg. Uses the aligned copy
+    (align_old_plates.py) when there is one, so the pinned frames agree on feet and size."""
+    a = os.path.join(ALIGNED, ex, f'frame-{n}.jpg')
+    im = cv2.imread(a) if os.path.exists(a) else interp.load_plate(ex, n)
     h, w = im.shape[:2]
     im = cv2.copyMakeBorder(im, round(h * PAD_TOP), 0, round(w * PAD_LEFT), 0, cv2.BORDER_REPLICATE)
     p = os.path.join(tmp, f'{ex}-{n}.jpg')
@@ -143,7 +150,7 @@ def render(ex, seeds, strength_far):
                 pv = padded_plate(ex, via, tmp)
                 mids = [(pv, SEC / 4, 0.5), (pf, SEC / 2, strength_far), (pv, 3 * SEC / 4, 0.5)]
         for seed in seeds:
-            name = f's{seed}'
+            name = f's{seed}{TAG}'
             mp4 = os.path.join(out_dir, name + '.mp4')
             ltx_render(ps, ps, text, W, H, SEC, mp4, seed=seed, strength=1.0, mids=mids)
             review_sheet(mp4, os.path.join(out_dir, f'X_{name}.jpg'))
@@ -158,6 +165,8 @@ def main():
     r.add_argument('exercises', nargs='+')
     r.add_argument('--seeds', default='11,23')
     r.add_argument('--far-strength', type=float, default=0.8)
+    r.add_argument('--size', default=None, help='WxH, e.g. 480x736 for a quick look')
+    r.add_argument('--tag', default='', help='suffix for the output names')
     sub.add_parser('free', help='unload the model from the 3090')
     sub.add_parser('prompt').add_argument('exercise')
     a = ap.parse_args()
@@ -170,6 +179,10 @@ def main():
         rr = RECIPES.get(a.exercise, {})
         print(prompt(a.exercise, rr.get('start', 1), rr.get('far', n)))
     else:
+        global W, H, TAG
+        if a.size:
+            W, H = (int(v) for v in a.size.split('x'))
+        TAG = a.tag
         seeds = [int(s) for s in a.seeds.split(',')]
         for ex in a.exercises:
             render(ex, seeds, a.far_strength)

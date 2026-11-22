@@ -39,6 +39,34 @@ def fit(frame, width, height, exercise=None):
     return fr
 
 FPS_OUT = 12
+SHARPEN = 0.3     # light unsharp mask: the model's frames are a little softer than the plates
+
+
+def plate_crop(frames, pad_top=0.21, pad_left=0.21, plate=(720, 1080)):
+    """ltx_animate.py adds paper above and left of the plate so a head never leaves the picture.
+    Take that margin back off, so the figure fills the frame like the other animations; keep
+    any part of the drawing that did move into the margin (the crop grows to include it)."""
+    H, W = frames[0].shape[:2]
+    pw, ph = plate[0] * (1 + pad_left), plate[1] * (1 + pad_top)
+    s = max(W / pw, H / ph)
+    ox, oy = (pw * s - W) / 2, (ph * s - H) / 2
+    x0, y0 = plate[0] * pad_left * s - ox, plate[1] * pad_top * s - oy
+    x1, y1 = W, H
+    ink = np.zeros((H, W), bool)
+    for f in frames[::3]:
+        ink |= cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) < 170
+    ys, xs = np.where(ink)
+    if len(xs):
+        x0 = min(x0, xs.min() - 10); y0 = min(y0, ys.min() - 10)
+    x0, y0 = max(0, int(x0)), max(0, int(y0))
+    # keep the plate's aspect ratio
+    want = plate[0] / plate[1]
+    w, h = x1 - x0, y1 - y0
+    if w / h > want:
+        h = int(w / want); y0 = max(0, y1 - h)
+    else:
+        w = int(h * want); x0 = max(0, x1 - w)
+    return [f[y0:y1, x0:x1] for f in frames]
 
 
 def main() -> int:
@@ -61,7 +89,10 @@ def main() -> int:
         raw.append(f)
     plate = interp.load(a.exercise, 1, WIDTH)
     h = plate.shape[0]
-    frames = [fit(f, WIDTH, h, a.exercise) for f in raw[::max(1, round(fps / FPS_OUT))]]
+    raw = plate_crop(raw[::max(1, round(fps / FPS_OUT))])
+    if SHARPEN:
+        raw = [cv2.addWeighted(f, 1 + SHARPEN, cv2.GaussianBlur(f, (0, 0), 1.2), -SHARPEN, 0) for f in raw]
+    frames = [fit(f, WIDTH, h, a.exercise) for f in raw]
     n = len(frames)
 
     g = [cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (0, 0), 1.5).astype(np.int16) for f in frames]
