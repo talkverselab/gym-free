@@ -43,6 +43,21 @@ def static_mask(base, old_target):
     return cv2.dilate(m, np.ones((15, 15), np.uint8))
 
 
+HANGING = {'pullup', 'chin_up', 'hanging_leg_raise', 'dead_hang', 'm_assisted_pullup'}
+
+
+def lower_part(base, frac=0.45):
+    """The lower part of the drawing, where whatever bears the weight usually is (feet, a
+    bench, the floor). Static points found higher up — a head that barely moves — must not
+    outvote the feet, or the floor creeps between frames."""
+    g = cv2.cvtColor(base, cv2.COLOR_BGR2GRAY)
+    ys = np.where((g < 150).any(1))[0]
+    m = np.zeros(g.shape, np.uint8)
+    top, bot = ys.min(), ys.max()
+    m[int(bot - (bot - top) * frac):] = 1
+    return m
+
+
 def bottom_band(base, frac=0.18):
     """Fallback anchor: the lowest part of the drawing (feet and floor)."""
     g = cv2.cvtColor(base, cv2.COLOR_BGR2GRAY)
@@ -79,12 +94,12 @@ def align(base, cand, anchor=None):
     warped = cv2.warpAffine(cand, M, (base.shape[1], base.shape[0]), flags=cv2.INTER_CUBIC,
                             borderMode=cv2.BORDER_CONSTANT, borderValue=paper)
     why = []
-    if abs(s - 1) > MAX_SCALE_DEV: why.append(f'scale {s:.2f}')
+    if not (s > 0) or abs(s - 1) > MAX_SCALE_DEV: why.append(f'scale {s:.2f}')
     if abs(rot) > MAX_ROT_DEG: why.append(f'rotation {rot:.1f}')
     if inl.sum() < MIN_INLIERS: why.append(f'{inl.sum()} static points')
     if resid > MAX_RESID: why.append(f'residual {resid:.1f}px')
     return {'inliers': int(inl.sum()), 'scale': s, 'rot': rot, 'resid': resid, 'warped': warped,
-            'pts': dst[inl], 'ok': not why, 'why': ', '.join(why)}
+            'pts': dst[inl], 'src': src[inl], 'ok': not why, 'why': ', '.join(why)}
 
 
 def fix_guide_line(base, warped):
@@ -122,6 +137,8 @@ def main():
     base = interp.load_plate(a.exercise, a.base)
     cand = interp.clean_frame(cv2.imread(a.candidate), a.exercise)
     anchor = static_mask(base, interp.load_plate(a.exercise, a.target))
+    if a.exercise not in HANGING:
+        anchor = anchor * lower_part(base)
     r = align(base, cand, anchor)
     if r is None or not r.get('ok'):
         r2 = align(base, cand, bottom_band(base))

@@ -18,7 +18,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import interpolate as interp  # noqa: E402
-from align_keyframe import align, static_mask, bottom_band, fix_guide_line  # noqa: E402
+from align_keyframe import align, static_mask, bottom_band, fix_guide_line, lower_part, HANGING  # noqa: E402
 
 DST = os.path.join(interp.REPO, 'build', 'grok-plates')
 
@@ -45,7 +45,10 @@ def process(ex):
         best = None
         for p in sorted(glob.glob(os.path.join(d, f'f{t}-[0-9].jpg'))):
             cand = interp.clean_frame(cv2.imread(p), ex)
-            r = align(base, cand, static_mask(base, old))
+            anchor = static_mask(base, old)
+            if ex not in HANGING:
+                anchor = anchor * lower_part(base)
+            r = align(base, cand, anchor)
             if r is None or not r.get('ok'):
                 r2 = align(base, cand, bottom_band(base))
                 if r2 is not None and (r is None or r2.get('ok')):
