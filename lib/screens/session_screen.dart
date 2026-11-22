@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' show ImageFilter;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -706,10 +707,20 @@ class _SessionScreenState extends State<SessionScreen> {
           else if (cam == null || !cam.value.isInitialized)
             const Center(child: CircularProgressIndicator())
           else ...[
-            // The preview stays in the tree in both modes so the camera keeps
-            // delivering frames on every device; silhouette mode covers it.
-            Center(child: CameraPreview(cam)),
-            if (_privacy) const ColoredBox(color: GfColors.bg),
+            // Silhouette mode shows the same camera picture, frosted: shapes
+            // and light come through (so you can tell where you stand), faces
+            // and details do not. A dark wash keeps the figure readable.
+            if (_privacy) ...[
+              ClipRect(
+                child: ImageFiltered(
+                  imageFilter: ImageFilter.blur(
+                      sigmaX: 28, sigmaY: 28, tileMode: TileMode.clamp),
+                  child: Center(child: CameraPreview(cam)),
+                ),
+              ),
+              const ColoredBox(color: Color(0x660A0C10)),
+            ] else
+              Center(child: CameraPreview(cam)),
           ],
           // privacy mode: a solid human figure drawn from the same joints
           if (_privacy && _overlay.isNotEmpty)
@@ -824,14 +835,42 @@ class _SessionScreenState extends State<SessionScreen> {
                         color: Colors.black54,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(
-                        '${_exercise.name(S.isKo)}  ·  ${S.t('sets')} ${_setIdx + 1}/${_planned.sets}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15,
-                        ),
-                        overflow: TextOverflow.ellipsis,
+                      // where we are in the session: one segment per move
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${_exerciseIdx + 1} / ${widget.day.items.length}  ·  ${_exercise.name(S.isKo)}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 6),
+                          Row(
+                            children: [
+                              for (var i = 0; i < widget.day.items.length; i++)
+                                Expanded(
+                                  child: Container(
+                                    height: 4,
+                                    margin: const EdgeInsets.only(right: 3),
+                                    decoration: BoxDecoration(
+                                      color: i < _exerciseIdx
+                                          ? GfColors.neon
+                                          : i == _exerciseIdx
+                                              ? Colors.white
+                                              : Colors.white24,
+                                      borderRadius: BorderRadius.circular(2),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -852,6 +891,44 @@ class _SessionScreenState extends State<SessionScreen> {
   /// Live count against the target, big enough to read from across the room:
   /// "7 / 12" for reps, "18 / 30s" for holds, with the set you are on and a
   /// bar that fills as you go.
+  /// What comes after the set on screen: the next set, or the next move.
+  String get _nextLine {
+    final lastSet = _setIdx + 1 >= _planned.sets;
+    if (!lastSet) {
+      return '${S.t('sxNext')} · ${S.t('set')} ${_setIdx + 2} / ${_planned.sets}';
+    }
+    final items = widget.day.items;
+    if (_exerciseIdx + 1 >= items.length) return S.t('sxLast');
+    final next = exerciseByIdOrNull(items[_exerciseIdx + 1].exerciseId);
+    return '${S.t('sxNext')} · ${next?.name(S.isKo) ?? ''}';
+  }
+
+  /// One dot per set: done, current, to come.
+  Widget _setDots({int? current}) {
+    final cur = current ?? _setIdx;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < _planned.sets; i++)
+          Container(
+            width: i == cur ? 18 : 8,
+            height: 8,
+            margin: const EdgeInsets.only(left: 5),
+            decoration: BoxDecoration(
+              color: i < cur
+                  ? GfColors.neon
+                  : i == cur
+                      ? Colors.white
+                      : Colors.white24,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// The bottom panel: a count you can read from across the room, the sets as
+  /// dots, and one wide button for the thumb.
   Widget _hud() {
     final ready = _phase == _Phase.ready;
     final ko = S.isKo;
@@ -869,28 +946,21 @@ class _SessionScreenState extends State<SessionScreen> {
     }
     final progress = target <= 0 ? 0.0 : (current / target).clamp(0.0, 1.0);
     final hit = !ready && target > 0 && current >= target;
+    final accent = hit ? GfColors.cyan : GfColors.neon;
+    final manual = !_pocket && _repCounter == null && !_isTimeMode;
 
     return SafeArea(
       child: Container(
-        margin: const EdgeInsets.all(16),
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.68),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: hit
-                ? GfColors.cyan
-                : _phase == _Phase.working
-                ? GfColors.neon
-                : GfColors.textDim,
-            width: 1.5,
-          ),
+          color: Colors.black.withValues(alpha: 0.74),
+          borderRadius: BorderRadius.circular(28),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // exercise · set n/N
             Row(
               children: [
                 Expanded(
@@ -900,39 +970,29 @@ class _SessionScreenState extends State<SessionScreen> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 17,
                     ),
                   ),
                 ),
-                Text(
-                  '${S.t('set')} ${_setIdx + 1} / ${_planned.sets}',
-                  style: const TextStyle(
-                    color: GfColors.textDim,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                  ),
-                ),
+                _setDots(),
               ],
             ),
-            const SizedBox(height: 6),
-            // 7 / 12
-            if (ready && _pocket)
-              Text(
-                S.t('pocketStartsIn').replaceFirst('{n}', '$_pocketCountdown'),
-                style: const TextStyle(
-                  color: GfColors.neon,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              )
-            else if (ready)
-              Text(
-                S.t('getInFrame'),
-                style: const TextStyle(
-                  color: GfColors.neon,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
+            const SizedBox(height: 8),
+            if (ready)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  _pocket
+                      ? S
+                          .t('pocketStartsIn')
+                          .replaceFirst('{n}', '$_pocketCountdown')
+                      : S.t('getInFrame'),
+                  style: const TextStyle(
+                    color: GfColors.neon,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               )
             else
@@ -943,17 +1003,19 @@ class _SessionScreenState extends State<SessionScreen> {
                   Text(
                     '$current',
                     style: TextStyle(
-                      color: hit ? GfColors.cyan : GfColors.neon,
-                      fontSize: 72,
+                      color: accent,
+                      fontSize: 92,
                       fontWeight: FontWeight.w900,
                       height: 1,
+                      letterSpacing: -2,
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
-                    ' / $target',
+                    '/ $target',
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 34,
+                      color: Colors.white70,
+                      fontSize: 30,
                       fontWeight: FontWeight.w800,
                       height: 1,
                     ),
@@ -963,21 +1025,9 @@ class _SessionScreenState extends State<SessionScreen> {
                     unit,
                     style: const TextStyle(
                       color: GfColors.textDim,
-                      fontSize: 16,
+                      fontSize: 15,
                       fontWeight: FontWeight.w700,
                     ),
-                  ),
-                  const Spacer(),
-                  OutlinedButton(
-                    onPressed: _phase == _Phase.working ? _completeSet : null,
-                    style: OutlinedButton.styleFrom(
-                      visualDensity: VisualDensity.compact,
-                      side: BorderSide(
-                        color: hit ? GfColors.cyan : GfColors.textDim,
-                      ),
-                      foregroundColor: hit ? GfColors.cyan : Colors.white,
-                    ),
-                    child: Text(S.t('setDone')),
                   ),
                 ],
               ),
@@ -988,103 +1038,170 @@ class _SessionScreenState extends State<SessionScreen> {
                 value: ready ? 0 : progress,
                 minHeight: 6,
                 backgroundColor: Colors.white12,
-                valueColor: AlwaysStoppedAnimation(
-                  hit ? GfColors.cyan : GfColors.neon,
-                ),
+                valueColor: AlwaysStoppedAnimation(accent),
               ),
             ),
-            if (!ready && _pocket) ...[
-              const SizedBox(height: 6),
+            if (!ready && (_pocket || manual)) ...[
+              const SizedBox(height: 8),
               Text(
-                S.t('pocketMissedHint'),
-                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
-              ),
-            ] else if (!ready && _repCounter == null && !_isTimeMode) ...[
-              const SizedBox(height: 6),
-              Text(
-                S.t('manualCountHint'),
+                _pocket ? S.t('pocketMissedHint') : S.t('manualCountHint'),
                 style: const TextStyle(color: GfColors.textDim, fontSize: 12),
               ),
             ],
+            if (!ready) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 54,
+                child: FilledButton(
+                  onPressed: _phase == _Phase.working ? _completeSet : null,
+                  style: FilledButton.styleFrom(
+                    // counted to the target, or nothing counts for us: the
+                    // button is the main action and says so
+                    backgroundColor:
+                        (hit || manual) ? accent : Colors.white12,
+                    foregroundColor:
+                        (hit || manual) ? Colors.black : Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18)),
+                    textStyle: const TextStyle(
+                        fontSize: 17, fontWeight: FontWeight.w900),
+                  ),
+                  child: Text(S.t('setDone')),
+                ),
+              ),
+            ],
+            const SizedBox(height: 8),
+            Text(
+              _nextLine,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+            ),
           ],
         ),
       ),
     );
   }
 
+  /// Rest: a ring that fills toward the three-minute default, what is next,
+  /// and one button to go again.
   Widget _restOverlay() {
     final restSec = _rest.restStartedAt == null
         ? 0
         : DateTime.now().difference(_rest.restStartedAt!).inSeconds;
-    // the default rest is 3 min (see AcsmScheduler.prescribe): the clock
-    // counts up to it and turns green once the full rest is in
+    // the default rest is 3 min (see AcsmScheduler.prescribe): the ring fills
+    // up to it and turns green once the full rest is in
     const target = AcsmScheduler.defaultRestSec;
     final rested = restSec >= target;
+    final color = rested ? GfColors.neon : GfColors.cyan;
     return Container(
-      color: Colors.black.withValues(alpha: 0.75),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              S.t('resting'),
-              style: const TextStyle(
-                color: GfColors.cyan,
-                fontSize: 22,
-                fontWeight: FontWeight.w800,
+      color: Colors.black.withValues(alpha: 0.82),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+          child: Column(
+            children: [
+              const Spacer(),
+              SizedBox(
+                width: 230,
+                height: 230,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox(
+                      width: 230,
+                      height: 230,
+                      child: CircularProgressIndicator(
+                        value: (restSec / target).clamp(0.0, 1.0),
+                        strokeWidth: 10,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: Colors.white12,
+                        color: color,
+                      ),
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          S.t('resting'),
+                          style: TextStyle(
+                            color: color,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        Text(
+                          '${restSec ~/ 60}:${(restSec % 60).toString().padLeft(2, '0')}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 64,
+                            fontWeight: FontWeight.w900,
+                            height: 1.1,
+                          ),
+                        ),
+                        Text(
+                          rested ? S.t('restReady') : S.t('restTarget'),
+                          style: TextStyle(
+                            color: rested ? GfColors.neon : GfColors.textDim,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '${restSec ~/ 60}:${(restSec % 60).toString().padLeft(2, '0')}',
-              style: TextStyle(
-                color: rested ? GfColors.neon : Colors.white,
-                fontSize: 72,
-                fontWeight: FontWeight.w900,
+              const SizedBox(height: 28),
+              Text(
+                _exercise.name(S.isKo),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900),
               ),
-            ),
-            Text(
-              rested ? S.t('restReady') : S.t('restTarget'),
-              style: TextStyle(
-                color: rested ? GfColors.neon : GfColors.textDim,
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('${S.t('set')} ${_setIdx + 1} / ${_planned.sets}',
+                      style: const TextStyle(
+                          color: GfColors.textDim,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(width: 6),
+                  _setDots(),
+                ],
               ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Text(
-                S.t('restKeepGoing'),
+              const SizedBox(height: 14),
+              Text(
+                _pocket ? S.t('pocketRestHint') : S.t('restKeepGoing'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: GfColors.textDim, fontSize: 12),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${_exercise.name(S.isKo)} · ${S.t('sets')} ${_setIdx + 1}/${_planned.sets}',
-              style: const TextStyle(color: GfColors.textDim),
-            ),
-            if (_pocket) ...[
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: Text(
-                  S.t('pocketRestHint'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: GfColors.textDim, fontSize: 13),
+              const Spacer(),
+              SizedBox(
+                width: double.infinity,
+                height: 60,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: rested ? GfColors.neon : Colors.white12,
+                    foregroundColor: rested ? Colors.black : Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20)),
+                    textStyle: const TextStyle(
+                        fontSize: 18, fontWeight: FontWeight.w900),
+                  ),
+                  onPressed: () {
+                    _resumeFromRest();
+                    if (_pocket) _buzz(1);
+                  },
+                  child: Text(S.t('sxGoAgain')),
                 ),
               ),
             ],
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () {
-                _resumeFromRest();
-                if (_pocket) _buzz(1);
-              },
-              child: Text(S.t('working')),
-            ),
-          ],
+          ),
         ),
       ),
     );

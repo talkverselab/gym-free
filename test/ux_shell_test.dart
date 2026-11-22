@@ -14,6 +14,7 @@ import 'package:gym_free/models/models.dart';
 import 'package:gym_free/models/schedule.dart';
 import 'package:gym_free/screens/briefing_screen.dart';
 import 'package:gym_free/screens/me_screen.dart';
+import 'package:gym_free/screens/onboarding_screen.dart';
 import 'package:gym_free/screens/shell.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -227,6 +228,47 @@ void main() {
     await t.pump();
     expect(find.text(S.t('brPocketSub')), findsOneWidget);
     await shot(t, 'briefing');
+  });
+
+  testWidgets('onboarding: tap through the questions to a ready plan',
+      (t) async {
+    var done = false;
+    await pumpPhone(t, OnboardingScreen(onDone: () => done = true));
+    await shot(t, 'onboarding_welcome');
+    Future<void> settle() async {
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+    }
+
+    await t.tap(find.text(S.t('obStart')));
+    await settle();
+    expect(find.text(S.t('obQGoal')), findsOneWidget);
+    await shot(t, 'onboarding_goal');
+    // a goal tap answers and moves on by itself
+    await t.tap(find.text(S.t('goalWeightLoss')));
+    await settle();
+    expect(find.text(S.t('obQDays')), findsOneWidget);
+    await t.tap(find.text('4'));
+    await shot(t, 'onboarding_rhythm');
+    for (var i = 0; i < 4; i++) {
+      await t.tap(find.text(S.t('next')));
+      await settle();
+    }
+    expect(find.text(S.t('obQTest')), findsOneWidget);
+    await shot(t, 'onboarding_test');
+    await t.runAsync(() async {
+      await t.tap(find.text(S.t('obFinish')));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await settle();
+    expect(find.text(S.t('obReadyTitle')), findsOneWidget);
+    await shot(t, 'onboarding_ready');
+    final p = (await t.runAsync(Storage.loadProfile))!;
+    expect(p.goal, Goal.weightLoss);
+    expect(p.daysPerWeek, 4);
+    expect(await t.runAsync(Storage.loadSchedule), isNotNull);
+    await t.tap(find.text(S.t('obReadyGo')));
+    expect(done, isTrue);
   });
 
   test('weekly bars count trained days per Monday-based week', () {
