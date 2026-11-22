@@ -26,7 +26,7 @@ import interpolate as interp  # noqa: E402
 
 MAX_SCALE_DEV = 0.15     # Grok drift seen so far: up to ~10 %
 MAX_ROT_DEG = 6.0
-MIN_INLIERS = 25
+MIN_INLIERS = 12      # a pair of shoes alone gives ~15-30
 MAX_RESID = 3.0          # px at plate size (720 x 1080)
 
 
@@ -87,6 +87,24 @@ def align(base, cand, anchor=None):
             'pts': dst[inl], 'ok': not why, 'why': ', '.join(why)}
 
 
+def fix_guide_line(base, warped):
+    """Line-keeping exercises: the guide line belongs to the page, not the pose. Grok redraws
+    it a few px off, so remove Grok's line (including short pieces left over where it crossed
+    the figure) and put the base plate's line back exactly where it was."""
+    b, g, r = cv2.split(warped.astype(int))
+    red = (((r - np.maximum(g, b)) > 25) & (r > 100)).astype(np.uint8)
+    col = int(np.argmax(cv2.morphologyEx(red, cv2.MORPH_OPEN, np.ones((25, 1), np.uint8)).sum(0)))
+    out = interp.strip_redline(warped)
+    band = np.zeros_like(red); band[:, max(col - 5, 0):col + 6] = 1
+    n, lab, st, _ = cv2.connectedComponentsWithStats(red * band)
+    small = np.isin(lab, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] < 400])
+    if small.any():
+        out = cv2.inpaint(out, small.astype(np.uint8) * 255, 3, cv2.INPAINT_TELEA)
+    line = np.abs(base.astype(np.int16) - interp.strip_redline(base).astype(np.int16)).max(2) > 12
+    out[line] = base[line]
+    return out
+
+
 def overlay(base, other, pts=None):
     gb, go = (cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) for x in (base, other))
     ov = cv2.merge([gb, gb, go])
@@ -115,11 +133,7 @@ def main():
     stem = os.path.splitext(os.path.basename(a.candidate))[0]
     warped = interp.clean_frame(r['warped'], a.exercise)
     if a.exercise in interp.KEEP_LINE:
-        # the balance guide line belongs to the page, not the pose: Grok redraws it a few px
-        # off, so take it out and put the base plate's line back exactly where it was
-        line = np.abs(base.astype(np.int16) - interp.strip_redline(base).astype(np.int16)).max(2) > 12
-        warped = interp.strip_redline(warped)
-        warped[line] = base[line]
+        warped = fix_guide_line(base, warped)
     cv2.imwrite(os.path.join(out, f'{stem}-aligned.jpg'), warped, [cv2.IMWRITE_JPEG_QUALITY, 95])
     cv2.imwrite(os.path.join(out, f'{stem}-overlay.jpg'), overlay(base, warped, r['pts']), [cv2.IMWRITE_JPEG_QUALITY, 85])
     v = 'OK' if r['ok'] else 'REJECT ' + r['why']

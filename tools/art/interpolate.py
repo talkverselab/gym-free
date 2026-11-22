@@ -104,13 +104,29 @@ def strip_redline(img: np.ndarray) -> np.ndarray:
     vert = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((40, 1), np.uint8))
     horz = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((1, 40), np.uint8))
     lines = cv2.bitwise_or(vert, horz)
+    # slanted guide lines (a push-up's head-to-heel line): thin, long and straight. They cross
+    # the figure, so they get a narrow mask and a small radius — a wide inpaint smears the line art
+    thin = cv2.bitwise_and(m, cv2.bitwise_not(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))))
+    segs = cv2.HoughLinesP(thin, 1, np.pi / 360, threshold=60, minLineLength=120, maxLineGap=12)
+    slant_mask = None
+    if segs is not None:
+        slant = np.zeros_like(m)
+        for x1, y1, x2, y2 in segs.reshape(-1, 4):
+            cv2.line(slant, (int(x1), int(y1)), (int(x2), int(y2)), 255, 7)
+        b0, g0, r0 = cv2.split(img.astype(int))
+        reddish = ((((r0 - np.maximum(g0, b0)) > 18) & (r0 > 90)).astype(np.uint8)) * 255
+        slant_mask = cv2.dilate(cv2.bitwise_and(slant, reddish), np.ones((2, 2), np.uint8))
     blobs = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
     blobs = cv2.dilate(blobs, np.ones((15, 15), np.uint8))
     mask = cv2.bitwise_and(lines, cv2.bitwise_not(blobs))
-    if not mask.any():
-        return img
-    mask = cv2.dilate(mask, np.ones((7, 7), np.uint8))
-    return cv2.inpaint(img, mask, 4, cv2.INPAINT_TELEA)
+    if mask.any():
+        img = cv2.inpaint(img, cv2.dilate(mask, np.ones((7, 7), np.uint8)), 4, cv2.INPAINT_TELEA)
+    if slant_mask is not None and slant_mask.any():
+        # not over the muscle shading itself (red there is wanted)
+        core = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+        slant_mask = cv2.bitwise_and(slant_mask, cv2.bitwise_not(core))
+        img = cv2.inpaint(img, slant_mask, 2, cv2.INPAINT_TELEA)
+    return img
 
 
 PAPER_BGR = (228, 231, 232)   # ExerciseIllustration.paper #E8E7E4

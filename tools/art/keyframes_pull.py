@@ -18,7 +18,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import interpolate as interp  # noqa: E402
-from align_keyframe import align, static_mask, bottom_band  # noqa: E402
+from align_keyframe import align, static_mask, bottom_band, fix_guide_line  # noqa: E402
 
 DST = os.path.join(interp.REPO, 'build', 'grok-plates')
 
@@ -31,7 +31,8 @@ def pull():
 def process(ex):
     d = os.path.join(DST, ex)
     metas = sorted(glob.glob(os.path.join(d, 'f*.json')))
-    metas = [m for m in metas if os.path.basename(m)[1:-5].isdigit()]
+    # only this batch's results (older one-off img_edit runs share the folder)
+    metas = [m for m in metas if os.path.basename(m)[1:-5].isdigit() and 'job' in json.load(open(m))]
     if not metas:
         return None
     job0 = json.load(open(metas[0]))['job']
@@ -57,8 +58,7 @@ def process(ex):
             if r['ok'] and (best is None or r['resid'] < best[0]):
                 warped = interp.clean_frame(r['warped'], ex)
                 if ex in interp.KEEP_LINE:
-                    line = np.abs(base.astype(np.int16) - interp.strip_redline(base).astype(np.int16)).max(2) > 12
-                    warped = interp.strip_redline(warped); warped[line] = base[line]
+                    warped = fix_guide_line(base, warped)
                 best = (r['resid'], warped, row['file'])
         if best:
             cv2.imwrite(os.path.join(d, f'f{t}-best.jpg'), best[1], [cv2.IMWRITE_JPEG_QUALITY, 95])
