@@ -45,3 +45,7 @@ ACCEPTABLE 이상만 굽는다. FAIL 이면 리뷰가 적은 고칠 점을 `RECI
   지금 앱 것과 나란히 비교한 리뷰로 **반영 11종목**: band_press, bicycle_hold, db_front_raise, db_goblet_squat, db_press, db_rdl, kb_clean, kb_deadlift,
   inverted_row, kb_press, towel_row (+ 앞서 incline_pushup). **유지·재시도 5종목**(다른 시드 필요): db_thruster(빨간 조각), dead_bug, l_sit, m_assisted_dip, superman(뒤집힘).
 - 원화는 새로 그리지 않는다(사용자 2026-11-22 "굳이?" → 그래그래): 옛 원화를 `align_old_plates.py` 로 좌표만 맞춤. Grok 은 원화가 틀린 종목의 끝 자세 한 장만.
+- 2026-11-23 재시도 5종목(지시문에 실패 원인 + 원화 고정 강화, 시드 2개씩): **반영 0**. 리뷰 + 자동 측정(`tools/art/clip_check.py`) 결과
+  superman(엎드린 원화 1이 팔꿈치 짚은 자세 → 동작이 무너짐), m_assisted_dip(원화보다 깊게 숙이는 버릇 그대로), dead_bug(팔다리가 다 바닥으로),
+  db_thruster(원화 2·3에 빨간 점이 원래 있음 → 원화부터 지워야), l_sit(시드 37 은 ACCEPTABLE 이지만 지금 것보다 낫지 않음) — 모두 지금 앱 것 유지.
+  교훈: 시드·지시문만 바꿔서는 안 고쳐지는 실패는 원화(자세·빨간 점)를 먼저 고친다. clip_check 의 떠다니는 빨강 검사는 몸에 붙은 작은 점을 놓친다.

@@ -45,6 +45,13 @@ PAD_TOP, PAD_LEFT = 0.21, 0.21   # extra paper around the plate so heads and fee
 RECIPES = {
     # top plate had abdomen red and bent hips; starting from the bottom kept the body straight
     'incline_pushup': {'start': 3, 'far': 1},
+    # retries after the 2026-11-23 review: what went wrong is said in the prompt, and the
+    # drawn poses are pinned harder so the model has less room to invent
+    'superman': {'extra': 'She stays lying face down on her stomach the whole time; she never rolls over or turns onto her back.', 'via_strength': 0.8},
+    'l_sit': {'extra': 'Her arms stay straight and locked, shoulders pushed down away from the ears; the torso never collapses or hunches.', 'via_strength': 0.8},
+    'm_assisted_dip': {'extra': 'At the bottom her torso leans only slightly forward, exactly as in the drawing, and her head stays behind the machine handles.', 'far_strength': 1.0},
+    'dead_bug': {'extra': 'Lying on her back, one arm reaches overhead while the opposite leg extends; the other arm stays pointing straight up and the other knee stays bent above the hip. The lower back stays on the floor.', 'via_strength': 0.8},
+    'db_thruster': {'extra': 'The red shading stays on the muscles; no loose red marks appear anywhere around her.'},
 }
 
 FORM = ('The whole body moves as one controlled unit with good form: joints stay aligned, no sagging, '
@@ -82,13 +89,14 @@ def padded_plate(ex, n, tmp):
 
 
 def prompt(ex, start, far):
+    extra = RECIPES.get(ex, {}).get('extra', '')
     m = MOTIONS.get(ex)
     if not m:
         raise SystemExit(f'no motion sentences for {ex} in motions.py')
     pairs = m['pairs'] if start <= far else list(reversed(m['pairs']))
     if start > far:
         pairs = [f'(Reverse of: {p})' for p in pairs]
-    return TEMPLATE.format(muscles=m['muscles'], moves=' '.join(pairs), form=FORM)
+    return TEMPLATE.format(muscles=m['muscles'], moves=' '.join(pairs), form=FORM + (extra + ' ' if extra else ''))
 
 
 def gpu_free_gb():
@@ -142,13 +150,15 @@ def render(ex, seeds, strength_far):
         fh.write(text)
     with tempfile.TemporaryDirectory() as tmp:
         ps, pf = padded_plate(ex, start, tmp), padded_plate(ex, far, tmp)
+        strength_far = r.get('far_strength', strength_far)
+        vs = r.get('via_strength', 0.5)
         mids = [(pf, SEC / 2, strength_far)]
         # a 3-plate exercise also pins the in-between plate on the way down and up
         if n >= 3 and r.get('via', True):
             via = sorted({1, n} ^ set(range(1, n + 1)))[0] if n > 2 else None
             if via:
                 pv = padded_plate(ex, via, tmp)
-                mids = [(pv, SEC / 4, 0.5), (pf, SEC / 2, strength_far), (pv, 3 * SEC / 4, 0.5)]
+                mids = [(pv, SEC / 4, vs), (pf, SEC / 2, strength_far), (pv, 3 * SEC / 4, vs)]
         for seed in seeds:
             name = f's{seed}{TAG}'
             mp4 = os.path.join(out_dir, name + '.mp4')
