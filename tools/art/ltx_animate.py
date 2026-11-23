@@ -47,10 +47,12 @@ RECIPES = {
     'incline_pushup': {'start': 3, 'far': 1},
     # retries after the 2026-11-23 review: what went wrong is said in the prompt, and the
     # drawn poses are pinned harder so the model has less room to invent
+    # plate 1 was a forearm plank (wrong start); redrawn by Grok on M4 2026-11-23 as lying flat, arms forward
     'superman': {'extra': 'She stays lying face down on her stomach the whole time; she never rolls over or turns onto her back.', 'via_strength': 0.8},
     'l_sit': {'extra': 'Her arms stay straight and locked, shoulders pushed down away from the ears; the torso never collapses or hunches.', 'via_strength': 0.8},
-    'm_assisted_dip': {'extra': 'At the bottom her torso leans only slightly forward, exactly as in the drawing, and her head stays behind the machine handles.', 'far_strength': 1.0},
-    'dead_bug': {'extra': 'Lying on her back, one arm reaches overhead while the opposite leg extends; the other arm stays pointing straight up and the other knee stays bent above the hip. The lower back stays on the floor.', 'via_strength': 0.8},
+    'm_assisted_dip': {'extra': 'At the bottom her torso leans only slightly forward, exactly as in the drawing, and her head stays behind the machine handles.', 'far_strength': 1.0, 'via_strength': 0.9},
+    # plate 3 draws every limb low (wrong); plate 2 is the correct reach, so loop 1 -> 2 -> 1
+    'dead_bug': {'far': 2, 'via': False, 'extra': 'Lying on her back, one arm reaches overhead while the opposite leg extends; the other arm stays pointing straight up and the other knee stays bent above the hip. The lower back stays on the floor.', 'via_strength': 0.8},
     'db_thruster': {'extra': 'The red shading stays on the muscles; no loose red marks appear anywhere around her.'},
 }
 
