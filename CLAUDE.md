@@ -233,7 +233,7 @@ flutter build apk --release         # APK 빌드 (첫 빌드 5~10분)
   `~/bin/zealot-upload` 로 올림, 변경 내용이 없으면 최근 커밋 제목). 설치 페이지 `https://apps.talkverse.uk`.
 - 덮어 설치 조건(2026-10-11 확인): 맥 `android/key.properties` + `android/app/upload-keystore.jks`(별칭 `upload`)의 인증서가
   배포된 APK 와 같다(SHA-256 `72d0419d…a873`) → 맥 빌드로 덮어 설치 가능. `pubspec.yaml` 은 `1.0.0+1` 고정이라
-  **빌드할 때 `--build-number` 를 반드시 줄 것** — 규칙: 그때의 최근 CI 실행 번호보다 큰 수(배포본 2026-11-22 = 90, M6 빌드).
+  **빌드할 때 `--build-number` 를 반드시 줄 것** — 규칙: 그때의 최근 CI 실행 번호보다 큰 수(배포본 2026-11-23 = 91, M6 빌드).
 - **iOS(2026-11-10)**: `BUILD_NUMBER=<안드로이드와 같은 수> bash tools/ios_release.sh` — 맥에서 아카이브 → 자동 서명 export → App Store Connect 업로드(인터벌 카메라 표준 스크립트 복사본). 안드로이드와 항상 같이 올린다.
 - PC 백업 폴더 `D:\OneDrive\app project\gym_free\`(`gym_free-latest.apk` + 판별 파일, iOS 는 `ios\`).
 - `latest.json`처럼 한글이 들어가는 파일은 셸 heredoc 말고 에디터로 쓸 것 — 셸이 cp949로 깨뜨린다.
