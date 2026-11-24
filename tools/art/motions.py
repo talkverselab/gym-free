@@ -963,6 +963,18 @@ MOTIONS: dict[str, dict] = {
     'm_cable_crunch': {'muscles': 'abdominals', 'pairs': [
         'Her knees stay where they are and her hips do not move back. Her hands stay beside her head gripping the rope, and the rope and cable follow her head down as she curls her torso, rounding the spine, until the elbows reach mid-thigh.',
     ]},
+    'db_split_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Both shoes stay exactly where they are. She lowers straight down until the back knee is just above the floor and the front thigh is parallel to the floor; torso upright, dumbbells at her sides.',
+    ]},
+    'split_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Both shoes stay exactly where they are. She lowers straight down until the back knee is just above the floor and the front thigh is parallel to the floor; torso upright, hands on hips.',
+    ]},
+    'kb_goblet_lunge': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'The foot nearer the viewer does not move. The other foot steps far back and she lowers into a deep lunge, back knee just above the floor, kettlebell still held at the chest, torso upright.',
+    ]},
+    'm_front_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'Her shoes stay where they are. The bar stays on the front of her shoulders with the elbows high. She squats down until the thighs are parallel to the floor, torso upright.',
+    ]},
 }
 
 

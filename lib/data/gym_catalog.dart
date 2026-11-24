@@ -911,6 +911,23 @@ const List<ExerciseDef> kMachines = [
     guideEn: 'From the front of the shoulders, press the bar straight overhead. Brace the abs and glutes; do not lean back.',
     difficulty: 3,
   ),
+  // ---------- added 2026-11-25, second batch ----------
+  ExerciseDef(
+    id: 'm_front_squat',
+    weighted: true,
+    pattern: MovementPattern.lowerPush,
+    part: BodyPart.legs,
+    nameKo: '프런트 스쿼트',
+    nameEn: 'Front squat',
+    equipment: Equipment.machine,
+    countMode: CountMode.reps,
+    musclesKo: ['허벅지 앞', '엉덩이', '복근'],
+    musclesEn: ['Quads', 'Glutes', 'Abs'],
+    guideKo: '바벨을 어깨 앞쪽에 얹고 팔꿈치를 높이 든 채 허벅지가 바닥과 평행해질 때까지 앉습니다. 상체를 세워 바가 앞으로 굴러가지 않게 합니다.',
+    guideEn: 'Bar on the front of the shoulders with the elbows high; squat until the thighs are parallel. Stay upright so the bar does not roll forward.',
+    difficulty: 3,
+    lowerBody: true,
+  ),
 ];
 
 /// Machines every gym is assumed to have - pre-selected in setup.

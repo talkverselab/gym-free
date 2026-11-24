@@ -251,6 +251,10 @@ flutter:
     - assets/exercises/v_up/
     - assets/exercises/wall_sit/
     - assets/exercises/wide_pushup/
+    - assets/exercises/db_split_squat/
+    - assets/exercises/kb_goblet_lunge/
+    - assets/exercises/m_front_squat/
+    - assets/exercises/split_squat/
     - assets/exercises/band_front_raise/
     - assets/exercises/band_good_morning/
     - assets/exercises/band_straight_arm_pulldown/

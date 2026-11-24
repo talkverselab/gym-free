@@ -241,6 +241,10 @@ class ExerciseIllustration extends StatefulWidget {
     'single_leg_calf_raise': 2,
     'toe_touch_crunch': 2,
     'toes_to_bar': 2,
+    'db_split_squat': 2,
+    'kb_goblet_lunge': 2,
+    'm_front_squat': 2,
+    'split_squat': 2,
   };
 
   /// The paper colour of the plates, so the card edge matches.
