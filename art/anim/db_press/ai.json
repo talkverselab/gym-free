@@ -3,9 +3,12 @@
  "machine": "PC RTX 3090 ComfyUI",
  "keys_pinned": [
   1,
-  3,
+  "rig",
   1
  ],
- "fps": 12,
- "date": "2026-11-22"
+ "fps": 24,
+ "width": 576,
+ "quality": 85,
+ "date": "2026-11-24",
+ "guides": "rig_auto.py puppet poses (plate 1 cut by bone, fixed bone lengths) pinned at 0.35 at frames 16/32/48/64/80 of 96"
 }

@@ -57,3 +57,19 @@ ACCEPTABLE 이상만 굽는다. FAIL 이면 리뷰가 적은 고칠 점을 `RECI
   해결: 위 자세 원화 1장을 몸통·윗팔·아랫팔로 잘라 뼈 길이가 고정된 뼈대로 다시 세운 중간 자세 5장(`tools/art/rig_puppet.py`, 발끝 축 회전 14°, 손 고정, 팔꿈치 IK)을
   프레임 16·32·48·64·80 에 강도 0.35 로 고정(`rig_render.py`), 시작·끝은 원화 1(옆구리 빨강 회색 처리). 0.5 는 인형의 잘라 붙인 흔적(바닥 그림자 줄)이 따라 나옴 → 0.35.
   사용자 「3 좋아 최고화질로」 → `bake_ltx_loop.py --width 576 --quality 85 --fps 24`(1.2MB, 기본은 360/45/12). 다른 종목은 관절 좌표·조각 설정을 종목마다 넣어야 함.
+
+## 2026-11-24 — rig guides for the other local-model loops (`rig_auto.py`)
+
+The incline push-up method was made general. `tools/art/rig_auto.py` reads the joints off plate 1 with a
+pose detector (MediaPipe pose landmarker, in `build/pose-venv`), cuts plate 1 into rigid parts by nearest
+bone and re-poses them with fixed bone lengths. `rig_render.py --ex <id>` pins the five poses at 0.35.
+
+- The detector reads front views and clean side views. It failed on the far plates of db_goblet_squat,
+  db_rdl, kb_deadlift, kb_clean and db_front_raise, and on plate 1 of db_rdl and kb_clean. For those the
+  far pose is given as bone turns in degrees (`deltas`) and plate-1 joints by hand (`A`) in `CFG`.
+- Accepted and published (pack rev 33, 576 px / 24 fps): band_press, db_press, kb_press, inverted_row,
+  db_goblet_squat, db_rdl, kb_deadlift, kb_clean, db_front_raise, bicycle_hold. Body size and foot position
+  stay the same over all 12 review frames in each.
+- db_press needed a second render: stray strokes left in the guide background showed up as smudges beside
+  the arms. The background is now cleared of thin strokes near the figure.
+- towel_row failed at 0.35 (three pulls instead of one, hands slide down the towel, face touches the post).
