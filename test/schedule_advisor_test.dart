@@ -87,7 +87,8 @@ void main() {
 
   test('beating targets by a lot steps the reps up and names the lifts', () {
     final s = AcsmScheduler.generate(config());
-    final logs = regular(s, perWeek: 2, weeks: 2, over: 3);
+    // four weeks so the six-day rotation comes round to day 1 a second time
+    final logs = regular(s, perWeek: 2, weeks: 4, over: 3);
     final r = ScheduleAdvisor.run(current: s, logs: logs, today: today);
     expect(r.factor, greaterThanOrEqualTo(1.10));
     expect(r.advices.map((a) => a.key), contains('advProgress'));

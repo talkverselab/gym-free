@@ -251,6 +251,34 @@ flutter:
     - assets/exercises/v_up/
     - assets/exercises/wall_sit/
     - assets/exercises/wide_pushup/
+    - assets/exercises/band_front_raise/
+    - assets/exercises/band_good_morning/
+    - assets/exercises/band_straight_arm_pulldown/
+    - assets/exercises/cossack_squat/
+    - assets/exercises/db_bulgarian_split_squat/
+    - assets/exercises/db_concentration_curl/
+    - assets/exercises/db_deadlift/
+    - assets/exercises/db_hip_thrust/
+    - assets/exercises/db_overhead_triceps_ext/
+    - assets/exercises/db_reverse_fly/
+    - assets/exercises/db_russian_twist/
+    - assets/exercises/db_side_bend/
+    - assets/exercises/db_skull_crusher/
+    - assets/exercises/db_woodchop/
+    - assets/exercises/kb_high_pull/
+    - assets/exercises/kb_russian_twist/
+    - assets/exercises/m_barbell_curl/
+    - assets/exercises/m_barbell_row/
+    - assets/exercises/m_barbell_squat/
+    - assets/exercises/m_cable_crunch/
+    - assets/exercises/m_face_pull/
+    - assets/exercises/m_overhead_press/
+    - assets/exercises/m_straight_arm_pulldown/
+    - assets/exercises/plank_updown/
+    - assets/exercises/prone_y_raise/
+    - assets/exercises/single_leg_calf_raise/
+    - assets/exercises/toe_touch_crunch/
+    - assets/exercises/toes_to_bar/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

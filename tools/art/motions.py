@@ -878,6 +878,91 @@ MOTIONS: dict[str, dict] = {
             'She pushes the bar all the way down to the thighs, arms fully straight, triceps squeezed. Elbows stay at the sides, torso still.',
         ],
     },
+    # ------------------------------------------------ added 2026-11-25 (two key frames)
+    'cossack_squat': {'muscles': 'quadriceps, glutes, inner thighs', 'pairs': [
+        'She shifts her weight to her right and sits deep over the right heel: the right knee bends fully, the left leg stays straight out to the side with the toes pointing up, chest up, hands still clasped.',
+    ]},
+    'plank_updown': {'muscles': 'abdominals, triceps, shoulders', 'pairs': [
+        'She has pushed up onto both hands: a high plank with straight arms, hands where the elbows were, body in one straight line.',
+    ]},
+    'toe_touch_crunch': {'muscles': 'abdominals', 'pairs': [
+        'She curls the shoulders and upper back off the floor and reaches both hands up to touch the toes; legs stay vertical.',
+    ]},
+    'prone_y_raise': {'muscles': 'lower trapezius, rear shoulders', 'pairs': [
+        'Both straight arms lift off the floor as high as they go in the Y shape, thumbs up, chest lifting only slightly; legs stay on the floor.',
+    ]},
+    'db_side_bend': {'muscles': 'obliques', 'pairs': [
+        'She bends sideways at the waist toward the dumbbell side so the dumbbell slides down to the outside of the knee; hips stay still, no leaning forward.',
+    ]},
+    'db_skull_crusher': {'muscles': 'triceps', 'pairs': [
+        'She bends only the elbows and lowers the dumbbells beside her forehead; upper arms stay vertical.',
+    ]},
+    'db_concentration_curl': {'muscles': 'biceps', 'pairs': [
+        'She curls the dumbbell up to her shoulder by bending the elbow; the elbow stays braced against the inner thigh.',
+    ]},
+    'db_bulgarian_split_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'She lowers straight down on the front leg until the front thigh is parallel to the floor; the back foot stays on the bench.',
+    ]},
+    'db_hip_thrust': {'muscles': 'glutes, hamstrings', 'pairs': [
+        'She drives her hips up until the torso and thighs form a straight horizontal line, shins vertical.',
+    ]},
+    'kb_russian_twist': {'muscles': 'obliques, abdominals', 'pairs': [
+        'She rotates her torso and brings the kettlebell down beside her hip on one side.',
+    ]},
+    'm_face_pull': {'muscles': 'rear shoulders, upper back', 'pairs': [
+        'She pulls the rope to her face, elbows high and wide, hands beside her ears.',
+    ]},
+    'db_overhead_triceps_ext': {'muscles': 'triceps', 'pairs': [
+        'Her upper arms stay vertical beside her ears. She bends only the elbows so the dumbbell goes down behind her head, forearms pointing back and down, elbows pointing at the ceiling.',
+    ]},
+    'db_russian_twist': {'muscles': 'obliques, abdominals', 'pairs': [
+        'She rotates her torso and brings the dumbbell down beside her hip on one side; feet stay off the floor.',
+    ]},
+    'db_deadlift': {'muscles': 'glutes, hamstrings, quadriceps, lower back', 'pairs': [
+        'She stands up fully upright, hips and knees straight, dumbbells hanging in front of her thighs.',
+    ]},
+    'db_woodchop': {'muscles': 'obliques, abdominals', 'pairs': [
+        'She swings the dumbbell diagonally up across the body to above the opposite shoulder with straight arms, rotating the torso.',
+    ]},
+    'm_barbell_row': {'muscles': 'lats, upper back', 'pairs': [
+        'She pulls the barbell up to her lower ribs, elbows travelling back past the torso; the torso angle stays the same.',
+    ]},
+    'm_barbell_curl': {'muscles': 'biceps', 'pairs': [
+        'She curls the barbell up to her shoulders by bending the elbows; elbows stay at her sides.',
+    ]},
+    'm_barbell_squat': {'muscles': 'quadriceps, glutes', 'pairs': [
+        'She squats down until the thighs are parallel to the floor, the bar stays on her upper back, chest up.',
+    ]},
+    'm_overhead_press': {'muscles': 'shoulders, triceps', 'pairs': [
+        'She presses the barbell straight overhead until the arms are locked out.',
+    ]},
+    'single_leg_calf_raise': {'muscles': 'calves', 'pairs': [
+        'Nothing changes except the standing foot: its heel lifts high off the floor so she stands on the ball of that foot. The other leg stays bent behind her exactly as before, hands stay on the wall.',
+    ]},
+    'toes_to_bar': {'muscles': 'abdominals, hip flexors', 'pairs': [
+        'Her hands stay on the bar in the same place and her head stays the same size. She folds at the hips and lifts both straight legs up until her toes touch the bar between her hands.',
+    ]},
+    'm_straight_arm_pulldown': {'muscles': 'lats', 'pairs': [
+        'Machine and shoes unmoved; the same short straight bar. With straight arms she sweeps the bar down in an arc until it touches her thighs. The lat on the side of her ribcage stays bright red and visible behind the arm.',
+    ]},
+    'band_good_morning': {'muscles': 'hamstrings, glutes, lower back', 'pairs': [
+        'Same rear three-quarter camera — we still see her back. Shoes in exactly the same place. The band stays behind her neck and under her feet. She hinges forward at the hips with a flat back until the torso is almost parallel to the floor, knees slightly bent.',
+    ]},
+    'band_straight_arm_pulldown': {'muscles': 'lats', 'pairs': [
+        'Shoes unmoved. With straight arms she pulls both hands down in an arc until they are beside her thighs. The band runs from the top of the page down to her fists and ends inside her fists; nothing hangs below the hands.',
+    ]},
+    'band_front_raise': {'muscles': 'front shoulders', 'pairs': [
+        'Shoes unmoved, the band stays under her feet. Each hand holds one free end of the band; there is no bar, strap or handle between the hands. She raises both straight arms forward, toward the viewer, to shoulder height.',
+    ]},
+    'db_reverse_fly': {'muscles': 'rear shoulders, upper back', 'pairs': [
+        'Her torso angle and feet do not change. She raises both arms out to the sides like wings, elbows slightly bent, until the dumbbells are level with her shoulders: the near dumbbell comes toward the viewer in front of her shoulder, the far arm is mostly hidden behind the torso.',
+    ]},
+    'kb_high_pull': {'muscles': 'glutes, hamstrings, shoulders, trapezius', 'pairs': [
+        'Pure side view exactly as before, shoes unmoved. She stands up and pulls the kettlebell up to chest height with both hands; elbows end high, above the hands, pointing out. The arms do not cross the face.',
+    ]},
+    'm_cable_crunch': {'muscles': 'abdominals', 'pairs': [
+        'Her knees stay where they are and her hips do not move back. Her hands stay beside her head gripping the rope, and the rope and cable follow her head down as she curls her torso, rounding the spine, until the elbows reach mid-thigh.',
+    ]},
 }
 
 
