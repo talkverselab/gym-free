@@ -11,8 +11,12 @@ import 'update_service.dart';
 /// public releases repo the first time its big illustration is shown, then
 /// kept in the app's support directory. `tools/art/publish_anims.py` uploads
 /// them as `anim-<id>.webp` next to an `anim-manifest.json` whose `rev` goes
-/// up on every publish; a newer rev clears the cache so re-drawn exercises are
-/// fetched again.
+/// up on every publish; the manifest lists every loop with its sha1, so a newer
+/// rev drops only the loops that were re-made.
+///
+/// Since 2026-11-24 the whole pack is pulled in the background when the app
+/// starts ([syncAll]); a loop that is opened before its turn is still fetched
+/// on the spot.
 ///
 /// Everything here degrades to "show the still thumbnail": no network, no
 /// pack, a failed download — the guide still works.
@@ -23,6 +27,13 @@ class AnimPack {
   static const _base =
       'https://github.com/${UpdateService.repo}/releases/download/latest';
   static const _revFile = 'rev';
+  static const _sumsFile = 'sums.json';
+
+  /// sha1 (from the manifest) of each loop as it was downloaded.
+  final Map<String, String> _sums = {};
+
+  /// Every loop the published manifest lists, with its sha1 and size.
+  Map<String, ({String sha1, int size})> _remote = {};
 
   Directory? _dir;
   final Set<String> _local = {};
@@ -58,10 +69,51 @@ class AnimPack {
         _local.add(name.substring(0, name.length - 5));
       }
     }
+    try {
+      final sums = File('${dir.path}${Platform.pathSeparator}$_sumsFile');
+      if (await sums.exists()) {
+        (json.decode(await sums.readAsString()) as Map<String, dynamic>)
+            .forEach((k, v) => _sums[k] = '$v');
+      }
+    } catch (_) {}
     revision.value++;
-    // in the background: a re-published pack wipes the stale loops, and the
-    // widgets showing them re-fetch on the revision bump
+    // in the background: drop the loops a re-published pack replaced, then
+    // pull everything that is missing
     _revCheck = refreshRev();
+    syncAll();
+  }
+
+  /// Downloads every loop in the manifest that is not cached yet, three at a
+  /// time. Runs unattended at startup; failures are simply left for the next
+  /// start (or the first time that loop is shown).
+  Future<int> syncAll() async {
+    if (_dir == null || bulkProgress.value != null) return 0;
+    await (_revCheck ??= refreshRev());
+    final todo = _remote.keys.where((id) => !_local.contains(id)).toList();
+    if (todo.isEmpty) return 0;
+    var done = 0, failures = 0, next = 0;
+    bulkProgress.value = (0, todo.length);
+    Future<void> worker() async {
+      while (next < todo.length) {
+        final id = todo[next++];
+        if (local(id) == null && await fetch(id) == null) failures++;
+        bulkProgress.value = (++done, todo.length);
+      }
+    }
+
+    try {
+      await Future.wait([worker(), worker(), worker()]);
+    } finally {
+      bulkProgress.value = null;
+    }
+    return failures;
+  }
+
+  Future<void> _saveSums() async {
+    try {
+      await File('${_dir!.path}${Platform.pathSeparator}$_sumsFile')
+          .writeAsString(json.encode(_sums));
+    } catch (_) {}
   }
 
   File _fileFor(String exerciseId) =>
@@ -98,6 +150,11 @@ class AnimPack {
       await tmp.writeAsBytes(bytes, flush: true);
       await tmp.rename(_fileFor(exerciseId).path);
       _local.add(exerciseId);
+      final sum = _remote[exerciseId]?.sha1;
+      if (sum != null) {
+        _sums[exerciseId] = sum;
+        await _saveSums();
+      }
       return _fileFor(exerciseId);
     } catch (_) {
       _failed.add(exerciseId);
@@ -129,16 +186,47 @@ class AnimPack {
     return failures;
   }
 
-  /// Reads the published manifest; clears the cache when the pack was
-  /// re-published since these files were downloaded.
+  /// Reads the published manifest. When the pack was re-published since these
+  /// files were downloaded, deletes only the loops whose sha1 changed (a cache
+  /// from before sha1s were kept is matched by file size instead).
   Future<void> refreshRev() async {
     if (_dir == null) return;
     try {
       final raw = await _get(Uri.parse('$_base/anim-manifest.json'));
       final m = json.decode(utf8.decode(raw)) as Map<String, dynamic>;
       final rev = (m['rev'] as num?)?.toInt() ?? 0;
+      final files = (m['files'] as Map<String, dynamic>?) ?? const {};
+      _remote = {
+        for (final e in files.entries)
+          e.key: (
+            sha1: '${(e.value as Map)['sha1']}',
+            size: ((e.value as Map)['size'] as num?)?.toInt() ?? 0,
+          ),
+      };
       if (rev > _rev) {
-        await clear();
+        if (_remote.isEmpty) {
+          await clear();
+        } else {
+          for (final id in _local.toList()) {
+            final want = _remote[id];
+            final f = _fileFor(id);
+            var keep = false;
+            if (want != null) {
+              keep = _sums[id] == want.sha1 ||
+                  (_sums[id] == null && await f.length() == want.size);
+              if (keep) _sums[id] = want.sha1;
+            }
+            if (!keep) {
+              try {
+                await f.delete();
+              } catch (_) {}
+              _local.remove(id);
+              _sums.remove(id);
+            }
+          }
+          await _saveSums();
+          revision.value++;
+        }
         _rev = rev;
         await File('${_dir!.path}${Platform.pathSeparator}$_revFile')
             .writeAsString('$rev');
@@ -154,6 +242,7 @@ class AnimPack {
       if (f is File && f.path.endsWith('.webp')) await f.delete();
     }
     _local.clear();
+    _sums.clear();
     _failed.clear();
     revision.value++;
   }
