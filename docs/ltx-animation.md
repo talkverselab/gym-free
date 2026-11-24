@@ -73,3 +73,6 @@ bone and re-poses them with fixed bone lengths. `rig_render.py --ex <id>` pins t
 - db_press needed a second render: stray strokes left in the guide background showed up as smudges beside
   the arms. The background is now cleared of thin strokes near the figure.
 - towel_row failed at 0.35 (three pulls instead of one, hands slide down the towel, face touches the post).
+- towel_row retries: 0.5 gave one clean pull but carried stray marks behind the head (r2); with the cleaned
+  background the marks went but torn white patches appeared on the calves and post (r3). Not installed —
+  the app keeps the 2026-11-22 loop. Next try: paint the wall texture back under the figure instead of flat paper.
