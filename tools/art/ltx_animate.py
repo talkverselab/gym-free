@@ -56,6 +56,12 @@ RECIPES = {
     'db_thruster': {'extra': 'The red shading stays on the muscles; no loose red marks appear anywhere around her.'},
 }
 
+# plates pre-screened 2026-11-25: which plate pairs agree in size/view/equipment (far, via) + what to stress
+_SCREEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ltx_screen.json')
+if os.path.exists(_SCREEN):
+    for _k, _v in json.load(open(_SCREEN)).items():
+        RECIPES.setdefault(_k, _v)
+
 FORM = ('The whole body moves as one controlled unit with good form: joints stay aligned, no sagging, '
         'no arching, the head stays in line with the spine. Hands and feet that touch the floor, a bench '
         'or a machine never slide, and no part of the body passes through any object. ')
@@ -95,7 +101,8 @@ def prompt(ex, start, far):
     m = MOTIONS.get(ex)
     if not m:
         raise SystemExit(f'no motion sentences for {ex} in motions.py')
-    pairs = m['pairs'] if start <= far else list(reversed(m['pairs']))
+    # only the sentences between the pinned plates (a recipe may stop short of the last plate)
+    pairs = m['pairs'][start - 1:far - 1] if start <= far else list(reversed(m['pairs'][far - 1:start - 1]))
     if start > far:
         pairs = [f'(Reverse of: {p})' for p in pairs]
     return TEMPLATE.format(muscles=m['muscles'], moves=' '.join(pairs), form=FORM + (extra + ' ' if extra else ''))
@@ -157,7 +164,8 @@ def render(ex, seeds, strength_far):
         mids = [(pf, SEC / 2, strength_far)]
         # a 3-plate exercise also pins the in-between plate on the way down and up
         if n >= 3 and r.get('via', True):
-            via = sorted({1, n} ^ set(range(1, n + 1)))[0] if n > 2 else None
+            via = r['via'] if isinstance(r.get('via'), int) and r.get('via') is not True else (
+                sorted({start, far} ^ set(range(1, n + 1)))[0] if n > 2 else None)
             if via:
                 pv = padded_plate(ex, via, tmp)
                 mids = [(pv, SEC / 4, vs), (pf, SEC / 2, strength_far), (pv, 3 * SEC / 4, vs)]

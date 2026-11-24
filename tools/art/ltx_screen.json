@@ -1,0 +1,197 @@
+{
+ "m_ab_crunch": {
+  "far": 3,
+  "extra": "Her hips stay on the seat and her feet stay behind the ankle rollers; only the torso and the handle arm curl forward and down.",
+  "via": false
+ },
+ "m_assisted_pullup": {
+  "far": 2,
+  "extra": "The knee platform rises with her on its post; the base and the overhead handles stay fixed; her hands never leave the handles.",
+  "via": false
+ },
+ "m_back_extension": {
+  "far": 3,
+  "extra": "Her feet stay locked under the rollers; the bench does not move; she only hinges at the hips.",
+  "via": 2
+ },
+ "m_biceps_curl": {
+  "far": 3,
+  "extra": "Her elbows stay pinned at her sides; feet and the floor pulley do not move; only the forearms swing the bar up.",
+  "via": false
+ },
+ "m_calf_raise": {
+  "far": 2,
+  "extra": "The balls of her feet never leave the block; hands stay on the hips; the body only rises a few centimetres straight up.",
+  "via": false
+ },
+ "m_decline_press": {
+  "far": 3,
+  "extra": "Her back stays on the pad; both feet stay planted; both arms extend together; the bench does not move.",
+  "via": 2
+ },
+ "m_dip_machine": {
+  "far": 3,
+  "extra": "The handle keeps its shape and size and moves straight down; her torso stays upright on the seat; feet planted.",
+  "via": 2
+ },
+ "m_glute_kickback": {
+  "far": 2,
+  "extra": "Her front foot never leaves the platform; torso and hands stay fixed; only the rear leg lifts and swings back.",
+  "via": false
+ },
+ "m_hip_thrust": {
+  "far": 3,
+  "extra": "Her shoulders stay on the bench; feet stay flat in place; the weight rides on the hips as they lift.",
+  "via": 2
+ },
+ "m_incline_press": {
+  "far": 3,
+  "extra": "Her back stays on the pad; feet planted; both handles rise together from the shoulders to overhead.",
+  "via": false
+ },
+ "m_lat_pulldown": {
+  "far": 3,
+  "extra": "Her hips stay on the seat and thighs under the pad; the cable stays vertical above the centre of the bar.",
+  "via": 2
+ },
+ "m_lateral_raise": {
+  "far": 3,
+  "extra": "Her feet and torso do not move; the arms rise only to shoulder height.",
+  "via": 2
+ },
+ "m_leg_extension": {
+  "far": 3,
+  "extra": "Her hips and back stay on the seat; hands stay on the side grips; the pad stays on the shins as the lower legs swing up.",
+  "via": 2
+ },
+ "m_leg_press": {
+  "far": 3,
+  "extra": "Her feet never leave the footplate; the footplate and the back pad do not move; starting with the legs extended, only the knees fold toward the chest and extend again.",
+  "via": false
+ },
+ "m_low_row": {
+  "far": 3,
+  "extra": "Her feet stay on the footplate; hips stay on the seat; the handles travel straight back to the stomach.",
+  "via": 2
+ },
+ "m_pec_deck": {
+  "far": 3,
+  "extra": "Her back stays on the pad; feet planted; the two arm pads keep their size and swing together in front of the chest.",
+  "via": 2
+ },
+ "m_preacher_curl": {
+  "far": 3,
+  "extra": "One single bar with two hex ends throughout; her upper arms stay on the pad; torso, bench and feet do not move.",
+  "via": false
+ },
+ "m_rdl": {
+  "far": 3,
+  "extra": "Her feet stay planted; the bar slides straight down the legs.",
+  "via": 2
+ },
+ "m_rear_delt": {
+  "far": 3,
+  "extra": "Torso, seat and feet do not move; only the arms open outward at shoulder height.",
+  "via": 2
+ },
+ "m_rowing": {
+  "far": 3,
+  "extra": "Her feet stay strapped to the footplate; the rail and seat stay where they are; the legs extend only partly while the handle comes to the lower chest.",
+  "via": false
+ },
+ "m_seated_row_machine": {
+  "far": 3,
+  "extra": "Her chest stays on the pad; the weight plates and frame are fixed; feet stay on the footrest.",
+  "via": false
+ },
+ "m_seated_row": {
+  "far": 2,
+  "extra": "No cable appears; hips stay on the seat; feet stay on the footplate; the weight stack does not move.",
+  "via": false
+ },
+ "m_shoulder_press": {
+  "far": 3,
+  "extra": "Her back stays on the pad; the handles travel straight up; legs and feet do not move.",
+  "via": false
+ },
+ "m_smith_bench": {
+  "far": 3,
+  "extra": "The bar stays horizontal and the same length, moving straight down and up; head, hips and feet stay in place.",
+  "via": false
+ },
+ "m_smith_incline_press": {
+  "far": 3,
+  "extra": "The bar moves straight down the vertical rails; her back stays on the bench; feet do not move.",
+  "via": 2
+ },
+ "m_smith_lunge": {
+  "far": 2,
+  "extra": "Both feet stay planted; the hips drop straight down; the bar slides down the rails with the shoulders.",
+  "via": false
+ },
+ "m_smith_overhead_press": {
+  "far": 3,
+  "extra": "The bar travels straight up the rails; the weight plates keep their size; her back stays on the bench; feet do not move.",
+  "via": 2
+ },
+ "m_smith_squat": {
+  "far": 3,
+  "extra": "Her feet stay planted, heels flat; the bar moves straight down; the post and its bracket do not move.",
+  "via": false
+ },
+ "m_stepper": {
+  "far": 3,
+  "extra": "The machine, both steps and rails are completely fixed; the front foot stays on the upper step; hands stay on the rails; she does not swap legs.",
+  "via": 2
+ },
+ "m_tbar_row": {
+  "far": 3,
+  "extra": "The pole base stays fixed on the floor; feet and legs do not move; her back stays flat.",
+  "via": 2
+ },
+ "m_triceps_pushdown": {
+  "far": 3,
+  "extra": "Her elbows stay pinned to the sides; torso and feet still; the cable stays attached to the bar; the tower does not move.",
+  "via": 2
+ },
+ "db_triceps_kickback": {
+  "far": 3,
+  "extra": "Her upper arm stays pinned along the torso, only the forearm swings back; the bench, the support hand and the feet never move; the dumbbell ends vertical behind the hip.",
+  "via": false
+ },
+ "dead_hang": {
+  "far": 3,
+  "extra": "Her hands and the bar are fixed; only the shoulders sink a little and the legs sway slightly.",
+  "via": false
+ },
+ "glute_kickback_bw": {
+  "far": 2,
+  "extra": "Both hands and the supporting knee stay planted and the back stays flat; the bent leg lifts until the thigh is level, sole to the ceiling.",
+  "via": false
+ },
+ "high_knees": {
+  "far": 2,
+  "extra": "She stays on the spot; the standing foot never slides or hops; the knee drives to hip height while the opposite arm swings forward.",
+  "via": false
+ },
+ "muscle_up": {
+  "far": 2,
+  "extra": "Her hands never move on the bar and the bar stays fixed; the body rises straight up, elbows driving down and back.",
+  "via": false
+ },
+ "nordic_curl": {
+  "far": 3,
+  "extra": "Her knees, shins and strapped ankles stay exactly where they are; she tips forward from the knees.",
+  "via": false
+ },
+ "plank_shoulder_tap": {
+  "far": 2,
+  "extra": "The supporting hand and both feet stay planted; the hips do not rock or rotate; only one hand leaves the floor, taps the shoulder and returns.",
+  "via": false
+ },
+ "single_leg_bridge": {
+  "far": 2,
+  "extra": "The planted foot, shoulders and both arms stay on the floor; the hips press up and lower; the raised leg stays straight.",
+  "via": false
+ }
+}

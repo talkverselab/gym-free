@@ -41,6 +41,12 @@ CFG = {
     'kb_deadlift': {'view': 'side', 'deltas': {'shin': 8, 'thigh': -37, 'torso': 88}},
     'inverted_row': {'view': 'side', 'pin_hands': True}, 'towel_row': {'view': 'side', 'pin_hands': True},
     'bicycle_hold': {'view': 'front', 'anchor': 'hips'},
+    # 2026-11-24 night: Kling loops whose body size changed most (measured by limb length over the frames)
+    'pushup': {'view': 'side', 'pin_hands': True}, 'diamond_pushup': {'view': 'side', 'pin_hands': True},
+    'wide_pushup': {'view': 'side', 'pin_hands': True, 'far': 2},
+    'good_morning_bw': {'view': 'side', 'deltas': {'shin': 4, 'thigh': 18, 'torso': -75, 'up': -75, 'fore': -75}},
+    'kb_swing': {'view': 'side'}, 'glute_bridge': {'view': 'side'}, 'band_glute_bridge': {'view': 'side'},
+    'db_bent_row': {'view': 'side', 'deltas': {'up': -65, 'fore': 15}},
 }
 IDX = {'sh': (11, 12), 'el': (13, 14), 'wr': (15, 16), 'hip': (23, 24), 'kn': (25, 26), 'ank': (27, 28), 'toe': (31, 32)}
 _det = None
