@@ -76,7 +76,12 @@ def main() -> int:
     ap.add_argument('--keys', default='3,1')
     ap.add_argument('--hold', type=float, default=0.3, help='seconds kept still at the turn-around')
     ap.add_argument('--install', action='store_true')
+    ap.add_argument('--width', type=int, default=None, help='output width (default 360); the clip itself is ~580 px wide after the crop')
+    ap.add_argument('--quality', type=int, default=None, help='WebP quality (default 45)')
+    ap.add_argument('--fps', type=int, default=None, help='output frame rate (default 12; the clip is 24)')
     a = ap.parse_args()
+    global WIDTH, QUALITY, FPS_OUT
+    WIDTH, QUALITY, FPS_OUT = a.width or WIDTH, a.quality or QUALITY, a.fps or FPS_OUT
     ka, kb = (int(x) for x in a.keys.split(','))
 
     cap = cv2.VideoCapture(a.clip)
@@ -126,7 +131,7 @@ def main() -> int:
         shutil.copy(webp, os.path.join(adir, 'anim.webp'))
         with open(os.path.join(adir, 'ai.json'), 'w') as fh:
             json.dump({'backend': 'ltx-2.5-local', 'machine': 'PC RTX 3090 ComfyUI',
-                       'keys_pinned': [ka, kb, ka], 'fps': FPS_OUT,
+                       'keys_pinned': [ka, kb, ka], 'fps': FPS_OUT, 'width': WIDTH, 'quality': QUALITY,
                        'date': '2026-11-22'}, fh, indent=1)
         print('installed', adir)
     return 0

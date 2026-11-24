@@ -2,10 +2,13 @@
  "backend": "ltx-2.5-local",
  "machine": "PC RTX 3090 ComfyUI",
  "keys_pinned": [
-  3,
   1,
-  3
+  "rig",
+  1
  ],
- "fps": 12,
- "date": "2026-11-22"
+ "fps": 24,
+ "width": 576,
+ "quality": 85,
+ "date": "2026-11-24",
+ "guides": "rig puppet from plate 1, 5 poses pinned at 0.35 (tools/art/rig_puppet.py)"
 }
