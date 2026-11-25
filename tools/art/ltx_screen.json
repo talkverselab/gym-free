@@ -156,7 +156,7 @@
  },
  "db_triceps_kickback": {
   "far": 3,
-  "extra": "Her upper arm stays pinned along the torso, only the forearm swings back; the bench, the support hand and the feet never move; the dumbbell ends vertical behind the hip.",
+  "extra": "Her upper arm stays pinned along the torso, only the forearm swings back; the bench, the support hand and the feet never move; the dumbbell ends vertical behind the hip. The dumbbell is one rigid piece with a handle between two heads and the hand stays closed on the handle in every frame.",
   "via": false
  },
  "dead_hang": {
@@ -166,7 +166,7 @@
  },
  "glute_kickback_bw": {
   "far": 2,
-  "extra": "Both hands and the supporting knee stay planted and the back stays flat; the bent leg lifts until the thigh is level, sole to the ceiling.",
+  "extra": "Both hands and the supporting knee stay planted and the back stays flat; the bent leg lifts until the thigh is level, sole to the ceiling. She has exactly two legs: one knee stays on the floor, the other leg lifts back and up slowly; no extra leg appears.",
   "via": false
  },
  "high_knees": {
@@ -193,5 +193,40 @@
   "far": 2,
   "extra": "The planted foot, shoulders and both arms stay on the floor; the hips press up and lower; the raised leg stays straight.",
   "via": false
+ },
+ "plank_updown": {
+  "far": 2,
+  "via": false,
+  "extra": "She goes from a forearm plank to a straight-arm plank by placing one hand at a time under the shoulder and pressing up; the hips stay level and the chest never lowers toward the floor; this is not a push-up."
+ },
+ "toe_touch_crunch": {
+  "far": 2,
+  "via": false,
+  "extra": "Both legs stay straight and vertical the whole time and do not move; only the shoulders lift off the floor as the hands reach to the toes. Her face stays a clean pencil drawing."
+ },
+ "db_concentration_curl": {
+  "far": 2,
+  "via": false,
+  "extra": "Only the forearm of the working arm moves, bending at the elbow; the upper arm stays against the inner thigh; the hand stays closed on the dumbbell handle and the dumbbell keeps its shape; both legs stay still."
+ },
+ "kb_russian_twist": {
+  "far": 2,
+  "via": false,
+  "extra": "The kettlebell is rigid cast iron and never changes shape; both hands stay closed on its handle the whole time; it travels in an arc in front of the belly and never overlaps the torso."
+ },
+ "db_russian_twist": {
+  "far": 2,
+  "via": false,
+  "extra": "Her head and shoulders stay at the same height above the floor the whole time; she never lies down; only the shoulders rotate; one single slow twist to the side and back; the dumbbell keeps its shape."
+ },
+ "db_woodchop": {
+  "far": 2,
+  "via": false,
+  "extra": "Slow controlled lift; every frame is a crisp pencil drawing; the arms pass in front of the chest and never cover the face; the dumbbell outline stays sharp and whole."
+ },
+ "m_barbell_curl": {
+  "far": 2,
+  "via": false,
+  "extra": "The barbell is rigid and keeps exactly the same size and angle; both plates stay the same size. Both hands stay closed around the bar the whole time. The upper arms do not move; only the forearms rotate at the elbow. Slow, every frame a crisp pencil drawing."
  }
 }

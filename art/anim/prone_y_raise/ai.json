@@ -1,0 +1,13 @@
+{
+ "backend": "ltx-2.5-local",
+ "machine": "PC RTX 3090 ComfyUI",
+ "keys_pinned": [
+  1,
+  2,
+  1
+ ],
+ "fps": 24,
+ "width": 576,
+ "quality": 85,
+ "date": "2026-11-22"
+}
