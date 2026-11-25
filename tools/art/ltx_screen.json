@@ -238,5 +238,15 @@
   "far": 2,
   "via": false,
   "extra": "She raises slowly and steadily; fists and forearms stay sharp and solid in every frame; the arms stay straight and go forward, not out to the sides."
+ },
+ "m_barbell_row": {
+  "far": 2,
+  "via": false,
+  "extra": "The barbell is rigid and keeps exactly the same length and plate size; the grip width does not change; her feet and back angle stay fixed; only the arms pull the bar up to the lower ribs."
+ },
+ "band_straight_arm_pulldown": {
+  "far": 2,
+  "via": false,
+  "extra": "The band stays anchored at the same point at the top and its ends stay in her fists; the arms stay straight and sweep forward and down in front of her, not out to the sides; feet and torso do not move."
  }
 }
