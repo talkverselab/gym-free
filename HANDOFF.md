@@ -72,6 +72,22 @@
 
 # 다음에 할 내용 (2026-10-11)
 
+## 2026-11-25 중단 지점 (사용자: "내일까지 쉽세")
+
+- 배포: 빌드 93(Android Zealot + iOS TestFlight), 애니메이션 팩 rev 37. 신규 32종목 반영.
+- LTX(3090) 결과: 선별분 37종목 중 2, 신규 28종목 중 6 통과 → AI 영상 8종목
+  (m_incline_press, m_lateral_raise, prone_y_raise, db_skull_crusher, db_hip_thrust, db_deadlift, m_barbell_squat, kb_high_pull).
+  옛 기구 원화는 시작·끝 그림이 서로 달라 대부분 탈락 — 원화 재작업이 먼저.
+- 내일 3090(문법 세션에 「3090 요청」 → 「시작하세요」 뒤):
+  1. `build/ltx-anim/fill_batch.sh 9999 $(cat build/ltx-anim/rest3.txt) >> build/ltx-anim/fill3.log` (신규 4 + 새 끝 그림 2)
+  2. `SEED=31 build/ltx-anim/fill_batch_seed.sh 9999 $(cat build/ltx-anim/reseed.txt) >> build/ltx-anim/fill4.log` (재시도 12, 문장은 `tools/art/ltx_screen.json`)
+  3. X_s*.jpg 를 검토 에이전트(전체 크기, 8개씩)로 심사 → 통과분 `bake_ltx_loop.py … --install` → `publish_anims.py` → 커밋. 끝나면 free + 「3090 끝」.
+  ComfyUI 는 PC 램이 1~2GB 로 떨어지면 멈추거나 "aimdo memory compile error" 로 죽는다(문법 세션이 재시작).
+- 끝 그림 재작업(M4 Grok, `build/new-ex/jobs_far4.json` 방식): 탈락 5 — cossack_squat, db_side_bend(발만 밀림), db_bulgarian_split_squat,
+  m_face_pull, db_overhead_triceps_ext. 양쪽 다 새로 필요: m_overhead_press, m_straight_arm_pulldown, db_reverse_fly, toes_to_bar(중간 그림).
+- 바뀐 썸네일 2장(m_barbell_row, band_straight_arm_pulldown thumb-2)은 다음 앱 빌드에 들어감.
+- 미확인: 실제 폰에서 신규 종목 재생·횟수 세기. 그 뒤: Kling 교체, 옛 원화 재작업.
+
 ## 현재 상태
 - **원화**: 172종목 전부 있음. Grok 29~33차까지 반영 — 29~32차 35종목·68프레임(`ff42c08`), 33차 7종목·16프레임(`3bdd52b`).
   판정 근거는 `docs/grok-prompt-round33.md`·`round34.md` 머리말, 비교 시트 `build/grok29_32_sheets/`·`build/grok33_sheets/`(git 밖).
