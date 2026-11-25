@@ -228,5 +228,15 @@
   "far": 2,
   "via": false,
   "extra": "The barbell is rigid and keeps exactly the same size and angle; both plates stay the same size. Both hands stay closed around the bar the whole time. The upper arms do not move; only the forearms rotate at the elbow. Slow, every frame a crisp pencil drawing."
+ },
+ "band_good_morning": {
+  "far": 2,
+  "via": false,
+  "extra": "Only one strand of band is visible, in front of her legs from the fists to the front shoe; nothing appears behind the heels or calves. Her face and cap stay sharp; she moves slowly."
+ },
+ "band_front_raise": {
+  "far": 2,
+  "via": false,
+  "extra": "She raises slowly and steadily; fists and forearms stay sharp and solid in every frame; the arms stay straight and go forward, not out to the sides."
  }
 }
