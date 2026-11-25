@@ -72,6 +72,12 @@
 
 # 다음에 할 내용 (2026-10-11)
 
+## 2026-11-26 Grok 작업 중지 (사용자 지시, uk 가 전 세션에 전달: "모든세션전달 그록 작업 중지")
+- **Grok 은 사용자가 다시 하라고 할 때까지 보내지 않는다**(그림·영상 프롬프트 전부, 짐프리 포함). 지시를 받은 시점에 짐프리 Grok 배치·M4 크롬(9243)은 돌고 있지 않았다.
+- 멈춘 지점: 끝 그림 재작업 4차(`build/new-ex/jobs_far4.json`, 7종목)까지 끝. 반영 2종목(m_barbell_row, band_straight_arm_pulldown). **남은 것(미전송)**: 끝 그림 5종목 cossack_squat·db_side_bend·db_bulgarian_split_squat·m_face_pull·db_overhead_triceps_ext, 두 장 모두 4종목 m_overhead_press·m_straight_arm_pulldown·db_reverse_fly·toes_to_bar, 옛 기구 원화.
+- Grok 이 필요 없는 일(3090 LTX 렌더 18종목)은 이 지시와 무관 — 아래 11-25 목록대로.
+- 11-25 밤 로컬 FLUX.2 klein 4B 시험(사용자 지시): 참고 그림을 주면 화풍은 지키지만 자세를 바꾸지 못함(28장 중 사용 가능 0). 결과 PC `E:\models\flux_gymfree\`. 끝 그림 대체 수단으로는 부적합.
+
 ## 2026-11-25 중단 지점 (사용자: "내일까지 쉽세")
 
 - 배포: 빌드 93(Android Zealot + iOS TestFlight), 애니메이션 팩 rev 37. 신규 32종목 반영.
