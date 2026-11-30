@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
+import '../data/motion_fit.dart';
 import '../models/models.dart';
+import '../services/count_voice.dart';
 import '../widgets/exercise_illustration.dart';
 import 'exercise_detail_screen.dart';
 import 'session_screen.dart';
@@ -22,6 +24,15 @@ class BriefingScreen extends StatefulWidget {
 
 class _BriefingScreenState extends State<BriefingScreen> {
   bool _pocket = false;
+  VoiceCount _voice = CountVoice.mode;
+
+  @override
+  void initState() {
+    super.initState();
+    CountVoice.load().then((m) {
+      if (mounted) setState(() => _voice = m);
+    });
+  }
 
   Future<void> _go() async {
     final nav = Navigator.of(context);
@@ -40,7 +51,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
     for (final it in items) {
       final def = exerciseByIdOrNull(it.exerciseId);
       if (def == null || def.countMode == CountMode.time) continue;
-      def.repSpec != null ? auto++ : manual++;
+      (_pocket ? pocketCounts(def) : def.repSpec != null) ? auto++ : manual++;
     }
     return Scaffold(
       appBar: AppBar(
@@ -69,11 +80,11 @@ class _BriefingScreenState extends State<BriefingScreen> {
                   Text(_pocket ? S.t('brPocketSub') : S.t('brCameraSub'),
                       style: const TextStyle(
                           color: GfColors.textDim, fontSize: 13, height: 1.5)),
-                  if (!_pocket && manual > 0) ...[
+                  if (manual > 0) ...[
                     const SizedBox(height: 6),
                     Text(
                         S
-                            .t('brAutoNote')
+                            .t(_pocket ? 'brPocketNote' : 'brAutoNote')
                             .replaceFirst('{a}', '$auto')
                             .replaceFirst('{m}', '$manual'),
                         style: const TextStyle(
@@ -81,7 +92,45 @@ class _BriefingScreenState extends State<BriefingScreen> {
                             fontSize: 13,
                             height: 1.5)),
                   ],
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 22),
+                  Text(S.t('brVoice'),
+                      style: const TextStyle(
+                          color: GfColors.textDim,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<VoiceCount>(
+                      segments: [
+                        ButtonSegment(
+                            value: VoiceCount.off,
+                            label: Text(S.t('voiceOff'))),
+                        ButtonSegment(
+                            value: VoiceCount.all,
+                            label: Text(S.t('voiceAll'))),
+                        ButtonSegment(
+                            value: VoiceCount.lastThree,
+                            label: Text(S.t('voiceLast3'))),
+                        ButtonSegment(
+                            value: VoiceCount.lastOnly,
+                            label: Text(S.t('voiceLast'))),
+                      ],
+                      selected: {_voice},
+                      showSelectedIcon: false,
+                      style: const ButtonStyle(
+                          visualDensity: VisualDensity.compact),
+                      onSelectionChanged: (v) {
+                        setState(() => _voice = v.first);
+                        CountVoice.save(v.first);
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(S.t('brVoiceSub'),
+                      style: const TextStyle(
+                          color: GfColors.textDim, fontSize: 12, height: 1.4)),
+                  const SizedBox(height: 22),
                   Text(S.t('brOrder'),
                       style: const TextStyle(
                           color: GfColors.textDim,
@@ -154,7 +203,7 @@ class _BriefingScreenState extends State<BriefingScreen> {
         ? ''
         : def.countMode == CountMode.time
             ? S.t('tdTimer')
-            : (_pocket || def.repSpec != null)
+            : (_pocket ? pocketCounts(def) : def.repSpec != null)
                 ? S.t('tdAuto')
                 : S.t('tdManual');
     return InkWell(

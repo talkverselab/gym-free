@@ -12,6 +12,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
+import '../data/motion_fit.dart';
 import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
 import '../logic/motion_rep_counter.dart';
@@ -20,6 +21,7 @@ import '../logic/pose_recorder.dart';
 import '../logic/rep_counter.dart';
 import '../logic/rest_detector.dart';
 import '../models/models.dart';
+import '../services/count_voice.dart';
 import '../widgets/body_silhouette_painter.dart';
 import '../widgets/skeleton_painter.dart';
 import 'session_review_screen.dart';
@@ -111,6 +113,7 @@ class _SessionScreenState extends State<SessionScreen> {
   bool _countChosen = false;
   final MotionRepCounter _motion = MotionRepCounter();
   StreamSubscription<AccelerometerEvent>? _accel;
+  StreamSubscription<GyroscopeEvent>? _gyro;
 
   /// Seconds left before pocket counting starts — time to put the phone
   /// away and get into position.
@@ -122,6 +125,14 @@ class _SessionScreenState extends State<SessionScreen> {
 
   bool get _pocket => _countWith == _CountWith.pocket;
 
+  /// Pocket mode on a move the pocket cannot feel (arms only): nothing is
+  /// counted, the screen stays unlocked and the set ends with a tap.
+  bool get _pocketStill =>
+      _pocket && !_isTimeMode && motionFitOf(_exercise) == MotionFit.still;
+
+  /// Says the count when the voice setting covers this rep.
+  void _sayRep(int n) => CountVoice.rep(n, _planned.targetReps);
+
   PlannedExercise get _planned => widget.day.items[_exerciseIdx];
   ExerciseDef get _exercise => exerciseById(_planned.exerciseId);
   bool get _isTimeMode => _exercise.countMode == CountMode.time;
@@ -132,6 +143,7 @@ class _SessionScreenState extends State<SessionScreen> {
     Storage.loadPrivacyMode().then((on) {
       if (mounted) setState(() => _privacy = on);
     });
+    CountVoice.load();
     _detector = _makeDetector(accurate: true);
     WakelockPlus.enable();
     _initCamera();
@@ -343,21 +355,34 @@ class _SessionScreenState extends State<SessionScreen> {
   void _beginPocketSet() {
     _phase = _Phase.working;
     _setStartedAt = DateTime.now();
-    _locked = true;
+    _locked = !_pocketStill;
+    _motion.fit = motionFitOf(_exercise);
     _motion.reset();
     _buzz(1);
     _accel ??= accelerometerEventStream(
       samplingPeriod: SensorInterval.gameInterval,
     ).listen(_onAccel);
+    // a thigh that only turns (leg extension) shows up in the gyroscope
+    _gyro ??= gyroscopeEventStream(
+      samplingPeriod: SensorInterval.gameInterval,
+    ).listen(_onGyro, onError: (_) {});
   }
 
   void _onAccel(AccelerometerEvent e) {
-    if (!_pocket || _isTimeMode) return;
-    final hit = _motion.add(e.x, e.y, e.z);
-    if (!hit) return;
+    if (!_pocket || _isTimeMode || _pocketStill) return;
+    if (_motion.add(e.x, e.y, e.z)) _onMotionRep();
+  }
+
+  void _onGyro(GyroscopeEvent e) {
+    if (!_pocket || _isTimeMode || _pocketStill) return;
+    if (_motion.addGyro(e.x, e.y, e.z)) _onMotionRep();
+  }
+
+  void _onMotionRep() {
     switch (_phase) {
       case _Phase.working:
         HapticFeedback.mediumImpact();
+        _sayRep(_motion.reps);
         if (_motion.reps >= _planned.targetReps) _completeSet();
       case _Phase.resting:
         // moving again after a real pause means the next set has begun —
@@ -369,6 +394,7 @@ class _SessionScreenState extends State<SessionScreen> {
         _resumeFromRest();
         _motion.reps = 1;
         HapticFeedback.mediumImpact();
+        _sayRep(1);
       case _Phase.ready:
       case _Phase.done:
         break;
@@ -379,6 +405,8 @@ class _SessionScreenState extends State<SessionScreen> {
   Future<void> _stopMotion() async {
     await _accel?.cancel();
     _accel = null;
+    await _gyro?.cancel();
+    _gyro = null;
   }
 
   /// Long buzzes the pocket can feel: one per rep is a tap, two means the
@@ -537,7 +565,9 @@ class _SessionScreenState extends State<SessionScreen> {
                 _completeSet();
               }
             } else if (_repCounter != null) {
+              final before = _repCounter!.reps;
               _repCounter!.update(pose);
+              if (_repCounter!.reps > before) _sayRep(_repCounter!.reps);
               if (_repCounter!.reps >= _planned.targetReps) {
                 _completeSet();
               }
@@ -569,7 +599,9 @@ class _SessionScreenState extends State<SessionScreen> {
         : now.difference(_setStartedAt!).inMilliseconds / 1000.0;
     final int reps;
     if (_pocket) {
-      reps = _isTimeMode ? _pocketHeldSec : _motion.reps;
+      reps = _isTimeMode
+          ? _pocketHeldSec
+          : (_pocketStill ? _planned.targetReps : _motion.reps);
     } else {
       reps = _isTimeMode
           ? _holdCounter.heldSec.round()
@@ -675,6 +707,8 @@ class _SessionScreenState extends State<SessionScreen> {
     _uiTick?.cancel();
     _pocketTimer?.cancel();
     _accel?.cancel();
+    _gyro?.cancel();
+    CountVoice.stop();
     WakelockPlus.disable();
     _camera?.dispose();
     _detector.close();
@@ -947,7 +981,8 @@ class _SessionScreenState extends State<SessionScreen> {
     final progress = target <= 0 ? 0.0 : (current / target).clamp(0.0, 1.0);
     final hit = !ready && target > 0 && current >= target;
     final accent = hit ? GfColors.cyan : GfColors.neon;
-    final manual = !_pocket && _repCounter == null && !_isTimeMode;
+    final manual =
+        _pocketStill || (!_pocket && _repCounter == null && !_isTimeMode);
 
     return SafeArea(
       child: Container(
@@ -1044,7 +1079,11 @@ class _SessionScreenState extends State<SessionScreen> {
             if (!ready && (_pocket || manual)) ...[
               const SizedBox(height: 8),
               Text(
-                _pocket ? S.t('pocketMissedHint') : S.t('manualCountHint'),
+                _pocketStill
+                    ? S.t('pocketStillHint')
+                    : _pocket
+                        ? S.t('pocketMissedHint')
+                        : S.t('manualCountHint'),
                 style: const TextStyle(color: GfColors.textDim, fontSize: 12),
               ),
             ],
@@ -1393,7 +1432,11 @@ class _SessionScreenState extends State<SessionScreen> {
               Text(
                 ready
                     ? S.t('pocketPutAway')
-                    : S.t(_isTimeMode ? 'pocketTiming' : 'pocketCounting'),
+                    : S.t(_isTimeMode
+                        ? 'pocketTiming'
+                        : _pocketStill
+                            ? 'pocketStill'
+                            : 'pocketCounting'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: GfColors.textDim,

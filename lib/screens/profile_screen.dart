@@ -11,6 +11,7 @@ import '../services/auth_service.dart';
 import '../services/update_service.dart';
 import 'login_screen.dart';
 import 'onboarding_screen.dart';
+import 'motion_test_screen.dart';
 import 'schedule_setup_screen.dart';
 import 'trainer_profile_screen.dart';
 import 'trainers_screen.dart';
@@ -184,6 +185,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   .t('infoDataSub')
                   .replaceFirst('{s}', '$_sessions')
                   .replaceFirst('{l}', '$_logs'),
+            ),
+            _tile(
+              icon: Icons.vibration,
+              title: S.t('mtTitle'),
+              subtitle: S.t('mtSub'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => const MotionTestScreen())),
             ),
             _tile(
               icon: Icons.cloud_upload_outlined,

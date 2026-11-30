@@ -48,6 +48,7 @@ int simulate({
 }
 
 void main() {
+  limbTests();
   test('counts a clean set of squats', () {
     expect(simulate(reps: 10), 10);
   });
@@ -90,5 +91,94 @@ void main() {
       t = t.add(const Duration(milliseconds: 20));
     }
     expect(c.reps, 0);
+  });
+}
+
+/// A phone on a thigh that only turns (leg extension) or only slides
+/// sideways (leg press sled): no vertical push at all.
+int simulateLimb({
+  required int reps,
+  required MotionFit fit,
+  bool turn = true,
+  double amp = 2.0,
+  int repMs = 2400,
+  int restMs = 400,
+  double noise = 0.1,
+}) {
+  final c = MotionRepCounter(fit: fit);
+  final rnd = math.Random(11);
+  double n() => (rnd.nextDouble() - 0.5) * 2 * noise;
+  var t = DateTime(2026, 1, 1);
+  const dt = Duration(milliseconds: 20);
+  void feed(double s) {
+    if (turn) {
+      c.add(n(), n(), 9.81 + n(), at: t);
+      // turning about a slanted axis, as a tilted phone would see it
+      c.addGyro(s * 0.6 + n() * 0.2, s * 0.8 + n() * 0.2, n() * 0.2, at: t);
+    } else {
+      c.add(s * 0.8 + n(), s * 0.6 + n(), 9.81 + n(), at: t);
+      c.addGyro(n() * 0.2, n() * 0.2, n() * 0.2, at: t);
+    }
+    t = t.add(dt);
+  }
+
+  for (var i = 0; i < 50; i++) {
+    feed(0);
+  }
+  for (var r = 0; r < reps; r++) {
+    final k = repMs ~/ 20;
+    for (var i = 0; i < k; i++) {
+      // out (one way), back (the other way)
+      feed(amp * math.sin(2 * math.pi * i / k));
+    }
+    for (var i = 0; i < restMs ~/ 20; i++) {
+      feed(0);
+    }
+  }
+  return c.reps;
+}
+
+void limbTests() {
+  test('a turning thigh is counted for limb exercises', () {
+    expect(simulateLimb(reps: 10, fit: MotionFit.limb), 10);
+    expect(simulateLimb(reps: 6, fit: MotionFit.limb, amp: 1.0, repMs: 3500),
+        6);
+  });
+
+  test('a sideways slide is counted for limb exercises', () {
+    expect(simulateLimb(reps: 8, fit: MotionFit.limb, turn: false, amp: 2.5),
+        8);
+  });
+
+  test('body exercises ignore turning and sliding', () {
+    expect(simulateLimb(reps: 8, fit: MotionFit.body), 0);
+    expect(simulateLimb(reps: 8, fit: MotionFit.body, turn: false), 0);
+  });
+
+  test('a still leg is not counted', () {
+    expect(simulateLimb(reps: 0, fit: MotionFit.limb, noise: 0.3), 0);
+  });
+
+  test('a squat with the thigh turning counts once per rep', () {
+    final c = MotionRepCounter(fit: MotionFit.limb);
+    var t = DateTime(2026, 1, 1);
+    for (var i = 0; i < 50; i++) {
+      c.add(0, 0, 9.81, at: t);
+      t = t.add(const Duration(milliseconds: 20));
+    }
+    for (var r = 0; r < 10; r++) {
+      for (var i = 0; i < 100; i++) {
+        final s = math.sin(2 * math.pi * i / 100);
+        c.add(0, 0, 9.81 - 3 * s, at: t);
+        c.addGyro(1.5 * math.cos(2 * math.pi * i / 100), 0, 0, at: t);
+        t = t.add(const Duration(milliseconds: 20));
+      }
+      for (var i = 0; i < 30; i++) {
+        c.add(0, 0, 9.81, at: t);
+        c.addGyro(0, 0, 0, at: t);
+        t = t.add(const Duration(milliseconds: 20));
+      }
+    }
+    expect(c.reps, inInclusiveRange(9, 10));
   });
 }

@@ -45,6 +45,7 @@ dependencies:
   # trainer profile photos (paid tier). Android 13+ uses the system photo
   # picker, so no gallery permission is declared in the manifest.
   image_picker: ^1.1.2
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:
