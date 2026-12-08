@@ -3,7 +3,7 @@
 - 자료 `gx10:~/ltx/data/gymfree/`: 통과된 LTX 루프 19종목(576×864, 65프레임, 각 5벌) + 원화 1번 201장(정지 그림). 트리거 `gymfreeart style.`
 - 설정 `gx10:~/ltx/gymfree.yaml`(한자 `kids.yaml` 과 같은 값, rank 32, 1500 스텝, 250 스텝마다 스쿼트·푸시업 시험 영상 — 0 스텝 영상이 LoRA 없는 기준).
 - 대기 `gx10:~/ltx/run_gymfree.sh`(로그 `run_gymfree.log`): 한자 `run_lora.sh` 가 끝나고 다른 학습이 없고 가용 60GB↑ 일 때 전처리 → 학습. TaxQA 가 12-09 17시쯤 끝난 뒤 한자 2건 다음.
-- GX10 순서(12-08): 한자(끝날 때까지, 사용자 「필요한 수만큼 돌려」) → 짐프리 → 챗리쉬(**사용자 직접: 챗리쉬는 23:50 시작**). `~/ltx/gymfree_deadline.sh` 가 23:35 에 짐프리 학습만 내리고(TaxQA 재개가 23:50 으로 옮겨져 23:40 까지 비워야 함), `run_gymfree.sh` 는 30분 뒤부터 다른 학습이 없고 가용 60GB↑ 일 때 마지막 체크포인트에서 다시 이어 간다(최대 6번). **짐프리가 끝나면 챗리쉬 세션에 알릴 것.**
+- GX10 순서(사용자 12-08 직접): 한자 → 짐프리 → 챗리쉬 → TaxQA. **각 세션은 LoRA 학습과 시험까지 완전히 끝낸 뒤 다음 세션에 알린다. 시각 마감 없음**(TaxQA 시작 시각도 없앰 — 모두 끝났다는 전달 뒤 시작). 짐프리 마감 장치는 내림(`gymfree_deadline.sh.off`). `run_gymfree.sh` 는 `run_lora.sh` 종료 + `~/ltx/HOLD_gymfree` 없음 + 다른 학습 없음 + 가용 60GB↑ 를 기다린다. **짐프리 학습·시험 영상 비교가 끝나면 챗리쉬 세션에 알릴 것.**
 - 끝나면: `~/ltx/out/gymfree/` 의 시험 영상(0 스텝 vs 1500 스텝)을 비교해 사용자에게 보고. 좋으면 PC ComfyUI 에 LoRA 를 올려 `ltx_animate.py` 에 연결.
 - 아직 한 번도 돌려 보지 않았다(전처리·학습 오류 가능) — 시작되면 `gymfree_pre.log`·`gymfree_train.log` 확인.
 
