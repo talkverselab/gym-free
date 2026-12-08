@@ -1,3 +1,11 @@
+# 2026-12-08 짐프리 그림풍 LTX LoRA — GX10 대기열에 넣음 (사용자 지시, 한자 세션 전달)
+- 목적: LoRA 를 붙이면 지금 LTX 결과보다 그림풍이 일정한지 확인.
+- 자료 `gx10:~/ltx/data/gymfree/`: 통과된 LTX 루프 19종목(576×864, 65프레임, 각 5벌) + 원화 1번 201장(정지 그림). 트리거 `gymfreeart style.`
+- 설정 `gx10:~/ltx/gymfree.yaml`(한자 `kids.yaml` 과 같은 값, rank 32, 1500 스텝, 250 스텝마다 스쿼트·푸시업 시험 영상 — 0 스텝 영상이 LoRA 없는 기준).
+- 대기 `gx10:~/ltx/run_gymfree.sh`(로그 `run_gymfree.log`): 한자 `run_lora.sh` 가 끝나고 다른 학습이 없고 가용 60GB↑ 일 때 전처리 → 학습. TaxQA 가 12-09 17시쯤 끝난 뒤 한자 2건 다음.
+- 끝나면: `~/ltx/out/gymfree/` 의 시험 영상(0 스텝 vs 1500 스텝)을 비교해 사용자에게 보고. 좋으면 PC ComfyUI 에 LoRA 를 올려 `ltx_animate.py` 에 연결.
+- 아직 한 번도 돌려 보지 않았다(전처리·학습 오류 가능) — 시작되면 `gymfree_pre.log`·`gymfree_train.log` 확인.
+
 # 2026-12-03 세션 닫음 — 다음 할 일
 1. 사용자가 「주머니 세기 시험」으로 실제 폰 측정 → R2 `poses/<uid>/` 의 `_motion_` 기록으로 `motion_rep_counter.dart` 임계값 조정.
 2. 출시 방향 결정 대기(로그인 없는 첫 버전 여부, Play 개발자 계정). 도메인 구매 보류.
