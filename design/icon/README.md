@@ -1,6 +1,6 @@
 # 앱 아이콘 시안 (리뷰 5.5)
 
-관절 점 마크 시안 두 가지입니다. **아직 앱에 넣지 않았습니다.** 고른 뒤에 교체합니다.
+관절 점 마크 시안 두 가지입니다. **시안 A 로 정했습니다(사용자 2026-12-12).** `assets/icon/icon.png`·`icon_fg.png` 를 A 로 바꿨고, 폰 홈 화면 아이콘은 아래 2·3번을 거쳐야 바뀝니다.
 
 | 파일 | 내용 |
 |---|---|
@@ -20,7 +20,7 @@
 
 추천은 **A** 입니다. 작은 크기에서 가장 잘 읽히고, 앱 안의 "카메라로 셀 수 있음" 표시(`design/icons-ui/camera-countable.svg`)와 같은 모양이라 한 가족으로 보입니다.
 
-## 고른 뒤 교체하는 방법
+## 교체 방법 (1번은 끝남)
 
 1. 고른 시안의 `mark-?-1024.png` → `assets/icon/icon.png`, `mark-?-foreground-1024.png` → `assets/icon/icon_fg.png` 로 복사.
 2. `dart run flutter_launcher_icons` (pubspec.yaml 설정 그대로).
