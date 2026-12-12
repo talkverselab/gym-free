@@ -2,18 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
-import '../data/gym_catalog.dart';
 import '../data/side_activities.dart';
 import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
+import '../widgets/plan_pickers.dart';
 import 'schedule_common.dart';
 
-/// Wizard that collects everything the ACSM scheduler needs:
-/// training track -> gear / machines -> split -> session length.
+/// "Plan settings": everything the scheduler needs on one screen, filled in
+/// from the onboarding answers or the current plan (review 4.4). The old
+/// five-step wizard asked again what onboarding had already asked.
 class ScheduleSetupScreen extends StatefulWidget {
-  /// Existing config to pre-fill when rebuilding a schedule.
+  /// Existing config to pre-fill when rebuilding a schedule. When null the
+  /// saved plan's config is used, then the profile.
   final ScheduleConfig? initial;
 
   const ScheduleSetupScreen({super.key, this.initial});
@@ -23,30 +25,25 @@ class ScheduleSetupScreen extends StatefulWidget {
 }
 
 class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
-  int _step = 0;
-
-  /// Every track picked (multi-select). The plan mixes them.
-  Set<TrainingMode> _modes = {TrainingMode.bodyweight};
-
-  /// Primary track for labels and older code paths: the "heaviest" one.
-  TrainingMode get _mode => _modes.contains(TrainingMode.machine)
-      ? TrainingMode.machine
-      : _modes.contains(TrainingMode.bodyweightGear)
-          ? TrainingMode.bodyweightGear
-          : TrainingMode.bodyweight;
-  SplitType _split = SplitType.split3;
+  TrainWhere _where = TrainWhere.bodyweight;
   Set<Equipment> _gear = {};
-  Set<String> _machines = kCommonMachines.map((m) => m.id).toSet();
+  Set<String> _machines = MachinePicker.common;
   Goal _goal = Goal.strength;
-  int _minutes = 45;
+  int _minutes = 30;
+  SplitType _split = SplitType.split3;
   int _level = 2;
   int _experience = 2;
   bool _returning = false;
   int _age = 30;
 
+  /// An older plan that mixed gym machines with home gear keeps its gear
+  /// while the gym stays picked.
+  bool _gymKeepsGear = false;
+
   /// activity id -> the side session the user set up for it
   final Map<String, SideSession> _side = {};
   bool _loading = true;
+  bool _rebuild = false;
 
   @override
   void initState() {
@@ -56,20 +53,29 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
 
   Future<void> _load() async {
     final p = await Storage.loadProfile();
-    final init = widget.initial;
+    final init = widget.initial ?? (await Storage.loadSchedule())?.config;
     if (!mounted) return;
     setState(() {
       if (p != null) {
-        _gear = {...p.equipment}..remove(Equipment.none);
+        _where = TrainWhereX.ofEquipment(p.equipment);
+        _gear = {...p.equipment}
+          ..remove(Equipment.none)
+          ..remove(Equipment.machine);
         _goal = p.goal;
         _minutes = p.minutesPerSession;
         _level = p.capacityLevel;
         _experience = p.experienceLevel;
         _returning = p.isReturning;
-        _age = p.age;
+        _age = p.age == 0 ? 30 : p.age;
       }
+      _split = recommendedSplit(_experience).split;
       if (init != null) {
-        _modes = {...init.tracks};
+        _rebuild = true;
+        _where = TrainWhereX.ofModes(init.tracks);
+        _gymKeepsGear =
+            _where == TrainWhere.gym &&
+            init.has(TrainingMode.bodyweightGear) &&
+            init.gear.isNotEmpty;
         _split = init.split;
         if (init.gear.isNotEmpty) _gear = {...init.gear};
         if (init.machineIds.isNotEmpty) _machines = {...init.machineIds};
@@ -83,58 +89,35 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
     });
   }
 
-  /// Steps actually shown, given the chosen track.
-  List<int> get _steps => [
-        0, // mode
-        if (_modes.contains(TrainingMode.bodyweightGear)) 1, // gear
-        if (_modes.contains(TrainingMode.machine)) 5, // machines
-        2, // split
-        4, // side activities
-        3, // options
-      ];
-
-  bool get _isLast => _step == _steps.last;
-
-  // step ids are stable; the order they are shown in is _steps
-
   String? get _blocker {
-    if (_step == 1 && _gear.isEmpty) return S.t('noGearSelected');
-    if (_step == 5 && _machines.isEmpty) return S.t('noMachineSelected');
+    if (_where == TrainWhere.homeGear && _gear.isEmpty) {
+      return S.t('noGearSelected');
+    }
+    if (_where == TrainWhere.gym && _machines.isEmpty) {
+      return S.t('noMachineSelected');
+    }
     return null;
   }
 
-  void _next() {
+  Future<void> _create() async {
     final blocker = _blocker;
     if (blocker != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(blocker)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(blocker)));
       return;
     }
-    if (_isLast) {
-      _create();
-      return;
-    }
-    final i = _steps.indexOf(_step);
-    setState(() => _step = _steps[i + 1]);
-  }
-
-  void _back() {
-    final i = _steps.indexOf(_step);
-    if (i == 0) {
-      Navigator.pop(context);
-    } else {
-      setState(() => _step = _steps[i - 1]);
-    }
-  }
-
-  Future<void> _create() async {
+    final modes = {
+      _where.mode,
+      if (_gymKeepsGear && _where == TrainWhere.gym)
+        TrainingMode.bodyweightGear,
+    };
     final cfg = ScheduleConfig(
-      mode: _mode,
-      modes: {..._modes},
+      mode: _where.mode,
+      modes: modes,
       split: _split,
-      gear: _modes.contains(TrainingMode.bodyweightGear) ? _gear : const {},
-      machineIds:
-          _modes.contains(TrainingMode.machine) ? _machines : const {},
+      gear: modes.contains(TrainingMode.bodyweightGear) ? _gear : const {},
+      machineIds: _where == TrainWhere.gym ? _machines : const {},
       goal: _goal,
       minutesPerSession: _minutes,
       level: _level,
@@ -145,10 +128,11 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
     );
     final recent = await Storage.recentLogs();
     final prefs = await Storage.loadExercisePrefs();
-    final schedule =
-        AcsmScheduler.generate(cfg, recent: recent, prefs: prefs);
-    await Storage.saveSchedule(schedule,
-        reason: widget.initial == null ? 'created' : 'rebuilt');
+    final schedule = AcsmScheduler.generate(cfg, recent: recent, prefs: prefs);
+    await Storage.saveSchedule(
+      schedule,
+      reason: _rebuild ? 'rebuilt' : 'created',
+    );
     if (!mounted) return;
     Navigator.pop(context, true);
   }
@@ -158,33 +142,41 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-    final pos = _steps.indexOf(_step) + 1;
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: _back),
-        title: Text(S.t('makeSchedule'),
-            style: const TextStyle(fontWeight: FontWeight.w800)),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(3),
-          child: LinearProgressIndicator(
-            value: pos / _steps.length,
-            minHeight: 3,
-            backgroundColor: GfColors.surfaceHi,
-            valueColor: const AlwaysStoppedAnimation(GfColors.neon),
-          ),
-        ),
-      ),
+      appBar: AppBar(title: Text(S.t('setupTitle'))),
       body: Column(
         children: [
-          Expanded(child: _body()),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+              children: [
+                _section(S.t('setupWhere'), _whereRow()),
+                if (_where == TrainWhere.homeGear ||
+                    (_where == TrainWhere.gym && _gymKeepsGear))
+                  _section(S.t('setupGear'), _gearSummary()),
+                if (_where == TrainWhere.gym)
+                  _section(S.t('setupMachines'), _machineSummary()),
+                _section(S.t('setupGoal'), _goalChips()),
+                _section(S.t('setupMinutes'), _minutesRow()),
+                _section(S.t('setupSplit'), _splitRow()),
+                _section(
+                  S.t('setupSide'),
+                  _sideList(),
+                  sub: S.t('setupSideSub'),
+                ),
+              ],
+            ),
+          ),
           SafeArea(
+            top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
               child: SizedBox(
                 width: double.infinity,
+                height: 56,
                 child: FilledButton(
-                  onPressed: _next,
-                  child: Text(_isLast ? S.t('makeSchedule') : S.t('next')),
+                  onPressed: _create,
+                  child: Text(S.t('setupSave')),
                 ),
               ),
             ),
@@ -194,446 +186,356 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
     );
   }
 
-  Widget _body() => switch (_step) {
-        0 => _modeStep(),
-        1 => _gearStep(),
-        5 => _machineStep(),
-        2 => _splitStep(),
-        4 => _sideStep(),
-        _ => _optionStep(),
-      };
+  // ------------------------------------------------------------ pieces
 
-  // ---------------- step 0: training track ----------------
-
-  Widget _modeStep() => ListView(
-        children: [
-          GfSectionTitle(S.t('modeTitle'), sub: S.t('modeBody')),
-          _modeCard(TrainingMode.bodyweight, Icons.accessibility_new,
-              S.t('modeBodyweight'), S.t('modeBodyweightDesc')),
-          _modeCard(TrainingMode.bodyweightGear, Icons.fitness_center,
-              S.t('modeGear'), S.t('modeGearDesc')),
-          _modeCard(TrainingMode.machine, Icons.sports_gymnastics,
-              S.t('modeMachine'), S.t('modeMachineDesc')),
-        ],
-      );
-
-  Widget _modeCard(TrainingMode mode, IconData icon, String title, String desc) {
-    final selected = _modes.contains(mode);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        // multi-select; at least one track stays picked
-        onTap: () => setState(() {
-          if (selected) {
-            if (_modes.length > 1) _modes.remove(mode);
-          } else {
-            _modes.add(mode);
-          }
-        }),
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: GfColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? GfColors.neon : Colors.transparent,
-              width: 1.6,
-            ),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon,
-                  color: selected ? GfColors.neon : GfColors.textDim, size: 26),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 6),
-                    Text(desc,
-                        style: const TextStyle(
-                            color: GfColors.textDim, fontSize: 13, height: 1.4)),
-                  ],
-                ),
-              ),
-              if (selected)
-                const Icon(Icons.check_circle, color: GfColors.neon, size: 20),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ---------------- step 1a: home gear ----------------
-
-  Widget _gearStep() {
-    const all = [
-      Equipment.band,
-      Equipment.dumbbell,
-      Equipment.mat,
-      Equipment.bar,
-      Equipment.kettlebell,
-    ];
-    return ListView(
+  Widget _section(String title, Widget child, {String? sub}) => Padding(
+    padding: const EdgeInsets.only(top: 18),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GfSectionTitle(S.t('gearTitle'), sub: S.t('gearBody')),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final e in all)
-                FilterChip(
-                  label: Text(equipmentLabel(e)),
-                  selected: _gear.contains(e),
-                  onSelected: (v) => setState(
-                      () => v ? _gear.add(e) : _gear.remove(e)),
-                  selectedColor: GfColors.neon,
-                  labelStyle: TextStyle(
-                    color: _gear.contains(e) ? Colors.black : GfColors.text,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  checkmarkColor: Colors.black,
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  // ---------------- step 1b: gym machines ----------------
-
-  Widget _machineStep() {
-    final ko = S.isKo;
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 20),
-      children: [
-        GfSectionTitle(S.t('machineTitle'), sub: S.t('machineBody')),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              Text('${_machines.length}${ko ? '' : ' '}${S.t('selectedCount')}',
-                  style: const TextStyle(
-                      color: GfColors.neon, fontWeight: FontWeight.w700)),
-              const Spacer(),
-              TextButton(
-                onPressed: () => setState(
-                    () => _machines = kMachines.map((m) => m.id).toSet()),
-                child: Text(S.t('selectAll')),
-              ),
-              TextButton(
-                onPressed: () => setState(() => _machines = {}),
-                child: Text(S.t('clearAll'),
-                    style: const TextStyle(color: GfColors.textDim)),
-              ),
-            ],
-          ),
-        ),
-        _machineGroup(S.t('machineCommon'), kCommonMachines, ko),
-        _machineGroup(S.t('machineExtra'), kExtraMachines, ko),
-      ],
-    );
-  }
-
-  Widget _machineGroup(String title, List<ExerciseDef> list, bool ko) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+        Text(title, style: GfType.title2),
+        if (sub != null)
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-            child: Text(title,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700, color: GfColors.textDim)),
-          ),
-          for (final m in list)
-            CheckboxListTile(
-              value: _machines.contains(m.id),
-              onChanged: (v) => setState(() =>
-                  v == true ? _machines.add(m.id) : _machines.remove(m.id)),
-              activeColor: GfColors.neon,
-              checkColor: Colors.black,
-              dense: true,
-              title: Text(m.name(ko),
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
-              subtitle: Text(
-                  '${partLabel(m.part)} · ${m.muscles(ko).join(", ")}',
-                  style:
-                      const TextStyle(color: GfColors.textDim, fontSize: 12)),
-            ),
-        ],
-      );
-
-  // ---------------- step 2: split ----------------
-
-  /// "6-day rotation · each muscle 2x a week ✓"
-  String _freqLine(SplitType split) {
-    final f = ScheduleConfig.sessionsPerWeek / split.days;
-    final n = f == f.roundToDouble() ? f.round().toString() : f.toStringAsFixed(1);
-    final ok = f >= 2;
-    return '${S.t('rotationLine').replaceFirst('{n}', n)} ${ok ? '✓ ACSM' : '⚠'}';
-  }
-
-  Widget _splitStep() => ListView(
-        children: [
-          GfSectionTitle(S.t('splitTitle'), sub: S.t('splitBody')),
-          _splitCard(SplitType.split3, S.t('split3'), S.t('split3Desc')),
-          _splitCard(SplitType.split4, S.t('split4'), S.t('split4Desc')),
-          _splitCard(SplitType.split5, S.t('split5'), S.t('split5Desc')),
-        ],
-      );
-
-  Widget _splitCard(SplitType split, String title, String desc) {
-    final selected = _split == split;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => setState(() => _split = split),
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: GfColors.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? GfColors.neon : Colors.transparent,
-              width: 1.6,
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              sub,
+              style: GfType.label.copyWith(color: GfColors.textDim),
             ),
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: selected ? GfColors.neon : GfColors.surfaceHi,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text('${split.days}',
-                    style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 18,
-                        color: selected ? Colors.black : GfColors.text)),
+        const SizedBox(height: 10),
+        child,
+      ],
+    ),
+  );
+
+  /// Equal-width segments: one tap picks, the pick is filled lime.
+  Widget _segments<T>(
+    List<T> options,
+    T selected,
+    Widget Function(T, bool) cell,
+    ValueChanged<T> onPick, {
+    double height = 48,
+  }) => Row(
+    children: [
+      for (var i = 0; i < options.length; i++) ...[
+        if (i > 0) const SizedBox(width: 6),
+        Expanded(
+          child: Material(
+            color: options[i] == selected ? GfColors.action : GfColors.surface,
+            borderRadius: BorderRadius.circular(GfRadius.sm),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(GfRadius.sm),
+              onTap: () => setState(() => onPick(options[i])),
+              child: SizedBox(
+                height: height,
+                child: Center(child: cell(options[i], options[i] == selected)),
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 6),
-                    Text(desc,
-                        style: const TextStyle(
-                            color: GfColors.textDim, fontSize: 13, height: 1.4)),
-                    const SizedBox(height: 6),
-                    Text(_freqLine(split),
-                        style: TextStyle(
-                            color: ScheduleConfig.sessionsPerWeek / split.days >= 2
-                                ? GfColors.neon
-                                : GfColors.orange,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700)),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
         ),
+      ],
+    ],
+  );
+
+  TextStyle _cellStyle(bool on) => GfType.label.copyWith(
+    fontWeight: FontWeight.w700,
+    color: on ? GfColors.onAction : GfColors.text,
+  );
+
+  Widget _whereRow() => _segments<TrainWhere>(
+    TrainWhere.values,
+    _where,
+    (w, on) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            w.icon,
+            size: 22,
+            color: on ? GfColors.onAction : GfColors.textDim,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            w.label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: _cellStyle(on),
+          ),
+        ],
+      ),
+    ),
+    (w) => _where = w,
+    height: 76,
+  );
+
+  Widget _summary(String text, VoidCallback onChange) => Container(
+    padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
+    decoration: BoxDecoration(
+      color: GfColors.surface,
+      borderRadius: BorderRadius.circular(GfRadius.sm),
+    ),
+    child: Row(
+      children: [
+        Expanded(child: Text(text, style: GfType.body)),
+        TextButton(onPressed: onChange, child: Text(S.t('setupChange'))),
+      ],
+    ),
+  );
+
+  Widget _gearSummary() => _summary(
+    _gear.isEmpty
+        ? S.t('setupNoGear')
+        : [
+            for (final e in kHomeGear)
+              if (_gear.contains(e)) gearName(e),
+          ].join(' · '),
+    () => _pickInSheet(
+      (setSheet) => GearPicker(
+        selected: _gear,
+        onChanged: (v) => setSheet(() => _gear = v),
+      ),
+    ),
+  );
+
+  Widget _machineSummary() => _summary(
+    S.t('machinesPicked').replaceFirst('{n}', '${_machines.length}'),
+    () => _pickInSheet(
+      (setSheet) => MachinePicker(
+        selected: _machines,
+        onChanged: (v) => setSheet(() => _machines = v),
+      ),
+      tall: true,
+    ),
+  );
+
+  /// Opens a picker in an opaque sheet; changes apply as they are made.
+  Future<void> _pickInSheet(
+    Widget Function(void Function(VoidCallback) setSheet) picker, {
+    bool tall = false,
+  }) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: GfColors.bg,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          void update(VoidCallback fn) {
+            setSheet(fn);
+            setState(() {});
+          }
+
+          return SafeArea(
+            child: SizedBox(
+              height: tall ? MediaQuery.sizeOf(ctx).height * 0.8 : null,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                      child: picker(update),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 52,
+                      child: FilledButton(
+                        onPressed: () => Navigator.pop(ctx),
+                        child: Text(S.t('close')),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
 
-  // ---------------- step 4: side activities ----------------
+  static String _goalKey(Goal g) => switch (g) {
+    Goal.strength => 'goalStrength',
+    Goal.weightLoss => 'goalWeightLoss',
+    Goal.endurance => 'goalEndurance',
+    Goal.habit => 'goalHabit',
+  };
 
-  Widget _sideStep() {
-    final ko = S.isKo;
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 20),
+  Widget _goalChips() => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final g in Goal.values)
+        PickChip(
+          label: S.t(_goalKey(g)),
+          selected: _goal == g,
+          onSelected: (_) => setState(() => _goal = g),
+        ),
+    ],
+  );
+
+  Widget _minutesRow() {
+    final options = {20, 30, 45, 60, 90, _minutes}.toList()..sort();
+    return _segments<int>(
+      options,
+      _minutes,
+      (m, on) =>
+          Text('$m${S.t('minutes')}', maxLines: 1, style: _cellStyle(on)),
+      (m) => _minutes = m,
+    );
+  }
+
+  Widget _splitRow() {
+    final rec = recommendedSplit(_experience);
+    // with the secondary appearances, a 4-way split still hits every part
+    // 3x a week (see ScheduleConfig.weeklyFrequency)
+    final f = ScheduleConfig(
+      mode: _where.mode,
+      split: _split,
+      goal: _goal,
+      minutesPerSession: _minutes,
+      level: _level,
+    ).weeklyFrequency;
+    final n = f == f.roundToDouble()
+        ? f.round().toString()
+        : f.toStringAsFixed(1);
+    final line = _split == rec.split
+        ? S.t(rec.reasonKey)
+        : S.t('setupSplitFreq').replaceFirst('{n}', n);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GfSectionTitle(S.t('sideTitle'), sub: S.t('sideBody')),
-        for (final a in kSideActivities) _sideTile(a, ko),
+        _segments<SplitType>(
+          SplitType.values,
+          _split,
+          (sp, on) => Text(
+            S.t('setupSplitPick').replaceFirst('{n}', '${sp.days}'),
+            style: _cellStyle(on),
+          ),
+          (sp) => _split = sp,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          line,
+          style: GfType.label.copyWith(
+            color: f >= 2 ? GfColors.textDim : GfColors.warn,
+          ),
+        ),
       ],
+    );
+  }
+
+  Widget _sideList() {
+    final ko = S.isKo;
+    return Column(
+      children: [for (final a in kSideActivities) _sideTile(a, ko)],
     );
   }
 
   Widget _sideTile(SideActivityDef a, bool ko) {
     final picked = _side[a.id];
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: GfColors.surface,
+        borderRadius: BorderRadius.circular(GfRadius.sm),
+        clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
               value: picked != null,
-              activeColor: GfColors.neon,
-              checkColor: Colors.black,
-              secondary: Icon(a.icon,
-                  color: picked != null ? GfColors.neon : GfColors.textDim),
-              title: Text(a.name(ko),
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(a.desc(ko),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
+              activeColor: GfColors.action,
+              checkColor: GfColors.onAction,
+              secondary: Icon(
+                a.icon,
+                color: picked != null ? GfColors.action : GfColors.textDim,
+              ),
+              title: Text(
+                a.name(ko),
+                style: GfType.body.copyWith(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(
+                a.desc(ko),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: GfType.caption.copyWith(color: GfColors.textDim),
+              ),
               onChanged: (v) => setState(() {
                 if (v == true) {
                   _side[a.id] = SideSession(
-                      activityId: a.id,
-                      weekday: DateTime.sunday,
-                      minutes: a.defaultMinutes);
+                    activityId: a.id,
+                    weekday: DateTime.sunday,
+                    minutes: a.defaultMinutes,
+                  );
                 } else {
                   _side.remove(a.id);
                 }
               }),
             ),
-            if (picked != null) ...[
-              Text(S.t('sideWhichDay'),
-                  style: const TextStyle(color: GfColors.textDim, fontSize: 12)),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 6,
-                children: [
-                  for (var d = DateTime.monday; d <= DateTime.sunday; d++)
-                    ChoiceChip(
-                      label: Text(weekdayLabel(d)),
-                      selected: picked.weekday == d,
-                      selectedColor: GfColors.neon,
-                      labelStyle: TextStyle(
-                          color: picked.weekday == d
-                              ? Colors.black
-                              : GfColors.text,
-                          fontWeight: FontWeight.w700),
-                      onSelected: (_) => setState(
-                          () => _side[a.id] = picked.copyWith(weekday: d)),
+            if (picked != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      S.t('sideWhichDay'),
+                      style: GfType.caption.copyWith(color: GfColors.textDim),
                     ),
-                ],
-              ),
-              Row(
-                children: [
-                  Text(S.t('sideMinutes'),
-                      style: const TextStyle(fontSize: 13)),
-                  Expanded(
-                    child: Slider(
-                      value: picked.minutes.toDouble().clamp(10, 300),
-                      min: 10,
-                      max: 300,
-                      divisions: 29,
-                      activeColor: GfColors.neon,
-                      label: '${picked.minutes}',
-                      onChanged: (v) => setState(() => _side[a.id] =
-                          picked.copyWith(minutes: v.round())),
+                    const SizedBox(height: 6),
+                    // seven fixed-width days: Sunday never wraps to a new line
+                    _segments<int>(
+                      [
+                        for (var d = DateTime.monday; d <= DateTime.sunday; d++)
+                          d,
+                      ],
+                      picked.weekday,
+                      (d, on) => Text(weekdayLabel(d), style: _cellStyle(on)),
+                      (d) => _side[a.id] = picked.copyWith(weekday: d),
+                      height: 40,
                     ),
-                  ),
-                  SizedBox(
-                    width: 52,
-                    child: Text('${picked.minutes}${S.t('minutes')}',
-                        textAlign: TextAlign.right,
-                        style: const TextStyle(
-                            color: GfColors.neon, fontWeight: FontWeight.w800)),
-                  ),
-                ],
+                    Row(
+                      children: [
+                        Text(S.t('sideMinutes'), style: GfType.label),
+                        Expanded(
+                          child: Slider(
+                            value: picked.minutes.toDouble().clamp(10, 300),
+                            min: 10,
+                            max: 300,
+                            divisions: 29,
+                            activeColor: GfColors.action,
+                            label: '${picked.minutes}',
+                            onChanged: (v) => setState(
+                              () => _side[a.id] = picked.copyWith(
+                                minutes: v.round(),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 56,
+                          child: Text(
+                            '${picked.minutes}${S.t('minutes')}',
+                            textAlign: TextAlign.right,
+                            style: GfType.label.copyWith(
+                              color: GfColors.action,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ],
           ],
         ),
       ),
     );
   }
-
-  // ---------------- step 3: goal + session length ----------------
-
-  Widget _optionStep() => ListView(
-        children: [
-          GfSectionTitle(S.t('optionTitle')),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-            child: Text(S.t('obGoalTitle'),
-                style: const TextStyle(fontWeight: FontWeight.w700)),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final g in Goal.values)
-                  ChoiceChip(
-                    label: Text(switch (g) {
-                      Goal.strength => S.t('goalStrength'),
-                      Goal.weightLoss => S.t('goalWeightLoss'),
-                      Goal.endurance => S.t('goalEndurance'),
-                      Goal.habit => S.t('goalHabit'),
-                    }),
-                    selected: _goal == g,
-                    onSelected: (_) => setState(() => _goal = g),
-                    selectedColor: GfColors.neon,
-                    labelStyle: TextStyle(
-                      color: _goal == g ? Colors.black : GfColors.text,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              children: [
-                Text(S.t('sessionMinutes'),
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
-                const Spacer(),
-                Text('$_minutes${S.t('minutes')}',
-                    style: const TextStyle(
-                        color: GfColors.neon, fontWeight: FontWeight.w800)),
-              ],
-            ),
-          ),
-          Slider(
-            value: _minutes.toDouble(),
-            min: 20,
-            max: 90,
-            divisions: 14,
-            activeColor: GfColors.neon,
-            label: '$_minutes',
-            onChanged: (v) => setState(() => _minutes = v.round()),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.verified_outlined,
-                          color: GfColors.cyan, size: 18),
-                      const SizedBox(width: 8),
-                      Text(S.t('acsmTipTitle'),
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Text(S.t('acsmTipBody'),
-                      style: const TextStyle(
-                          color: GfColors.textDim, fontSize: 12.5, height: 1.6)),
-                ],
-              ),
-            ),
-          ),
-        ],
-      );
 }

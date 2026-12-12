@@ -26,7 +26,10 @@ Future<void> main() async {
   ));
   await initializeDateFormatting('ko');
   await initializeDateFormatting('en');
-  S.lang.value = await Storage.loadLang();
+  // first run follows the phone's language; the welcome screen can change it
+  final device = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  S.lang.value =
+      await Storage.loadLang(fallback: device == 'ko' ? 'ko' : 'en');
   // Sign-in is optional; a network hiccup must never keep the app from opening.
   try {
     await AuthService.init();
@@ -56,6 +59,7 @@ class GymFreeApp extends StatefulWidget {
 
 class _GymFreeAppState extends State<GymFreeApp> {
   late bool _onboarded = widget.onboarded;
+  bool _startFirst = false;
   final _messenger = GlobalKey<ScaffoldMessengerState>();
 
   @override
@@ -99,9 +103,14 @@ class _GymFreeAppState extends State<GymFreeApp> {
         scaffoldMessengerKey: _messenger,
         theme: gfTheme(),
         home: _onboarded
-            ? const MainShell()
+            ? MainShell(startFirst: _startFirst)
             : OnboardingScreen(
-                onDone: () => setState(() => _onboarded = true)),
+                onDone: () => setState(() => _onboarded = true),
+                // the last onboarding button opens the first workout
+                onStartFirst: () => setState(() {
+                  _onboarded = true;
+                  _startFirst = true;
+                })),
       ),
     );
   }

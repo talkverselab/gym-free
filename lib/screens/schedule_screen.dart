@@ -285,19 +285,17 @@ class ScheduleScreenState extends State<ScheduleScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(32, 12, 32, 24),
-            child: Text(S.t('noScheduleBody'),
+            child: Text(S.t('planEmpty'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: GfColors.textDim, height: 1.5)),
           ),
           Center(
             child: FilledButton.icon(
               icon: const Icon(Icons.auto_awesome),
-              label: Text(S.t('makeSchedule')),
+              label: Text(S.t('planMake')),
               onPressed: _openSetup,
             ),
           ),
-          const SizedBox(height: 28),
-          _acsmCard(),
         ],
       );
 

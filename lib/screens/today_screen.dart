@@ -28,7 +28,10 @@ import 'workout_log_screen.dart';
 /// The screen is always in exactly one state: no plan yet / a training day /
 /// a lighter day / already done.
 class TodayScreen extends StatefulWidget {
-  const TodayScreen({super.key});
+  /// Open today's briefing as soon as the plan has loaded (once), for the
+  /// "start the first workout" button at the end of onboarding.
+  final bool autoStart;
+  const TodayScreen({super.key, this.autoStart = false});
 
   @override
   State<TodayScreen> createState() => TodayScreenState();
@@ -44,6 +47,7 @@ class TodayScreenState extends State<TodayScreen> {
   bool _loaded = false;
   // "train anyway" on a lighter day shows the strength session instead
   bool _trainAnyway = false;
+  bool _autoStarted = false;
 
   DateTime get _today => dateOnly(DateTime.now());
   PerformanceLog? get _todayLog => _logs[dateKeyOf(_today)];
@@ -67,6 +71,15 @@ class TodayScreenState extends State<TodayScreen> {
       _logs = {for (final l in logs) l.dateKey: l};
       _loaded = true;
     });
+    if (widget.autoStart && !_autoStarted) {
+      _autoStarted = true;
+      final s = _schedule;
+      if (s != null && _state == _State.train) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _start(s, _slot(s));
+        });
+      }
+    }
   }
 
   _State get _state {
@@ -266,13 +279,13 @@ class TodayScreenState extends State<TodayScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(S.t('noScheduleBody'),
+            Text(S.t('planEmpty'),
                 style: const TextStyle(
                     color: GfColors.textDim, fontSize: 15, height: 1.5)),
             const SizedBox(height: 20),
             FilledButton.icon(
               icon: const Icon(Icons.auto_awesome),
-              label: Text(S.t('makeSchedule')),
+              label: Text(S.t('planMake')),
               onPressed: () => _push(const ScheduleSetupScreen()),
             ),
           ],

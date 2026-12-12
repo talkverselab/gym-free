@@ -8,7 +8,9 @@ import '../data/storage.dart';
 import '../models/models.dart';
 import '../services/pose_upload.dart';
 import '../services/auth_service.dart';
+import '../services/count_voice.dart';
 import '../services/update_service.dart';
+import '../widgets/count_settings.dart';
 import 'login_screen.dart';
 import 'onboarding_screen.dart';
 import 'motion_test_screen.dart';
@@ -43,6 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _load() async {
     final profile = await Storage.loadProfile();
     final sessions = await Storage.loadSessions();
+    await CountVoice.load();
     final logs = await Storage.loadLogs();
     await UpdateService.instance.loadCurrent();
     if (!mounted) return;
@@ -112,6 +115,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: S.t('profileEdit'),
               subtitle: S.t('profileEditSub'),
               onTap: _redoProfile,
+            ),
+            _tile(
+              icon: Icons.record_voice_over_outlined,
+              title: S.t('countSettings'),
+              subtitle:
+                  '${S.t('countSettingsSub')} · ${voiceLabel(CountVoice.mode)}',
+              onTap: () async {
+                await showCountSettings(context);
+                if (mounted) setState(() {});
+              },
             ),
             _tile(
               icon: Icons.tune,
@@ -337,7 +350,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Text(
                     '${p.daysPerWeek}${S.t('sessions')}/${S.t('weeklyGoal')}'
                     ' · ${p.minutesPerSession}${S.t('minutes')}'
-                    ' · ${p.heightCm.round()}cm · ${p.weightKg.round()}kg',
+                    // 0 = skipped in onboarding: show nothing rather than 0
+                    '${p.heightCm > 0 ? ' · ${p.heightCm.round()}cm' : ''}'
+                    '${p.weightKg > 0 ? ' · ${p.weightKg.round()}kg' : ''}',
                     style: const TextStyle(
                         color: GfColors.neon,
                         fontSize: 13,

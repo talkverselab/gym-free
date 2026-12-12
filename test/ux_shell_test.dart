@@ -173,7 +173,7 @@ void main() {
     await pumpPhone(t, const MainShell());
     expect(find.text(S.t('tdHeadNone')), findsOneWidget);
     expect(
-      find.widgetWithText(FilledButton, S.t('makeSchedule')),
+      find.widgetWithText(FilledButton, S.t('planMake')),
       findsOneWidget,
     );
     expect(find.text(S.t('startWorkout')), findsNothing);
@@ -249,13 +249,35 @@ void main() {
     await t.tap(find.text(S.t('brPocket')));
     await t.pump();
     expect(find.text(S.t('brPocketSub')), findsOneWidget);
+    // the spoken count is a setting now, not a briefing question
+    expect(find.text(S.t('brVoice')), findsNothing);
+    expect(find.text(S.t('brChange')), findsOneWidget);
     await shot(t, 'briefing');
+  });
+
+  testWidgets('briefing offers the last choice first', (t) async {
+    await t.runAsync(() => Storage.saveCountPocket(true));
+    final s = schedule();
+    await pumpPhone(
+      t,
+      BriefingScreen(
+        title: '${S.t(s.days[0].titleKey)} A',
+        day: ScheduleBridge.planDay(s.days[0]),
+      ),
+    );
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.pump();
+    expect(find.text(S.t('brPocketSub')), findsOneWidget);
   });
 
   testWidgets('onboarding: tap through the questions to a ready plan',
       (t) async {
     var done = false;
-    await pumpPhone(t, OnboardingScreen(onDone: () => done = true));
+    var started = false;
+    await pumpPhone(
+        t,
+        OnboardingScreen(
+            onDone: () => done = true, onStartFirst: () => started = true));
     await shot(t, 'onboarding_welcome');
     Future<void> settle() async {
       await t.pump();
@@ -264,33 +286,63 @@ void main() {
 
     await t.tap(find.text(S.t('obStart')));
     await settle();
-    expect(find.text(S.t('obQGoal')), findsOneWidget);
-    await shot(t, 'onboarding_goal');
-    // a goal tap answers and moves on by itself
+    expect(find.text(S.t('obQWhere')), findsOneWidget);
+    await shot(t, 'onboarding_where');
+    FilledButton next() =>
+        t.widget<FilledButton>(find.widgetWithText(FilledButton, S.t('next')));
+    // nothing is picked for the user: next stays off until they choose
+    expect(next().onPressed, isNull);
+    await t.tap(find.text(S.t('whereGym')));
+    await settle();
+    expect(next().onPressed, isNotNull);
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    // the gym answer brings the machines, grouped, with the usual ones on
+    expect(find.text(S.t('obQGym')), findsOneWidget);
+    expect(find.text(S.t('machinesCommonOff')), findsOneWidget);
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    expect(find.text(S.t('obQGoalDays')), findsOneWidget);
+    expect(next().onPressed, isNull);
     await t.tap(find.text(S.t('goalWeightLoss')));
     await settle();
-    expect(find.text(S.t('obQDays')), findsOneWidget);
-    await t.tap(find.text('4'));
-    await shot(t, 'onboarding_rhythm');
-    for (var i = 0; i < 4; i++) {
-      await t.tap(find.text(S.t('next')));
-      await settle();
-    }
-    expect(find.text(S.t('obQTest')), findsOneWidget);
-    await shot(t, 'onboarding_test');
+    expect(next().onPressed, isNull); // days still unanswered
+    final four = find.text(S.t('obDaysN').replaceFirst('{n}', '4'));
+    await t.ensureVisible(four);
+    await t.tap(four);
+    await settle();
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    expect(find.text(S.t('obQExp')), findsOneWidget);
+    await t.tap(find.text(S.t('obExp3')));
+    await settle();
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    expect(find.text(S.t('obQBody')), findsOneWidget);
+    await shot(t, 'onboarding_body');
+    // body is optional: skipping builds the plan straight away
     await t.runAsync(() async {
-      await t.tap(find.text(S.t('obFinish')));
+      await t.tap(find.text(S.t('obSkip')));
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await settle();
     expect(find.text(S.t('obReadyTitle')), findsOneWidget);
+    expect(find.text(S.t('planNext1')), findsOneWidget);
     await shot(t, 'onboarding_ready');
     final p = (await t.runAsync(Storage.loadProfile))!;
     expect(p.goal, Goal.weightLoss);
     expect(p.daysPerWeek, 4);
-    expect(await t.runAsync(Storage.loadSchedule), isNotNull);
-    await t.tap(find.text(S.t('obReadyGo')));
-    expect(done, isTrue);
+    expect(p.equipment, {Equipment.machine});
+    expect(p.heightCm, 0); // skipped, not made up
+    expect(p.sex, 'n');
+    final saved = (await t.runAsync(Storage.loadSchedule))!;
+    expect(saved.config.tracks, {TrainingMode.machine});
+    expect(saved.config.machineIds, isNotEmpty);
+    // experienced enough for the four-way split
+    expect(saved.config.split, SplitType.split4);
+    await t.tap(find.text(S.t('obReadyStart')));
+    expect(started, isTrue);
+    expect(done, isFalse);
   });
 
   test('weekly bars count trained days per Monday-based week', () {

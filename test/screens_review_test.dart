@@ -932,16 +932,30 @@ void main() {
     mainScroll(t, null)?.jumpTo(0);
     await tap(t, find.text(S.t('brPocket')));
     await shot(t, '09_briefing_pocket');
+    await tap(t, find.text(S.t('brChange')));
+    await shot(t, '09_briefing_settings_sheet');
+    await back(t);
     await close(t);
 
-    await pumpPhone(t, OnboardingScreen(onDone: () {}));
+    await pumpPhone(t, OnboardingScreen(onDone: () {}, onStartFirst: () {}));
     await shot(t, '07_onboarding_0_welcome');
     await tap(t, find.text(S.t('obStart')));
-    await shot(t, '07_onboarding_0b_goal');
+    await shot(t, '07_onboarding_1_where');
+    await tap(t, find.text(S.t('whereGear')));
+    await tap(t, find.text(S.t('next')));
+    await shot(t, '07_onboarding_2_gear');
+    await tap(t, find.text(S.t('equipDumbbell')));
+    await tap(t, find.text(S.t('equipBand')));
+    await tap(t, find.text(S.t('next')));
+    await shotPages(t, '07_onboarding_3_goal_days', max: 2);
     await tap(t, find.text(S.t('goalStrength')));
-    for (var i = 0; i < 4; i++) {
-      await tap(t, find.text(S.t('next')));
-    }
+    await t.ensureVisible(find.text(S.t('obDaysN').replaceFirst('{n}', '3')));
+    await tap(t, find.text(S.t('obDaysN').replaceFirst('{n}', '3')));
+    await tap(t, find.text(S.t('next')));
+    await shot(t, '07_onboarding_4_experience');
+    await tap(t, find.text(S.t('obExp2')));
+    await tap(t, find.text(S.t('next')));
+    await shot(t, '07_onboarding_5_body');
     await t.runAsync(() async {
       await t.tap(find.text(S.t('obFinish')));
       await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -951,15 +965,12 @@ void main() {
     await close(t);
   });
 
-  review('07 onboarding: the steps between rhythm and test', (t) async {
+  review('07 onboarding: the gym answer', (t) async {
     await pumpPhone(t, OnboardingScreen(onDone: () {}));
     await tap(t, find.text(S.t('obStart')));
-    await tap(t, find.text(S.t('goalStrength')));
-    for (var i = 1; i <= 4; i++) {
-      await shotPages(t, '07_onboarding_step_$i', max: 2);
-      await tap(t, find.text(S.t('next')));
-    }
-    await shotPages(t, '07_onboarding_step_5', max: 2);
+    await tap(t, find.text(S.t('whereGym')));
+    await tap(t, find.text(S.t('next')));
+    await shotPages(t, '07_onboarding_2_gym', max: 3);
     await close(t);
   });
 
@@ -1055,14 +1066,23 @@ void main() {
     await close(t);
   });
 
-  review('27 schedule setup wizard, every step', (t) async {
+  review('27 plan settings, one screen', (t) async {
     await seed(t);
     await pumpPhone(t, ScheduleSetupScreen(initial: cfg()));
-    const names = ['mode', 'gear', 'machines', 'split', 'side', 'options'];
-    for (var i = 0; i < names.length; i++) {
-      await shotPages(t, '27_schedule_setup_${i + 1}_${names[i]}', max: 5);
-      if (i < names.length - 1) await tap(t, find.text(S.t('next')));
-    }
+    await shotPages(t, '27_plan_settings', max: 3);
+    mainScroll(t, null)?.jumpTo(0);
+    await settle(t);
+    await tap(t, find.text(S.t('setupChange')).last);
+    await shot(t, '27_plan_settings_machines_sheet');
+    await tap(t, find.text(S.t('close')).last);
+    mainScroll(t, null)?.jumpTo(0);
+    await settle(t);
+    await tap(t, find.text(S.t('whereGear')));
+    await t.ensureVisible(find.text('등산').first);
+    await tap(t, find.text('등산').first);
+    mainScroll(t, null)?.jumpTo(0);
+    await settle(t);
+    await shotPages(t, '27_plan_settings_home_gear', max: 3);
     await close(t);
   });
 
@@ -1167,13 +1187,16 @@ void main() {
     });
   }
 
-  review('44 session with the count-with question', (t) async {
+  review('44 session opened without a choice uses the saved one', (t) async {
     CameraPlatform.instance = _FakeCamera();
     await seed(t, mixed: false);
+    await t.runAsync(() => Storage.saveCountPocket(false));
     final s = schedule(mixed: false);
     await pumpPhone(t, SessionScreen(day: ScheduleBridge.planDay(s.days[0])));
     await settle(t, 6);
-    await shot(t, '44_session_ask_count_with');
+    // the briefing already asked: no camera-or-pocket question here
+    expect(find.text(S.t('countWithTitle')), findsNothing);
+    await shot(t, '44_session_no_question');
     await close(t);
   });
 

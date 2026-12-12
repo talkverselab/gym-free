@@ -72,63 +72,63 @@ void main() {
     await pumpWithIO(t, const ScheduleScreen());
 
     expect(find.text(S.t('noScheduleTitle')), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, S.t('makeSchedule')),
+    expect(find.widgetWithText(FilledButton, S.t('planMake')),
         findsOneWidget);
-    expect(find.text(S.t('acsmTipTitle')), findsOneWidget);
+    // an empty plan is one line and one button, no explainer cards
+    expect(find.text(S.t('acsmTipTitle')), findsNothing);
   });
 
-  testWidgets('setup wizard walks mode -> machines -> split -> options',
+  testWidgets('plan settings is one screen with every answer on it',
       (t) async {
     await t.pumpWidget(app(const ScheduleSetupScreen()));
     await t.pumpAndSettle();
 
-    expect(find.text(S.t('modeTitle')), findsOneWidget);
-    await t.tap(find.text(S.t('modeMachine')));
+    expect(find.text(S.t('setupTitle')), findsOneWidget);
+    expect(find.text(S.t('next')), findsNothing); // no wizard steps
+    await t.tap(find.text(S.t('whereGym')));
     await t.pump();
-    await t.tap(find.text(S.t('next')));
+    // machines show as a count with a change button, not a long list
+    expect(find.text(S.t('setupMachines')), findsOneWidget);
+    expect(find.text(S.t('setupChange')), findsOneWidget);
+    // a beginner gets the three-way split suggested, with its reason
+    expect(find.text(S.t('splitWhy3')), findsOneWidget);
+    final four = find.text(S.t('setupSplitPick').replaceFirst('{n}', '4'));
+    await t.scrollUntilVisible(four, 120,
+        scrollable: find.byType(Scrollable).first);
     await t.pumpAndSettle();
-
-    // machines are pre-selected, so the step is immediately valid
-    expect(find.text(S.t('machineCommon')), findsOneWidget);
-    await t.tap(find.text(S.t('next')));
-    await t.pumpAndSettle();
-
-    expect(find.text(S.t('split4')), findsOneWidget);
-    await t.tap(find.text(S.t('split4')));
+    await t.tap(four);
     await t.pump();
-    await t.tap(find.text(S.t('next')));
-    await t.pumpAndSettle();
+    expect(find.text(S.t('setupSplitFreq').replaceFirst('{n}', '3')),
+        findsOneWidget);
 
-    // side activities are optional: pick hiking, pin it, move on
-    expect(find.text(S.t('sideTitle')), findsOneWidget);
+    await t.scrollUntilVisible(find.text('등산'), 120,
+        scrollable: find.byType(Scrollable).first);
     await t.tap(find.text('등산'));
     await t.pumpAndSettle();
     expect(find.text(S.t('sideWhichDay')), findsOneWidget);
-    await t.tap(find.text(S.t('next')));
-    await t.pumpAndSettle();
-
-    expect(find.text(S.t('optionTitle')), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, S.t('makeSchedule')),
+    expect(find.widgetWithText(FilledButton, S.t('setupSave')),
         findsOneWidget);
   });
 
-  testWidgets('gym step blocks when every machine is deselected', (t) async {
+  testWidgets('a gym with no machines cannot be saved', (t) async {
     await t.pumpWidget(app(const ScheduleSetupScreen()));
     await t.pumpAndSettle();
 
-    await t.tap(find.text(S.t('modeMachine')));
+    await t.tap(find.text(S.t('whereGym')));
     await t.pump();
-    await t.tap(find.text(S.t('next')));
+    await t.tap(find.text(S.t('setupChange')));
     await t.pumpAndSettle();
-
-    await t.tap(find.text(S.t('clearAll')));
+    await t.tap(find.text(S.t('machinesCommonOff')));
     await t.pumpAndSettle();
-    await t.tap(find.text(S.t('next')));
+    expect(find.text(S.t('machinesPicked').replaceFirst('{n}', '0')),
+        findsWidgets);
+    await t.tap(find.text(S.t('close')));
+    await t.pumpAndSettle();
+    await t.tap(find.text(S.t('setupSave')));
     await t.pumpAndSettle();
 
     expect(find.text(S.t('noMachineSelected')), findsOneWidget);
-    // still on the machine step
-    expect(find.text(S.t('machineCommon')), findsOneWidget);
+    expect(find.text(S.t('setupTitle')), findsOneWidget); // still here
   });
 
   testWidgets('logging a set lifts the day adherence', (t) async {

@@ -17,7 +17,9 @@ import 'today_screen.dart';
 ///
 /// Profile and settings are the icon at the top right of every tab.
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  /// Straight from onboarding's "start the first workout".
+  final bool startFirst;
+  const MainShell({super.key, this.startFirst = false});
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -49,7 +51,7 @@ class _MainShellState extends State<MainShell> {
         body: IndexedStack(
           index: _tab,
           children: [
-            TodayScreen(key: _todayKey),
+            TodayScreen(key: _todayKey, autoStart: widget.startFirst),
             PlanTab(key: _planKey),
             const GuideScreen(),
             RecordsTab(key: _recordsKey),

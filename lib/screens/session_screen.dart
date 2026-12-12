@@ -37,7 +37,8 @@ class SessionScreen extends StatefulWidget {
   final PlanDay day;
 
   /// Counting method picked before the session (the briefing screen):
-  /// true = pocket, false = camera, null = ask on the first exercise.
+  /// true = pocket, false = camera, null = the last choice saved on this
+  /// phone (the briefing saves it). The session never asks again.
   final bool? startPocket;
   const SessionScreen({super.key, required this.day, this.startPocket});
 
@@ -166,6 +167,11 @@ class _SessionScreenState extends State<SessionScreen> {
       _cameras = await availableCameras();
       _useFront = await Storage.loadFrontCamera();
       final saved = await Storage.loadZoom();
+      if (widget.startPocket == null) {
+        _lastCountWith = await Storage.loadCountPocket()
+            ? _CountWith.pocket
+            : _CountWith.camera;
+      }
       await _openCamera(zoomHint: saved);
       _startExercise();
     } catch (e) {
@@ -266,11 +272,13 @@ class _SessionScreenState extends State<SessionScreen> {
   bool _startApplied = false;
 
   void _startExercise() {
-    if (!_startApplied && widget.startPocket != null) {
+    if (!_startApplied) {
       _startApplied = true;
       _countChosen = true;
-      _lastCountWith =
-          widget.startPocket! ? _CountWith.pocket : _CountWith.camera;
+      if (widget.startPocket != null) {
+        _lastCountWith =
+            widget.startPocket! ? _CountWith.pocket : _CountWith.camera;
+      }
     }
     final spec = _exercise.repSpec;
     _repCounter = spec == null ? null : RepCounter(spec);
@@ -291,11 +299,14 @@ class _SessionScreenState extends State<SessionScreen> {
     }
   }
 
-  /// Back to the camera / pocket question for the exercise about to start.
-  void _reaskCountWith() {
+  /// Swaps camera and pocket for the exercise about to start (and the ones
+  /// after it) without asking again: the choice was made in the briefing.
+  void _switchCountWith() {
     _pocketTimer?.cancel();
     _pocketCountdown = 0;
-    setState(() => _countWith = null);
+    final toPocket = _countWith != _CountWith.pocket;
+    Storage.saveCountPocket(toPocket);
+    toPocket ? _choosePocket() : _chooseCamera();
   }
 
   // ------------------------------------------------------------ pocket mode
@@ -855,7 +866,7 @@ class _SessionScreenState extends State<SessionScreen> {
                         backgroundColor: Colors.black54,
                       ),
                       icon: const Icon(Icons.swap_horiz, color: Colors.white),
-                      onPressed: _reaskCountWith,
+                      onPressed: _switchCountWith,
                     ),
                   ],
                   const SizedBox(width: 8),
@@ -915,7 +926,6 @@ class _SessionScreenState extends State<SessionScreen> {
           // main HUD
           Align(alignment: Alignment.bottomCenter, child: _hud()),
           if (_phase == _Phase.resting) _restOverlay(),
-          if (_phase == _Phase.ready && _countWith == null) _countWithSheet(),
           if (_pocket && _locked) _lockOverlay(),
         ],
       ),
@@ -1334,77 +1344,6 @@ class _SessionScreenState extends State<SessionScreen> {
               label: Text(S.t('noBodyShowCamera')),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  /// Bottom sheet-style card at the start of every exercise: camera, or
-  /// phone in the pocket. The previous pick is listed first.
-  Widget _countWithSheet() {
-    final ko = S.isKo;
-    Widget option(_CountWith w) {
-      final pocket = w == _CountWith.pocket;
-      return Card(
-        color: GfColors.surfaceHi,
-        child: ListTile(
-          onTap: pocket ? _choosePocket : _chooseCamera,
-          leading: Icon(
-            pocket ? Icons.vibration : Icons.videocam,
-            color: GfColors.neon,
-            size: 30,
-          ),
-          title: Text(
-            S.t(pocket ? 'countWithPocket' : 'countWithCamera'),
-            style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-          subtitle: Text(
-            S.t(pocket ? 'countWithPocketSub' : 'countWithCameraSub'),
-            style: const TextStyle(color: GfColors.textDim, fontSize: 12),
-          ),
-          trailing: const Icon(Icons.chevron_right, color: GfColors.textDim),
-        ),
-      );
-    }
-
-    final order = _lastCountWith == _CountWith.pocket
-        ? [_CountWith.pocket, _CountWith.camera]
-        : [_CountWith.camera, _CountWith.pocket];
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: SafeArea(
-        child: Container(
-          margin: const EdgeInsets.all(16),
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-          decoration: BoxDecoration(
-            color: GfColors.surface.withValues(alpha: 0.96),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: GfColors.neon, width: 1.5),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _exercise.name(ko),
-                style: const TextStyle(
-                  color: GfColors.textDim,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                S.t('countWithTitle'),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 10),
-              for (final w in order) option(w),
-            ],
-          ),
         ),
       ),
     );
