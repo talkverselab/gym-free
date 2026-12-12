@@ -61,6 +61,14 @@ Color statusColor(DayStatus s) => switch (s) {
       DayStatus.notLogged => GfColors.textDim,
     };
 
+/// Status is shown as icon + word, never by colour alone (review 5.2).
+IconData statusIcon(DayStatus s) => switch (s) {
+      DayStatus.done => Icons.check_circle,
+      DayStatus.partial => Icons.timelapse,
+      DayStatus.skipped => Icons.remove_circle_outline,
+      DayStatus.notLogged => Icons.radio_button_unchecked,
+    };
+
 /// "3×12" or "3×45초" summary for a prescribed item.
 String itemTarget(ScheduleItem item) => item.timeSec > 0
     ? '${item.sets}×${item.timeSec}${S.t('seconds')}'
@@ -97,4 +105,23 @@ class GfSectionTitle extends StatelessWidget {
           ],
         ),
       );
+}
+
+/// "밀기 (가슴·어깨·삼두) A": the session title plus which pass through the
+/// split it is (A on the first, B on the second ...).
+String dayName(TrainingSchedule s, int slot) {
+  final i = s.wrap(slot);
+  final variant =
+      String.fromCharCode('A'.codeUnitAt(0) + i ~/ s.config.split.days);
+  return '${S.t(s.days[i].titleKey)} $variant';
+}
+
+/// Rough minutes for a session: warm-up, cardio, work and rest.
+int estimateMinutes(ScheduleDay day, [List<MakeupItem> makeups = const []]) {
+  var sec = day.warmupMin * 60 + day.cardioMin * 60;
+  for (final it in [...day.items, for (final m in makeups) m.item]) {
+    final work = it.timeSec > 0 ? it.timeSec : it.reps * 3;
+    sec += it.sets * (work + it.restSec);
+  }
+  return (sec / 60).round();
 }

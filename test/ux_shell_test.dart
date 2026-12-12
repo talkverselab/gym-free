@@ -13,7 +13,8 @@ import 'package:gym_free/logic/schedule_bridge.dart';
 import 'package:gym_free/models/models.dart';
 import 'package:gym_free/models/schedule.dart';
 import 'package:gym_free/screens/briefing_screen.dart';
-import 'package:gym_free/screens/me_screen.dart';
+import 'package:gym_free/screens/records_tab.dart';
+import 'package:gym_free/widgets/week_strip.dart';
 import 'package:gym_free/screens/onboarding_screen.dart';
 import 'package:gym_free/screens/shell.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
@@ -58,9 +59,17 @@ void main() {
     await loadFont('MaterialIcons', [
       '$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ]);
-    await loadFont('Roboto', [
-      '/System/Library/Fonts/Supplemental/AppleGothic.ttf',
-    ]);
+    // The app's own face (pubspec fonts are not loaded by the test engine).
+    const pretendard = [
+      'assets/fonts/pretendard/Pretendard-Regular.otf',
+      'assets/fonts/pretendard/Pretendard-Medium.otf',
+      'assets/fonts/pretendard/Pretendard-SemiBold.otf',
+      'assets/fonts/pretendard/Pretendard-Bold.otf',
+      'assets/fonts/pretendard/Pretendard-ExtraBold.otf',
+    ];
+    await loadFont('Pretendard', pretendard);
+    // paragraphs that name no family (see realFonts) fall back to the same
+    await loadFont('Roboto', pretendard);
   });
 
   setUp(() async {
@@ -164,7 +173,7 @@ void main() {
     await pumpPhone(t, const MainShell());
     expect(find.text(S.t('tdHeadNone')), findsOneWidget);
     expect(
-      find.widgetWithText(FilledButton, S.t('makeSchedule')),
+      find.widgetWithText(FilledButton, S.t('planMake')),
       findsOneWidget,
     );
     expect(find.text(S.t('startWorkout')), findsNothing);
@@ -187,7 +196,8 @@ void main() {
     await shot(t, 'today_train');
   });
 
-  testWidgets('three tabs switch between today, moves and me', (t) async {
+  testWidgets('four tabs switch between today, plan, moves and records',
+      (t) async {
     await seed(t, pastDays: 5);
     await pumpPhone(t, const MainShell());
     await t.tap(find.text(S.t('tabMoves')).last);
@@ -200,14 +210,26 @@ void main() {
     expect(find.text(S.t('mvNone')), findsOneWidget);
 
     await t.runAsync(() async {
-      await t.tap(find.text(S.t('tabMe')).last);
+      await t.tap(find.text(S.t('tabRecords')).last);
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(S.t('recCalendar')), findsOneWidget);
     expect(find.text(S.t('meWeeks')), findsOneWidget);
-    expect(find.text(S.t('meAllHistory')), findsOneWidget);
-    await shot(t, 'me');
+    expect(find.byTooltip(S.t('profileOpen')), findsWidgets);
+    await shot(t, 'records');
+
+    await t.runAsync(() async {
+      await t.tap(find.text(S.t('tabPlan')).last);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(S.t('planNext')), findsOneWidget);
+    expect(find.text(S.t('planNext1')), findsOneWidget);
+    expect(find.text(S.t('planWeek')), findsOneWidget);
+    await shot(t, 'plan');
   });
 
   testWidgets('briefing lists the order and offers camera or pocket', (
@@ -227,13 +249,35 @@ void main() {
     await t.tap(find.text(S.t('brPocket')));
     await t.pump();
     expect(find.text(S.t('brPocketSub')), findsOneWidget);
+    // the spoken count is a setting now, not a briefing question
+    expect(find.text(S.t('brVoice')), findsNothing);
+    expect(find.text(S.t('brChange')), findsOneWidget);
     await shot(t, 'briefing');
+  });
+
+  testWidgets('briefing offers the last choice first', (t) async {
+    await t.runAsync(() => Storage.saveCountPocket(true));
+    final s = schedule();
+    await pumpPhone(
+      t,
+      BriefingScreen(
+        title: '${S.t(s.days[0].titleKey)} A',
+        day: ScheduleBridge.planDay(s.days[0]),
+      ),
+    );
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.pump();
+    expect(find.text(S.t('brPocketSub')), findsOneWidget);
   });
 
   testWidgets('onboarding: tap through the questions to a ready plan',
       (t) async {
     var done = false;
-    await pumpPhone(t, OnboardingScreen(onDone: () => done = true));
+    var started = false;
+    await pumpPhone(
+        t,
+        OnboardingScreen(
+            onDone: () => done = true, onStartFirst: () => started = true));
     await shot(t, 'onboarding_welcome');
     Future<void> settle() async {
       await t.pump();
@@ -242,33 +286,63 @@ void main() {
 
     await t.tap(find.text(S.t('obStart')));
     await settle();
-    expect(find.text(S.t('obQGoal')), findsOneWidget);
-    await shot(t, 'onboarding_goal');
-    // a goal tap answers and moves on by itself
+    expect(find.text(S.t('obQWhere')), findsOneWidget);
+    await shot(t, 'onboarding_where');
+    FilledButton next() =>
+        t.widget<FilledButton>(find.widgetWithText(FilledButton, S.t('next')));
+    // nothing is picked for the user: next stays off until they choose
+    expect(next().onPressed, isNull);
+    await t.tap(find.text(S.t('whereGym')));
+    await settle();
+    expect(next().onPressed, isNotNull);
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    // the gym answer brings the machines, grouped, with the usual ones on
+    expect(find.text(S.t('obQGym')), findsOneWidget);
+    expect(find.text(S.t('machinesCommonOff')), findsOneWidget);
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    expect(find.text(S.t('obQGoalDays')), findsOneWidget);
+    expect(next().onPressed, isNull);
     await t.tap(find.text(S.t('goalWeightLoss')));
     await settle();
-    expect(find.text(S.t('obQDays')), findsOneWidget);
-    await t.tap(find.text('4'));
-    await shot(t, 'onboarding_rhythm');
-    for (var i = 0; i < 4; i++) {
-      await t.tap(find.text(S.t('next')));
-      await settle();
-    }
-    expect(find.text(S.t('obQTest')), findsOneWidget);
-    await shot(t, 'onboarding_test');
+    expect(next().onPressed, isNull); // days still unanswered
+    final four = find.text(S.t('obDaysN').replaceFirst('{n}', '4'));
+    await t.ensureVisible(four);
+    await t.tap(four);
+    await settle();
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    expect(find.text(S.t('obQExp')), findsOneWidget);
+    await t.tap(find.text(S.t('obExp3')));
+    await settle();
+    await t.tap(find.text(S.t('next')));
+    await settle();
+    expect(find.text(S.t('obQBody')), findsOneWidget);
+    await shot(t, 'onboarding_body');
+    // body is optional: skipping builds the plan straight away
     await t.runAsync(() async {
-      await t.tap(find.text(S.t('obFinish')));
+      await t.tap(find.text(S.t('obSkip')));
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await settle();
     expect(find.text(S.t('obReadyTitle')), findsOneWidget);
+    expect(find.text(S.t('planNext1')), findsOneWidget);
     await shot(t, 'onboarding_ready');
     final p = (await t.runAsync(Storage.loadProfile))!;
     expect(p.goal, Goal.weightLoss);
     expect(p.daysPerWeek, 4);
-    expect(await t.runAsync(Storage.loadSchedule), isNotNull);
-    await t.tap(find.text(S.t('obReadyGo')));
-    expect(done, isTrue);
+    expect(p.equipment, {Equipment.machine});
+    expect(p.heightCm, 0); // skipped, not made up
+    expect(p.sex, 'n');
+    final saved = (await t.runAsync(Storage.loadSchedule))!;
+    expect(saved.config.tracks, {TrainingMode.machine});
+    expect(saved.config.machineIds, isNotEmpty);
+    // experienced enough for the four-way split
+    expect(saved.config.split, SplitType.split4);
+    await t.tap(find.text(S.t('obReadyStart')));
+    expect(started, isTrue);
+    expect(done, isFalse);
   });
 
   test('weekly bars count trained days per Monday-based week', () {
@@ -280,11 +354,13 @@ void main() {
       doneLog(s, 2, DateTime(2026, 11, 15)), // Sunday of last week
       doneLog(s, 0, DateTime(2026, 9, 1)), // too old for 8 weeks
     ];
-    final w = MeScreenState.weeklyCounts(today, logs, 8);
+    final w = RecordsTabState.weeklyCounts(today, logs, 8);
     expect(w.length, 8);
     expect(w.last, 2);
     expect(w[6], 1);
     expect(w.take(6).every((n) => n == 0), isTrue);
+    final byDate = {for (final l in logs) l.dateKey: l};
+    expect(WeekDoneStrip.trainedThisWeek(today, byDate), 2);
   });
 }
 

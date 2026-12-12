@@ -2,10 +2,13 @@
 """Pull the joint recordings a user sent from Profile (R2 poses/<user_id>/) and the
 sessions the app saved (reps per set = the count to compare against) into build/poses/.
 
-  python3 tools/research/fetch_poses.py            # development account (credentials from auth_service.dart)
+  GYMFREE_LOGIN=<id> GYMFREE_PASSWORD=<password> python3 tools/research/fetch_poses.py
   python3 tools/research/cycle_count.py --sessions build/poses/sessions.json build/poses
+
+The account comes from the environment; nothing is read from the source and no
+credentials belong in this file or anywhere else in the repository.
 """
-import json, os, re, subprocess, urllib.request
+import json, os, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 API = 'https://gymfree-api.talkverse-lab.workers.dev'
@@ -22,10 +25,13 @@ def call(method, path, token=None, body=None):
 
 
 def main():
-    src = open(os.path.join(ROOT, 'lib', 'services', 'auth_service.dart')).read()
-    login = call('POST', '/auth/login', body={
-        'login': re.search(r"_devEmail = '([^']*)'", src).group(1),
-        'password': re.search(r"_devPassword = '([^']*)'", src).group(1)})
+    user, password = os.environ.get('GYMFREE_LOGIN'), os.environ.get('GYMFREE_PASSWORD')
+    if not user or not password:
+        sys.exit('Set GYMFREE_LOGIN and GYMFREE_PASSWORD in the environment first.')
+    # the app turns a plain ID into <id>@gymfree.invalid (AuthService.emailFor)
+    if '@' not in user:
+        user += '@gymfree.invalid'
+    login = call('POST', '/auth/login', body={'login': user, 'password': password})
     token, uid = login['token'], login['user_id']
     try:
         names = call('GET', '/me/poses', token)['names']

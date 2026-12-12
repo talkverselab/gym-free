@@ -5,17 +5,16 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/side_activities.dart';
 import '../data/storage.dart';
-import '../data/advisor_state.dart';
 import '../logic/acsm_scheduler.dart';
 import '../logic/rotation.dart';
-import '../logic/schedule_advisor.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
 import 'exercise_picker_screen.dart';
 import 'exercise_swap.dart';
 import 'schedule_common.dart';
-import 'schedule_log_screen.dart';
+import 'workout_log_screen.dart';
 import 'schedule_setup_screen.dart';
+import '../widgets/auto_adjust.dart';
 
 /// The schedule tab, built around today.
 ///
@@ -286,19 +285,17 @@ class ScheduleScreenState extends State<ScheduleScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(32, 12, 32, 24),
-            child: Text(S.t('noScheduleBody'),
+            child: Text(S.t('planEmpty'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: GfColors.textDim, height: 1.5)),
           ),
           Center(
             child: FilledButton.icon(
               icon: const Icon(Icons.auto_awesome),
-              label: Text(S.t('makeSchedule')),
+              label: Text(S.t('planMake')),
               onPressed: _openSetup,
             ),
           ),
-          const SizedBox(height: 28),
-          _acsmCard(),
         ],
       );
 
@@ -614,77 +611,13 @@ class ScheduleScreenState extends State<ScheduleScreen> {
   /// Regenerate the plan from the same settings, with the recent logs
   /// steering reps and exercise choice. Keeps the place in the rotation and
   /// any carry-overs, so nothing the user is in the middle of is lost.
-  /// "AI 일정": the rule engine in [ScheduleAdvisor] reads the last four
+  /// 자동 조정: the rule engine (logic/schedule_advisor.dart) reads the last four
   /// weeks and proposes the next rotation; the user sees every rule that
   /// fired and confirms before it replaces the plan.
   Future<void> _aiUpdate(TrainingSchedule s) async {
-    final logs = await Storage.loadLogs();
-    final lastDeload = await AdvisorState.lastDeload();
-    ScheduleAdvisor.korean = S.isKo;
-    final report = ScheduleAdvisor.run(
-      current: s,
-      logs: logs,
-      today: _today,
-      prefs: _prefs,
-      lastDeload: lastDeload,
-    );
+    final report = await AutoAdjust.run(s, _prefs, _today);
     if (!mounted) return;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog.adaptive(
-        backgroundColor: GfColors.surface,
-        title: Text(S.t('advTitle')),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(S.t('advIntro'),
-                  style: const TextStyle(
-                      color: GfColors.textDim, fontSize: 12, height: 1.4)),
-              const SizedBox(height: 10),
-              for (final a in report.advices)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                          a.applied
-                              ? Icons.check_circle
-                              : Icons.lightbulb_outline,
-                          size: 18,
-                          color: a.applied ? GfColors.neon : GfColors.orange),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          a.params.entries.fold(
-                              S.t(a.key),
-                              (txt, e) =>
-                                  txt.replaceAll('{${e.key}}', e.value)),
-                          style: const TextStyle(fontSize: 13, height: 1.4),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(S.t('cancel'))),
-          if (report.changed)
-            FilledButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(S.t('advApply'))),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
-    await Storage.saveSchedule(report.schedule, reason: 'ai update');
-    if (report.deloadApplied) await AdvisorState.markDeload(_today);
+    if (!await AutoAdjust.confirm(context, report, _today)) return;
     await reload();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -700,7 +633,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     final existing = _logs[dateKeyOf(date)];
     if (existing != null && !existing.isSide && existing.dayIndex > 0) {
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ScheduleLogScreen(
+          builder: (_) => WorkoutLogScreen.day(
               day: s.days[s.wrap(existing.dayIndex - 1)], date: date)));
       await reload();
       return;
@@ -708,7 +641,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     if (existing != null && !existing.isSide && existing.items.isNotEmpty) {
       // a set the user put together themselves: rebuild the day from the log
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ScheduleLogScreen(
+          builder: (_) => WorkoutLogScreen.day(
               day: _customDay(
                   existing.items.map((i) => i.exerciseId).toList(), date),
               date: date)));
@@ -888,13 +821,13 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     if (picked == null || !mounted) return;
     if (picked is int) {
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ScheduleLogScreen(day: s.days[picked], date: date)));
+          builder: (_) => WorkoutLogScreen.day(day: s.days[picked], date: date)));
     } else if (picked == 'custom') {
       final ids = await ExercisePickerScreen.open(context);
       if (ids == null || ids.isEmpty || !mounted) return;
       await Navigator.of(context).push(MaterialPageRoute(
           builder: (_) =>
-              ScheduleLogScreen(day: _customDay(ids, date), date: date)));
+              WorkoutLogScreen.day(day: _customDay(ids, date), date: date)));
     } else if (picked is SideActivityDef) {
       final log = PerformanceLog.forSide(
           SideSession(

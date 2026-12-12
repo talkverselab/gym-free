@@ -2,46 +2,63 @@ import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
+import '../widgets/shell_scope.dart';
 import 'guide_screen.dart';
-import 'me_screen.dart';
+import 'plan_tab.dart';
+import 'records_tab.dart';
 import 'today_screen.dart';
 
-/// The app's frame (2026-11-22 rebuild): three places, one job each.
+/// The app's frame (2026-12 redesign, review 4.2): four places, one job each.
 ///
-///  * **오늘** — what to do now, and the one button that starts it. The plan
-///    for the week is a strip on this screen, not a tab of its own.
+///  * **오늘** — what to do now, and the one button that starts it.
+///  * **계획** — the next three sessions, this week, the automatic adjustment.
 ///  * **운동** — the library: how every move is done.
-///  * **나** — how it is going (streak, weeks, history) and settings.
+///  * **기록** — what happened: calendar, weeks, every entry.
+///
+/// Profile and settings are the icon at the top right of every tab.
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  /// Straight from onboarding's "start the first workout".
+  final bool startFirst;
+  const MainShell({super.key, this.startFirst = false});
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  int _tab = 0;
+  int _tab = ShellScope.today;
   final _todayKey = GlobalKey<TodayScreenState>();
-  final _meKey = GlobalKey<MeScreenState>();
+  final _planKey = GlobalKey<PlanTabState>();
+  final _recordsKey = GlobalKey<RecordsTabState>();
 
   void _go(int i) {
     setState(() => _tab = i);
-    if (i == 0) _todayKey.currentState?.reload();
-    if (i == 2) _meKey.currentState?.reload();
+    switch (i) {
+      case ShellScope.today:
+        _todayKey.currentState?.reload();
+      case ShellScope.plan:
+        _planKey.currentState?.reload();
+      case ShellScope.records:
+        _recordsKey.currentState?.reload();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(
-        index: _tab,
-        children: [
-          TodayScreen(key: _todayKey),
-          const GuideScreen(),
-          MeScreen(key: _meKey),
-        ],
+    return ShellScope(
+      goTab: _go,
+      child: Scaffold(
+        body: IndexedStack(
+          index: _tab,
+          children: [
+            TodayScreen(key: _todayKey, autoStart: widget.startFirst),
+            PlanTab(key: _planKey),
+            const GuideScreen(),
+            RecordsTab(key: _recordsKey),
+          ],
+        ),
+        bottomNavigationBar: _bar(),
       ),
-      bottomNavigationBar: _bar(),
     );
   }
 
@@ -49,32 +66,42 @@ class _MainShellState extends State<MainShell> {
     Widget item(int i, IconData icon, IconData on, String label) {
       final sel = _tab == i;
       return Expanded(
-        child: InkResponse(
-          onTap: () => _go(i),
-          radius: 44,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: sel ? GfColors.neon : Colors.transparent,
-                    borderRadius: BorderRadius.circular(16),
+        child: Semantics(
+          selected: sel,
+          button: true,
+          child: InkResponse(
+            onTap: () => _go(i),
+            radius: 44,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: sel ? GfColors.action : Colors.transparent,
+                      borderRadius: GfRadius.mdAll,
+                    ),
+                    child: Icon(
+                      sel ? on : icon,
+                      size: 22,
+                      color: sel ? GfColors.onAction : GfColors.textDim,
+                    ),
                   ),
-                  child: Icon(sel ? on : icon,
-                      size: 22, color: sel ? Colors.black : GfColors.textDim),
-                ),
-                const SizedBox(height: 3),
-                Text(label,
-                    style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: sel ? FontWeight.w800 : FontWeight.w600,
-                        color: sel ? GfColors.text : GfColors.textDim)),
-              ],
+                  const SizedBox(height: 3),
+                  Text(
+                    label,
+                    style: GfType.tab.copyWith(
+                      color: sel ? GfColors.text : GfColors.textDim,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -90,10 +117,30 @@ class _MainShellState extends State<MainShell> {
         top: false,
         child: Row(
           children: [
-            item(0, Icons.bolt_outlined, Icons.bolt, S.t('tabHome')),
-            item(1, Icons.grid_view_outlined, Icons.grid_view_rounded,
-                S.t('tabMoves')),
-            item(2, Icons.person_outline, Icons.person, S.t('tabMe')),
+            item(
+              ShellScope.today,
+              Icons.check_circle_outline,
+              Icons.check_circle,
+              S.t('tabHome'),
+            ),
+            item(
+              ShellScope.plan,
+              Icons.format_list_bulleted,
+              Icons.format_list_bulleted,
+              S.t('tabPlan'),
+            ),
+            item(
+              ShellScope.moves,
+              Icons.fitness_center_outlined,
+              Icons.fitness_center,
+              S.t('tabMoves'),
+            ),
+            item(
+              ShellScope.records,
+              Icons.calendar_month_outlined,
+              Icons.calendar_month,
+              S.t('tabRecords'),
+            ),
           ],
         ),
       ),

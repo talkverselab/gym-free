@@ -27,12 +27,30 @@ class Storage {
   static const _kPrefs = 'exercisePrefs';
   static const _kFront = 'sessionFrontCamera';
   static const _kZoom = 'sessionZoom';
+  static const _kCountPocket = 'sessionCountPocket';
 
   static Future<bool> loadFrontCamera() async =>
       (await SharedPreferences.getInstance()).getBool(_kFront) ?? true;
 
   static Future<void> saveFrontCamera(bool front) async =>
       (await SharedPreferences.getInstance()).setBool(_kFront, front);
+
+  /// How the last session counted: false = camera (the first-run default),
+  /// true = phone in the pocket. The briefing offers it first.
+  static const _kDevMenu = 'devMenu';
+
+  /// The hidden developer menu, once opened from the app version.
+  static Future<bool> loadDevMenu() async =>
+      (await SharedPreferences.getInstance()).getBool(_kDevMenu) ?? false;
+
+  static Future<void> saveDevMenu(bool on) async =>
+      (await SharedPreferences.getInstance()).setBool(_kDevMenu, on);
+
+  static Future<bool> loadCountPocket() async =>
+      (await SharedPreferences.getInstance()).getBool(_kCountPocket) ?? false;
+
+  static Future<void> saveCountPocket(bool pocket) async =>
+      (await SharedPreferences.getInstance()).setBool(_kCountPocket, pocket);
 
   /// Null until the user has touched the zoom.
   static Future<double?> loadZoom() async =>
@@ -164,9 +182,10 @@ class Storage {
     await sp.setString(_kPlan, jsonEncode(plan.toJson()));
   }
 
-  static Future<String> loadLang() async {
+  /// The saved language, or [fallback] (the phone's language at first run).
+  static Future<String> loadLang({String fallback = 'ko'}) async {
     final sp = await SharedPreferences.getInstance();
-    return sp.getString(_kLang) ?? 'ko';
+    return sp.getString(_kLang) ?? fallback;
   }
 
   static Future<void> saveLang(String lang) async {

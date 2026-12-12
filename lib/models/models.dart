@@ -1,6 +1,7 @@
 /// Core data models. Everything serializes to plain JSON for local storage.
 library;
 
+import '../core/text.dart';
 import '../logic/level_model.dart';
 
 enum Equipment { none, band, dumbbell, mat, bar, kettlebell, machine }
@@ -74,9 +75,12 @@ class ExerciseDef {
     this.commonGym = false,
   });
 
-  String name(bool ko) => ko ? nameKo : nameEn;
-  String guide(bool ko) => ko ? guideKo : guideEn;
-  List<String> muscles(bool ko) => ko ? musclesKo : musclesEn;
+  /// For display: Korean breaks only between words (core/text.dart).
+  /// Search and storage use [nameKo]/[nameEn] directly.
+  String name(bool ko) => ko ? keepWords(nameKo) : nameEn;
+  String guide(bool ko) => ko ? keepWords(guideKo) : guideEn;
+  List<String> muscles(bool ko) =>
+      ko ? [for (final m in musclesKo) keepWords(m)] : musclesEn;
 }
 
 class UserProfile {

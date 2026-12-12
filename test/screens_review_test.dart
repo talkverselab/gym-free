@@ -30,17 +30,16 @@ import 'package:gym_free/models/schedule.dart';
 import 'package:gym_free/screens/briefing_screen.dart';
 import 'package:gym_free/screens/exercise_detail_screen.dart';
 import 'package:gym_free/screens/exercise_picker_screen.dart';
-import 'package:gym_free/screens/history_screen.dart';
+import 'package:gym_free/screens/records_tab.dart';
 import 'package:gym_free/screens/login_screen.dart';
-import 'package:gym_free/screens/manual_log_screen.dart';
 import 'package:gym_free/screens/motion_test_screen.dart';
 import 'package:gym_free/screens/onboarding_screen.dart';
+import 'package:gym_free/screens/developer_screen.dart';
 import 'package:gym_free/screens/profile_screen.dart';
 import 'package:gym_free/screens/replay_screen.dart';
-import 'package:gym_free/screens/schedule_log_screen.dart';
 import 'package:gym_free/screens/schedule_screen.dart';
 import 'package:gym_free/screens/schedule_setup_screen.dart';
-import 'package:gym_free/screens/session_review_screen.dart';
+import 'package:gym_free/screens/workout_log_screen.dart';
 import 'package:gym_free/screens/session_screen.dart';
 import 'package:gym_free/screens/shell.dart';
 import 'package:gym_free/screens/trainer_detail_screen.dart';
@@ -424,9 +423,17 @@ void main() {
     await loadFont('MaterialIcons', [
       '$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ]);
-    await loadFont('Roboto', [
-      '/System/Library/Fonts/Supplemental/AppleGothic.ttf',
-    ]);
+    // The app's own face (pubspec fonts are not loaded by the test engine).
+    const pretendard = [
+      'assets/fonts/pretendard/Pretendard-Regular.otf',
+      'assets/fonts/pretendard/Pretendard-Medium.otf',
+      'assets/fonts/pretendard/Pretendard-SemiBold.otf',
+      'assets/fonts/pretendard/Pretendard-Bold.otf',
+      'assets/fonts/pretendard/Pretendard-ExtraBold.otf',
+    ];
+    await loadFont('Pretendard', pretendard);
+    // paragraphs that name no family (see realFonts) fall back to the same
+    await loadFont('Roboto', pretendard);
     _Server.photo = File('assets/icon/icon.png').readAsBytesSync();
   });
 
@@ -849,10 +856,12 @@ void main() {
     await seed(t);
     await pumpPhone(t, const MainShell());
     await shotPages(t, '00_today_train_en', max: 3);
+    await tap(t, find.text(S.t('tabPlan')).last);
+    await shotPages(t, '01b_plan_en', max: 2);
     await tap(t, find.text(S.t('tabMoves')).last);
     await shot(t, '01_moves_en');
-    await tap(t, find.text(S.t('tabMe')).last);
-    await shotPages(t, '02_me_en', max: 3);
+    await tap(t, find.text(S.t('tabRecords')).last);
+    await shotPages(t, '02_records_en', max: 3);
     await close(t);
   });
 
@@ -881,11 +890,19 @@ void main() {
     await close(t);
   });
 
-  review('06 me: whole page', (t) async {
+  review('06 records: whole page', (t) async {
     await seed(t, pastDays: 12);
     await pumpPhone(t, const MainShell());
-    await tap(t, find.text(S.t('tabMe')).last);
-    await shotPages(t, '06_me_full', max: 4);
+    await tap(t, find.text(S.t('tabRecords')).last);
+    await shotPages(t, '06_records_full', max: 5);
+    await close(t);
+  });
+
+  review('13 plan tab: next three, this week, adjustment', (t) async {
+    await seed(t, pastDays: 12);
+    await pumpPhone(t, const MainShell());
+    await tap(t, find.text(S.t('tabPlan')).last);
+    await shotPages(t, '13_plan_tab', max: 3);
     await close(t);
   });
 
@@ -894,8 +911,10 @@ void main() {
   review('08 basics: no plan, moves, briefing, onboarding ends', (t) async {
     await pumpPhone(t, const MainShell());
     await shot(t, '08_today_no_plan');
-    await tap(t, find.text(S.t('tabMe')).last);
-    await shot(t, '08_me_empty');
+    await tap(t, find.text(S.t('tabPlan')).last);
+    await shot(t, '08_plan_empty');
+    await tap(t, find.text(S.t('tabRecords')).last);
+    await shot(t, '08_records_empty');
     await close(t);
 
     await seed(t);
@@ -914,16 +933,30 @@ void main() {
     mainScroll(t, null)?.jumpTo(0);
     await tap(t, find.text(S.t('brPocket')));
     await shot(t, '09_briefing_pocket');
+    await tap(t, find.text(S.t('brChange')));
+    await shot(t, '09_briefing_settings_sheet');
+    await back(t);
     await close(t);
 
-    await pumpPhone(t, OnboardingScreen(onDone: () {}));
+    await pumpPhone(t, OnboardingScreen(onDone: () {}, onStartFirst: () {}));
     await shot(t, '07_onboarding_0_welcome');
     await tap(t, find.text(S.t('obStart')));
-    await shot(t, '07_onboarding_0b_goal');
+    await shot(t, '07_onboarding_1_where');
+    await tap(t, find.text(S.t('whereGear')));
+    await tap(t, find.text(S.t('next')));
+    await shot(t, '07_onboarding_2_gear');
+    await tap(t, find.text(S.t('equipDumbbell')));
+    await tap(t, find.text(S.t('equipBand')));
+    await tap(t, find.text(S.t('next')));
+    await shotPages(t, '07_onboarding_3_goal_days', max: 2);
     await tap(t, find.text(S.t('goalStrength')));
-    for (var i = 0; i < 4; i++) {
-      await tap(t, find.text(S.t('next')));
-    }
+    await t.ensureVisible(find.text(S.t('obDaysN').replaceFirst('{n}', '3')));
+    await tap(t, find.text(S.t('obDaysN').replaceFirst('{n}', '3')));
+    await tap(t, find.text(S.t('next')));
+    await shot(t, '07_onboarding_4_experience');
+    await tap(t, find.text(S.t('obExp2')));
+    await tap(t, find.text(S.t('next')));
+    await shot(t, '07_onboarding_5_body');
     await t.runAsync(() async {
       await t.tap(find.text(S.t('obFinish')));
       await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -933,15 +966,12 @@ void main() {
     await close(t);
   });
 
-  review('07 onboarding: the steps between rhythm and test', (t) async {
+  review('07 onboarding: the gym answer', (t) async {
     await pumpPhone(t, OnboardingScreen(onDone: () {}));
     await tap(t, find.text(S.t('obStart')));
-    await tap(t, find.text(S.t('goalStrength')));
-    for (var i = 1; i <= 4; i++) {
-      await shotPages(t, '07_onboarding_step_$i', max: 2);
-      await tap(t, find.text(S.t('next')));
-    }
-    await shotPages(t, '07_onboarding_step_5', max: 2);
+    await tap(t, find.text(S.t('whereGym')));
+    await tap(t, find.text(S.t('next')));
+    await shotPages(t, '07_onboarding_2_gym', max: 3);
     await close(t);
   });
 
@@ -964,7 +994,7 @@ void main() {
 
   review('12 manual log (no phone)', (t) async {
     await seed(t);
-    await pumpPhone(t, const ManualLogScreen());
+    await pumpPhone(t, WorkoutLogScreen.today());
     await shotPages(t, '12_manual_log', max: 6);
     await close(t);
   });
@@ -1037,14 +1067,23 @@ void main() {
     await close(t);
   });
 
-  review('27 schedule setup wizard, every step', (t) async {
+  review('27 plan settings, one screen', (t) async {
     await seed(t);
     await pumpPhone(t, ScheduleSetupScreen(initial: cfg()));
-    const names = ['mode', 'gear', 'machines', 'split', 'side', 'options'];
-    for (var i = 0; i < names.length; i++) {
-      await shotPages(t, '27_schedule_setup_${i + 1}_${names[i]}', max: 5);
-      if (i < names.length - 1) await tap(t, find.text(S.t('next')));
-    }
+    await shotPages(t, '27_plan_settings', max: 3);
+    mainScroll(t, null)?.jumpTo(0);
+    await settle(t);
+    await tap(t, find.text(S.t('setupChange')).last);
+    await shot(t, '27_plan_settings_machines_sheet');
+    await tap(t, find.text(S.t('close')).last);
+    mainScroll(t, null)?.jumpTo(0);
+    await settle(t);
+    await tap(t, find.text(S.t('whereGear')));
+    await t.ensureVisible(find.text('등산').first);
+    await tap(t, find.text('등산').first);
+    mainScroll(t, null)?.jumpTo(0);
+    await settle(t);
+    await shotPages(t, '27_plan_settings_home_gear', max: 3);
     await close(t);
   });
 
@@ -1055,7 +1094,7 @@ void main() {
     final log = (await t.runAsync(() => Storage.loadLog(yesterday)))!;
     await pumpPhone(
         t,
-        ScheduleLogScreen(
+        WorkoutLogScreen.day(
             day: s.days[s.wrap(log.dayIndex - 1)], date: yesterday));
     await shotPages(t, '28_schedule_log', max: 6);
     final weight = find.byIcon(Icons.unfold_more);
@@ -1065,6 +1104,12 @@ void main() {
       await back(t);
     } else {
       debugPrint('[skipped] 29_weight_picker_sheet: no weight cell');
+    }
+    final del = find.text(S.t('deleteLog'));
+    if (await reveal(t, del)) {
+      await tap(t, del);
+      await shot(t, '29_log_delete_dialog');
+      await back(t);
     }
     await close(t);
   });
@@ -1129,27 +1174,42 @@ void main() {
             () => Future<void>.delayed(const Duration(seconds: 6)));
         await settle(t, 3);
         await shot(t, '${base}_counting');
+        // the screen locks while counting; a long press opens it
+        await t.longPress(find.text(S.t('holdToUnlock')), warnIfMissed: false);
+        await settle(t);
+        // set done by hand: the rest timer comes up
+        await tap(t, find.text(S.t('setDone')));
+        await shot(t, '41_session_rest');
+        await tap(t, find.text(S.t('sxGoAgain')));
+        // leaving with a set done: the main button keeps it
+        await tap(t, find.byIcon(Icons.close));
+        expect(find.text(S.t('exitSave')), findsOneWidget);
+        await shot(t, '43_session_exit_dialog_saved');
+        await tap(t, find.text(S.t('exitSave')));
+        await settle(t, 6);
+        await shot(t, '48_session_summary');
       } else {
-        final x = find.byIcon(Icons.close);
-        if (x.evaluate().isNotEmpty) {
-          await tap(t, x);
-          if (find.byType(AlertDialog).evaluate().isNotEmpty) {
-            await shot(t, '43_session_exit_dialog');
-            await back(t);
-          }
-        }
+        // leaving before any set: nothing to save
+        await tap(t, find.byIcon(Icons.close));
+        expect(find.text(S.t('exitNoSave')), findsOneWidget);
+        await shot(t, '43_session_exit_dialog');
+        await tap(t, find.text(S.t('keepGoing')));
+        expect(find.text(S.t('exitNoSave')), findsNothing);
       }
       await close(t);
     });
   }
 
-  review('44 session with the count-with question', (t) async {
+  review('44 session opened without a choice uses the saved one', (t) async {
     CameraPlatform.instance = _FakeCamera();
     await seed(t, mixed: false);
+    await t.runAsync(() => Storage.saveCountPocket(false));
     final s = schedule(mixed: false);
     await pumpPhone(t, SessionScreen(day: ScheduleBridge.planDay(s.days[0])));
     await settle(t, 6);
-    await shot(t, '44_session_ask_count_with');
+    // the briefing already asked: no camera-or-pocket question here
+    expect(find.text(S.t('countWithTitle')), findsNothing);
+    await shot(t, '44_session_no_question');
     await close(t);
   });
 
@@ -1158,7 +1218,7 @@ void main() {
     final sessions = (await t.runAsync(Storage.loadSessions))!;
     final withPose = sessions.firstWhere(
         (s) => s.exercises.any((e) => e.poseFile != null));
-    await pumpPhone(t, SessionReviewScreen(session: withPose));
+    await pumpPhone(t, WorkoutLogScreen.session(session: withPose));
     await shotPages(t, '45_session_review', max: 4);
     await close(t);
 
@@ -1181,7 +1241,7 @@ void main() {
 
   review('50 history', (t) async {
     await seed(t, pastDays: 9);
-    await pumpPhone(t, const HistoryScreen());
+    await pumpPhone(t, const RecordsTab());
     await shotPages(t, '50_history', max: 4);
     final tile = find.byType(ExpansionTile);
     if (await reveal(t, tile)) {
@@ -1194,7 +1254,7 @@ void main() {
       if (await tmp.exists()) await tmp.delete(recursive: true);
       await tmp.create();
     });
-    await pumpPhone(t, const HistoryScreen());
+    await pumpPhone(t, const RecordsTab());
     await shot(t, '52_history_empty');
     await close(t);
   });
@@ -1259,6 +1319,13 @@ void main() {
     await pumpPhone(t, const UpdateScreen());
     await settle(t);
     await shot(t, '67_update_up_to_date');
+    await close(t);
+  });
+
+  review('69 developer menu (hidden: seven taps on the version)', (t) async {
+    await seed(t);
+    await pumpPhone(t, const DeveloperScreen());
+    await shot(t, '69_developer_menu');
     await close(t);
   });
 

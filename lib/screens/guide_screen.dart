@@ -6,6 +6,7 @@ import '../data/exercise_catalog.dart';
 import '../models/models.dart';
 import '../services/anim_pack.dart';
 import '../widgets/exercise_illustration.dart';
+import '../widgets/tab_header.dart';
 import 'exercise_detail_screen.dart';
 
 /// The exercise catalogue as a grid of square tiles — the plate as the
@@ -38,25 +39,10 @@ class _GuideScreenState extends State<GuideScreen> {
         bottom: false,
         child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(S.t('tabMoves'),
-                    style: const TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: -0.5)),
-                const SizedBox(width: 10),
-                Text('${list.length}',
-                    style: const TextStyle(
-                        color: GfColors.textDim,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800)),
-              ],
-            ),
+          TabHeader(
+            title: S.t('tabMoves'),
+            trailing: Text('${list.length}',
+                style: GfType.tabular(GfType.label)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),

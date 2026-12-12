@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_free/core/strings.dart';
+import 'package:gym_free/core/text.dart';
 import 'package:gym_free/core/theme.dart';
 import 'package:gym_free/data/storage.dart';
 import 'package:gym_free/models/models.dart';
@@ -88,17 +89,44 @@ void main() {
     expect(find.text(S.t('sectionSettings')), findsOneWidget);
     expect(find.text(S.t('sectionInfo')), findsOneWidget);
     expect(find.text(S.t('profileEdit')), findsOneWidget);
-    expect(find.text(S.t('updateTitle')), findsOneWidget);
     expect(find.text(S.t('settingLanguage')), findsOneWidget);
+
+    // developer items stay out of the settings (review 3.2)
+    expect(find.text(S.t('updateTitle')), findsNothing);
+    expect(find.text(S.t('poseSend')), findsNothing);
+    expect(find.text(S.t('mtTitle')), findsNothing);
+    expect(find.text(S.t('devMenu')), findsNothing);
 
     // build number comes from PackageInfo
     expect(find.textContaining('build 7'), findsOneWidget);
   });
 
+  testWidgets('seven taps on the version open the developer menu', (t) async {
+    await pumpProfile(t);
+    final version = find.textContaining('build 7');
+    for (var i = 0; i < 6; i++) {
+      await t.tap(version);
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await t.pump();
+    }
+    expect(find.text(S.t('devMenu')), findsNothing);
+    await t.tap(version);
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.pump();
+    expect(find.text(S.t('devMenu')), findsOneWidget);
+    expect(await t.runAsync(Storage.loadDevMenu), isTrue);
+
+    await t.tap(find.text(S.t('devMenu')));
+    await t.pumpAndSettle();
+    expect(find.text(S.t('updateTitle')), findsOneWidget);
+    expect(find.text(S.t('poseSend')), findsOneWidget);
+    expect(find.text(S.t('mtTitle')), findsOneWidget);
+  });
+
   testWidgets('language switch flips the whole app copy', (t) async {
     S.lang.value = 'ko';
     await pumpProfile(t);
-    expect(find.text('프로필 · 설정'), findsOneWidget);
+    expect(find.text(keepWords('프로필 · 설정')), findsOneWidget);
 
     await t.tap(find.text('EN'));
     await t.pumpAndSettle();

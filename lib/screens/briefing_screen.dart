@@ -5,14 +5,16 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../data/motion_fit.dart';
 import '../models/models.dart';
-import '../services/count_voice.dart';
+import '../data/storage.dart';
+import '../widgets/count_settings.dart';
 import '../widgets/exercise_illustration.dart';
 import 'exercise_detail_screen.dart';
 import 'session_screen.dart';
 
-/// The step between 「운동 시작」 and the camera: today's order at a glance and
-/// the one question the session needs — count with the camera or from the
-/// pocket. Asked once here instead of in the middle of the first exercise.
+/// The step between 「운동 시작」 and the camera: the one question the
+/// session needs — count with the camera or from the pocket, last choice
+/// first — and today's order at a glance. Everything else (the spoken count)
+/// is a setting behind the "change settings" link (review 4.5).
 class BriefingScreen extends StatefulWidget {
   final String title;
   final PlanDay day;
@@ -24,18 +26,18 @@ class BriefingScreen extends StatefulWidget {
 
 class _BriefingScreenState extends State<BriefingScreen> {
   bool _pocket = false;
-  VoiceCount _voice = CountVoice.mode;
 
   @override
   void initState() {
     super.initState();
-    CountVoice.load().then((m) {
-      if (mounted) setState(() => _voice = m);
+    Storage.loadCountPocket().then((p) {
+      if (mounted) setState(() => _pocket = p);
     });
   }
 
   Future<void> _go() async {
     final nav = Navigator.of(context);
+    Storage.saveCountPocket(_pocket);
     final result = await nav.push<WorkoutSession?>(MaterialPageRoute(
         builder: (_) =>
             SessionScreen(day: widget.day, startPocket: _pocket)));
@@ -47,12 +49,6 @@ class _BriefingScreenState extends State<BriefingScreen> {
   Widget build(BuildContext context) {
     final ko = S.isKo;
     final items = widget.day.items;
-    var auto = 0, manual = 0;
-    for (final it in items) {
-      final def = exerciseByIdOrNull(it.exerciseId);
-      if (def == null || def.countMode == CountMode.time) continue;
-      (_pocket ? pocketCounts(def) : def.repSpec != null) ? auto++ : manual++;
-    }
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title,
@@ -80,56 +76,6 @@ class _BriefingScreenState extends State<BriefingScreen> {
                   Text(_pocket ? S.t('brPocketSub') : S.t('brCameraSub'),
                       style: const TextStyle(
                           color: GfColors.textDim, fontSize: 13, height: 1.5)),
-                  if (manual > 0) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                        S
-                            .t(_pocket ? 'brPocketNote' : 'brAutoNote')
-                            .replaceFirst('{a}', '$auto')
-                            .replaceFirst('{m}', '$manual'),
-                        style: const TextStyle(
-                            color: GfColors.textDim,
-                            fontSize: 13,
-                            height: 1.5)),
-                  ],
-                  const SizedBox(height: 22),
-                  Text(S.t('brVoice'),
-                      style: const TextStyle(
-                          color: GfColors.textDim,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: SegmentedButton<VoiceCount>(
-                      segments: [
-                        ButtonSegment(
-                            value: VoiceCount.off,
-                            label: Text(S.t('voiceOff'))),
-                        ButtonSegment(
-                            value: VoiceCount.all,
-                            label: Text(S.t('voiceAll'))),
-                        ButtonSegment(
-                            value: VoiceCount.lastThree,
-                            label: Text(S.t('voiceLast3'))),
-                        ButtonSegment(
-                            value: VoiceCount.lastOnly,
-                            label: Text(S.t('voiceLast'))),
-                      ],
-                      selected: {_voice},
-                      showSelectedIcon: false,
-                      style: const ButtonStyle(
-                          visualDensity: VisualDensity.compact),
-                      onSelectionChanged: (v) {
-                        setState(() => _voice = v.first);
-                        CountVoice.save(v.first);
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(S.t('brVoiceSub'),
-                      style: const TextStyle(
-                          color: GfColors.textDim, fontSize: 12, height: 1.4)),
                   const SizedBox(height: 22),
                   Text(S.t('brOrder'),
                       style: const TextStyle(
@@ -138,6 +84,18 @@ class _BriefingScreenState extends State<BriefingScreen> {
                           fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
                   for (var i = 0; i < items.length; i++) _row(i, items[i], ko),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                          foregroundColor: GfColors.textDim,
+                          padding: EdgeInsets.zero),
+                      icon: const Icon(Icons.tune, size: 18),
+                      label: Text(S.t('brChange')),
+                      onPressed: () => showCountSettings(context),
+                    ),
+                  ),
                 ],
               ),
             ),

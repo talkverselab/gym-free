@@ -27,10 +27,10 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
 
-    expect(find.text(e.nameKo), findsOneWidget);
+    expect(find.text(e.name(true)), findsOneWidget);
     expect(find.text(S.t('howTo')), findsOneWidget);
     expect(find.text(S.t('muscles')), findsOneWidget);
-    for (final m in e.musclesKo) {
+    for (final m in e.muscles(true)) {
       expect(find.text(m), findsOneWidget);
     }
 
@@ -41,7 +41,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('open'), findsOneWidget);
-    expect(find.text(e.nameKo), findsNothing);
+    expect(find.text(e.name(true)), findsNothing);
   });
 
   testWidgets('an unknown id does not crash', (t) async {
