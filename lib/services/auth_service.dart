@@ -32,15 +32,13 @@ class AuthService {
   // everything recorded on the phone lands on the server and comes back after a
   // reinstall without anyone having to log in.
   //
-  // These credentials ship inside the APK, and that APK is downloadable from
-  // the public releases repo — so anyone could read them and sign in as this
-  // account. That is acceptable for a throwaway dev account holding only
-  // workout logs. Set [devAutoLogin] to false (and change the password)
-  // before the app goes to anyone else.
+  // Turned off 2026-12-13: the credentials shipped inside the APK and the
+  // source, so anyone could sign in as that account. Nobody is signed in
+  // unless they log in themselves; never put credentials back in here.
   // ---------------------------------------------------------------------
-  static const devAutoLogin = true;
-  static const _devEmail = 'jhaha84@gmail.com';
-  static const _devPassword = '000000';
+  static const devAutoLogin = false;
+  static const _devEmail = '';
+  static const _devPassword = '';
 
   static bool _ready = false;
   static ApiUser? _user;

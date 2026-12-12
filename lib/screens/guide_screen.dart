@@ -89,7 +89,7 @@ class _GuideScreenState extends State<GuideScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: ChoiceChip(
-                      label: Text(eq == null ? 'ALL' : label),
+                      label: Text(eq == null ? S.t('trFilterAll') : label),
                       selected: _filter == eq,
                       selectedColor: GfColors.neon,
                       labelStyle: TextStyle(

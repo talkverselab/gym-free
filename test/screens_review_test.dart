@@ -950,6 +950,10 @@ void main() {
   review('10 today: session editor and exercise swap sheets', (t) async {
     await seed(t);
     await pumpPhone(t, const MainShell());
+    // on a rest day (side activity weekday) the plan is behind this link
+    if (find.text(S.t('tdEdit')).evaluate().isEmpty) {
+      await tap(t, find.text(S.t('trainAnyway')));
+    }
     await tap(t, find.text(S.t('tdEdit')));
     await shot(t, '10_today_session_editor_sheet');
     await back(t);
@@ -976,7 +980,7 @@ void main() {
   review('21 schedule: plan page and its sheets', (t) async {
     await seed(t, pastDays: 12);
     await pumpPhone(t, const ScheduleScreen());
-    await rawShot(t, '21_schedule_BROKEN_layout');
+    await rawShot(t, '21_schedule');
 
     // The page's ListView fails layout at the two action buttons (see the
     // [defect] line), so nothing can be tapped: call the handlers directly.

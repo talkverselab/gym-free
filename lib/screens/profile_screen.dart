@@ -130,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _tile(
               icon: Icons.people_alt_outlined,
               title: S.t('trFindTitle'),
-              subtitle: S.t('trNotReady'),
+              subtitle: S.t('trFindSub'),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(
                   builder: (_) => const TrainersScreen())),
             ),

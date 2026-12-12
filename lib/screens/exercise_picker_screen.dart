@@ -68,7 +68,7 @@ class _ExercisePickerScreenState extends State<ExercisePickerScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
                 for (final (eq, label) in [
-                  (null, 'ALL'),
+                  (null, S.t('trFilterAll')),
                   (Equipment.none, S.t('bodyweight')),
                   (Equipment.band, S.t('equipBand')),
                   (Equipment.dumbbell, S.t('equipDumbbell')),

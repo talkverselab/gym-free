@@ -309,7 +309,8 @@ class ScheduleScreenState extends State<ScheduleScreen> {
           _summaryCard(s),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Row(
+            // a ListView gives unbounded height: stretch needs IntrinsicHeight
+            child: IntrinsicHeight(child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
@@ -333,7 +334,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
                   ),
                 ),
               ],
-            ),
+            )),
           ),
           // today in one line — training and logging live on the Today tab
           _todayLine(s),

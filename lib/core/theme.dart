@@ -71,6 +71,7 @@ ThemeData gfTheme() {
       backgroundColor: GfColors.surfaceHi,
       selectedColor: GfColors.neon,
       labelStyle: const TextStyle(color: GfColors.text),
+      secondaryLabelStyle: const TextStyle(color: Colors.black),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

@@ -585,11 +585,13 @@ class S {
     },
     'infoPrivacyBody': {
       'ko': '카메라 화면은 기기 안에서만 처리되고 영상은 어디에도 저장되지 않습니다. '
-          '남는 것은 33개 관절의 좌표뿐이며, 얼굴도 색도 남지 않습니다. '
-          '모든 기록은 이 기기 안에만 있고 서버로 보내지 않습니다.',
+          '남는 것은 33개 관절의 좌표뿐이며(코·눈·귀·입의 위치 점 포함), 얼굴 모습도 색도 남지 않습니다. '
+          '로그인하지 않으면 기록은 이 기기 안에만 있습니다. '
+          '로그인하면 프로필과 운동 기록이 서버에 저장되고, 관절 기록은 직접 「보내기」를 눌렀을 때만 올라갑니다.',
       'en': 'The camera feed is processed on-device and no video is stored anywhere. '
-          'Only 33 joint coordinates remain — no face, no colour. '
-          'Every record stays on this device and is never uploaded.'
+          'Only 33 joint coordinates remain (including the points for nose, eyes, ears and mouth) — no picture of your face, no colour. '
+          'Without signing in, every record stays on this device. '
+          'When you sign in, your profile and workout records are stored on the server; joint recordings are uploaded only when you tap Send.'
     },
     'infoData': {'ko': '저장된 기록', 'en': 'Stored records'},
     'infoDataSub': {
@@ -730,8 +732,8 @@ class S {
     'accountSignedIn': {'ko': '{id} 로 로그인됨', 'en': 'Signed in as {id}'},
     'loginTitle': {'ko': '로그인', 'en': 'Sign in'},
     'loginBody': {
-      'ko': '로그인은 선택입니다. 로그인하지 않아도 모든 기능을 쓸 수 있고, 기록은 이 기기에 저장됩니다.',
-      'en': 'Signing in is optional. Every feature works without it, and records are kept on this device.'
+      'ko': '로그인은 선택입니다. 로그인하지 않아도 모든 기능을 쓸 수 있고, 기록은 이 기기에 저장됩니다. 로그인하면 프로필과 운동 기록이 서버에도 저장됩니다.',
+      'en': 'Signing in is optional. Every feature works without it, and records are kept on this device. When you sign in, your profile and workout records are also stored on the server.'
     },
     'loginId': {'ko': '아이디', 'en': 'ID'},
     'loginPassword': {'ko': '비밀번호', 'en': 'Password'},
@@ -818,6 +820,7 @@ class S {
       'ko': '트레이너 기능은 로그인한 계정에 연결됩니다. 프로필 · 설정에서 로그인해 주세요.',
       'en': 'Trainer features are tied to a signed-in account. Sign in from Profile & settings.'
     },
+    'trFindSub': {'ko': '온라인으로 봐 줄 트레이너 둘러보기', 'en': 'Browse trainers who coach online'},
     'trNotReady': {'ko': '불러오지 못했습니다', 'en': 'Could not load'},
     'trNotReadySub': {
       'ko': '트레이너 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',

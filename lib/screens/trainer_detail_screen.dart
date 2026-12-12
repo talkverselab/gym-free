@@ -503,8 +503,14 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                 children: [
                   for (final t in kThumbs)
                     ChoiceChip(
-                      avatar: ThumbIcons(t, size: 14),
-                      label: Text(thumbLabel(t)),
+                      label: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ThumbIcons(t, size: 14),
+                          const SizedBox(width: 6),
+                          Text(thumbLabel(t)),
+                        ],
+                      ),
                       selected: _thumb == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _thumb = t),
