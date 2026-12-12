@@ -13,7 +13,8 @@ import 'package:gym_free/logic/schedule_bridge.dart';
 import 'package:gym_free/models/models.dart';
 import 'package:gym_free/models/schedule.dart';
 import 'package:gym_free/screens/briefing_screen.dart';
-import 'package:gym_free/screens/me_screen.dart';
+import 'package:gym_free/screens/records_tab.dart';
+import 'package:gym_free/widgets/week_strip.dart';
 import 'package:gym_free/screens/onboarding_screen.dart';
 import 'package:gym_free/screens/shell.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
@@ -195,7 +196,8 @@ void main() {
     await shot(t, 'today_train');
   });
 
-  testWidgets('three tabs switch between today, moves and me', (t) async {
+  testWidgets('four tabs switch between today, plan, moves and records',
+      (t) async {
     await seed(t, pastDays: 5);
     await pumpPhone(t, const MainShell());
     await t.tap(find.text(S.t('tabMoves')).last);
@@ -208,14 +210,26 @@ void main() {
     expect(find.text(S.t('mvNone')), findsOneWidget);
 
     await t.runAsync(() async {
-      await t.tap(find.text(S.t('tabMe')).last);
+      await t.tap(find.text(S.t('tabRecords')).last);
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(S.t('recCalendar')), findsOneWidget);
     expect(find.text(S.t('meWeeks')), findsOneWidget);
-    expect(find.text(S.t('meAllHistory')), findsOneWidget);
-    await shot(t, 'me');
+    expect(find.byTooltip(S.t('profileOpen')), findsWidgets);
+    await shot(t, 'records');
+
+    await t.runAsync(() async {
+      await t.tap(find.text(S.t('tabPlan')).last);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text(S.t('planNext')), findsOneWidget);
+    expect(find.text(S.t('planNext1')), findsOneWidget);
+    expect(find.text(S.t('planWeek')), findsOneWidget);
+    await shot(t, 'plan');
   });
 
   testWidgets('briefing lists the order and offers camera or pocket', (
@@ -288,11 +302,13 @@ void main() {
       doneLog(s, 2, DateTime(2026, 11, 15)), // Sunday of last week
       doneLog(s, 0, DateTime(2026, 9, 1)), // too old for 8 weeks
     ];
-    final w = MeScreenState.weeklyCounts(today, logs, 8);
+    final w = RecordsTabState.weeklyCounts(today, logs, 8);
     expect(w.length, 8);
     expect(w.last, 2);
     expect(w[6], 1);
     expect(w.take(6).every((n) => n == 0), isTrue);
+    final byDate = {for (final l in logs) l.dateKey: l};
+    expect(WeekDoneStrip.trainedThisWeek(today, byDate), 2);
   });
 }
 

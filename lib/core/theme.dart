@@ -44,11 +44,10 @@ class GfRadius {
   /// Bottom-sheet top corners, dialogs.
   static const double lg = 24;
 
-  static BorderRadius get smAll => BorderRadius.circular(sm);
-  static BorderRadius get mdAll => BorderRadius.circular(md);
-  static BorderRadius get lgAll => BorderRadius.circular(lg);
-  static BorderRadius get sheetTop =>
-      const BorderRadius.vertical(top: Radius.circular(lg));
+  static const smAll = BorderRadius.all(Radius.circular(sm));
+  static const mdAll = BorderRadius.all(Radius.circular(md));
+  static const lgAll = BorderRadius.all(Radius.circular(lg));
+  static const sheetTop = BorderRadius.vertical(top: Radius.circular(lg));
 }
 
 /// The bundled Korean/Latin face (assets/fonts/pretendard, OFL 1.1).

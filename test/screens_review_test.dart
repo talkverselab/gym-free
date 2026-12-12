@@ -30,7 +30,7 @@ import 'package:gym_free/models/schedule.dart';
 import 'package:gym_free/screens/briefing_screen.dart';
 import 'package:gym_free/screens/exercise_detail_screen.dart';
 import 'package:gym_free/screens/exercise_picker_screen.dart';
-import 'package:gym_free/screens/history_screen.dart';
+import 'package:gym_free/screens/records_tab.dart';
 import 'package:gym_free/screens/login_screen.dart';
 import 'package:gym_free/screens/manual_log_screen.dart';
 import 'package:gym_free/screens/motion_test_screen.dart';
@@ -857,10 +857,12 @@ void main() {
     await seed(t);
     await pumpPhone(t, const MainShell());
     await shotPages(t, '00_today_train_en', max: 3);
+    await tap(t, find.text(S.t('tabPlan')).last);
+    await shotPages(t, '01b_plan_en', max: 2);
     await tap(t, find.text(S.t('tabMoves')).last);
     await shot(t, '01_moves_en');
-    await tap(t, find.text(S.t('tabMe')).last);
-    await shotPages(t, '02_me_en', max: 3);
+    await tap(t, find.text(S.t('tabRecords')).last);
+    await shotPages(t, '02_records_en', max: 3);
     await close(t);
   });
 
@@ -889,11 +891,19 @@ void main() {
     await close(t);
   });
 
-  review('06 me: whole page', (t) async {
+  review('06 records: whole page', (t) async {
     await seed(t, pastDays: 12);
     await pumpPhone(t, const MainShell());
-    await tap(t, find.text(S.t('tabMe')).last);
-    await shotPages(t, '06_me_full', max: 4);
+    await tap(t, find.text(S.t('tabRecords')).last);
+    await shotPages(t, '06_records_full', max: 5);
+    await close(t);
+  });
+
+  review('13 plan tab: next three, this week, adjustment', (t) async {
+    await seed(t, pastDays: 12);
+    await pumpPhone(t, const MainShell());
+    await tap(t, find.text(S.t('tabPlan')).last);
+    await shotPages(t, '13_plan_tab', max: 3);
     await close(t);
   });
 
@@ -902,8 +912,10 @@ void main() {
   review('08 basics: no plan, moves, briefing, onboarding ends', (t) async {
     await pumpPhone(t, const MainShell());
     await shot(t, '08_today_no_plan');
-    await tap(t, find.text(S.t('tabMe')).last);
-    await shot(t, '08_me_empty');
+    await tap(t, find.text(S.t('tabPlan')).last);
+    await shot(t, '08_plan_empty');
+    await tap(t, find.text(S.t('tabRecords')).last);
+    await shot(t, '08_records_empty');
     await close(t);
 
     await seed(t);
@@ -1189,7 +1201,7 @@ void main() {
 
   review('50 history', (t) async {
     await seed(t, pastDays: 9);
-    await pumpPhone(t, const HistoryScreen());
+    await pumpPhone(t, const RecordsTab());
     await shotPages(t, '50_history', max: 4);
     final tile = find.byType(ExpansionTile);
     if (await reveal(t, tile)) {
@@ -1202,7 +1214,7 @@ void main() {
       if (await tmp.exists()) await tmp.delete(recursive: true);
       await tmp.create();
     });
-    await pumpPhone(t, const HistoryScreen());
+    await pumpPhone(t, const RecordsTab());
     await shot(t, '52_history_empty');
     await close(t);
   });
