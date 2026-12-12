@@ -6,6 +6,7 @@ import '../data/exercise_catalog.dart';
 import '../models/models.dart';
 import '../services/anim_pack.dart';
 import '../widgets/exercise_illustration.dart';
+import '../widgets/gf_icon.dart';
 import '../widgets/tab_header.dart';
 import 'exercise_detail_screen.dart';
 
@@ -176,16 +177,16 @@ class _GuideTile extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      for (var d = 0; d < 5; d++)
-                        Icon(Icons.local_fire_department,
-                            size: 12,
-                            color: d < e.difficulty
-                                ? GfColors.orange
-                                : GfColors.surfaceHi),
+                      GfDifficulty(
+                          difficulty: e.difficulty,
+                          size: 14,
+                          color: GfColors.textDim),
                       const Spacer(),
                       if (e.repSpec != null || e.countMode == CountMode.time)
-                        const Icon(Icons.videocam,
-                            size: 14, color: GfColors.cyan),
+                        GfIconView(GfIcon.cameraCountable,
+                            size: 16,
+                            color: GfColors.cyan,
+                            semanticLabel: S.t('cameraCountable')),
                     ],
                   ),
                 ],

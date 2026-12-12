@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
+import '../widgets/gf_icon.dart';
 import '../widgets/shell_scope.dart';
 import 'guide_screen.dart';
 import 'plan_tab.dart';
@@ -63,7 +64,7 @@ class _MainShellState extends State<MainShell> {
   }
 
   Widget _bar() {
-    Widget item(int i, IconData icon, IconData on, String label) {
+    Widget item(int i, GfIcon icon, String label) {
       final sel = _tab == i;
       return Expanded(
         child: Semantics(
@@ -87,8 +88,8 @@ class _MainShellState extends State<MainShell> {
                       color: sel ? GfColors.action : Colors.transparent,
                       borderRadius: GfRadius.mdAll,
                     ),
-                    child: Icon(
-                      sel ? on : icon,
+                    child: GfIconView(
+                      icon,
                       size: 22,
                       color: sel ? GfColors.onAction : GfColors.textDim,
                     ),
@@ -119,26 +120,22 @@ class _MainShellState extends State<MainShell> {
           children: [
             item(
               ShellScope.today,
-              Icons.check_circle_outline,
-              Icons.check_circle,
+              GfIcon.today,
               S.t('tabHome'),
             ),
             item(
               ShellScope.plan,
-              Icons.format_list_bulleted,
-              Icons.format_list_bulleted,
+              GfIcon.plan,
               S.t('tabPlan'),
             ),
             item(
               ShellScope.moves,
-              Icons.fitness_center_outlined,
-              Icons.fitness_center,
+              GfIcon.workout,
               S.t('tabMoves'),
             ),
             item(
               ShellScope.records,
-              Icons.calendar_month_outlined,
-              Icons.calendar_month,
+              GfIcon.records,
               S.t('tabRecords'),
             ),
           ],

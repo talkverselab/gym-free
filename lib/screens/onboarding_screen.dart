@@ -8,6 +8,7 @@ import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
+import '../widgets/gf_icon.dart';
 import '../widgets/plan_pickers.dart';
 import 'login_screen.dart';
 import 'schedule_common.dart';
@@ -343,6 +344,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     bool on,
     VoidCallback onTap, {
     IconData? icon,
+    GfIcon? gfIcon,
     String? sub,
   }) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
@@ -358,6 +360,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             children: [
               if (icon != null) ...[
                 Icon(icon, color: on ? GfColors.onAction : GfColors.textDim),
+                const SizedBox(width: 14),
+              ],
+              if (gfIcon != null) ...[
+                GfIconView(
+                  gfIcon,
+                  color: on ? GfColors.onAction : GfColors.textDim,
+                ),
                 const SizedBox(width: 14),
               ],
               Expanded(
@@ -472,7 +481,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _whereStep() => _pad([
     _title(S.t('obQWhere')),
     for (final w in TrainWhere.values)
-      _option(w.label, _where == w, () => _where = w, icon: w.icon, sub: w.sub),
+      _option(w.label, _where == w, () => _where = w, gfIcon: w.icon, sub: w.sub),
   ]);
 
   Widget _gearStep() => _where == TrainWhere.gym

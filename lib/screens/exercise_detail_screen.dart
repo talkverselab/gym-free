@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
 import '../models/models.dart';
 import '../widgets/exercise_illustration.dart';
+import '../widgets/gf_icon.dart';
 
 /// One exercise, full screen: the moving illustration, the muscles it
 /// trains and how to do it. Pushed from anywhere an exercise name appears,
@@ -43,6 +44,8 @@ class ExerciseDetailScreen extends StatelessWidget {
             runSpacing: 6,
             children: [
               Chip(
+                avatar: GfIconView(gearIcon(e.equipment),
+                    size: 16, color: GfColors.text),
                 label: Text(
                   e.equipment == Equipment.none
                       ? S.t('bodyweight')
@@ -51,20 +54,19 @@ class ExerciseDetailScreen extends StatelessWidget {
                 ),
                 visualDensity: VisualDensity.compact,
               ),
-              // five flames in the label itself: an avatar is a fixed circle
-              // and a row of icons overflows it
               Chip(
                 label: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('${S.t('difficulty')} ',
+                    GfDifficulty(
+                        difficulty: e.difficulty,
+                        size: 14,
+                        color: GfColors.text),
+                    const SizedBox(width: 4),
+                    Text(
+                        '${S.t('difficulty')} '
+                        '${GfDifficulty.label(e.difficulty)}',
                         style: const TextStyle(fontSize: 12)),
-                    for (var d = 0; d < 5; d++)
-                      Icon(Icons.local_fire_department,
-                          size: 13,
-                          color: d < e.difficulty
-                              ? GfColors.orange
-                              : GfColors.surfaceHi),
                   ],
                 ),
                 visualDensity: VisualDensity.compact,
