@@ -1,3 +1,12 @@
+# 2026-12-12 세션 닫음 — Grok 원화 모으기 중단점 (재개 메모)
+- **결정(사용자 12-11)**: 영상 = **LoRA 없는 LTX(3090)** 에 Grok 원화(시작·중간·끝)를 넣어 생성. Kling·Grok 영상 안 씀. LTX LoRA 는 지웠고 재학습 안 함. Klein(FLUX.2 klein) LoRA 는 자세 0/9·빨간 근육 오류로 짐프리 그림에 안 씀(LoRA 는 `gx10:~/gymfree-klein/out_r32/` 에 남김).
+- **Grok 은 12월 안에 최대한 많이**(사용자). M6 Chrome `--remote-debugging-port=9238 --user-data-dir=~/chrome-grok-gymfree`, world 계정. 12-11 12:50 이미지 크레딧 소진 → **12-15(화) 13:37 초기화**. 다른 아이디로 로그인해도 됨(사용자).
+- 도구 `build/grok-batch/`(gitignore): `run_batch.py`(env `GROK_CDP_PORT=9238 JOBS=… OUT_DIR=…`, 받은 종목은 건너뜀, 크레딧 소진 문구에서 멈춤), 실행 `~/.venvs/gymart/bin/python run_batch.py`. 화면 흐름: imagine 업로드 → `/c/…` 채팅 주소, 요청당 1152×1728 한 장, ~70초.
+- **받은 것(심사 전)**: `out_r38/` 65종목 끝(f3)·중간(f2) 130건 전부 · `out_mid26/` 2장짜리 35종목 중간(f15) 18종목 · `out_far5/` 먼 끝 그림 7종목(불가리안·페이스 풀 미수).
+- **남은 대기열(순서대로)**: `jobs_mid26.json`→out_mid26(17 남음) · `jobs_far5.json`→out_far5(2) · `jobs_new_start.json`→out_new(**새 종목 233 시작 그림**, 목록 `new_candidates.json` — 조사 에이전트가 만든 것, 바탕 그림은 열어 보지 않고 골랐음) · `jobs_r38_t3/t2.json`→out_r38b(두 번째 후보 130) · `jobs_ai103_t3/t2.json`→out_ai103(기존 3장 종목 103 새로 받기 206). 묶어 돌리는 스크립트 `chain4_1211.sh`(out_new 를 먼저).
+- 그 뒤: 받은 그림 리뷰 에이전트 심사(자세·크기·빨강 vs `motions.py`·기준선) → 원화 반영 → 3090 순서 오면(GPU 관리 세션에 먼저 알림, 문법 먼저) LTX → 클립 검토 → `publish_anims.py`. 새 종목은 시작 그림 통과 뒤 끝·중간 그림 요청.
+- 닫을 때 지움: 스크래치패드, `.dart_tool/`, Grok Chrome 캐시(로그인은 유지). 다음 빌드 전 `flutter pub get`.
+
 # 2026-12-09 짐프리 그림풍 LoRA 학습·시험 끝
 - GX10 12-09 10:14 전처리, 10:27~18:10 학습 1500스텝(오류 없음, 재시도 없음). 결과 `gx10:~/ltx/out/gymfree/` — 최종 `checkpoints/step_01500/weights.safetensors`(327MB), 250스텝마다 저장 6개, 시험 영상 `samples/step_00NNNN_{1=스쿼트,2=푸시업}.mp4`.
 - 시험(둘 다 학습 영상에 없던 동작, 첫 프레임 고정): LoRA 없을 때는 스쿼트의 빨간 기준선이 옆으로 밀리고 몸 위치가 흔들림 → 1500스텝은 기준선·발 위치가 고정되고 빨강 부위가 일정. 배경 밝기 깜빡임은 오히려 늘었다(프레임 간 배경 평균 차 1.5→4.3, 3.9→8.8) — 앱에 넣을 때 `flatten_paper()` 로 지워지는 부분. 750스텝은 깜빡임이 가장 커서 1500 을 쓴다.
