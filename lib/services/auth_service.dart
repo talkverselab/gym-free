@@ -25,27 +25,13 @@ class AuthService {
   /// (RFC 2606), so no confirmation mail is ever sent to a stranger.
   static const idDomain = 'gymfree.invalid';
 
-  // ---------------------------------------------------------------------
-  // Development sign-in
-  //
-  // While the app is being built it is always signed in as one account, so
-  // everything recorded on the phone lands on the server and comes back after a
-  // reinstall without anyone having to log in.
-  //
-  // Turned off 2026-12-13: the credentials shipped inside the APK and the
-  // source, so anyone could sign in as that account. Nobody is signed in
-  // unless they log in themselves; never put credentials back in here.
-  // ---------------------------------------------------------------------
-  static const devAutoLogin = false;
-  static const _devEmail = '';
-  static const _devPassword = '';
+  // No account is built into the app. Until 2026-12-13 a development account
+  // signed every install in by itself, and its credentials shipped inside the
+  // APK and the source. Nobody is signed in unless they log in themselves;
+  // never put credentials in the source.
 
   static bool _ready = false;
   static ApiUser? _user;
-
-  /// Set when [devAutoLogin] is on but signing in did not work — the profile
-  /// screen shows why instead of silently looking signed out.
-  static String? devLoginError;
 
   static Future<void> init() async {
     if (_ready) return;
@@ -58,20 +44,6 @@ class AuthService {
       _user = ApiUser(id: id, email: login);
     }
     _ready = true;
-  }
-
-  /// Signs in as the development account when nobody is signed in already.
-  /// Never throws: no network, no app.
-  static Future<void> signInAsDeveloper() async {
-    if (!devAutoLogin || signedIn) return;
-    try {
-      await _signIn(_devEmail, _devPassword);
-      devLoginError = null;
-    } on ApiException catch (e) {
-      devLoginError = e.message;
-    } catch (e) {
-      devLoginError = '$e';
-    }
   }
 
   /// `admin` -> `admin@gymfree.invalid`; a real email is left alone.

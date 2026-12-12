@@ -847,10 +847,6 @@ class S {
     'loginWrong': {'ko': '아이디 또는 비밀번호가 맞지 않습니다.', 'en': 'Wrong ID or password.'},
     'loginFailed': {'ko': '로그인하지 못했습니다', 'en': 'Could not sign in'},
     'logout': {'ko': '로그아웃', 'en': 'Sign out'},
-    'devLoginFailed': {
-      'ko': '자동 로그인 실패 — 눌러서 다시 시도',
-      'en': 'Auto sign-in failed — tap to retry'
-    },
     // ---------- in-app update ----------
     'updateTitle': {'ko': '앱 업데이트', 'en': 'App update'},
     'updateIosSub': {

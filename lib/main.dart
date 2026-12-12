@@ -33,9 +33,6 @@ Future<void> main() async {
   // Sign-in is optional; a network hiccup must never keep the app from opening.
   try {
     await AuthService.init();
-    // During development the app signs itself in, so records always reach
-    // the server and survive a reinstall without anyone logging in.
-    await AuthService.signInAsDeveloper();
     // The server is the source of truth: pull the signed-in user's records
     // down before the first screen reads local storage.
     if (AuthService.signedIn) await Storage.syncDown();
