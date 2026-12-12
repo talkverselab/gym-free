@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../data/gym_catalog.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
+import 'gf_icon.dart';
 
 /// Where the user trains — the one question that decides which exercises a
 /// plan can use. Asked once in onboarding, shown again (pre-filled) in plan
@@ -30,10 +31,10 @@ extension TrainWhereX on TrainWhere {
     TrainWhere.gym => 'whereGymSub',
   });
 
-  IconData get icon => switch (this) {
-    TrainWhere.bodyweight => Icons.accessibility_new,
-    TrainWhere.homeGear => Icons.home_outlined,
-    TrainWhere.gym => Icons.fitness_center,
+  GfIcon get icon => switch (this) {
+    TrainWhere.bodyweight => GfIcon.bodyweight,
+    TrainWhere.homeGear => GfIcon.dumbbell,
+    TrainWhere.gym => GfIcon.machine,
   };
 
   /// The "heaviest" track decides: a gym config that also lists home gear is
@@ -90,18 +91,27 @@ class PickChip extends StatelessWidget {
   final String label;
   final bool selected;
   final ValueChanged<bool> onSelected;
+  final GfIcon? icon;
   const PickChip({
     super.key,
     required this.label,
     required this.selected,
     required this.onSelected,
+    this.icon,
   });
 
   @override
   Widget build(BuildContext context) => FilterChip(
     label: Text(label),
     selected: selected,
-    showCheckmark: true,
+    avatar: icon == null
+        ? null
+        : GfIconView(
+            icon!,
+            size: 18,
+            color: selected ? GfColors.onAction : GfColors.textDim,
+          ),
+    showCheckmark: icon == null,
     checkmarkColor: GfColors.onAction,
     selectedColor: GfColors.action,
     backgroundColor: GfColors.surfaceHi,
@@ -132,6 +142,7 @@ class GearPicker extends StatelessWidget {
       for (final e in kHomeGear)
         PickChip(
           label: gearName(e),
+          icon: gearIcon(e),
           selected: selected.contains(e),
           onSelected: (v) =>
               onChanged(v ? ({...selected, e}) : ({...selected}..remove(e))),

@@ -10,17 +10,16 @@
 | `tab-workout.svg` | 탭 "운동" (덤벨) |
 | `tab-records.svg` | 탭 "기록" (달력) |
 | `eq-dumbbell.svg` · `eq-kettlebell.svg` · `eq-band.svg` · `eq-barbell.svg` · `eq-machine.svg` | 기구 고르기, 운동 목록의 기구 표시 |
+| `eq-bar.svg` · `eq-mat.svg` | 철봉, 요가매트 |
 | `eq-none.svg` | 기구 없음(맨몸) |
 | `level-1.svg` · `level-2.svg` · `level-3.svg` | 난이도 막대 3개 (켜지지 않은 막대는 30% 투명) |
 | `camera-countable.svg` | "카메라로 셀 수 있음" 작은 관절 점 마크 (앱 아이콘 시안 A 와 같은 모양) |
 
-## 앱에 넣을 때
+## 앱에서
 
-아직 화면에는 연결하지 않았습니다. 지금 탭은 Material 아이콘을 씁니다.
-넣는 방법은 둘 중 하나를 고르면 됩니다.
-
-- `flutter_svg` 패키지를 추가해 SVG 를 그대로 씀 (패키지 추가가 필요).
-- 패키지 없이 같은 모양을 `CustomPainter` 로 옮김 (선·원·사각형뿐이라 짧음).
+`lib/widgets/gf_icon.dart` 의 `GfIconView(GfIcon.xxx)` 와 `GfDifficulty` 로 그립니다(패키지 없이 `CustomPainter`).
+모양 데이터 `lib/widgets/gf_icon_shapes.dart` 는 `design/tools/dart_icons.py` 가 만들므로 SVG 와 앱 모양이 같습니다.
+쓰는 곳: 아래 탭 4개, 어디서 운동(맨몸·집에서 기구·헬스장), 가진 도구 칩, 운동 상세의 기구·난이도, 운동 목록 카드의 난이도·카메라 표시.
 
 ## 다시 만들기
 

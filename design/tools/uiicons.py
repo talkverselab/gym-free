@@ -54,6 +54,10 @@ ICONS = {
                    ('rect', (16.5, 6.5, 19.5, 17.5), 1.2, W)],
     'eq-machine': [('rect', (4, 3, 20, 21), 2, W), ('line', [(12, 3), (12, 11)], W),
                    ('rect', (8.5, 11, 15.5, 17.5), 1.2, W)],
+    'eq-bar': [('line', [(2.5, 5), (21.5, 5)], W), ('line', [(5, 5), (5, 21)], W), ('line', [(19, 5), (19, 21)], W),
+               ('line', [(9, 5), (9, 8.5)], W), ('line', [(15, 5), (15, 8.5)], W)],
+    'eq-mat': [('circle', (7, 14), 4.5, W), ('circle', (7, 14), 1.5, W),
+               ('line', [(7, 9.5), (21, 9.5), (21, 18.5), (7, 18.5)], W)],
     'eq-none': joint_figure(),
     # camera can count this exercise: small joint-dot mark
     'camera-countable': joint_figure(),
@@ -94,7 +98,7 @@ for k, g in all_groups.items():
 # preview sheet
 font = ImageFont.truetype(ROOT + '/assets/fonts/pretendard/Pretendard-Regular.otf', 22)
 names = list(all_groups)
-cols = 5; cell = 220; rows = math.ceil(len(names) / cols)
+cols = 6; cell = 220; rows = math.ceil(len(names) / cols)
 sheet = Image.new('RGBA', (cols * cell, rows * cell + 40), '#0A0C10')
 d = ImageDraw.Draw(sheet)
 for i, n in enumerate(names):

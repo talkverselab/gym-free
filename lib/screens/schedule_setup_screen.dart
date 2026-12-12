@@ -7,6 +7,7 @@ import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
+import '../widgets/gf_icon.dart';
 import '../widgets/plan_pickers.dart';
 import 'schedule_common.dart';
 
@@ -250,7 +251,7 @@ class _ScheduleSetupScreenState extends State<ScheduleSetupScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
+          GfIconView(
             w.icon,
             size: 22,
             color: on ? GfColors.onAction : GfColors.textDim,
