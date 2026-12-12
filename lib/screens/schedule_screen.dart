@@ -12,7 +12,7 @@ import '../models/schedule.dart';
 import 'exercise_picker_screen.dart';
 import 'exercise_swap.dart';
 import 'schedule_common.dart';
-import 'schedule_log_screen.dart';
+import 'workout_log_screen.dart';
 import 'schedule_setup_screen.dart';
 import '../widgets/auto_adjust.dart';
 
@@ -635,7 +635,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     final existing = _logs[dateKeyOf(date)];
     if (existing != null && !existing.isSide && existing.dayIndex > 0) {
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ScheduleLogScreen(
+          builder: (_) => WorkoutLogScreen.day(
               day: s.days[s.wrap(existing.dayIndex - 1)], date: date)));
       await reload();
       return;
@@ -643,7 +643,7 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     if (existing != null && !existing.isSide && existing.items.isNotEmpty) {
       // a set the user put together themselves: rebuild the day from the log
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ScheduleLogScreen(
+          builder: (_) => WorkoutLogScreen.day(
               day: _customDay(
                   existing.items.map((i) => i.exerciseId).toList(), date),
               date: date)));
@@ -823,13 +823,13 @@ class ScheduleScreenState extends State<ScheduleScreen> {
     if (picked == null || !mounted) return;
     if (picked is int) {
       await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) => ScheduleLogScreen(day: s.days[picked], date: date)));
+          builder: (_) => WorkoutLogScreen.day(day: s.days[picked], date: date)));
     } else if (picked == 'custom') {
       final ids = await ExercisePickerScreen.open(context);
       if (ids == null || ids.isEmpty || !mounted) return;
       await Navigator.of(context).push(MaterialPageRoute(
           builder: (_) =>
-              ScheduleLogScreen(day: _customDay(ids, date), date: date)));
+              WorkoutLogScreen.day(day: _customDay(ids, date), date: date)));
     } else if (picked is SideActivityDef) {
       final log = PerformanceLog.forSide(
           SideSession(

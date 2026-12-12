@@ -32,15 +32,13 @@ import 'package:gym_free/screens/exercise_detail_screen.dart';
 import 'package:gym_free/screens/exercise_picker_screen.dart';
 import 'package:gym_free/screens/records_tab.dart';
 import 'package:gym_free/screens/login_screen.dart';
-import 'package:gym_free/screens/manual_log_screen.dart';
 import 'package:gym_free/screens/motion_test_screen.dart';
 import 'package:gym_free/screens/onboarding_screen.dart';
 import 'package:gym_free/screens/profile_screen.dart';
 import 'package:gym_free/screens/replay_screen.dart';
-import 'package:gym_free/screens/schedule_log_screen.dart';
 import 'package:gym_free/screens/schedule_screen.dart';
 import 'package:gym_free/screens/schedule_setup_screen.dart';
-import 'package:gym_free/screens/session_review_screen.dart';
+import 'package:gym_free/screens/workout_log_screen.dart';
 import 'package:gym_free/screens/session_screen.dart';
 import 'package:gym_free/screens/shell.dart';
 import 'package:gym_free/screens/trainer_detail_screen.dart';
@@ -984,7 +982,7 @@ void main() {
 
   review('12 manual log (no phone)', (t) async {
     await seed(t);
-    await pumpPhone(t, const ManualLogScreen());
+    await pumpPhone(t, WorkoutLogScreen.today());
     await shotPages(t, '12_manual_log', max: 6);
     await close(t);
   });
@@ -1075,7 +1073,7 @@ void main() {
     final log = (await t.runAsync(() => Storage.loadLog(yesterday)))!;
     await pumpPhone(
         t,
-        ScheduleLogScreen(
+        WorkoutLogScreen.day(
             day: s.days[s.wrap(log.dayIndex - 1)], date: yesterday));
     await shotPages(t, '28_schedule_log', max: 6);
     final weight = find.byIcon(Icons.unfold_more);
@@ -1085,6 +1083,12 @@ void main() {
       await back(t);
     } else {
       debugPrint('[skipped] 29_weight_picker_sheet: no weight cell');
+    }
+    final del = find.text(S.t('deleteLog'));
+    if (await reveal(t, del)) {
+      await tap(t, del);
+      await shot(t, '29_log_delete_dialog');
+      await back(t);
     }
     await close(t);
   });
@@ -1178,7 +1182,7 @@ void main() {
     final sessions = (await t.runAsync(Storage.loadSessions))!;
     final withPose = sessions.firstWhere(
         (s) => s.exercises.any((e) => e.poseFile != null));
-    await pumpPhone(t, SessionReviewScreen(session: withPose));
+    await pumpPhone(t, WorkoutLogScreen.session(session: withPose));
     await shotPages(t, '45_session_review', max: 4);
     await close(t);
 

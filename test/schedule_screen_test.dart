@@ -2,13 +2,14 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:gym_free/core/strings.dart';
 import 'package:gym_free/core/theme.dart';
 import 'package:gym_free/data/storage.dart';
 import 'package:gym_free/logic/acsm_scheduler.dart';
 import 'package:gym_free/models/models.dart';
 import 'package:gym_free/models/schedule.dart';
-import 'package:gym_free/screens/schedule_log_screen.dart';
+import 'package:gym_free/screens/workout_log_screen.dart';
 import 'package:gym_free/screens/schedule_screen.dart';
 import 'package:gym_free/screens/schedule_setup_screen.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
@@ -35,6 +36,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Directory tmp;
+
+  setUpAll(() async {
+    await initializeDateFormatting('ko');
+    await initializeDateFormatting('en');
+  });
 
   setUp(() async {
     tmp = await Directory.systemTemp.createTemp('gymfree_test');
@@ -135,22 +141,62 @@ void main() {
     ));
     final day = schedule.days.first;
 
-    await pumpWithIO(t, ScheduleLogScreen(day: day, date: DateTime.now()));
+    await pumpWithIO(t, WorkoutLogScreen.day(day: day, date: DateTime.now()));
 
-    expect(find.text(S.t('logTitle')), findsOneWidget);
-    expect(find.text('0%'), findsOneWidget);
+    expect(find.text(S.t('logScreenTitle')), findsOneWidget);
+    expect(find.text(S.t('logColSet')), findsWidgets);
+    // nothing typed yet: every cell is empty (hand log)
+    final cells = find.byType(TextField);
+    expect((t.widget<TextField>(cells.first)).controller!.text, isEmpty);
 
-    await t.tap(find.byType(Checkbox).first);
+    await t.enterText(cells.first, '9');
     await t.pump();
-    expect(find.text('0%'), findsNothing);
 
     PerformanceLog? saved;
     await t.runAsync(() async {
-      await t.tap(find.text(S.t('saveLog')));
+      await t.tap(find.text(S.t('save')));
       await Future<void>.delayed(const Duration(milliseconds: 200));
       saved = await Storage.loadLog(DateTime.now());
     });
     expect(saved, isNotNull);
     expect(saved!.completedSets, 1);
+    expect(saved!.items.first.sets.first.reps, 9);
+  });
+
+  testWidgets('"as planned" fills an exercise, a swipe clears one set',
+      (t) async {
+    final schedule = AcsmScheduler.generate(const ScheduleConfig(
+      mode: TrainingMode.bodyweight,
+      split: SplitType.split3,
+      goal: Goal.strength,
+      minutesPerSession: 45,
+      level: 2,
+    ));
+    final day = schedule.days.first;
+    final planned = day.items.first;
+    await pumpWithIO(t, WorkoutLogScreen.day(day: day, date: DateTime.now()));
+
+    await t.tap(find.text(S.t('logAsPlanned')).first);
+    await t.pump();
+    final first = find.byType(TextField).first;
+    final want = planned.timeSec > 0 ? planned.timeSec : planned.reps;
+    expect(t.widget<TextField>(first).controller!.text, '$want');
+
+    // drag from the set number, not the text field
+    final row = find.byType(Dismissible).first;
+    await t.dragFrom(t.getTopLeft(row) + const Offset(16, 18),
+        const Offset(-500, 0));
+    await t.pumpAndSettle();
+    expect(t.widget<TextField>(find.byType(TextField).first).controller!.text,
+        isEmpty);
+    expect(find.text(S.t('logUndo')), findsOneWidget);
+
+    PerformanceLog? saved;
+    await t.runAsync(() async {
+      await t.tap(find.text(S.t('save')));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      saved = await Storage.loadLog(DateTime.now());
+    });
+    expect(saved!.completedSets, planned.sets - 1);
   });
 }

@@ -17,10 +17,10 @@ import '../widgets/week_strip.dart';
 import 'briefing_screen.dart';
 import 'exercise_detail_screen.dart';
 import 'exercise_swap.dart';
-import 'manual_log_screen.dart';
 import 'schedule_common.dart';
 import 'schedule_screen.dart';
 import 'schedule_setup_screen.dart';
+import 'workout_log_screen.dart';
 
 /// 오늘 — the whole app in one screen: a headline that says what today is,
 /// the week as a strip, today's moves as picture cards, and one button.
@@ -338,7 +338,7 @@ class TodayScreenState extends State<TodayScreen> {
                   if (changed) reload();
                 }),
               _link(Icons.edit_note, editable ? S.t('tdByHand') : S.t('editLog'),
-                  () => _push(const ManualLogScreen())),
+                  () => _push(WorkoutLogScreen.today())),
               _link(Icons.event_note_outlined, S.t('tdPlan'), _openPlan),
             ],
           ),

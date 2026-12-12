@@ -24,7 +24,7 @@ import '../models/models.dart';
 import '../services/count_voice.dart';
 import '../widgets/body_silhouette_painter.dart';
 import '../widgets/skeleton_painter.dart';
-import 'session_review_screen.dart';
+import 'workout_log_screen.dart';
 
 enum _Phase { ready, working, resting, done }
 
@@ -1645,7 +1645,7 @@ class _SessionScreenState extends State<SessionScreen> {
                       final changed = await Navigator.of(context).push<bool>(
                         MaterialPageRoute(
                           builder: (_) =>
-                              SessionReviewScreen(session: _savedSession!),
+                              WorkoutLogScreen.session(session: _savedSession!),
                         ),
                       );
                       if (changed == true && mounted) {

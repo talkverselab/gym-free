@@ -14,8 +14,7 @@ import '../widgets/tab_header.dart';
 import '../widgets/week_strip.dart';
 import 'replay_screen.dart';
 import 'schedule_common.dart';
-import 'schedule_log_screen.dart';
-import 'session_review_screen.dart';
+import 'workout_log_screen.dart';
 
 /// 기록 — what happened, newest first (review 4.2, 4.6): a few numbers, the
 /// last five weeks as a calendar, eight weeks of bars, then every entry
@@ -99,7 +98,7 @@ class RecordsTabState extends State<RecordsTab> {
     final s = _schedule;
     if (s == null || log.isSide || log.dayIndex <= 0) return;
     await _push(
-      ScheduleLogScreen(day: s.days[s.wrap(log.dayIndex - 1)], date: log.date),
+      WorkoutLogScreen.day(day: s.days[s.wrap(log.dayIndex - 1)], date: log.date),
     );
   }
 
@@ -545,7 +544,7 @@ class RecordsTabState extends State<RecordsTab> {
               onPressed: () async {
                 final changed = await Navigator.of(context).push<bool>(
                   MaterialPageRoute(
-                    builder: (_) => SessionReviewScreen(session: s),
+                    builder: (_) => WorkoutLogScreen.session(session: s),
                   ),
                 );
                 if (changed == true) reload();
