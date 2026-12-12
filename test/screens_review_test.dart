@@ -1173,15 +1173,27 @@ void main() {
             () => Future<void>.delayed(const Duration(seconds: 6)));
         await settle(t, 3);
         await shot(t, '${base}_counting');
+        // the screen locks while counting; a long press opens it
+        await t.longPress(find.text(S.t('holdToUnlock')), warnIfMissed: false);
+        await settle(t);
+        // set done by hand: the rest timer comes up
+        await tap(t, find.text(S.t('setDone')));
+        await shot(t, '41_session_rest');
+        await tap(t, find.text(S.t('sxGoAgain')));
+        // leaving with a set done: the main button keeps it
+        await tap(t, find.byIcon(Icons.close));
+        expect(find.text(S.t('exitSave')), findsOneWidget);
+        await shot(t, '43_session_exit_dialog_saved');
+        await tap(t, find.text(S.t('exitSave')));
+        await settle(t, 6);
+        await shot(t, '48_session_summary');
       } else {
-        final x = find.byIcon(Icons.close);
-        if (x.evaluate().isNotEmpty) {
-          await tap(t, x);
-          if (find.byType(AlertDialog).evaluate().isNotEmpty) {
-            await shot(t, '43_session_exit_dialog');
-            await back(t);
-          }
-        }
+        // leaving before any set: nothing to save
+        await tap(t, find.byIcon(Icons.close));
+        expect(find.text(S.t('exitNoSave')), findsOneWidget);
+        await shot(t, '43_session_exit_dialog');
+        await tap(t, find.text(S.t('keepGoing')));
+        expect(find.text(S.t('exitNoSave')), findsNothing);
       }
       await close(t);
     });

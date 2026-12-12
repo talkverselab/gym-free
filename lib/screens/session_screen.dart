@@ -3,12 +3,14 @@ import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
 import 'package:camera/camera.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../core/adaptive.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/exercise_catalog.dart';
@@ -661,6 +663,21 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   Future<void> _finishExercise() async {
+    await _recordExercise();
+    if (_exerciseIdx + 1 >= widget.day.items.length) {
+      await _finishWorkout();
+    } else {
+      _exerciseIdx++;
+      _startExercise();
+    }
+    // a pocket exercise ends with the camera off; the next choice needs
+    // the phone in hand anyway, so the screen unlocks here
+    _locked = false;
+    if (mounted) setState(() {});
+  }
+
+  /// The move under way, as done so far, into the results.
+  Future<void> _recordExercise() async {
     String? poseFile;
     final saved = await _recorder?.save();
     if (saved != null) {
@@ -675,17 +692,7 @@ class _SessionScreenState extends State<SessionScreen> {
         poseFile: poseFile,
       ),
     );
-
-    if (_exerciseIdx + 1 >= widget.day.items.length) {
-      await _finishWorkout();
-    } else {
-      _exerciseIdx++;
-      _startExercise();
-    }
-    // a pocket exercise ends with the camera off; the next choice needs
-    // the phone in hand anyway, so the screen unlocks here
-    _locked = false;
-    if (mounted) setState(() {});
+    _currentSets.clear();
   }
 
   Future<void> _finishWorkout() async {
@@ -741,196 +748,277 @@ class _SessionScreenState extends State<SessionScreen> {
     }
     if (_phase == _Phase.done) return _summary();
 
-    final cam = _camera;
+    // Four tiers that never overlap (review 3.4, 42): the bar on top, one
+    // line of guidance, the camera (or the pocket count), the controls at
+    // the bottom where the thumb is.
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: GfColors.bg,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          if (_pocket)
-            _pocketPanel()
-          else if (cam == null || !cam.value.isInitialized)
-            const Center(child: CircularProgressIndicator())
-          else ...[
-            // Silhouette mode shows the same camera picture, frosted: shapes
-            // and light come through (so you can tell where you stand), faces
-            // and details do not. A dark wash keeps the figure readable.
-            if (_privacy) ...[
-              ClipRect(
-                child: ImageFiltered(
-                  imageFilter: ImageFilter.blur(
-                      sigmaX: 28, sigmaY: 28, tileMode: TileMode.clamp),
-                  child: Center(child: CameraPreview(cam)),
-                ),
+          Column(
+            children: [
+              SafeArea(bottom: false, child: _topBar()),
+              _guide(),
+              const SizedBox(height: 8),
+              Expanded(
+                child: _pocket ? _pocketCount() : _cameraArea(_camera),
               ),
-              const ColoredBox(color: Color(0x660A0C10)),
-            ] else
-              Center(child: CameraPreview(cam)),
-          ],
-          // privacy mode: a solid human figure drawn from the same joints
-          if (_privacy && _overlay.isNotEmpty)
-            CustomPaint(painter: BodySilhouettePainter(points: _overlay)),
-          if (_privacy &&
-              !_pocket &&
-              cam != null &&
-              _overlay.isEmpty &&
-              _phase != _Phase.resting)
-            _noBodyHint(),
-          // skeleton overlay (thinner over the silhouette so the body reads)
-          if (_overlay.isNotEmpty)
-            CustomPaint(
-              painter: SkeletonPainter(
-                points: _overlay,
-                strokeWidth: _privacy ? 2.5 : 4,
-                glow: !_privacy,
-              ),
-            ),
-          // zoom rail — always there, so its limits can be explained
-          if (_camera != null && !_pocket)
-            Positioned(
-              right: 12,
-              top: MediaQuery.of(context).size.height * 0.34,
-              child: Column(
-                children: [
-                  _zoomButton(
-                    Icons.add,
-                    _canZoomIn
-                        ? () => _setZoom(_zoom + _zoomStep)
-                        : _explainZoomLimit,
-                    dim: !_canZoomIn,
-                  ),
-                  Container(
-                    margin: const EdgeInsets.symmetric(vertical: 4),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black54,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      '${_zoom.toStringAsFixed(1)}x',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  _zoomButton(
-                    Icons.remove,
-                    _canZoomOut
-                        ? () => _setZoom(_zoom - _zoomStep)
-                        : _explainZoomLimit,
-                    dim: !_canZoomOut,
-                  ),
-                  const SizedBox(height: 10),
-                  if (_cameras.length >= 2)
-                    _zoomButton(Icons.cameraswitch, _flipCamera),
-                ],
-              ),
-            ),
-          // top bar
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: Colors.black54,
-                    ),
-                    icon: const Icon(Icons.close, color: Colors.white),
-                    onPressed: _confirmExit,
-                  ),
-                  const SizedBox(width: 8),
-                  if (_pocket)
-                    IconButton(
-                      tooltip: S.t('lockScreen'),
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.black54,
-                      ),
-                      icon: const Icon(Icons.lock_outline, color: Colors.white),
-                      onPressed: _phase == _Phase.ready
-                          ? null
-                          : () => setState(() => _locked = true),
-                    )
-                  else
-                    _viewSwitch(),
-                  if (_phase == _Phase.ready && _countWith != null) ...[
-                    const SizedBox(width: 8),
-                    IconButton(
-                      tooltip: S.t('countWithChange'),
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.black54,
-                      ),
-                      icon: const Icon(Icons.swap_horiz, color: Colors.white),
-                      onPressed: _switchCountWith,
-                    ),
-                  ],
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black54,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      // where we are in the session: one segment per move
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${_exerciseIdx + 1} / ${widget.day.items.length}  ·  ${_exercise.name(S.isKo)}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              for (var i = 0; i < widget.day.items.length; i++)
-                                Expanded(
-                                  child: Container(
-                                    height: 4,
-                                    margin: const EdgeInsets.only(right: 3),
-                                    decoration: BoxDecoration(
-                                      color: i < _exerciseIdx
-                                          ? GfColors.neon
-                                          : i == _exerciseIdx
-                                              ? Colors.white
-                                              : Colors.white24,
-                                      borderRadius: BorderRadius.circular(2),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+              _pocket ? _pocketControls() : _hud(),
+            ],
           ),
-          // main HUD
-          Align(alignment: Alignment.bottomCenter, child: _hud()),
           if (_phase == _Phase.resting) _restOverlay(),
           if (_pocket && _locked) _lockOverlay(),
         ],
       ),
     );
   }
+
+  Widget _barButton(IconData icon, VoidCallback? onPressed,
+          {String? tooltip}) =>
+      IconButton(
+        tooltip: tooltip,
+        style: IconButton.styleFrom(backgroundColor: GfColors.surface),
+        icon: Icon(icon, color: GfColors.text),
+        onPressed: onPressed,
+      );
+
+  /// Tier 1: leave, what the screen shows, and where we are in the session.
+  Widget _topBar() {
+    final ready = _phase == _Phase.ready;
+    final items = widget.day.items;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 12, 8),
+      child: Row(
+        children: [
+          _barButton(Icons.close, _confirmExit, tooltip: S.t('exitTitle')),
+          const SizedBox(width: 4),
+          if (_pocket)
+            _barButton(
+              Icons.lock_outline,
+              ready ? null : () => setState(() => _locked = true),
+              tooltip: S.t('lockScreen'),
+            )
+          else
+            _viewSwitch(),
+          if (ready && _countWith != null) ...[
+            const SizedBox(width: 4),
+            _barButton(Icons.swap_horiz, _switchCountWith,
+                tooltip: S.t('countWithChange')),
+          ],
+          const SizedBox(width: 12),
+          // one segment per move
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${_exerciseIdx + 1} / ${items.length}  ·  ${_exercise.name(S.isKo)}',
+                  style: GfType.label.copyWith(color: GfColors.text),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    for (var i = 0; i < items.length; i++)
+                      Expanded(
+                        child: Container(
+                          height: 4,
+                          margin: const EdgeInsets.only(right: 3),
+                          decoration: BoxDecoration(
+                            color: i < _exerciseIdx
+                                ? GfColors.action
+                                : i == _exerciseIdx
+                                    ? GfColors.text
+                                    : Colors.white24,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Tier 2: the one thing to know right now.
+  (String, Color, IconData) get _guideLine {
+    if (_pocket) {
+      if (_phase == _Phase.ready) {
+        return (S.t('pocketPutAway'), GfColors.action, Icons.vibration);
+      }
+      return (
+        S.t(_isTimeMode
+            ? 'pocketTiming'
+            : _pocketStill
+                ? 'pocketStill'
+                : 'pocketCounting'),
+        GfColors.textDim,
+        Icons.vibration,
+      );
+    }
+    if (_poseError != null) {
+      return (S.t('poseErr'), GfColors.warn, Icons.error_outline);
+    }
+    if (_phase == _Phase.ready) {
+      return (S.t('getInFrame'), GfColors.camera, Icons.accessibility_new);
+    }
+    if (_privacy && _overlay.isEmpty) {
+      return (S.t('noBodyTitle'), GfColors.warn, Icons.accessibility_new);
+    }
+    if (_repCounter == null && !_isTimeMode) {
+      return (S.t('manualCountHint'), GfColors.textDim, Icons.touch_app);
+    }
+    return (_nextLine, GfColors.textDim, Icons.arrow_forward);
+  }
+
+  Widget _guide() {
+    final (text, color, icon) = _guideLine;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      margin: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      decoration: const BoxDecoration(
+        color: GfColors.surface,
+        borderRadius: GfRadius.smAll,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: GfType.label.copyWith(color: color),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Tier 3 (camera): the picture at its own shape, never cropped, so what
+  /// you see is what the counter sees. The joints are drawn on the same box,
+  /// so they sit on the body.
+  Widget _cameraArea(CameraController? cam) {
+    if (cam == null || !cam.value.isInitialized) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final ps = cam.value.previewSize;
+    // upright phone: the sensor's long side runs down the screen
+    final aspect = ps == null
+        ? 3 / 4
+        : (ps.width < ps.height ? ps.width / ps.height : ps.height / ps.width);
+    final picture = Stack(
+      fit: StackFit.expand,
+      children: [
+        // Silhouette mode shows the same camera picture, frosted: shapes
+        // and light come through (so you can tell where you stand), faces
+        // and details do not. A dark wash keeps the figure readable.
+        if (_privacy) ...[
+          ClipRect(
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(
+                  sigmaX: 28, sigmaY: 28, tileMode: TileMode.clamp),
+              child: CameraPreview(cam),
+            ),
+          ),
+          const ColoredBox(color: Color(0x660A0C10)),
+        ] else
+          CameraPreview(cam),
+        // privacy mode: a solid human figure drawn from the same joints
+        if (_privacy && _overlay.isNotEmpty)
+          CustomPaint(painter: BodySilhouettePainter(points: _overlay)),
+        // skeleton (thinner over the silhouette so the body reads)
+        if (_overlay.isNotEmpty)
+          CustomPaint(
+            painter: SkeletonPainter(
+              points: _overlay,
+              strokeWidth: _privacy ? 2.5 : 4,
+              glow: !_privacy,
+            ),
+          ),
+      ],
+    );
+    return ClipRect(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          LayoutBuilder(builder: (context, c) {
+            var w = c.maxWidth;
+            var h = w / aspect;
+            if (h > c.maxHeight) {
+              h = c.maxHeight;
+              w = h * aspect;
+            }
+            return Center(
+              child: SizedBox(
+                width: w,
+                height: h,
+                child: ClipRRect(
+                  borderRadius: GfRadius.mdAll,
+                  child: picture,
+                ),
+              ),
+            );
+          }),
+          if (_privacy && _overlay.isEmpty && _phase != _Phase.resting)
+            _noBodyHint(),
+          // zoom rail: always there, so its limits can be explained
+          Positioned(
+            right: 12,
+            top: 0,
+            bottom: 0,
+            child: Center(child: _zoomRail()),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _zoomRail() => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _zoomButton(
+            Icons.add,
+            _canZoomIn ? () => _setZoom(_zoom + _zoomStep) : _explainZoomLimit,
+            dim: !_canZoomIn,
+          ),
+          Container(
+            margin: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: const BoxDecoration(
+              color: Colors.black54,
+              borderRadius: GfRadius.smAll,
+            ),
+            child: Text(
+              '${_zoom.toStringAsFixed(1)}x',
+              style: GfType.caption.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          _zoomButton(
+            Icons.remove,
+            _canZoomOut
+                ? () => _setZoom(_zoom - _zoomStep)
+                : _explainZoomLimit,
+            dim: !_canZoomOut,
+          ),
+          const SizedBox(height: 10),
+          if (_cameras.length >= 2)
+            _zoomButton(Icons.cameraswitch, _flipCamera),
+        ],
+      );
 
   /// Live count against the target, big enough to read from across the room:
   /// "7 / 12" for reps, "18 / 30s" for holds, with the set you are on and a
@@ -971,166 +1059,190 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
-  /// The bottom panel: a count you can read from across the room, the sets as
-  /// dots, and one wide button for the thumb.
+  /// The count against the target: "7 / 12 회", or "18 / 30 초" for holds.
+  (int, int, String) get _count {
+    if (_isTimeMode) {
+      return (
+        _pocket ? _pocketHeldSec : _holdCounter.heldSec.floor(),
+        _planned.targetTimeSec,
+        S.t('seconds'),
+      );
+    }
+    return (
+      _pocket ? _motion.reps : (_repCounter?.reps ?? 0),
+      _planned.targetReps,
+      S.t('reps'),
+    );
+  }
+
+  /// "세트 2 / 3" with one dot per set.
+  Widget _setRow() => Row(
+        children: [
+          Text(
+            '${S.t('set')} ${_setIdx + 1} / ${_planned.sets}',
+            style: GfType.label.copyWith(color: GfColors.textDim),
+          ),
+          const Spacer(),
+          _setDots(),
+        ],
+      );
+
+  Widget _controlsPanel(List<Widget> children) => Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          color: GfColors.surface,
+          borderRadius: GfRadius.sheetTop,
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+        ),
+      );
+
+  /// Counted to the target, or nothing counts for us: then the button is
+  /// the main action and says so.
+  Widget _setDoneButton({required bool strong}) => SizedBox(
+        height: 52,
+        child: FilledButton(
+          onPressed: _phase == _Phase.working ? _completeSet : null,
+          style: FilledButton.styleFrom(
+            backgroundColor: strong ? GfColors.action : GfColors.surfaceHi,
+            foregroundColor: strong ? GfColors.onAction : GfColors.text,
+            shape: const RoundedRectangleBorder(borderRadius: GfRadius.mdAll),
+            textStyle: GfType.title2,
+          ),
+          child: Text(S.t('setDone')),
+        ),
+      );
+
+  /// Tier 4 (camera): the count you read from across the room, the sets,
+  /// and one wide button for the thumb.
   Widget _hud() {
     final ready = _phase == _Phase.ready;
-    final ko = S.isKo;
-    int current;
-    int target;
-    String unit;
-    if (_isTimeMode) {
-      current = _pocket ? _pocketHeldSec : _holdCounter.heldSec.floor();
-      target = _planned.targetTimeSec;
-      unit = S.t('seconds');
-    } else {
-      current = _pocket ? _motion.reps : (_repCounter?.reps ?? 0);
-      target = _planned.targetReps;
-      unit = S.t('reps');
-    }
+    final (current, target, unit) = _count;
     final progress = target <= 0 ? 0.0 : (current / target).clamp(0.0, 1.0);
     final hit = !ready && target > 0 && current >= target;
-    final accent = hit ? GfColors.cyan : GfColors.neon;
-    final manual =
-        _pocketStill || (!_pocket && _repCounter == null && !_isTimeMode);
+    final accent = ready
+        ? GfColors.textDim
+        : hit
+            ? GfColors.camera
+            : GfColors.action;
+    final manual = _repCounter == null && !_isTimeMode;
 
-    return SafeArea(
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.74),
-          borderRadius: BorderRadius.circular(28),
+    return _controlsPanel([
+      _setRow(),
+      const SizedBox(height: 4),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Text('$current', style: GfType.numberL.copyWith(color: accent)),
+          const SizedBox(width: 8),
+          Text('/ $target',
+              style: GfType.title1.copyWith(color: GfColors.textDim)),
+          const SizedBox(width: 6),
+          Text(unit, style: GfType.label.copyWith(color: GfColors.textDim)),
+        ],
+      ),
+      const SizedBox(height: 8),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: LinearProgressIndicator(
+          value: progress,
+          minHeight: 6,
+          backgroundColor: Colors.white12,
+          valueColor: AlwaysStoppedAnimation(accent),
         ),
+      ),
+      const SizedBox(height: 12),
+      _setDoneButton(strong: hit || manual),
+    ]);
+  }
+
+  /// Tier 3 (pocket): one number, big. While the phone goes into the
+  /// pocket it is the countdown; then it is the count.
+  Widget _pocketCount() {
+    final ready = _phase == _Phase.ready;
+    final (current, target, unit) = _count;
+    final hit = !ready && target > 0 && current >= target;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _exercise.name(ko),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 17,
-                    ),
-                  ),
+            FittedBox(
+              child: Text(
+                ready ? '$_pocketCountdown' : '$current',
+                style: GfType.numberL.copyWith(
+                  fontSize: 144,
+                  height: 1.05,
+                  color: hit ? GfColors.camera : GfColors.action,
                 ),
-                _setDots(),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (ready)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text(
-                  _pocket
-                      ? S
-                          .t('pocketStartsIn')
-                          .replaceFirst('{n}', '$_pocketCountdown')
-                      : S.t('getInFrame'),
-                  style: const TextStyle(
-                    color: GfColors.neon,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              )
-            else
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    '$current',
-                    style: TextStyle(
-                      color: accent,
-                      fontSize: 92,
-                      fontWeight: FontWeight.w900,
-                      height: 1,
-                      letterSpacing: -2,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '/ $target',
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w800,
-                      height: 1,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    unit,
-                    style: const TextStyle(
-                      color: GfColors.textDim,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            const SizedBox(height: 10),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: ready ? 0 : progress,
-                minHeight: 6,
-                backgroundColor: Colors.white12,
-                valueColor: AlwaysStoppedAnimation(accent),
               ),
             ),
-            if (!ready && (_pocket || manual)) ...[
-              const SizedBox(height: 8),
-              Text(
-                _pocketStill
-                    ? S.t('pocketStillHint')
-                    : _pocket
-                        ? S.t('pocketMissedHint')
-                        : S.t('manualCountHint'),
-                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
-              ),
-            ],
-            if (!ready) ...[
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 54,
-                child: FilledButton(
-                  onPressed: _phase == _Phase.working ? _completeSet : null,
-                  style: FilledButton.styleFrom(
-                    // counted to the target, or nothing counts for us: the
-                    // button is the main action and says so
-                    backgroundColor:
-                        (hit || manual) ? accent : Colors.white12,
-                    foregroundColor:
-                        (hit || manual) ? Colors.black : Colors.white,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18)),
-                    textStyle: const TextStyle(
-                        fontSize: 17, fontWeight: FontWeight.w900),
-                  ),
-                  child: Text(S.t('setDone')),
-                ),
-              ),
-            ],
-            const SizedBox(height: 8),
+            const SizedBox(height: 4),
             Text(
-              _nextLine,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: GfColors.textDim, fontSize: 12),
+              ready ? S.t('pocketCountdownUnit') : '/ $target $unit',
+              style: GfType.title2.copyWith(color: GfColors.textDim),
             ),
+            const SizedBox(height: 24),
+            // what the buzzes mean, one per line
+            for (final line in S.t('pocketDoneHint').split(' · '))
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  line,
+                  textAlign: TextAlign.center,
+                  style: GfType.caption.copyWith(color: GfColors.textDim),
+                ),
+              ),
           ],
         ),
       ),
     );
+  }
+
+  /// Tier 4 (pocket): the button sits where the thumb is. While locked it
+  /// says how to unlock instead.
+  Widget _pocketControls() {
+    if (_locked) {
+      return _controlsPanel([
+        SizedBox(
+          height: 52,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.lock, color: GfColors.textDim, size: 18),
+              const SizedBox(width: 8),
+              Text(S.t('holdToUnlock'),
+                  style: GfType.label.copyWith(color: GfColors.textDim)),
+            ],
+          ),
+        ),
+      ]);
+    }
+    final ready = _phase == _Phase.ready;
+    return _controlsPanel([
+      _setRow(),
+      const SizedBox(height: 12),
+      _setDoneButton(strong: _pocketStill),
+      if (!ready) ...[
+        const SizedBox(height: 8),
+        Text(
+          S.t(_pocketStill ? 'pocketStillHint' : 'pocketMissedHint'),
+          textAlign: TextAlign.center,
+          style: GfType.caption.copyWith(color: GfColors.textDim),
+        ),
+      ],
+    ]);
   }
 
   /// Rest: a ring that fills toward the three-minute default, what is next,
@@ -1144,13 +1256,22 @@ class _SessionScreenState extends State<SessionScreen> {
     const target = AcsmScheduler.defaultRestSec;
     final rested = restSec >= target;
     final color = rested ? GfColors.neon : GfColors.cyan;
-    return Container(
-      color: Colors.black.withValues(alpha: 0.82),
+    // opaque: the count behind it must not show through
+    return ColoredBox(
+      color: GfColors.bg,
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
           child: Column(
             children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Transform.translate(
+                  offset: const Offset(-16, 0),
+                  child: _barButton(Icons.close, _confirmExit,
+                      tooltip: S.t('exitTitle')),
+                ),
+              ),
               const Spacer(),
               SizedBox(
                 width: 230,
@@ -1310,32 +1431,26 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
-  /// Silhouette mode with nobody found: say so instead of a blank screen.
+  /// Silhouette mode with nobody found: the guide line says so; here is how
+  /// to fix it, inside the camera box.
   Widget _noBodyHint() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
+        // clear of the zoom rail on the right
+        padding: const EdgeInsets.fromLTRB(72, 0, 72, 0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(
               Icons.accessibility_new,
-              size: 56,
+              size: 48,
               color: GfColors.textDim,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Text(
-              S.t('noBodyTitle'),
+              _poseError == null ? S.t('noBodySub') : '$_poseError',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              _poseError == null
-                  ? S.t('noBodySub')
-                  : '${S.t('poseErr')}\n$_poseError',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: GfColors.textDim, fontSize: 13),
+              style: GfType.label.copyWith(color: GfColors.text),
             ),
             const SizedBox(height: 14),
             FilledButton.icon(
@@ -1349,136 +1464,82 @@ class _SessionScreenState extends State<SessionScreen> {
     );
   }
 
-  /// Pocket mode has nothing to show but the count, so make it huge.
-  Widget _pocketPanel() {
-    final ready = _phase == _Phase.ready;
-    final ko = S.isKo;
-    final current = _isTimeMode ? _pocketHeldSec : _motion.reps;
-    final target = _isTimeMode ? _planned.targetTimeSec : _planned.targetReps;
-    return ColoredBox(
-      color: GfColors.bg,
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 90, 24, 24),
-          child: Column(
-            children: [
-              Icon(
-                Icons.vibration,
-                color: ready ? GfColors.neon : GfColors.textDim,
-                size: 40,
-              ),
-              const SizedBox(height: 10),
-              Text(
-                ready
-                    ? S.t('pocketPutAway')
-                    : S.t(_isTimeMode
-                        ? 'pocketTiming'
-                        : _pocketStill
-                            ? 'pocketStill'
-                            : 'pocketCounting'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: GfColors.textDim,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 24),
-              if (ready)
-                Text(
-                  '$_pocketCountdown',
-                  style: const TextStyle(
-                    color: GfColors.neon,
-                    fontSize: 120,
-                    fontWeight: FontWeight.w900,
-                    height: 1,
-                  ),
-                )
-              else
-                Text(
-                  '$current',
-                  style: TextStyle(
-                    color: current >= target ? GfColors.cyan : GfColors.neon,
-                    fontSize: 120,
-                    fontWeight: FontWeight.w900,
-                    height: 1,
-                  ),
-                ),
-              const SizedBox(height: 8),
-              Text(
-                '${_exercise.name(ko)} · ${S.t('target')} $target'
-                '${_isTimeMode ? S.t('seconds') : ''}',
-                style: const TextStyle(color: GfColors.textDim),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                S.t('pocketDoneHint'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: GfColors.textDim, fontSize: 12),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Swallows every tap while the phone is in a pocket; a long press
-  /// brings the controls back.
+  /// Swallows every tap while the phone is in a pocket; a long press brings
+  /// the controls back (the bottom panel says so).
   Widget _lockOverlay() => GestureDetector(
-    behavior: HitTestBehavior.opaque,
-    onLongPress: () => setState(() => _locked = false),
-    child: Align(
-      alignment: Alignment.bottomCenter,
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.lock, color: GfColors.textDim, size: 16),
-              const SizedBox(width: 6),
-              Text(
-                S.t('holdToUnlock'),
-                style: const TextStyle(
-                  color: GfColors.textDim,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
+        behavior: HitTestBehavior.opaque,
+        onLongPress: () => setState(() => _locked = false),
+        child: const SizedBox.expand(),
+      );
 
+  bool get _anythingDone => _results.isNotEmpty || _currentSets.isNotEmpty;
+
+  /// Leaving keeps what was done: "save what I did and end" is the main
+  /// button (review 4.5). With nothing done there is nothing to save.
   Future<void> _confirmExit() async {
+    final done = _anythingDone;
+    final title = S.t('exitTitle');
+    final sub = S.t(done ? 'exitSub' : 'exitSubNone');
+    final leaveLabel = S.t(done ? 'exitSave' : 'exitNoSave');
     final leave = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog.adaptive(
-        backgroundColor: GfColors.surface,
-        title: Text(S.t('finishWorkout')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(S.t('back')),
+      builder: (ctx) {
+        if (isCupertino(ctx)) {
+          return CupertinoAlertDialog(
+            title: Text(title),
+            content: Text(sub),
+            actions: [
+              CupertinoDialogAction(
+                isDefaultAction: true,
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(leaveLabel),
+              ),
+              CupertinoDialogAction(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(S.t('keepGoing')),
+              ),
+            ],
+          );
+        }
+        return AlertDialog(
+          backgroundColor: GfColors.surface,
+          title: Text(title),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(sub, style: GfType.body.copyWith(color: GfColors.textDim)),
+              const SizedBox(height: 20),
+              SizedBox(
+                height: 52,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: Text(leaveLabel),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 48,
+                child: TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: Text(S.t('keepGoing')),
+                ),
+              ),
+            ],
           ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(S.t('finishWorkout')),
-          ),
-        ],
-      ),
+        );
+      },
     );
-    if (leave == true) {
-      // save whatever was completed so far
-      if (_currentSets.isNotEmpty) {
-        await _finishExercise();
-      }
-      if (_phase != _Phase.done) await _finishWorkout();
-      if (mounted) setState(() {});
+    if (leave != true || !mounted) return;
+    if (!done) {
+      // nothing to keep: no empty session in the records
+      Navigator.of(context).pop();
+      return;
     }
+    // keep the sets of the move under way, then end here
+    if (_currentSets.isNotEmpty) await _recordExercise();
+    if (_phase != _Phase.done) await _finishWorkout();
+    if (mounted) setState(() {});
   }
 
   Widget _summary() {
