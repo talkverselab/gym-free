@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_free/core/strings.dart';
+import 'package:gym_free/core/text.dart';
 import 'package:gym_free/core/theme.dart';
 import 'package:gym_free/data/storage.dart';
 import 'package:gym_free/models/models.dart';
@@ -98,7 +99,7 @@ void main() {
   testWidgets('language switch flips the whole app copy', (t) async {
     S.lang.value = 'ko';
     await pumpProfile(t);
-    expect(find.text('프로필 · 설정'), findsOneWidget);
+    expect(find.text(keepWords('프로필 · 설정')), findsOneWidget);
 
     await t.tap(find.text('EN'));
     await t.pumpAndSettle();

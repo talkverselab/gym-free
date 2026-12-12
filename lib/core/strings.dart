@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'text.dart';
+
 /// Lightweight ko/en localization. `S.lang` drives the whole app; toggling it
 /// rebuilds via the ValueListenableBuilder wrapping MaterialApp.
 class S {
@@ -10,7 +12,9 @@ class S {
   static String t(String key) {
     final m = _table[key];
     if (m == null) return key;
-    return m[lang.value] ?? m['en'] ?? key;
+    // Hangul breaks only at spaces (lib/core/text.dart); placeholders like
+    // {t} are ASCII and stay untouched.
+    return keepWords(m[lang.value] ?? m['en'] ?? key);
   }
 
   static const Map<String, Map<String, String>> _table = {

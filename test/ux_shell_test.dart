@@ -58,9 +58,17 @@ void main() {
     await loadFont('MaterialIcons', [
       '$flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ]);
-    await loadFont('Roboto', [
-      '/System/Library/Fonts/Supplemental/AppleGothic.ttf',
-    ]);
+    // The app's own face (pubspec fonts are not loaded by the test engine).
+    const pretendard = [
+      'assets/fonts/pretendard/Pretendard-Regular.otf',
+      'assets/fonts/pretendard/Pretendard-Medium.otf',
+      'assets/fonts/pretendard/Pretendard-SemiBold.otf',
+      'assets/fonts/pretendard/Pretendard-Bold.otf',
+      'assets/fonts/pretendard/Pretendard-ExtraBold.otf',
+    ];
+    await loadFont('Pretendard', pretendard);
+    // paragraphs that name no family (see realFonts) fall back to the same
+    await loadFont('Roboto', pretendard);
   });
 
   setUp(() async {

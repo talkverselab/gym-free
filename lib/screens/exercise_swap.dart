@@ -193,10 +193,11 @@ Future<bool> showSessionEditor(
                     shrinkWrap: true,
                     padding: const EdgeInsets.fromLTRB(8, 4, 16, 24),
                     itemCount: day.items.length,
-                    onReorder: (from, to) async {
+                    // onReorderItem already adjusts `to` for the removed item
+                    onReorderItem: (from, to) async {
                       final items = [...day.items];
                       final moved = items.removeAt(from);
-                      items.insert(to > from ? to - 1 : to, moved);
+                      items.insert(to, moved);
                       s = s.withItems(slot, items);
                       changed = true;
                       setSheet(() {});

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gym_free/core/strings.dart';
+import 'package:gym_free/core/text.dart';
 import 'package:gym_free/core/theme.dart';
 import 'package:gym_free/models/trainer.dart';
 import 'package:gym_free/screens/trainer_common.dart';
@@ -168,7 +169,7 @@ void main() {
     });
 
     test('an unknown specialty tag shows as itself', () {
-      expect(specialtyLabel('bodyweight'), '맨몸');
+      expect(stripJoiners(specialtyLabel('bodyweight')), '맨몸');
       expect(specialtyLabel('nordic-skiing'), 'nordic-skiing');
     });
   });
