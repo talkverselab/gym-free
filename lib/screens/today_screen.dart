@@ -350,8 +350,10 @@ class TodayScreenState extends State<TodayScreen> {
                       schedule: s, slot: slot, prefs: _prefs);
                   if (changed) reload();
                 }),
-              _link(Icons.edit_note, editable ? S.t('tdByHand') : S.t('editLog'),
-                  () => _push(WorkoutLogScreen.today())),
+              // a finished day's record is the big button below
+              if (editable)
+                _link(Icons.edit_note, S.t('tdByHand'),
+                    () => _push(WorkoutLogScreen.today())),
               _link(Icons.event_note_outlined, S.t('tdPlan'), _openPlan),
             ],
           ),
@@ -636,9 +638,13 @@ class TodayScreenState extends State<TodayScreen> {
             textStyle:
                 const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
           ),
-          icon: Icon(done ? Icons.replay : Icons.play_arrow_rounded, size: 26),
-          label: Text(done ? S.t('trainAgain') : S.t('startWorkout')),
-          onPressed: () => _start(s, _slot(s)),
+          icon: Icon(done ? Icons.event_note : Icons.play_arrow_rounded,
+              size: 26),
+          // a finished day opens its record (review 5.3: not "train again")
+          label: Text(done ? S.t('seeRecord') : S.t('startWorkout')),
+          onPressed: done
+              ? () => _push(WorkoutLogScreen.today())
+              : () => _start(s, _slot(s)),
         ),
       ),
     );

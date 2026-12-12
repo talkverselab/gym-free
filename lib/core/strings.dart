@@ -27,10 +27,10 @@ class S {
     'tdHeadRest': {'ko': '오늘은\n쉬어 가는 날', 'en': 'Today:\na lighter day'},
     'tdHeadDone': {'ko': '오늘 운동\n끝냈어요', 'en': "Today's workout\nis done"},
     'tdHeadNone': {'ko': '첫 계획부터\n만들어요', 'en': "Let's build\nyour plan"},
-    'tdMeta': {'ko': '종목 {n} · 세트 {s} · 약 {m}분', 'en': '{n} moves · {s} sets · about {m} min'},
+    'tdMeta': {'ko': '운동 {n}개 · {s}세트 · 약 {m}분', 'en': '{n} exercises · {s} sets · about {m} min'},
     'tdWeek': {'ko': '이번 주', 'en': 'This week'},
     'tdPlan': {'ko': '계획 보기', 'en': 'Plan'},
-    'tdEdit': {'ko': '종목 편집', 'en': 'Edit'},
+    'tdEdit': {'ko': '운동 편집', 'en': 'Edit'},
     'tdByHand': {'ko': '직접 기록', 'en': 'Log by hand'},
     'tdMakeup': {'ko': '보충', 'en': 'Make-up'},
     'tdAuto': {'ko': '자동 카운트', 'en': 'Auto count'},
@@ -46,7 +46,7 @@ class S {
     'brPocketSub': {'ko': '카메라 없이 움직임으로 세고 진동으로 알려 줍니다.', 'en': 'No camera — counts from motion and tells you by vibration.'},
     'brOrder': {'ko': '오늘 순서', 'en': "Today's order"},
     'brGo': {'ko': '시작', 'en': 'Start'},
-    'brAutoNote': {'ko': '{a}종목은 자동으로 세고, {m}종목은 세트가 끝나면 화면을 눌러 주세요.', 'en': '{a} moves are counted for you; for {m}, tap the screen when a set ends.'},
+    'brAutoNote': {'ko': '운동 {a}개는 자동으로 세고, {m}개는 세트가 끝나면 화면을 눌러 주세요.', 'en': '{a} exercises are counted for you; for {m}, tap the screen when a set ends.'},
     'meStreak': {'ko': '연속', 'en': 'Streak'},
     'meDays': {'ko': '일', 'en': 'd'},
     'meThisWeek': {'ko': '이번 주', 'en': 'This week'},
@@ -100,8 +100,8 @@ class S {
     'logUndo': {'ko': '되돌리기', 'en': 'Undo'},
     'logDeleteBody': {'ko': '이 날의 기록이 지워져요. 되돌릴 수 없어요.', 'en': "This day's log is removed. This can't be undone."},
     'recDone': {'ko': '운동함', 'en': 'Trained'},
-    'mvSearch': {'ko': '종목 이름으로 찾기', 'en': 'Search moves'},
-    'mvNone': {'ko': '맞는 종목이 없어요', 'en': 'No moves match'},
+    'mvSearch': {'ko': '운동 이름으로 찾기', 'en': 'Search exercises'},
+    'mvNone': {'ko': '맞는 운동이 없어요', 'en': 'No exercises match'},
     'sxNext': {'ko': '다음', 'en': 'Next'},
     'sxLast': {'ko': '마지막 세트입니다', 'en': 'This is the last set'},
     'sxGoAgain': {'ko': '다음 세트 시작', 'en': 'Start the next set'},
@@ -125,7 +125,7 @@ class S {
     'obKg': {'ko': 'kg', 'en': 'kg'},
     'obYears': {'ko': '세', 'en': 'yrs'},
     'obTimes': {'ko': '개', 'en': ''},
-    'sumByMove': {'ko': '종목별', 'en': 'By move'},
+    'sumByMove': {'ko': '운동별', 'en': 'By exercise'},
     'sumDone': {'ko': '완료', 'en': 'Done'},
     'tabPlan': {'ko': '계획', 'en': 'Plan'},
     'tabGuide': {'ko': '가이드', 'en': 'Guide'},
@@ -222,7 +222,7 @@ class S {
     'goalHabit': {'ko': '운동 습관 만들기', 'en': 'Build the habit'},
     'obScheduleTitle': {'ko': '일주일에 얼마나 운동할 수 있나요?', 'en': 'How often can you train?'},
     'obDaysPerWeek': {'ko': '주당 운동 일수', 'en': 'Days per week'},
-    'obMinutes': {'ko': '회당 시간 (분)', 'en': 'Minutes per session'},
+    'obMinutes': {'ko': '회당 시간 (분)', 'en': 'Minutes per workout'},
     'obEquipTitle': {'ko': '가지고 있는 도구를 골라주세요', 'en': 'Which equipment do you own?'},
     'obEquipNone': {'ko': '없어도 괜찮아요 — 맨몸운동만으로 계획을 짭니다.', 'en': 'None is fine — we plan with bodyweight only.'},
     'equipBand': {'ko': '탄력밴드', 'en': 'Resistance band'},
@@ -248,7 +248,7 @@ class S {
       'en': '{p}% of your history counts: experience level {l}.'
     },
     'histReturning': {
-      'ko': '복귀 모드: 처음 3주간은 종목은 그대로, 세트만 하나씩 줄여 시작합니다.',
+      'ko': '복귀 모드: 처음 3주간은 운동은 그대로, 세트만 하나씩 줄여 시작합니다.',
       'en': 'Return mode: for the first 3 weeks the exercises stay, with one set fewer each.'
     },
     'obTestTitle': {'ko': '체력 테스트', 'en': 'Fitness test'},
@@ -267,9 +267,10 @@ class S {
     'restDayBody': {'ko': '가벼운 스트레칭으로 몸을 풀어주세요.', 'en': 'Loosen up with light stretching.'},
     'startWorkout': {'ko': '운동 시작', 'en': 'Start workout'},
     'trainAgain': {'ko': '한 번 더', 'en': 'Train again'},
+    'seeRecord': {'ko': '기록 보기', 'en': 'See the record'},
     'level': {'ko': '레벨', 'en': 'Level'},
     'weeklyGoal': {'ko': '이번 주', 'en': 'This week'},
-    'sessions': {'ko': '세션', 'en': 'sessions'},
+    'sessions': {'ko': '회', 'en': ' times'},
     'sets': {'ko': '세트', 'en': 'sets'},
     'reps': {'ko': '회', 'en': 'reps'},
     'seconds': {'ko': '초', 'en': 'sec'},
@@ -333,9 +334,9 @@ class S {
     'pocketPutAway': {'ko': '폰을 주머니에 넣으세요', 'en': 'Put the phone in your pocket'},
     'pocketStartsIn': {'ko': '{n}초 후 시작', 'en': 'Starting in {n}s'},
     'pocketCounting': {'ko': '주머니 모드 · 움직임으로 세는 중', 'en': 'Pocket mode · counting from motion'},
-    'pocketStill': {'ko': '팔만 움직이는 종목 · 주머니로는 셀 수 없어요', 'en': 'Arms-only move · the pocket cannot count this one'},
+    'pocketStill': {'ko': '팔만 움직이는 운동 · 주머니로는 셀 수 없어요', 'en': 'Arms-only move · the pocket cannot count this one'},
     'pocketStillHint': {'ko': '세트가 끝나면 「세트 완료」를 눌러 주세요', 'en': 'Tap "Set done" when the set ends'},
-    'brPocketNote': {'ko': '{a}종목은 주머니에서 세고, 팔만 움직이는 {m}종목은 세트가 끝나면 눌러 주세요.', 'en': '{a} moves are counted from the pocket; for {m} arms-only moves, tap when a set ends.'},
+    'brPocketNote': {'ko': '운동 {a}개는 주머니에서 세고, 팔만 움직이는 {m}개는 세트가 끝나면 눌러 주세요.', 'en': '{a} moves are counted from the pocket; for {m} arms-only moves, tap when a set ends.'},
     'brVoice': {'ko': '숫자 읽어 주기', 'en': 'Say the count'},
     'brVoiceSub': {'ko': '듣고 있는 음악은 끊지 않고 그 위에 숫자만 말합니다.', 'en': 'Your music keeps playing; the numbers are spoken over it.'},
     'voiceOff': {'ko': '끔', 'en': 'Off'},
@@ -343,8 +344,8 @@ class S {
     'voiceLast3': {'ko': '마지막 3개', 'en': 'Last 3'},
     'voiceLast': {'ko': '마지막만', 'en': 'Last only'},
     'mtTitle': {'ko': '주머니 세기 시험', 'en': 'Pocket count test'},
-    'mtSub': {'ko': '종목을 골라 실제로 해 보고, 센 횟수와 실제 횟수를 비교합니다.', 'en': 'Pick a move, do it, and compare the count with what you really did.'},
-    'mtPick': {'ko': '종목 고르기', 'en': 'Pick a move'},
+    'mtSub': {'ko': '운동을 골라 실제로 해 보고, 센 횟수와 실제 횟수를 비교합니다.', 'en': 'Pick a move, do it, and compare the count with what you really did.'},
+    'mtPick': {'ko': '운동 고르기', 'en': 'Pick a move'},
     'mtStart': {'ko': '시작 (5초 뒤)', 'en': 'Start (in 5 s)'},
     'mtStop': {'ko': '길게 눌러 끝내기', 'en': 'Hold to finish'},
     'mtActual': {'ko': '실제로 몇 회 했나요?', 'en': 'How many did you really do?'},
@@ -392,7 +393,7 @@ class S {
     'guideTitle': {'ko': '운동 가이드', 'en': 'Exercise guide'},
     'animPackTitle': {'ko': '동작 애니메이션 내려받기', 'en': 'Download the animations'},
     'animPackBody': {
-      'ko': '큰 그림을 처음 열 때 종목마다 자동으로 받습니다(약 0.4MB). 전부 미리 받아두면 오프라인에서도 움직입니다({n}종목, 약 {mb}MB).',
+      'ko': '큰 그림을 처음 열 때 운동마다 자동으로 받습니다(약 0.4MB). 전부 미리 받아두면 오프라인에서도 움직입니다(운동 {n}개, 약 {mb}MB).',
       'en': 'Each exercise fetches its loop the first time you open it (~0.4 MB). Download all {n} now (~{mb} MB) to have them offline.',
     },
     'animPackAll': {'ko': '전부 받기', 'en': 'Get all'},
@@ -435,35 +436,35 @@ class S {
     'obTestSkip': {'ko': '잘 모르겠어요 · 건너뛰기', 'en': "Not sure · skip"},
     'countWithChange': {'ko': '세는 방법 바꾸기', 'en': 'Change how to count'},
     'acsmBadge': {'ko': 'ACSM 2026 권고 기반', 'en': 'Based on ACSM 2026'},
-    'noScheduleTitle': {'ko': '아직 스케줄이 없습니다', 'en': 'No schedule yet'},
+    'noScheduleTitle': {'ko': '아직 계획이 없어요', 'en': 'No plan yet'},
     'noScheduleBody': {
-      'ko': '운동 방식과 분할을 고르면 ACSM 2026 권고에 맞춰 주간 스케줄을 자동으로 짜드립니다.',
-      'en': 'Pick a training track and a split — we build a weekly schedule that follows the ACSM 2026 guidance.'
+      'ko': '운동 방식과 분할을 고르면 ACSM 2026 권고에 맞춰 계획을 자동으로 짜드립니다.',
+      'en': 'Pick a training track and a split — we build a weekly plan that follows the ACSM 2026 guidance.'
     },
-    'makeSchedule': {'ko': '스케줄 만들기', 'en': 'Build my schedule'},
-    'remakeSchedule': {'ko': '스케줄 다시 짜기', 'en': 'Rebuild schedule'},
+    'makeSchedule': {'ko': '계획 만들기', 'en': 'Build my plan'},
+    'remakeSchedule': {'ko': '계획 다시 짜기', 'en': 'Rebuild plan'},
     'remakeScheduleSub': {
       'ko': '운동 방식(맨몸·소도구·기구 여러 개)·분할·기구·사이드 활동 바꾸기',
       'en': 'Change tracks (bodyweight · gear · machines, any mix), split, machines, side activities'
     },
-    'scheduleCreated': {'ko': '스케줄이 만들어졌습니다', 'en': 'Schedule created'},
+    'scheduleCreated': {'ko': '계획이 만들어졌습니다', 'en': 'Plan created'},
     // setup: mode
     'modeTitle': {'ko': '어떤 방식으로 운동하시나요?', 'en': 'How do you train?'},
     'modeBody': {
-      'ko': '여러 개 골라도 됩니다. 고른 방식들을 섞어서 매 세션에 번갈아 넣습니다 — 헬스장 날에도 맨몸·밴드 운동이 섞이고, 집에서는 가진 도구를 씁니다.',
-      'en': 'Pick as many as apply. The plan mixes them inside every session — a gym day still has bodyweight and band work, a home day uses what you own.'
+      'ko': '여러 개 골라도 됩니다. 고른 방식들을 섞어서 운동하는 날마다 번갈아 넣습니다 — 헬스장 날에도 맨몸·밴드 운동이 섞이고, 집에서는 가진 도구를 씁니다.',
+      'en': 'Pick as many as apply. The plan mixes them inside every workout — a gym day still has bodyweight and band work, a home day uses what you own.'
     },
     'modeBodyweight': {'ko': '맨몸운동', 'en': 'Bodyweight'},
     'modeBodyweightDesc': {
       'ko': '도구 없이 몸만으로. 집·야외 어디서나.',
       'en': 'Nothing but your body — anywhere.'
     },
-    'modeGear': {'ko': '기구를 이용한 맨몸운동', 'en': 'Bodyweight + home gear'},
+    'modeGear': {'ko': '집에서 기구', 'en': 'Home gear'},
     'modeGearDesc': {
       'ko': '밴드·덤벨·매트·철봉 등 가진 도구를 고르면 그에 맞는 운동을 추천합니다.',
       'en': 'Tell us what you own — band, dumbbells, mat, bar — and we pick to match.'
     },
-    'modeMachine': {'ko': '기구를 이용한 운동', 'en': 'Gym machines'},
+    'modeMachine': {'ko': '헬스장', 'en': 'Gym'},
     'modeMachineDesc': {
       'ko': '헬스장 머신·프리웨이트로 분할 운동을 구성합니다.',
       'en': 'Build the split around gym machines and free weights.'
@@ -471,8 +472,8 @@ class S {
     // setup: gear
     'gearTitle': {'ko': '가지고 있는 도구를 골라주세요', 'en': 'Which gear do you own?'},
     'gearBody': {
-      'ko': '고른 도구로 할 수 있는 운동만 스케줄에 들어갑니다.',
-      'en': 'Only exercises you can do with the selected gear go into the schedule.'
+      'ko': '고른 도구로 할 수 있는 운동만 계획에 들어갑니다.',
+      'en': 'Only exercises you can do with the selected gear go into the plan.'
     },
     // setup: machines
     'machineTitle': {'ko': '헬스장에 있는 기구를 확인해주세요', 'en': 'Confirm the machines at your gym'},
@@ -497,7 +498,7 @@ class S {
     'splitTitle': {'ko': '몇 분할로 하시겠어요?', 'en': 'Which split?'},
     'splitBody': {
       'ko': '요일은 정하지 않습니다. 운동한 날을 기준으로 A→B→C 순서가 이어지고, 6일 운동하면 하루는 다른 운동을 추천합니다. ACSM 2026은 주요 근육군을 주 2회 이상 권장하므로 3분할이 가장 잘 맞습니다.',
-      'en': 'No fixed weekdays. The sessions follow on from whichever day you trained, and after six days one day is suggested for something else. ACSM 2026 asks for every major muscle group 2+ times a week, which a 3-way split fits best.'
+      'en': 'No fixed weekdays. The workouts follow on from whichever day you trained, and after six days one day is suggested for something else. ACSM 2026 asks for every major muscle group 2+ times a week, which a 3-way split fits best.'
     },
     'split3': {'ko': '3분할', 'en': '3-way split'},
     'split3Desc': {'ko': '밀기 · 당기기 · 하체+코어', 'en': 'Push · Pull · Legs+Core'},
@@ -539,7 +540,7 @@ class S {
     },
     // setup: options
     'optionTitle': {'ko': '마지막으로 확인해주세요', 'en': 'One last check'},
-    'sessionMinutes': {'ko': '회당 운동 시간', 'en': 'Minutes per session'},
+    'sessionMinutes': {'ko': '회당 운동 시간', 'en': 'Minutes per workout'},
     // day titles
     'dayPush': {'ko': '밀기 (가슴·어깨·삼두)', 'en': 'Push (chest · shoulders · triceps)'},
     'dayPull': {'ko': '당기기 (등·이두)', 'en': 'Pull (back · biceps)'},
@@ -571,9 +572,9 @@ class S {
     'acsmTipTitle': {'ko': 'ACSM 2026 요약', 'en': 'ACSM 2026 in short'},
     'acsmTipBody': {
       'ko': '핵심 한 줄: 모든 주요 근육군을 주 2회 이상, 높은 노력으로.\n\n'
-          '• 근력: 고부하(≥80% 1RM), 완전 가동범위, 운동당 2~3세트, 핵심 종목을 앞에\n'
-          '• 근비대: 근육군별 주 10세트 이상. 부하는 30~100% 1RM 어디서든 (노력이 충분하면)\n'
-          '• 노력: 실패지점까지 가지 말고 2~3회 여유(RIR)를 남기고 멈추기\n'
+          '• 근력: 고부하(한 번에 들 수 있는 최대 무게의 80% 이상), 완전 가동범위, 운동당 2~3세트, 핵심 운동을 앞에\n'
+          '• 근비대: 근육군별 주 10세트 이상. 부하는 최대 무게의 30~100% 어디서든 (노력이 충분하면)\n'
+          '• 노력: 실패지점까지 가지 말고 2~3회 여유 횟수(더 할 수 있었던 횟수)를 남기고 멈추기\n'
           '• 최소 용량: 운동당 2세트만 해도 분명한 효과\n'
           '• 부위 프레임: 상/하체 × 밀기/당기기 4부위면 주요 근육군 커버에 충분\n'
           '• 중강도 유산소 주 150분 이상 (체중감량은 더 많이)\n\n'
@@ -582,9 +583,9 @@ class S {
           '주기화 · 운동 시간대 · 세트 간 휴식 길이.\n'
           '그래서 이 앱의 휴식 시간은 권고가 아니라 편의를 위한 기본값입니다.',
       'en': 'In one line: train every major muscle group 2+ times a week, with high effort.\n\n'
-          '• Strength: heavy load (80%+ 1RM), full range, 2-3 sets per exercise, key lifts first\n'
-          '• Hypertrophy: 10+ sets per muscle group per week. Load anywhere from 30-100% 1RM if effort is high\n'
-          '• Effort: stop 2-3 reps short of failure (RIR) instead of going to failure\n'
+          '• Strength: heavy load (80%+ of the most you can lift once), full range, 2-3 sets per exercise, key lifts first\n'
+          '• Hypertrophy: 10+ sets per muscle group per week. Load anywhere from 30-100% of that max if effort is high\n'
+          '• Effort: stop with 2-3 reps in reserve (reps you could still do) instead of going to failure\n'
           '• Minimal dose: 2 sets per exercise is already clearly worth doing\n'
           '• Coverage: upper/lower x push/pull is enough to hit the major groups\n'
           '• 150+ min of moderate cardio a week (more for weight loss)\n\n'
@@ -593,7 +594,7 @@ class S {
           'periodisation · time of day · how long you rest between sets.\n'
           'So the rest times here are a convenience default, not a recommendation.'
     },
-    'rirLabel': {'ko': 'RIR', 'en': 'RIR'},
+    'rirLabel': {'ko': '여유 횟수', 'en': 'Reps in reserve'},
     'rirHint': {
       'ko': '여유 {n}회 남기고 멈추기',
       'en': 'stop {n} reps short of failure'
@@ -611,7 +612,7 @@ class S {
       'ko': '분할 운동은 각 부위를 주 1회 자극합니다. ACSM은 부위별 주 2회 이상을 권장하므로, 여력이 되면 같은 사이클을 주 2회 돌리거나 부위별 세트 수를 늘리세요.',
       'en': 'A split hits each muscle group once a week. ACSM asks for 2+ times, so run the cycle twice a week or add sets per muscle group when you can.'
     },
-    'cardioSum': {'ko': '스케줄 합계', 'en': 'In this schedule'},
+    'cardioSum': {'ko': '계획 합계', 'en': 'In this plan'},
     'cardioGapNote': {
       'ko': '남는 유산소 시간은 휴식일에 가볍게 채우세요.',
       'en': 'Make up the remaining cardio on your rest days.'
@@ -625,8 +626,8 @@ class S {
     'editLog': {'ko': '수행 기록 수정', 'en': 'Edit my log'},
     'logTitle': {'ko': '실제 수행 내역', 'en': 'What I actually did'},
     'logBody': {
-      'ko': '실제로 한 세트에 체크하고 횟수와 중량을 적어주세요. 다음 스케줄에 반영됩니다.',
-      'en': 'Tick the sets you actually did and enter the real reps and load. It feeds the next schedule.'
+      'ko': '실제로 한 세트에 체크하고 횟수와 중량을 적어주세요. 다음 계획에 반영됩니다.',
+      'en': 'Tick the sets you actually did and enter the real reps and load. It feeds the next plan.'
     },
     'markSkipped': {'ko': '이 날은 건너뜀', 'en': 'Skipped this day'},
     'setNo': {'ko': '세트', 'en': 'Set'},
@@ -646,15 +647,15 @@ class S {
     'saveLog': {'ko': '기록 저장', 'en': 'Save log'},
     'logSaved': {'ko': '수행 기록이 저장되었습니다', 'en': 'Log saved'},
     'deleteLog': {'ko': '기록 삭제', 'en': 'Delete log'},
-    'adherence': {'ko': '이행률', 'en': 'Adherence'},
-    'weekAdherence': {'ko': '이번 주 이행률', 'en': 'This week'},
+    'adherence': {'ko': '계획 중 한 비율', 'en': 'Done of plan'},
+    'weekAdherence': {'ko': '이번 주 계획 중 한 비율', 'en': 'Done of plan this week'},
     'statusDone': {'ko': '완료', 'en': 'Done'},
     'statusPartial': {'ko': '일부 수행', 'en': 'Partial'},
     'statusSkipped': {'ko': '건너뜀', 'en': 'Skipped'},
     'statusNotLogged': {'ko': '미기록', 'en': 'Not logged'},
     'logHistory': {'ko': '수행 기록', 'en': 'Log history'},
     'noLogs': {'ko': '아직 수행 기록이 없습니다', 'en': 'Nothing logged yet'},
-    'totalVolume': {'ko': '총 볼륨', 'en': 'Total volume'},
+    'totalVolume': {'ko': '들어 올린 무게 합계', 'en': 'Total weight lifted'},
     'doneLabel': {'ko': '완료', 'en': 'Done'},
     'cancel': {'ko': '취소', 'en': 'Cancel'},
     'delete': {'ko': '삭제', 'en': 'Delete'},
@@ -699,8 +700,8 @@ class S {
     },
     'infoData': {'ko': '저장된 기록', 'en': 'Stored records'},
     'infoDataSub': {
-      'ko': '{s}개 세션 · {l}일치 수행 기록',
-      'en': '{s} sessions · {l} logged days'
+      'ko': '운동 {s}번 · {l}일치 기록',
+      'en': '{s} workouts · {l} logged days'
     },
     'close': {'ko': '닫기', 'en': 'Close'},
     // ---------- rotation / today ----------
@@ -712,7 +713,7 @@ class S {
     'swapExercise': {'ko': '다른 운동으로', 'en': 'Swap exercise'},
     'swapExerciseTitle': {'ko': '{name} 대신 할 운동', 'en': 'Instead of {name}'},
     'swapExerciseBody': {
-      'ko': '같은 부위를 쓰는 운동입니다. 세트·횟수는 그대로 두고 종목만 바꿉니다. 빼는 운동은 다음 추천에서 뒤로 밀리고, 고른 운동은 앞으로 옵니다.',
+      'ko': '같은 부위를 쓰는 운동입니다. 세트·횟수는 그대로 두고 운동만 바꿉니다. 빼는 운동은 다음 추천에서 뒤로 밀리고, 고른 운동은 앞으로 옵니다.',
       'en': 'Same body part, same sets and reps — only the movement changes. What you swap out drops down the next recommendations; what you pick moves up.'
     },
     'swapRejectedHeader': {'ko': '전에 빼셨던 운동', 'en': 'Swapped out before'},
@@ -728,10 +729,10 @@ class S {
       'en': 'Saved · {n} unfinished part(s) added to the next day for that part'
     },
     'swapToday': {'ko': '바꾸기', 'en': 'Swap'},
-    'swapTitle': {'ko': '오늘 할 운동 바꾸기', 'en': 'Swap today\'s session'},
+    'swapTitle': {'ko': '오늘 할 운동 바꾸기', 'en': 'Swap today\'s workout'},
     'swapBody': {
       'ko': '고른 운동이 오늘 운동이 되고, 이후 일정은 거기서부터 이어집니다.',
-      'en': 'The one you pick becomes today\'s session, and the rest of the plan follows on from it.'
+      'en': 'The one you pick becomes today\'s workout, and the rest of the plan follows on from it.'
     },
     'freqBadge': {'ko': '부위별 주 {n}회', 'en': '{n}x / muscle / week'},
     'returningBadge': {'ko': '복귀 모드', 'en': 'Returning'},
@@ -756,49 +757,49 @@ class S {
     },
     'didIt': {'ko': '했어요', 'en': 'Did it'},
     'trainAnyway': {'ko': '그래도 오늘 운동하기', 'en': 'Train anyway'},
-    'weeklySchedule': {'ko': '주간 스케줄', 'en': 'Week view'},
+    'weeklySchedule': {'ko': '이번 주', 'en': 'This week'},
     'restOrSide': {'ko': '휴식 · 대체운동', 'en': 'Rest · other activity'},
     'restOrSideBody': {
       'ko': '오늘은 근력 대신 쉬거나 다른 활동을 합니다. 근력 순환은 내일부터 이어집니다.',
       'en': 'Rest or do something else today instead of strength; the rotation resumes tomorrow.'
     },
     'restOnly': {'ko': '휴식 (오늘은 운동 없음)', 'en': 'Rest (no training today)'},
-    'aiUpdate': {'ko': 'AI 일정', 'en': 'AI update'},
+    'aiUpdate': {'ko': '자동 조정', 'en': 'Auto adjust'},
     'aiUpdateSub': {
-      'ko': '최근 수행 기록으로 횟수·종목을 다시 맞춥니다 (방식·분할은 그대로)',
+      'ko': '최근 수행 기록으로 횟수·운동을 다시 맞춥니다 (방식·분할은 그대로)',
       'en': 'Re-fits reps and exercises to your recent logs (tracks and split unchanged)'
     },
     'aiUpdated': {
-      'ko': '최근 기록을 반영해 스케줄을 갱신했습니다 (목표 횟수 ×{f})',
-      'en': 'Schedule refreshed from your recent logs (target reps ×{f})'
+      'ko': '최근 기록을 반영해 계획을 갱신했습니다 (목표 횟수 ×{f})',
+      'en': 'Plan refreshed from your recent logs (target reps ×{f})'
     },
     'logPastDay': {'ko': '{date} 기록', 'en': 'Log {date}'},
-    'advTitle': {'ko': 'AI 일정 판단', 'en': 'AI schedule review'},
+    'advTitle': {'ko': '자동 조정', 'en': 'Auto adjustment'},
     'advIntro': {
       'ko': '최근 4주 기록을 보고 아래 규칙이 적용됐습니다. 전구 표시는 제안이라 직접 바꿔야 합니다.',
       'en': 'From the last four weeks of logs these rules fired. Bulb items are suggestions for you to act on.'
     },
     'advApply': {'ko': '이대로 적용', 'en': 'Apply'},
     'advNoChange': {'ko': '바꿀 이유가 없습니다. 지금 계획을 그대로 이어갑니다.', 'en': 'Nothing to change — keep going as planned.'},
-    'advGap': {'ko': '{d}일 쉬었습니다 → 복귀 모드: 종목은 그대로, 세트 1개씩 줄여 시작', 'en': '{d} days off → returning mode: same exercises, one set fewer to start'},
+    'advGap': {'ko': '{d}일 쉬었습니다 → 복귀 모드: 운동은 그대로, 세트 1개씩 줄여 시작', 'en': '{d} days off → returning mode: same exercises, one set fewer to start'},
     'advBackOnTrack': {'ko': '3주째 꾸준히 했습니다 → 복귀 모드 해제, 원래 세트 수로', 'en': 'Three steady weeks → returning mode off, full sets again'},
-    'advPain': {'ko': '이번 주 메모에 통증이 있습니다 → 횟수 10% 줄이고 여유(RIR) 1회 더 남기기', 'en': 'Pain in this week\'s notes → reps down 10%, one more rep in reserve'},
+    'advPain': {'ko': '이번 주 메모에 통증이 있습니다 → 횟수 10% 줄이고 여유 횟수 1회 더 남기기', 'en': 'Pain in this week\'s notes → reps down 10%, one more rep in reserve'},
     'advDeload': {'ko': '3주 연속 잘 했습니다 → 디로드 주: 세트 1개 줄이고 횟수 15% 낮춤 (회복 뒤 더 올라갑니다)', 'en': 'Three hard weeks → deload week: one set fewer, reps down 15% (you come back stronger)'},
     'advProgress': {'ko': '목표를 계속 넘겼습니다 → 목표 횟수 ×{f}', 'en': 'Beating the targets → target reps ×{f}'},
     'advAddLoad': {'ko': '2회 연속 2회 이상 초과: {list} → 무게를 올릴 때입니다', 'en': 'Cleared by 2+ reps twice: {list} → time to add load'},
-    'advStruggle': {'ko': '최근 2주 이행률 {a}% → 세트 1개 줄여 다시 습관부터', 'en': 'Adherence {a}% in two weeks → one set fewer, rebuild the habit'},
-    'advTimePressure': {'ko': '4번 연속 뒤쪽 세트를 못 채웠습니다(횟수는 정상) → 종목 1개 줄임', 'en': 'Four sessions cut short (reps fine) → one exercise fewer'},
+    'advStruggle': {'ko': '최근 2주 동안 계획의 {a}%를 했어요 → 세트 1개 줄여 다시 습관부터', 'en': '{a}% of the plan done in two weeks → one set fewer, rebuild the habit'},
+    'advTimePressure': {'ko': '4번 연속 뒤쪽 세트를 못 채웠습니다(횟수는 정상) → 운동 1개 줄임', 'en': 'Four workouts cut short (reps fine) → one exercise fewer'},
     'advCardioLow': {'ko': '최근 7일 유산소 {m}분 / 목표 {t}분 → 운동일마다 유산소 10분 추가', 'en': 'Cardio {m} of {t} min this week → +10 min on training days'},
     'advCardioCovered': {'ko': '다른 활동으로 유산소 {m}분을 이미 채웠습니다 → 운동일 유산소 제외', 'en': 'Other activities already cover {m} min of cardio → none on training days'},
-    'advNeglected': {'ko': '{part}을(를) {d}일째 안 했습니다 → 다음 세션을 {part} 날로', 'en': '{part} untrained for {d} days → next session is a {part} day'},
-    'advSwapped': {'ko': '2번 이상 건너뛴 종목: {list} → 다른 종목으로 교체', 'en': 'Skipped twice or more: {list} → swapped out'},
+    'advNeglected': {'ko': '{part}을(를) {d}일째 안 했습니다 → 다음 운동을 {part} 날로', 'en': '{part} untrained for {d} days → next workout is a {part} day'},
+    'advSwapped': {'ko': '2번 이상 건너뛴 운동: {list} → 다른 운동으로 교체', 'en': 'Skipped twice or more: {list} → swapped out'},
     'advPlateau': {'ko': '4번 연속 딱 목표만큼만: {list} → 목표 횟수 +1', 'en': 'Exactly on target four times: {list} → target reps +1'},
     'advSplitDown': {'ko': '실제로는 주 {n}회 훈련 → 3분할로 바꿔 부위별 주 2회를 지킵니다', 'en': 'Really training {n}×/week → 3-day split so each part still gets twice a week'},
     'advSplitUp': {'ko': '주 {n}회나 하고 있습니다 → 4·5분할로 늘려도 됩니다(설정에서)', 'en': 'Training {n}×/week → a 4- or 5-day split would fit (in setup)'},
     'pickSessionForDay': {'ko': '그날 무엇을 했나요?', 'en': 'What did you do that day?'},
     'freqSecondaryNote': {
-      'ko': '4·5분할은 세션마다 보조 부위 운동을 1개씩 넣어 모든 부위가 주 2회 이상 자극되게 짭니다 (ACSM 2026).',
-      'en': '4- and 5-day splits add one secondary-part exercise per session so every muscle group is hit 2+ times a week (ACSM 2026).'
+      'ko': '4·5분할은 운동하는 날마다 보조 부위 운동을 1개씩 넣어 모든 부위가 주 2회 이상 자극되게 짭니다 (ACSM 2026).',
+      'en': '4- and 5-day splits add one secondary-part exercise per workout so every muscle group is hit 2+ times a week (ACSM 2026).'
     },
     'weekGlance': {'ko': '이번 주 한눈에', 'en': 'This week at a glance'},
     'weekGlanceSub': {'ko': '지난 3일 · 오늘 · 앞으로 3일', 'en': 'Last 3 days · today · next 3'},
@@ -806,9 +807,9 @@ class S {
     'restShort': {'ko': '휴식', 'en': 'Rest'},
     'skippedShort': {'ko': '건너뜀', 'en': 'Skipped'},
     'noneShort': {'ko': '기록 없음', 'en': 'No log'},
-    'swapStrengthHeader': {'ko': '근력 세션', 'en': 'Strength sessions'},
+    'swapStrengthHeader': {'ko': '근력 운동', 'en': 'Strength workouts'},
     'swapSideHeader': {'ko': '유산소 · 다른 활동으로', 'en': 'Cardio · something else'},
-    'logSessionsHeader': {'ko': '분할 운동', 'en': 'Split sessions'},
+    'logSessionsHeader': {'ko': '분할 운동', 'en': 'Split workouts'},
     'dayCustom': {'ko': '직접 고른 운동', 'en': 'My own set'},
     'pickCustomSet': {'ko': '직접 고르기', 'en': 'Pick my own'},
     'pickCustomSub': {'ko': '그날 실제로 한 운동을 목록에서 고릅니다', 'en': 'Choose the exercises you actually did'},
@@ -904,7 +905,12 @@ class S {
     },
     // ---------------- paid tier: trainer marketplace (phase 1) ----------------
     'tabTrainers': {'ko': '트레이너', 'en': 'Trainers'},
-    'poseSend': {'ko': '관절 기록 보내기 (개발용)', 'en': 'Send joint recordings (dev)'},
+    'poseSend': {'ko': '관절 기록 보내기', 'en': 'Send joint recordings'},
+    'devMenu': {'ko': '개발자 메뉴', 'en': 'Developer menu'},
+    'devMenuSub': {'ko': '테스트 빌드, 주머니 세기 시험, 관절 기록 보내기', 'en': 'Test builds, pocket count test, joint recordings'},
+    'devMenuOn': {'ko': '개발자 메뉴를 켰어요. 앱 정보 아래에 있어요.', 'en': 'Developer menu on. It is under app info.'},
+    'devMenuOff': {'ko': '개발자 메뉴 숨기기', 'en': 'Hide the developer menu'},
+    'devMenuOffSub': {'ko': '앱 버전을 7번 누르면 다시 나와요', 'en': 'Tap the app version 7 times to bring it back'},
     'poseSendSub': {
       'ko': '이 폰의 운동 관절 기록을 내 계정 서버로 보냅니다. 영상은 없고 관절 좌표뿐입니다. 횟수 세기 개선에 씁니다.',
       'en': 'Sends this phone\'s joint recordings to your account. Joints only, no video. Used to improve counting.'
@@ -1095,4 +1101,17 @@ class S {
     },
     'trPickPlan': {'ko': '플랜을 선택해 주세요.', 'en': 'Pick a plan first.'},
   };
+}
+
+/// A length of time for people: "45초", past a minute "2분 47초" (review 5.3:
+/// "평균 휴식 167초" becomes "평균 휴식 2분 47초").
+String durationText(num seconds) {
+  final total = seconds.round();
+  if (total < 60) return '$total${S.t('seconds')}';
+  final m = total ~/ 60;
+  final sec = total % 60;
+  final sp = S.isKo ? '' : ' ';
+  return sec == 0
+      ? '$m$sp${S.t('minutes')}'
+      : '$m$sp${S.t('minutes')} $sec$sp${S.t('seconds')}';
 }

@@ -1585,7 +1585,7 @@ class _SessionScreenState extends State<SessionScreen> {
                   _summaryTile(S.t('totalReps'), '$totalReps'),
                   const SizedBox(width: 10),
                   _summaryTile(S.t('avgRest'),
-                      '${avgRest.toStringAsFixed(0)}${S.t('seconds')}'),
+                      durationText(avgRest)),
                 ],
               ),
               const SizedBox(height: 22),

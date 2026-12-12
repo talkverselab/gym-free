@@ -1,23 +1,19 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
 import '../models/models.dart';
-import '../services/pose_upload.dart';
 import '../services/auth_service.dart';
 import '../services/count_voice.dart';
 import '../services/update_service.dart';
 import '../widgets/count_settings.dart';
+import 'developer_screen.dart';
 import 'login_screen.dart';
 import 'onboarding_screen.dart';
-import 'motion_test_screen.dart';
 import 'schedule_setup_screen.dart';
 import 'trainer_profile_screen.dart';
 import 'trainers_screen.dart';
-import 'update_screen.dart';
 
 /// Profile card on top, then the settings the user can actually change and
 /// the facts about this build. Everything that used to clutter the home app
@@ -48,12 +44,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     await CountVoice.load();
     final logs = await Storage.loadLogs();
     await UpdateService.instance.loadCurrent();
+    final devMenu = await Storage.loadDevMenu();
     if (!mounted) return;
     setState(() {
       _profile = profile;
       _sessions = sessions.length;
       _logs = logs.length;
       _version = UpdateService.instance.currentText;
+      _devMenu = devMenu;
       _loading = false;
     });
   }
@@ -156,22 +154,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   builder: (_) => const TrainerProfileScreen())),
             ),
             _languageTile(),
-            // Android installs release APKs itself; on iOS the update path is
-            // TestFlight, so the tile only explains where builds come from.
-            if (Platform.isIOS)
-              _tile(
-                icon: Icons.system_update_alt,
-                title: S.t('updateTitle'),
-                subtitle: S.t('updateIosSub'),
-              )
-            else
-              _tile(
-                icon: Icons.system_update_alt,
-                title: S.t('updateTitle'),
-                subtitle: S.t('updateSub'),
-                onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const UpdateScreen())),
-              ),
           ]),
           _sectionTitle(S.t('sectionInfo')),
           _group([
@@ -179,11 +161,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               icon: Icons.info_outline,
               title: S.t('infoVersion'),
               subtitle: _version,
-            ),
-            _tile(
-              icon: Icons.code,
-              title: S.t('infoStack'),
-              subtitle: S.t('infoStackSub'),
+              onTap: _versionTapped,
+              trailing: const SizedBox.shrink(),
             ),
             _tile(
               icon: Icons.visibility_off_outlined,
@@ -199,50 +178,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   .replaceFirst('{s}', '$_sessions')
                   .replaceFirst('{l}', '$_logs'),
             ),
-            _tile(
-              icon: Icons.vibration,
-              title: S.t('mtTitle'),
-              subtitle: S.t('mtSub'),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                  builder: (_) => const MotionTestScreen())),
-            ),
-            _tile(
-              icon: Icons.cloud_upload_outlined,
-              title: S.t('poseSend'),
-              subtitle: _poseNote ?? S.t('poseSendSub'),
-              onTap: _poseBusy ? null : _sendPoses,
-            ),
+            if (_devMenu)
+              _tile(
+                icon: Icons.build_outlined,
+                title: S.t('devMenu'),
+                subtitle: S.t('devMenuSub'),
+                onTap: _openDevMenu,
+              ),
           ]),
         ],
       ),
     );
   }
 
-  String? _poseNote;
-  bool _poseBusy = false;
+  /// Seven taps on the version open the developer menu (review 3.2: the
+  /// developer items are kept out of the settings).
+  int _versionTaps = 0;
+  bool _devMenu = false;
 
-  /// Sends the joint recordings on this phone to the server (research data
-  /// for the counting algorithms). Nothing is sent unless this is tapped.
-  Future<void> _sendPoses() async {
-    setState(() {
-      _poseBusy = true;
-      _poseNote = S.t('poseSending').replaceFirst('{d}', '0').replaceFirst('{t}', '…');
-    });
-    final res = await PoseUpload.sendAll(onProgress: (d, t) {
-      if (!mounted) return;
-      setState(() => _poseNote =
-          S.t('poseSending').replaceFirst('{d}', '$d').replaceFirst('{t}', '$t'));
-    });
+  Future<void> _versionTapped() async {
+    if (_devMenu) return _openDevMenu();
+    _versionTaps++;
+    if (_versionTaps < 7) return;
+    _versionTaps = 0;
+    await Storage.saveDevMenu(true);
     if (!mounted) return;
-    setState(() {
-      _poseBusy = false;
-      _poseNote = res == null
-          ? S.t('poseSendFailed')
-          : S
-              .t('poseSent')
-              .replaceFirst('{n}', '${res.$1}')
-              .replaceFirst('{t}', '${res.$2}');
-    });
+    setState(() => _devMenu = true);
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(S.t('devMenuOn'))));
+  }
+
+  Future<void> _openDevMenu() async {
+    await Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const DeveloperScreen()));
+    final on = await Storage.loadDevMenu();
+    if (mounted) setState(() => _devMenu = on);
   }
 
   Widget _accountTile() {

@@ -34,6 +34,7 @@ import 'package:gym_free/screens/records_tab.dart';
 import 'package:gym_free/screens/login_screen.dart';
 import 'package:gym_free/screens/motion_test_screen.dart';
 import 'package:gym_free/screens/onboarding_screen.dart';
+import 'package:gym_free/screens/developer_screen.dart';
 import 'package:gym_free/screens/profile_screen.dart';
 import 'package:gym_free/screens/replay_screen.dart';
 import 'package:gym_free/screens/schedule_screen.dart';
@@ -1318,6 +1319,13 @@ void main() {
     await pumpPhone(t, const UpdateScreen());
     await settle(t);
     await shot(t, '67_update_up_to_date');
+    await close(t);
+  });
+
+  review('69 developer menu (hidden: seven taps on the version)', (t) async {
+    await seed(t);
+    await pumpPhone(t, const DeveloperScreen());
+    await shot(t, '69_developer_menu');
     await close(t);
   });
 

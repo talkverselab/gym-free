@@ -531,7 +531,7 @@ class RecordsTabState extends State<RecordsTab> {
         subtitle: Text(
           '${s.totalDurationSec ~/ 60}${S.t('minutes')} · '
           '${S.t('totalReps')} ${s.totalReps} · '
-          '${S.t('avgRest')} ${s.avgRestSec.toStringAsFixed(0)}${S.t('seconds')}',
+          '${S.t('avgRest')} ${durationText(s.avgRestSec)}',
           style: GfType.label,
         ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),

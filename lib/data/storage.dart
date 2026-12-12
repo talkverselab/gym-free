@@ -37,6 +37,15 @@ class Storage {
 
   /// How the last session counted: false = camera (the first-run default),
   /// true = phone in the pocket. The briefing offers it first.
+  static const _kDevMenu = 'devMenu';
+
+  /// The hidden developer menu, once opened from the app version.
+  static Future<bool> loadDevMenu() async =>
+      (await SharedPreferences.getInstance()).getBool(_kDevMenu) ?? false;
+
+  static Future<void> saveDevMenu(bool on) async =>
+      (await SharedPreferences.getInstance()).setBool(_kDevMenu, on);
+
   static Future<bool> loadCountPocket() async =>
       (await SharedPreferences.getInstance()).getBool(_kCountPocket) ?? false;
 
