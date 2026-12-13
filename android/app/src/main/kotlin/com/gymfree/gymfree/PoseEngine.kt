@@ -38,6 +38,10 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
 
     private var landmarker: PoseLandmarker? = null
     private var delegate = "none"
+    private var model = "full"
+    private var useGpu = true
+    private var slowFrames = 0
+    private var frames = 0
     private var argb = IntArray(0)
     private var bitmap: Bitmap? = null
     private var lastTs = 0L
@@ -45,7 +49,10 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "start" -> worker.execute {
-                val r = runCatching { open(call.argument<Boolean>("gpu") ?: true) }
+                val r = runCatching {
+                    model = call.argument<String>("model") ?: "heavy"
+                    open(call.argument<Boolean>("gpu") ?: true)
+                }
                 main.post {
                     r.fold({ result.success(delegate) },
                         { result.error("pose_start", it.message, null) })
@@ -79,7 +86,7 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
 
     private fun build(d: Delegate): PoseLandmarker {
         val base = BaseOptions.builder()
-            .setModelAssetPath("pose_landmarker_full.task")
+            .setModelAssetPath("pose_landmarker_$model.task")
             .setDelegate(d)
             .build()
         val options = PoseLandmarker.PoseLandmarkerOptions.builder()
@@ -95,6 +102,9 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
 
     private fun open(gpu: Boolean) {
         close()
+        useGpu = gpu
+        slowFrames = 0
+        frames = 0
         if (gpu) {
             try {
                 landmarker = build(Delegate.GPU)
@@ -166,6 +176,21 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
         val res = lm.detectForVideo(image, ts)
         if (upright !== raw) upright.recycle()
         val t2 = SystemClock.elapsedRealtime()
+        // The heavy model is steadier but only worth it while it keeps up with
+        // the camera (30 frames a second). If it does not on this phone, drop
+        // to the full model for the rest of the session.
+        if (model == "heavy") {
+            frames++
+            if (t2 - t0 > 30) slowFrames++
+            if (frames >= 45) {
+                if (slowFrames > frames / 3) {
+                    model = "full"
+                    open(useGpu)
+                }
+                frames = 0
+                slowFrames = 0
+            }
+        }
         val poses = res.landmarks()
         val pts = FloatArray(if (poses.isEmpty()) 0 else poses[0].size * 4)
         if (poses.isNotEmpty()) {
@@ -179,7 +204,7 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
         }
         return mapOf(
             "points" to pts,
-            "delegate" to delegate,
+            "delegate" to "$delegate-$model",
             "convertMs" to (t1 - t0).toInt(),
             "inferMs" to (t2 - t1).toInt(),
         )
