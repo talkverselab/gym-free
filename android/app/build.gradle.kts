@@ -31,7 +31,10 @@ android {
         applicationId = "com.gymfree.gymfree"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = maxOf(23, flutter.minSdkVersion) // camera + ML Kit pose
+        // Android 9+. MediaPipe Tasks 1.x (PoseEngine.kt) needs 28; decided 2026-12-13.
+        minSdk = maxOf(28, flutter.minSdkVersion)
+        // real phones only: leaving out x86_64 saves ~15 MB of native libraries
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -65,9 +68,8 @@ flutter {
 }
 
 dependencies {
-    // trial pose engine (PoseEngine.kt): MediaPipe Pose Landmarker, GPU delegate.
-    // 1.x needs minSdk 28; 0.10.35 is the last line that still runs on 24.
-    implementation("com.google.mediapipe:tasks-vision:0.10.35")
+    // trial pose engine (PoseEngine.kt): MediaPipe Pose Landmarker, GPU delegate
+    implementation("com.google.mediapipe:tasks-vision:1.3.0")
 }
 
 kotlin {

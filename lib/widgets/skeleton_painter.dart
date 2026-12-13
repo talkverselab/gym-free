@@ -117,7 +117,9 @@ List<Offset?> normalizedPoints({
   final out = List<Offset?>.filled(PoseLandmarkType.values.length, null);
   for (final t in PoseLandmarkType.values) {
     final l = pose.landmarks[t];
-    if (l == null || l.likelihood < 0.3) continue;
+    // Low bar on purpose: a fast-moving limb blurs and its confidence dips,
+    // but its position is still close. Counting uses its own stricter bar.
+    if (l == null || l.likelihood < 0.15) continue;
     var x = (l.x / w).clamp(0.0, 1.0);
     final y = (l.y / h).clamp(0.0, 1.0);
     if (mirror) x = 1 - x;

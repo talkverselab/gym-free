@@ -104,6 +104,15 @@ class _SessionScreenState extends State<SessionScreen> {
   /// moves pass almost straight through, so the figure holds still between
   /// reps without lagging behind a real movement.
   List<Offset?> _smoothed = const [];
+  List<int> _missed = const [];
+  static const _holdSamples = 5;
+
+  /// The set starts only after the body has stayed in view and nearly still
+  /// for a moment, so walking back from the phone or propping it up is not
+  /// counted as reps.
+  DateTime? _steadySince;
+  Offset? _steadyAt;
+  static const _steadyFor = Duration(milliseconds: 1500);
 
   /// Privacy mode: the camera keeps feeding the pose model, but the screen
   /// shows only a silhouette built from the joints — no camera image at all.
@@ -115,6 +124,7 @@ class _SessionScreenState extends State<SessionScreen> {
   /// frame is the rear camera, which usually has a 0.5x ultra-wide. So the
   /// user gets zoom in/out within what the current lens allows, plus a flip.
   double _zoom = 1.0;
+  bool _zoomTouched = false;
   double _minZoom = 1.0;
   double _maxZoom = 1.0;
   bool _useFront = true;
@@ -239,7 +249,10 @@ class _SessionScreenState extends State<SessionScreen> {
     await controller.initialize();
     _minZoom = await controller.getMinZoomLevel();
     _maxZoom = await controller.getMaxZoomLevel();
-    _zoom = (zoomHint ?? _zoom).clamp(_minZoom, _maxZoom);
+    // Widest view first (2026-12-13): the whole body has to fit, and stepping
+    // back is harder than zooming in. A zoom the user set is kept.
+    _zoom = (zoomHint ?? (_zoomTouched ? _zoom : _minZoom))
+        .clamp(_minZoom, _maxZoom);
     await controller.setZoomLevel(_zoom);
     await controller.startImageStream(_onImage);
     if (!mounted) {
@@ -277,6 +290,7 @@ class _SessionScreenState extends State<SessionScreen> {
     final next = z.clamp(_minZoom, _maxZoom);
     if ((next - _zoom).abs() < 0.01) return;
     await cam.setZoomLevel(next);
+    _zoomTouched = true;
     setState(() => _zoom = next);
     Storage.saveZoom(next);
   }
@@ -503,13 +517,29 @@ class _SessionScreenState extends State<SessionScreen> {
   /// One-Euro-style smoothing on normalized points. Movement under about
   /// 0.4 % of the frame is treated as noise and mostly ignored; movement over
   /// ~4 % is followed at nearly full speed.
-  static List<Offset?> _smoothOverlay(List<Offset?> prev, List<Offset?> raw) {
-    if (raw.isEmpty) return raw;
-    if (prev.length != raw.length) return List<Offset?>.of(raw);
+  List<Offset?> _smoothOverlay(List<Offset?> prev, List<Offset?> raw) {
+    if (raw.isEmpty) {
+      _missed = const [];
+      return raw;
+    }
+    if (prev.length != raw.length) {
+      _missed = List<int>.filled(raw.length, 0);
+      return List<Offset?>.of(raw);
+    }
+    if (_missed.length != raw.length) _missed = List<int>.filled(raw.length, 0);
     final out = List<Offset?>.filled(raw.length, null);
     for (var i = 0; i < raw.length; i++) {
       final r = raw[i], p = prev[i];
-      if (r == null) continue;
+      if (r == null) {
+        // a joint the model lost for a moment stays where it was for a few
+        // samples, so limbs do not blink out in the middle of a movement
+        if (p != null && _missed[i] < _holdSamples) {
+          _missed[i]++;
+          out[i] = p;
+        }
+        continue;
+      }
+      _missed[i] = 0;
       if (p == null) {
         out[i] = r;
         continue;
@@ -519,6 +549,30 @@ class _SessionScreenState extends State<SessionScreen> {
       out[i] = p + (r - p) * alpha;
     }
     return out;
+  }
+
+  /// True once the middle of the torso has moved less than 3 % of the frame
+  /// for [_steadyFor].
+  bool _steady(Pose pose, double w, double h) {
+    final pts = [
+      PoseLandmarkType.leftShoulder,
+      PoseLandmarkType.rightShoulder,
+      PoseLandmarkType.leftHip,
+      PoseLandmarkType.rightHip,
+    ].map((t) => pose.landmarks[t]).whereType<PoseLandmark>().toList();
+    if (pts.isEmpty) return false;
+    final c = Offset(
+      pts.map((p) => p.x).reduce((a, b) => a + b) / pts.length / w,
+      pts.map((p) => p.y).reduce((a, b) => a + b) / pts.length / h,
+    );
+    final now = DateTime.now();
+    final at = _steadyAt;
+    if (_steadySince == null || at == null || (c - at).distance > 0.03) {
+      _steadySince = now;
+      _steadyAt = c;
+      return false;
+    }
+    return now.difference(_steadySince!) >= _steadyFor;
   }
 
   PoseDetector _makeDetector({required bool accurate}) => PoseDetector(
@@ -603,9 +657,16 @@ class _SessionScreenState extends State<SessionScreen> {
         case _Phase.ready:
           if (_countWith == _CountWith.camera &&
               pose != null &&
-              bodyInFrame(pose)) {
+              bodyInFrame(pose) &&
+              _steady(pose, w.toDouble(), h.toDouble())) {
             _phase = _Phase.working;
             _setStartedAt = DateTime.now();
+            _steadySince = null;
+            // whatever happened while getting into place is not a rep
+            _repCounter?.reset();
+            _holdCounter.reset();
+          } else if (pose == null || !bodyInFrame(pose)) {
+            _steadySince = null;
           }
         case _Phase.working:
           if (pose != null) {

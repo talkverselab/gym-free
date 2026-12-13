@@ -2,13 +2,13 @@ package com.gymfree.gymfree
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Matrix
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.core.Delegate
-import com.google.mediapipe.tasks.vision.core.ImageProcessingOptions
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
 import io.flutter.plugin.common.BinaryMessenger
@@ -151,14 +151,20 @@ class PoseEngine(private val context: Context, messenger: BinaryMessenger) :
         val needed = stride * h + stride * (h / 2) - (stride - w)
         if (bytes.size < needed) throw IllegalArgumentException("frame too short: ${bytes.size} < $needed")
         val t0 = SystemClock.elapsedRealtime()
-        val image = BitmapImageBuilder(toBitmap(bytes, w, h, stride)).build()
+        // Turn the frame upright here (as Google's sample does) instead of asking
+        // the task to: the landmarks then come back in upright-image coordinates
+        // with no room for doubt about which way they were rotated.
+        val raw = toBitmap(bytes, w, h, stride)
+        val upright = if (rot % 360 == 0) raw else
+            Bitmap.createBitmap(raw, 0, 0, w, h, Matrix().apply { postRotate(rot.toFloat()) }, false)
+        val image = BitmapImageBuilder(upright).build()
         val t1 = SystemClock.elapsedRealtime()
         // video mode needs strictly increasing timestamps
         var ts = SystemClock.uptimeMillis()
         if (ts <= lastTs) ts = lastTs + 1
         lastTs = ts
-        val options = ImageProcessingOptions.builder().setRotationDegrees(rot).build()
-        val res = lm.detectForVideo(image, options, ts)
+        val res = lm.detectForVideo(image, ts)
+        if (upright !== raw) upright.recycle()
         val t2 = SystemClock.elapsedRealtime()
         val poses = res.landmarks()
         val pts = FloatArray(if (poses.isEmpty()) 0 else poses[0].size * 4)
