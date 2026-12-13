@@ -909,6 +909,8 @@ class S {
     'devMenu': {'ko': '개발자 메뉴', 'en': 'Developer menu'},
     'devMenuSub': {'ko': '테스트 빌드, 주머니 세기 시험, 관절 기록 보내기', 'en': 'Test builds, pocket count test, joint recordings'},
     'devMenuOn': {'ko': '개발자 메뉴를 켰어요. 앱 정보 아래에 있어요.', 'en': 'Developer menu on. It is under app info.'},
+    'devPoseEngine': {'ko': '관절 인식 엔진 시험 (MediaPipe · GPU)', 'en': 'Pose engine trial (MediaPipe · GPU)'},
+    'devPoseEngineSub': {'ko': '켜면 카메라 운동에서 새 엔진으로 인식해요. 화면 왼쪽 아래에 속도가 나와요', 'en': 'Camera workouts use the new engine. The rate shows at the bottom left'},
     'devMenuOff': {'ko': '개발자 메뉴 숨기기', 'en': 'Hide the developer menu'},
     'devMenuOffSub': {'ko': '앱 버전을 7번 누르면 다시 나와요', 'en': 'Tap the app version 7 times to bring it back'},
     'poseSendSub': {

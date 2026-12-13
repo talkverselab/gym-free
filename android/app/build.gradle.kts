@@ -51,12 +51,19 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // trial pose engine (PoseEngine.kt): MediaPipe Pose Landmarker, GPU delegate.
+    // 1.x needs minSdk 28; 0.10.35 is the last line that still runs on 24.
+    implementation("com.google.mediapipe:tasks-vision:0.10.35")
 }
 
 kotlin {

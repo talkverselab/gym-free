@@ -20,6 +20,7 @@ import java.io.File
 class MainActivity : FlutterActivity() {
 
     private var channel: MethodChannel? = null
+    private var poseEngine: PoseEngine? = null
 
     /** The system tells us when a DownloadManager job finishes; forward it to Dart. */
     private val downloadDone = object : BroadcastReceiver() {
@@ -41,12 +42,15 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        poseEngine?.dispose()
+        poseEngine = null
         unregisterReceiver(downloadDone)
         super.onDestroy()
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        poseEngine = PoseEngine(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).also {
             it.setMethodCallHandler { call, result ->
                 when (call.method) {

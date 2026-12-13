@@ -28,3 +28,5 @@ void main() {
     expect(m.points, isEmpty);
   });
 }
+
+// (trial engine) flat landmark list -> ML Kit pose, in upright-image pixels

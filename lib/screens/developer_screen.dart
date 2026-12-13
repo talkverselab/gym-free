@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
+import '../services/pose_engine.dart';
 import '../services/pose_upload.dart';
 import 'motion_test_screen.dart';
 import 'update_screen.dart';
@@ -22,6 +23,15 @@ class DeveloperScreen extends StatefulWidget {
 class _DeveloperScreenState extends State<DeveloperScreen> {
   String? _poseNote;
   bool _poseBusy = false;
+  bool _engineTrial = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Storage.loadPoseEngineTrial().then((on) {
+      if (mounted) setState(() => _engineTrial = on);
+    });
+  }
 
   /// Sends the joint recordings on this phone to the server (research data
   /// for the counting algorithms). Nothing is sent unless this is tapped.
@@ -33,22 +43,26 @@ class _DeveloperScreenState extends State<DeveloperScreen> {
           .replaceFirst('{d}', '0')
           .replaceFirst('{t}', '…');
     });
-    final res = await PoseUpload.sendAll(onProgress: (d, t) {
-      if (!mounted) return;
-      setState(() => _poseNote = S
-          .t('poseSending')
-          .replaceFirst('{d}', '$d')
-          .replaceFirst('{t}', '$t'));
-    });
+    final res = await PoseUpload.sendAll(
+      onProgress: (d, t) {
+        if (!mounted) return;
+        setState(
+          () => _poseNote = S
+              .t('poseSending')
+              .replaceFirst('{d}', '$d')
+              .replaceFirst('{t}', '$t'),
+        );
+      },
+    );
     if (!mounted) return;
     setState(() {
       _poseBusy = false;
       _poseNote = res == null
           ? S.t('poseSendFailed')
           : S
-              .t('poseSent')
-              .replaceFirst('{n}', '${res.$1}')
-              .replaceFirst('{t}', '${res.$2}');
+                .t('poseSent')
+                .replaceFirst('{n}', '${res.$1}')
+                .replaceFirst('{t}', '${res.$2}');
     });
   }
 
@@ -62,18 +76,19 @@ class _DeveloperScreenState extends State<DeveloperScreen> {
     required String title,
     required String subtitle,
     VoidCallback? onTap,
-  }) =>
-      ListTile(
-        onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        leading: Icon(icon, color: GfColors.textDim),
-        title: Text(title, style: GfType.body),
-        subtitle: Text(subtitle,
-            style: GfType.caption.copyWith(color: GfColors.textDim)),
-        trailing: onTap == null
-            ? null
-            : const Icon(Icons.chevron_right, color: GfColors.textDim),
-      );
+  }) => ListTile(
+    onTap: onTap,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    leading: Icon(icon, color: GfColors.textDim),
+    title: Text(title, style: GfType.body),
+    subtitle: Text(
+      subtitle,
+      style: GfType.caption.copyWith(color: GfColors.textDim),
+    ),
+    trailing: onTap == null
+        ? null
+        : const Icon(Icons.chevron_right, color: GfColors.textDim),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -94,8 +109,9 @@ class _DeveloperScreenState extends State<DeveloperScreen> {
               icon: Icons.system_update_alt,
               title: S.t('updateTitle'),
               subtitle: S.t('updateSub'),
-              onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const UpdateScreen())),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const UpdateScreen())),
             ),
           _tile(
             icon: Icons.code,
@@ -106,8 +122,9 @@ class _DeveloperScreenState extends State<DeveloperScreen> {
             icon: Icons.vibration,
             title: S.t('mtTitle'),
             subtitle: S.t('mtSub'),
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => const MotionTestScreen())),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const MotionTestScreen())),
           ),
           _tile(
             icon: Icons.cloud_upload_outlined,
@@ -115,6 +132,27 @@ class _DeveloperScreenState extends State<DeveloperScreen> {
             subtitle: _poseNote ?? S.t('poseSendSub'),
             onTap: _poseBusy ? null : _sendPoses,
           ),
+          if (PoseEngine.supported)
+            SwitchListTile.adaptive(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
+              secondary: const Icon(
+                Icons.accessibility_new,
+                color: GfColors.textDim,
+              ),
+              title: Text(S.t('devPoseEngine'), style: GfType.body),
+              subtitle: Text(
+                S.t('devPoseEngineSub'),
+                style: GfType.caption.copyWith(color: GfColors.textDim),
+              ),
+              value: _engineTrial,
+              onChanged: (on) {
+                setState(() => _engineTrial = on);
+                Storage.savePoseEngineTrial(on);
+              },
+            ),
           const Divider(height: 32),
           _tile(
             icon: Icons.visibility_off_outlined,

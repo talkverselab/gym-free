@@ -46,6 +46,14 @@ class Storage {
   static Future<void> saveDevMenu(bool on) async =>
       (await SharedPreferences.getInstance()).setBool(_kDevMenu, on);
 
+  /// Developer trial: run the MediaPipe pose engine instead of ML Kit.
+  static Future<bool> loadPoseEngineTrial() async =>
+      (await SharedPreferences.getInstance()).getBool('poseEngineTrial') ??
+      false;
+
+  static Future<void> savePoseEngineTrial(bool on) async =>
+      (await SharedPreferences.getInstance()).setBool('poseEngineTrial', on);
+
   static Future<bool> loadCountPocket() async =>
       (await SharedPreferences.getInstance()).getBool(_kCountPocket) ?? false;
 
