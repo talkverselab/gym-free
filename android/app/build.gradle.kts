@@ -51,7 +51,11 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // R8 (AGP 9) removed classes that are only reached by reflection — Room's
+            // generated WorkDatabase, ML Kit's registrars — and the app died on launch
+            // (build 98, 2026-12-13). Shipping unshrunk is the safe setting.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }
