@@ -25,6 +25,7 @@ import '../logic/rest_detector.dart';
 import '../models/models.dart';
 import '../services/count_voice.dart';
 import '../widgets/body_silhouette_painter.dart';
+import '../widgets/pose_motion.dart';
 import '../widgets/skeleton_painter.dart';
 import 'workout_log_screen.dart';
 
@@ -58,6 +59,7 @@ class _SessionScreenState extends State<SessionScreen> {
   /// phone cannot keep it near 15 fps we drop to the base model mid-session.
   bool _accurate = true;
   final List<int> _inferMs = [];
+  int _lastInferMs = 0;
   static const _fallbackAfterFrames = 24;
   static const _fallbackAboveMs = 90;
   bool _busy = false;
@@ -84,6 +86,13 @@ class _SessionScreenState extends State<SessionScreen> {
   WorkoutSession? _savedSession;
 
   List<Offset?> _overlay = const [];
+
+  /// What is painted: [_overlay] carried between samples on every display
+  /// frame, so the figure moves instead of jumping.
+  final PoseMotion _poseMotion = PoseMotion();
+
+  /// Developer menu is on: show how fast the pose model answers.
+  bool _showPoseRate = false;
 
   /// Landmarks jitter a few pixels every frame even when the body is still.
   /// The overlay is smoothed adaptively: tiny changes are damped hard, big
@@ -147,6 +156,9 @@ class _SessionScreenState extends State<SessionScreen> {
       if (mounted) setState(() => _privacy = on);
     });
     CountVoice.load();
+    Storage.loadDevMenu().then((on) {
+      if (mounted && on) setState(() => _showPoseRate = true);
+    });
     _detector = _makeDetector(accurate: true);
     WakelockPlus.enable();
     _initCamera();
@@ -343,6 +355,7 @@ class _SessionScreenState extends State<SessionScreen> {
     _camera = null;
     _overlay = const [];
     _smoothed = const [];
+    _poseMotion.clear();
     if (cam != null) {
       try {
         await cam.stopImageStream();
@@ -505,6 +518,7 @@ class _SessionScreenState extends State<SessionScreen> {
   /// Rolling check of inference time; swaps to the base model once it is
   /// clear the accurate one is too slow here.
   void _noteInference(int ms) {
+    _lastInferMs = ms;
     if (!_accurate) return;
     _inferMs.add(ms);
     if (_inferMs.length < _fallbackAfterFrames) return;
@@ -553,6 +567,7 @@ class _SessionScreenState extends State<SessionScreen> {
             );
       _smoothed = _smoothOverlay(_smoothed, rawPoints);
       _overlay = _smoothed;
+      _poseMotion.push(_overlay);
 
       final restFlipped = _rest.update(pose);
 
@@ -722,6 +737,7 @@ class _SessionScreenState extends State<SessionScreen> {
 
   @override
   void dispose() {
+    _poseMotion.dispose();
     _uiTick?.cancel();
     _pocketTimer?.cancel();
     _accel?.cancel();
@@ -935,15 +951,43 @@ class _SessionScreenState extends State<SessionScreen> {
         ] else
           CameraPreview(cam),
         // privacy mode: a solid human figure drawn from the same joints
-        if (_privacy && _overlay.isNotEmpty)
-          CustomPaint(painter: BodySilhouettePainter(points: _overlay)),
-        // skeleton (thinner over the silhouette so the body reads)
+        // figure and skeleton follow [_poseMotion], repainted every display frame
         if (_overlay.isNotEmpty)
-          CustomPaint(
-            painter: SkeletonPainter(
-              points: _overlay,
-              strokeWidth: _privacy ? 2.5 : 4,
-              glow: !_privacy,
+          ListenableBuilder(
+            listenable: _poseMotion,
+            builder: (context, _) {
+              final pts = _poseMotion.points.isEmpty ? _overlay : _poseMotion.points;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  // privacy mode: a solid human figure drawn from the joints
+                  if (_privacy)
+                    CustomPaint(painter: BodySilhouettePainter(points: pts)),
+                  // skeleton (thinner over the silhouette so the body reads)
+                  CustomPaint(
+                    painter: SkeletonPainter(
+                      points: pts,
+                      strokeWidth: _privacy ? 2.5 : 4,
+                      glow: !_privacy,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        if (_showPoseRate)
+          Positioned(
+            left: 8,
+            bottom: 8,
+            child: ListenableBuilder(
+              listenable: _poseMotion,
+              builder: (context, _) => Text(
+                '${_accurate ? 'accurate' : 'base'} · '
+                '${_poseMotion.samplesPerSecond.toStringAsFixed(1)}/s · '
+                '${_lastInferMs}ms',
+                style: const TextStyle(
+                    color: Color(0xFFFFFFFF), fontSize: 11, height: 1),
+              ),
             ),
           ),
       ],
