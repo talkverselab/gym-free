@@ -15,10 +15,27 @@ enum TrackJoint { knee, elbow, hip }
 
 /// ACSM 2026 movement frame: every training week should cover upper and lower
 /// body in both the pushing and the pulling direction, plus core work.
-enum MovementPattern { upperPush, upperPull, lowerPush, lowerPull, core, cardio }
+enum MovementPattern {
+  upperPush,
+  upperPull,
+  lowerPush,
+  lowerPull,
+  core,
+  cardio,
+}
 
 /// Finer body-part tag used to build 3/4/5-way splits.
-enum BodyPart { chest, back, shoulders, biceps, triceps, legs, glutes, core, cardio }
+enum BodyPart {
+  chest,
+  back,
+  shoulders,
+  biceps,
+  triceps,
+  legs,
+  glutes,
+  core,
+  cardio,
+}
 
 class RepSpec {
   final TrackJoint joint;
@@ -29,7 +46,11 @@ class RepSpec {
   /// Angle above which we consider the "top" (extended) position.
   final double upAngle;
 
-  const RepSpec({required this.joint, required this.downAngle, required this.upAngle});
+  const RepSpec({
+    required this.joint,
+    required this.downAngle,
+    required this.upAngle,
+  });
 }
 
 class ExerciseDef {
@@ -79,6 +100,10 @@ class ExerciseDef {
   /// Search and storage use [nameKo]/[nameEn] directly.
   String name(bool ko) => ko ? keepWords(nameKo) : nameEn;
   String guide(bool ko) => ko ? keepWords(guideKo) : guideEn;
+
+  /// The guide split for display: one sentence per line, then the optional
+  /// "쉽게:" / "어렵게:" (Easier: / Harder:) variations as their own rows.
+  GuideParts guideParts(bool ko) => GuideParts.parse(ko ? guideKo : guideEn);
   List<String> muscles(bool ko) =>
       ko ? [for (final m in musclesKo) keepWords(m)] : musclesEn;
 }
@@ -137,7 +162,8 @@ class UserProfile {
   }
 
   static int ageOn(DateTime birth, DateTime today) {
-    final hadBirthday = today.month > birth.month ||
+    final hadBirthday =
+        today.month > birth.month ||
         (today.month == birth.month && today.day >= birth.day);
     return today.year - birth.year - (hadBirthday ? 0 : 1);
   }
@@ -155,7 +181,9 @@ class UserProfile {
   int get experienceLevel => monthsTrained == null
       ? capacityLevel
       : LevelModel.experienceLevel(
-          monthsTrained: monthsTrained!, layoffWeeks: layoffWeeks);
+          monthsTrained: monthsTrained!,
+          layoffWeeks: layoffWeeks,
+        );
 
   /// Coming back from a long break: same exercises, less volume, for a while.
   bool get isReturning => LevelModel.isReturning(layoffWeeks: layoffWeeks);
@@ -166,40 +194,40 @@ class UserProfile {
       ((capacityLevel * 2 + experienceLevel) / 3).round().clamp(1, 5);
 
   Map<String, dynamic> toJson() => {
-        'heightCm': heightCm,
-        'weightKg': weightKg,
-        'age': enteredAge,
-        'birthDate': birthDate?.toIso8601String(),
-        'sex': sex,
-        'goal': goal.name,
-        'daysPerWeek': daysPerWeek,
-        'minutesPerSession': minutesPerSession,
-        'equipment': equipment.map((e) => e.name).toList(),
-        'maxPushups': maxPushups,
-        'maxSquats': maxSquats,
-        'monthsTrained': monthsTrained,
-        'layoffWeeks': layoffWeeks,
-      };
+    'heightCm': heightCm,
+    'weightKg': weightKg,
+    'age': enteredAge,
+    'birthDate': birthDate?.toIso8601String(),
+    'sex': sex,
+    'goal': goal.name,
+    'daysPerWeek': daysPerWeek,
+    'minutesPerSession': minutesPerSession,
+    'equipment': equipment.map((e) => e.name).toList(),
+    'maxPushups': maxPushups,
+    'maxSquats': maxSquats,
+    'monthsTrained': monthsTrained,
+    'layoffWeeks': layoffWeeks,
+  };
 
   factory UserProfile.fromJson(Map<String, dynamic> j) => UserProfile(
-        heightCm: (j['heightCm'] as num).toDouble(),
-        weightKg: (j['weightKg'] as num).toDouble(),
-        age: j['age'] as int,
-        birthDate: j['birthDate'] == null
-            ? null
-            : DateTime.tryParse(j['birthDate'] as String),
-        sex: j['sex'] as String,
-        goal: Goal.values.firstWhere((g) => g.name == j['goal']),
-        daysPerWeek: j['daysPerWeek'] as int,
-        minutesPerSession: j['minutesPerSession'] as int,
-        equipment: ((j['equipment'] as List?) ?? [])
-            .map((e) => Equipment.values.firstWhere((v) => v.name == e))
-            .toSet(),
-        maxPushups: j['maxPushups'] as int,
-        maxSquats: j['maxSquats'] as int,
-        monthsTrained: j['monthsTrained'] as int?,
-        layoffWeeks: (j['layoffWeeks'] ?? 0) as int,
-      );
+    heightCm: (j['heightCm'] as num).toDouble(),
+    weightKg: (j['weightKg'] as num).toDouble(),
+    age: j['age'] as int,
+    birthDate: j['birthDate'] == null
+        ? null
+        : DateTime.tryParse(j['birthDate'] as String),
+    sex: j['sex'] as String,
+    goal: Goal.values.firstWhere((g) => g.name == j['goal']),
+    daysPerWeek: j['daysPerWeek'] as int,
+    minutesPerSession: j['minutesPerSession'] as int,
+    equipment: ((j['equipment'] as List?) ?? [])
+        .map((e) => Equipment.values.firstWhere((v) => v.name == e))
+        .toSet(),
+    maxPushups: j['maxPushups'] as int,
+    maxSquats: j['maxSquats'] as int,
+    monthsTrained: j['monthsTrained'] as int?,
+    layoffWeeks: (j['layoffWeeks'] ?? 0) as int,
+  );
 }
 
 class PlannedExercise {
@@ -216,18 +244,18 @@ class PlannedExercise {
   });
 
   Map<String, dynamic> toJson() => {
-        'exerciseId': exerciseId,
-        'sets': sets,
-        'targetReps': targetReps,
-        'targetTimeSec': targetTimeSec,
-      };
+    'exerciseId': exerciseId,
+    'sets': sets,
+    'targetReps': targetReps,
+    'targetTimeSec': targetTimeSec,
+  };
 
   factory PlannedExercise.fromJson(Map<String, dynamic> j) => PlannedExercise(
-        exerciseId: j['exerciseId'] as String,
-        sets: j['sets'] as int,
-        targetReps: (j['targetReps'] ?? 0) as int,
-        targetTimeSec: (j['targetTimeSec'] ?? 0) as int,
-      );
+    exerciseId: j['exerciseId'] as String,
+    sets: j['sets'] as int,
+    targetReps: (j['targetReps'] ?? 0) as int,
+    targetTimeSec: (j['targetTimeSec'] ?? 0) as int,
+  );
 }
 
 class PlanDay {
@@ -235,21 +263,25 @@ class PlanDay {
   final String focusKey; // strings key: focusFullBody etc.
   final List<PlannedExercise> items;
 
-  const PlanDay({required this.weekday, required this.focusKey, required this.items});
+  const PlanDay({
+    required this.weekday,
+    required this.focusKey,
+    required this.items,
+  });
 
   Map<String, dynamic> toJson() => {
-        'weekday': weekday,
-        'focusKey': focusKey,
-        'items': items.map((e) => e.toJson()).toList(),
-      };
+    'weekday': weekday,
+    'focusKey': focusKey,
+    'items': items.map((e) => e.toJson()).toList(),
+  };
 
   factory PlanDay.fromJson(Map<String, dynamic> j) => PlanDay(
-        weekday: j['weekday'] as int,
-        focusKey: j['focusKey'] as String,
-        items: (j['items'] as List)
-            .map((e) => PlannedExercise.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    weekday: j['weekday'] as int,
+    focusKey: j['focusKey'] as String,
+    items: (j['items'] as List)
+        .map((e) => PlannedExercise.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class WorkoutPlan {
@@ -257,7 +289,11 @@ class WorkoutPlan {
   final int level;
   final List<PlanDay> days;
 
-  const WorkoutPlan({required this.created, required this.level, required this.days});
+  const WorkoutPlan({
+    required this.created,
+    required this.level,
+    required this.days,
+  });
 
   PlanDay? dayFor(DateTime date) {
     for (final d in days) {
@@ -267,18 +303,18 @@ class WorkoutPlan {
   }
 
   Map<String, dynamic> toJson() => {
-        'created': created.toIso8601String(),
-        'level': level,
-        'days': days.map((d) => d.toJson()).toList(),
-      };
+    'created': created.toIso8601String(),
+    'level': level,
+    'days': days.map((d) => d.toJson()).toList(),
+  };
 
   factory WorkoutPlan.fromJson(Map<String, dynamic> j) => WorkoutPlan(
-        created: DateTime.parse(j['created'] as String),
-        level: j['level'] as int,
-        days: (j['days'] as List)
-            .map((d) => PlanDay.fromJson(d as Map<String, dynamic>))
-            .toList(),
-      );
+    created: DateTime.parse(j['created'] as String),
+    level: j['level'] as int,
+    days: (j['days'] as List)
+        .map((d) => PlanDay.fromJson(d as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class SetRecord {
@@ -286,16 +322,23 @@ class SetRecord {
   final double durationSec;
   final double restAfterSec;
 
-  const SetRecord({required this.reps, required this.durationSec, required this.restAfterSec});
+  const SetRecord({
+    required this.reps,
+    required this.durationSec,
+    required this.restAfterSec,
+  });
 
-  Map<String, dynamic> toJson() =>
-      {'reps': reps, 'durationSec': durationSec, 'restAfterSec': restAfterSec};
+  Map<String, dynamic> toJson() => {
+    'reps': reps,
+    'durationSec': durationSec,
+    'restAfterSec': restAfterSec,
+  };
 
   factory SetRecord.fromJson(Map<String, dynamic> j) => SetRecord(
-        reps: j['reps'] as int,
-        durationSec: (j['durationSec'] as num).toDouble(),
-        restAfterSec: (j['restAfterSec'] as num).toDouble(),
-      );
+    reps: j['reps'] as int,
+    durationSec: (j['durationSec'] as num).toDouble(),
+    restAfterSec: (j['restAfterSec'] as num).toDouble(),
+  );
 }
 
 class ExerciseResult {
@@ -314,20 +357,20 @@ class ExerciseResult {
   int get totalReps => sets.fold(0, (a, s) => a + s.reps);
 
   Map<String, dynamic> toJson() => {
-        'exerciseId': exerciseId,
-        'targetReps': targetReps,
-        'sets': sets.map((s) => s.toJson()).toList(),
-        'poseFile': poseFile,
-      };
+    'exerciseId': exerciseId,
+    'targetReps': targetReps,
+    'sets': sets.map((s) => s.toJson()).toList(),
+    'poseFile': poseFile,
+  };
 
   factory ExerciseResult.fromJson(Map<String, dynamic> j) => ExerciseResult(
-        exerciseId: j['exerciseId'] as String,
-        targetReps: (j['targetReps'] ?? 0) as int,
-        sets: (j['sets'] as List)
-            .map((s) => SetRecord.fromJson(s as Map<String, dynamic>))
-            .toList(),
-        poseFile: j['poseFile'] as String?,
-      );
+    exerciseId: j['exerciseId'] as String,
+    targetReps: (j['targetReps'] ?? 0) as int,
+    sets: (j['sets'] as List)
+        .map((s) => SetRecord.fromJson(s as Map<String, dynamic>))
+        .toList(),
+    poseFile: j['poseFile'] as String?,
+  );
 }
 
 class WorkoutSession {
@@ -356,18 +399,49 @@ class WorkoutSession {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'date': date.toIso8601String(),
-        'exercises': exercises.map((e) => e.toJson()).toList(),
-        'totalDurationSec': totalDurationSec,
-      };
+    'id': id,
+    'date': date.toIso8601String(),
+    'exercises': exercises.map((e) => e.toJson()).toList(),
+    'totalDurationSec': totalDurationSec,
+  };
 
   factory WorkoutSession.fromJson(Map<String, dynamic> j) => WorkoutSession(
-        id: j['id'] as String,
-        date: DateTime.parse(j['date'] as String),
-        exercises: (j['exercises'] as List)
-            .map((e) => ExerciseResult.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        totalDurationSec: j['totalDurationSec'] as int,
-      );
+    id: j['id'] as String,
+    date: DateTime.parse(j['date'] as String),
+    exercises: (j['exercises'] as List)
+        .map((e) => ExerciseResult.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    totalDurationSec: j['totalDurationSec'] as int,
+  );
+}
+
+class GuideParts {
+  final List<String> steps;
+  final String? easier;
+  final String? harder;
+  const GuideParts(this.steps, this.easier, this.harder);
+
+  static final _easy = RegExp(r'(쉽게|Easier):');
+  static final _hard = RegExp(r'(어렵게|Harder):');
+
+  factory GuideParts.parse(String text) {
+    var body = text;
+    String? easier, harder;
+    final h = _hard.firstMatch(body);
+    if (h != null) {
+      harder = body.substring(h.end).trim();
+      body = body.substring(0, h.start);
+    }
+    final e = _easy.firstMatch(body);
+    if (e != null) {
+      easier = body.substring(e.end).trim();
+      body = body.substring(0, e.start);
+    }
+    final steps = body
+        .trim()
+        .split(RegExp(r'(?<=[.!?])\s+'))
+        .where((x) => x.trim().isNotEmpty)
+        .toList();
+    return GuideParts(steps, easier, harder);
+  }
 }

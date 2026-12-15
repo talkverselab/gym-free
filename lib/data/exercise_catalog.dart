@@ -16,8 +16,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞(대퇴사두)', '엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Quads', 'Glutes', 'Hamstrings'],
-    guideKo: '발을 어깨너비로 벌리고 서서, 의자에 앉듯 엉덩이를 뒤로 빼며 무릎이 90도가 될 때까지 내려갑니다. 무릎이 발끝을 넘지 않게 하고, 뒤꿈치로 밀며 일어납니다.',
-    guideEn: 'Stand with feet shoulder-width apart. Sit back like sitting on a chair until knees reach 90°. Keep knees behind toes and drive up through your heels.',
+    guideKo:
+        '발을 어깨너비로 벌리고 발끝을 살짝 바깥으로 둡니다. 두 팔은 어깨 높이로 앞으로 뻗어 균형을 잡습니다. 숨을 들이쉬며 의자에 앉듯 엉덩이를 뒤로 빼고 허벅지가 바닥과 나란해질 때까지 내려갑니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어납니다. 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 허리가 둥글게 말리면 그 깊이에서 멈춥니다. 무릎이 아프면 내려가는 깊이를 줄입니다. 쉽게: 뒤에 의자를 두고 엉덩이가 닿으면 일어납니다. 어렵게: 내려간 자세에서 2초 멈추거나 덤벨을 가슴 앞에 듭니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart, toes turned slightly out. Reach both arms straight forward at shoulder height for balance. Breathe in and sit your hips back like sitting on a chair until your thighs are parallel to the floor. Breathe out and push the floor away with your whole foot to stand. Knees tend to cave in, so press them out in line with your toes. If your lower back starts to round, stop at that depth. If your knees hurt, squat less deep. Easier: Put a chair behind you and stand up when your hips touch it. Harder: Pause for 2 seconds at the bottom or hold a dumbbell at your chest.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -32,8 +34,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴 중앙(대흉근)', '삼두', '앞쪽 어깨'],
     musclesEn: ['Mid chest', 'Triceps', 'Front delts'],
-    guideKo: '어깨 아래에 손을 짚고 몸을 일직선으로 유지합니다. 가슴이 바닥에 닿기 직전까지 내려갔다가 팔꿈치를 펴며 올라옵니다. 허리가 꺾이지 않게 코어에 힘을 줍니다.',
-    guideEn: 'Hands under shoulders, body in a straight line. Lower until your chest nearly touches the floor, then press back up. Keep your core tight.',
+    guideKo:
+        '두 손을 어깨너비보다 조금 넓게 어깨 아래 바닥에 짚습니다. 다리를 뒤로 뻗어 머리부터 발뒤꿈치까지 일직선을 만듭니다. 숨을 들이쉬며 팔꿈치를 굽혀 가슴이 바닥에 닿기 직전까지 내려갑니다. 숨을 내쉬며 손바닥으로 바닥을 밀어 팔꿈치를 폅니다. 엉덩이가 처지거나 솟기 쉬우니 배와 엉덩이에 힘을 주어 몸통을 곧게 둡니다. 팔꿈치를 옆으로 활짝 벌리면 어깨에 부담이 가니 몸통 쪽으로 비스듬히 둡니다. 손목이나 어깨가 아프면 내려가는 깊이를 줄입니다. 쉽게: 무릎을 바닥에 대거나 손을 의자에 짚고 합니다. 어렵게: 발을 의자에 올리거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Place your hands on the floor under your shoulders, slightly wider than shoulder-width. Step your legs back so your body is one straight line from head to heels. Breathe in and bend your elbows until your chest is just above the floor. Breathe out and push the floor away until your elbows are straight. Hips tend to sag or pike, so tighten your belly and glutes to keep your trunk straight. Flaring the elbows wide loads the shoulders, so keep them angled toward your body. If your wrists or shoulders hurt, lower less deep. Easier: Put your knees on the floor or your hands on a chair. Harder: Put your feet on a chair or pause for 2 seconds at the bottom.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -47,8 +51,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['복부 전체(복직근·복횡근)', '허리 안정근'],
     musclesEn: ['Whole abdomen', 'Spinal stabilisers'],
-    guideKo: '팔꿈치를 어깨 아래에 두고 엎드려 몸을 일직선으로 유지합니다. 엉덩이가 처지거나 솟지 않게 버팁니다.',
-    guideEn: 'Forearms under shoulders, body in one straight line. Hold without letting your hips sag or rise.',
+    guideKo:
+        '팔꿈치를 어깨 바로 아래에 두고 팔뚝을 바닥에 댑니다. 다리를 뒤로 뻗어 발끝으로 바닥을 딛습니다. 머리부터 발뒤꿈치까지 일직선을 만듭니다. 배(복직근·복횡근)와 엉덩이에 힘을 주고 정해진 시간 동안 버팁니다. 숨을 참지 않고 고르게 쉽니다. 엉덩이가 처지거나 솟기 쉬우니 거울이나 카메라로 일직선인지 확인합니다. 허리가 아프거나 자세가 무너지면 바로 멈춥니다. 쉽게: 무릎을 바닥에 대고 버팁니다. 어렵게: 한 발을 바닥에서 살짝 들거나 버티는 시간을 늘립니다.',
+    guideEn:
+        'Set your elbows directly under your shoulders with your forearms on the floor. Step your legs back and rest on your toes. Make one straight line from head to heels. Tighten your belly (rectus and transverse abdominis) and glutes and hold for the set time. Do not hold your breath; breathe evenly. Hips tend to sag or rise, so check the straight line in a mirror or camera. If your lower back hurts or your form breaks, stop right away. Easier: Hold with your knees on the floor. Harder: Lift one foot slightly off the floor or hold longer.',
     difficulty: 1,
     core: true,
   ),
@@ -62,8 +68,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '햄스트링'],
     musclesEn: ['Quads', 'Glutes', 'Hamstrings'],
-    guideKo: '한 발을 크게 앞으로 내딛고 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 앞무릎은 90도, 상체는 곧게 유지하고 앞발로 밀며 돌아옵니다.',
-    guideEn: 'Step forward and lower until your back knee nearly touches the floor. Front knee at 90°, torso upright, push back to start.',
+    guideKo:
+        '발을 골반너비로 벌리고 서서 두 손을 허리에 둡니다. 한 발을 크게 앞으로 내딛습니다. 숨을 들이쉬며 상체를 세운 채 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 숨을 내쉬며 앞발로 바닥을 밀어 처음 자세로 돌아옵니다. 한쪽을 마치면 반대쪽 다리도 같은 횟수로 합니다. 앞무릎이 안쪽으로 쏠리기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 무릎이 아프면 보폭과 깊이를 줄입니다. 쉽게: 벽이나 의자를 한 손으로 잡고 발을 벌린 채 제자리에서 오르내립니다. 어렵게: 양손에 덤벨을 들거나 앞으로 걸어가며 이어서 합니다.',
+    guideEn:
+        'Stand with feet hip-width apart and both hands on your hips. Take a long step forward with one foot. Breathe in and, keeping your torso upright, lower until your back knee is just above the floor. Breathe out and push through your front foot to return to the start. After one side, do the same number of reps on the other leg. The front knee tends to fall inward, so keep it in line with your toes. If your knees hurt, shorten the step and the depth. Easier: Hold a wall or chair with one hand and go up and down in a fixed split stance. Harder: Hold a dumbbell in each hand or keep walking forward rep after rep.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -78,8 +86,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['전신', '심폐', '가슴·어깨', '허벅지'],
     musclesEn: ['Full body', 'Cardio', 'Chest & shoulders', 'Quads'],
-    guideKo: '서서 시작해 손을 짚고 다리를 뒤로 차 플랭크 자세를 만든 뒤, 다시 다리를 당겨와 점프하며 일어납니다.',
-    guideEn: 'From standing, drop your hands down, kick back to a plank, jump your feet back in and leap up.',
+    guideKo:
+        '발을 어깨너비로 벌리고 섭니다. 숨을 들이쉬며 쪼그려 앉아 두 손을 발 앞 바닥에 짚습니다. 두 발을 한꺼번에 뒤로 보내 팔을 편 엎드린 자세(플랭크)를 만듭니다. 두 발을 다시 손 쪽으로 당겨 쪼그려 앉습니다. 숨을 내쉬며 바닥을 밀고 일어나 가볍게 뛰어오릅니다. 엎드릴 때 허리가 처지기 쉬우니 배에 힘을 주어 몸통을 곧게 둡니다. 손목이나 허리가 아프거나 숨이 지나치게 차면 멈추고 쉽니다. 쉽게: 발을 한 발씩 뒤로 보내고 마지막 점프를 뺍니다. 어렵게: 엎드린 자세에서 푸시업을 한 번 넣습니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart. Breathe in, crouch down and place both hands on the floor in front of your feet. Jump both feet back together into a straight-arm plank. Jump both feet back in toward your hands into the crouch. Breathe out, push the floor away, stand up and do a light jump. The lower back tends to sag in the plank, so tighten your belly and keep your trunk straight. If your wrists or lower back hurt or you are badly out of breath, stop and rest. Easier: Step your feet back one at a time and skip the final jump. Harder: Add one push-up in the plank.',
     difficulty: 3,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 160),
@@ -94,8 +104,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 위쪽(복직근 상부)', '고관절 굴곡근'],
     musclesEn: ['Upper abs', 'Hip flexors'],
-    guideKo: '무릎을 세우고 누워 손을 가슴에 모읍니다. 복근의 힘으로 상체를 말아 올렸다가 천천히 내려갑니다. 반동을 쓰지 않습니다.',
-    guideEn: 'Lie with knees bent, hands on chest. Curl your torso up using your abs, lower slowly. No momentum.',
+    guideKo:
+        '매트에 누워 무릎을 세우고 발바닥을 바닥에 붙입니다. 두 팔을 가슴 위에 엇갈려 올립니다. 숨을 내쉬며 턱을 살짝 당기고 등을 위에서부터 말아 상체를 무릎 쪽으로 일으킵니다. 숨을 들이쉬며 허리부터 차례로 바닥에 닿게 천천히 내려갑니다. 반동으로 벌떡 일어나기 쉬우니 올라가는 속도를 늦춥니다. 발이 바닥에서 뜨면 올라가는 높이를 줄입니다. 허리나 목이 아프면 멈춥니다. 쉽게: 날개뼈(견갑골)가 바닥에서 떨어질 때까지만 올라옵니다. 어렵게: 손을 귀 옆에 가볍게 대거나 내려가는 구간을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Lie on a mat with knees bent and feet flat on the floor. Cross both arms over your chest. Breathe out, tuck your chin slightly and curl your back up from the top to bring your torso toward your knees. Breathe in and lower slowly, lower back touching down first. It is easy to jerk up with momentum, so slow down the way up. If your feet lift off the floor, come up less high. If your lower back or neck hurts, stop. Easier: Come up only until your shoulder blades leave the floor. Harder: Rest your hands lightly beside your ears or take 3 seconds to lower.',
     difficulty: 2,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 140),
@@ -110,8 +122,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 아래쪽(복직근 하부)', '고관절 굴곡근'],
     musclesEn: ['Lower abs', 'Hip flexors'],
-    guideKo: '누워서 다리를 곧게 편 채 90도까지 들어 올렸다가, 바닥에 닿기 직전까지 천천히 내립니다. 허리가 뜨지 않게 합니다.',
-    guideEn: 'Lie flat, raise straight legs to 90°, lower slowly until just above the floor. Keep your lower back pressed down.',
+    guideKo:
+        '매트에 등을 대고 누워 두 다리를 곧게 펴 붙입니다. 두 손은 손바닥을 아래로 하여 엉덩이 옆 바닥에 둡니다. 숨을 내쉬며 다리를 편 채 발끝이 천장을 향할 때까지 들어 올립니다. 숨을 들이쉬며 발뒤꿈치가 바닥에 닿기 직전까지 천천히 내립니다. 다리를 내릴 때 허리가 바닥에서 뜨기 쉬우니 배에 힘을 주어 허리를 바닥에 붙입니다. 허리가 뜨기 시작하면 그 높이에서 다시 올립니다. 허리가 아프면 멈춥니다. 쉽게: 무릎을 굽힌 채 하거나 한 다리씩 번갈아 합니다. 어렵게: 다리를 내리는 구간을 3초에 걸쳐 하거나 발목에 가벼운 무게를 답니다.',
+    guideEn:
+        'Lie on your back on a mat with both legs straight and together. Place your hands palms down on the floor beside your hips. Breathe out and raise your straight legs until your toes point at the ceiling. Breathe in and lower slowly until your heels are just above the floor. The lower back tends to lift as the legs come down, so tighten your belly and press your lower back into the floor. If your lower back starts to lift, raise the legs again from that height. If your lower back hurts, stop. Easier: Bend your knees or raise one leg at a time. Harder: Take 3 seconds to lower or add light ankle weights.',
     difficulty: 2,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 110, upAngle: 160),
@@ -126,8 +140,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['등 바깥쪽(광배근)', '이두', '등 상부(승모근 하부)'],
     musclesEn: ['Lats', 'Biceps', 'Lower traps'],
-    guideKo: '어깨너비보다 약간 넓게 철봉을 잡고, 턱이 봉 위로 올라올 때까지 당깁니다. 천천히 내려와 팔을 완전히 폅니다.',
-    guideEn: 'Grip slightly wider than shoulders. Pull until your chin clears the bar, lower under control to full extension.',
+    guideKo:
+        '철봉을 어깨너비보다 조금 넓게, 손바닥이 앞을 보게 잡고 매달립니다. 팔을 완전히 펴고 두 다리를 가지런히 모읍니다. 숨을 내쉬며 팔꿈치를 옆구리 쪽으로 끌어내려 턱이 봉 위로 올라올 때까지 몸을 당깁니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내려옵니다. 다리를 차며 반동을 쓰기 쉬우니 몸을 흔들지 않고 등(광배근)의 힘으로 당깁니다. 어깨가 귀 쪽으로 으쓱 올라가면 날개뼈(견갑골)를 먼저 아래로 내린 뒤 당깁니다. 어깨나 팔꿈치가 아프면 멈춥니다. 쉽게: 봉에 건 밴드에 발을 올려 도움을 받거나 뛰어올라 천천히 내려오기만 합니다. 어렵게: 꼭대기에서 2초 멈추거나 허리에 무게를 답니다.',
+    guideEn:
+        'Hang from the bar with hands slightly wider than shoulder-width, palms facing forward. Straighten your arms fully and keep your legs together. Breathe out and drive your elbows down toward your sides until your chin clears the bar. Breathe in and lower slowly until your arms are fully straight. It is easy to kick and swing, so keep your body still and pull with your back (lats). If your shoulders shrug up toward your ears, pull your shoulder blades down first, then pull. If your shoulders or elbows hurt, stop. Easier: Put a foot in a band looped over the bar for help, or jump up and only lower slowly. Harder: Pause for 2 seconds at the top or hang weight from your waist.',
     difficulty: 4,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -142,8 +158,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['등 중앙(능형근·승모근 중부)', '광배근', '이두'],
     musclesEn: ['Mid back (rhomboids, mid traps)', 'Lats', 'Biceps'],
-    guideKo: '밴드를 발바닥이나 기둥에 고정하고 앉거나 서서, 팔꿈치를 몸통 옆으로 스치듯 뒤로 당깁니다. 어깨가 으쓱되지 않게 합니다.',
-    guideEn: 'Anchor the band at your feet or a post. Row your elbows back along your sides without shrugging.',
+    guideKo:
+        '바닥에 앉아 다리를 앞으로 뻗고 밴드를 두 발바닥 가운데에 겁니다. 밴드 양끝을 잡고 팔을 앞으로 편 채 허리를 곧게 세웁니다. 숨을 내쉬며 팔꿈치를 옆구리에 스치듯 뒤로 당겨 손이 갈비뼈 옆에 오게 합니다. 끝에서 날개뼈(견갑골)를 가운데로 모읍니다. 숨을 들이쉬며 팔을 천천히 펴 처음 자세로 돌아갑니다. 상체를 뒤로 젖혀 당기기 쉬우니 몸통은 세워 둔 채 팔만 움직입니다. 밴드가 발에서 벗겨지면 튈 수 있으니 당기기 전에 단단히 걸렸는지 확인합니다. 쉽게: 무릎을 살짝 굽히거나 더 약한 밴드를 씁니다. 어렵게: 밴드를 짧게 잡거나 당긴 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Sit on the floor with legs straight out and loop the band around the middle of both feet. Hold the ends with arms straight forward and sit tall. Breathe out and pull your elbows back along your sides until your hands reach the sides of your ribs. Squeeze your shoulder blades together at the end. Breathe in and straighten your arms slowly back to the start. It is easy to lean back to pull, so keep your trunk upright and move only your arms. The band can snap back if it slips off your feet, so check it is secure before you pull. Easier: Bend your knees slightly or use a lighter band. Harder: Grip the band shorter or pause for 2 seconds at the end.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -157,8 +175,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['뒤쪽 어깨(후면 삼각근)', '등 상부(능형근)'],
     musclesEn: ['Rear delts', 'Upper back (rhomboids)'],
-    guideKo: '밴드를 어깨너비로 잡고 팔을 앞으로 뻗은 뒤, 가슴을 펴며 밴드를 양옆으로 당겨 벌립니다.',
-    guideEn: 'Hold the band at shoulder width, arms extended. Pull it apart by squeezing your shoulder blades.',
+    guideKo:
+        '발을 골반너비로 벌리고 서서 밴드를 어깨너비로 잡습니다. 손등이 위를 향하게 하고 두 팔을 어깨 높이로 앞으로 뻗습니다. 숨을 내쉬며 팔꿈치를 편 채 밴드가 가슴에 닿을 때까지 두 손을 양옆으로 벌립니다. 끝에서 날개뼈(견갑골)를 가운데로 모읍니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 처음 자세로 돌아옵니다. 어깨가 귀 쪽으로 으쓱 올라가기 쉬우니 어깨를 내린 채 당깁니다. 어깨가 아프면 벌리는 범위를 줄입니다. 쉽게: 더 약한 밴드를 쓰거나 밴드를 넓게 잡습니다. 어렵게: 밴드를 좁게 잡거나 벌린 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart and hold the band at shoulder width. Turn the backs of your hands up and reach both arms forward at shoulder height. Breathe out and, with elbows straight, open your hands out to the sides until the band touches your chest. Squeeze your shoulder blades together at the end. Breathe in and return slowly to the start without letting the band pull you back. Shoulders tend to shrug up toward the ears, so keep them down as you pull. If your shoulders hurt, open less far. Easier: Use a lighter band or hold it wider. Harder: Hold the band narrower or pause for 2 seconds in the open position.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -171,8 +191,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['앞·옆 어깨(삼각근)', '삼두'],
     musclesEn: ['Front & side delts', 'Triceps'],
-    guideKo: '밴드를 발로 밟고 어깨 높이에서 잡은 뒤, 머리 위로 팔을 완전히 펴 올립니다.',
-    guideEn: 'Stand on the band, hands at shoulder height, press overhead to full lockout.',
+    guideKo:
+        '밴드 가운데를 두 발로 밟고 발을 어깨너비로 벌립니다. 밴드 양끝을 잡아 손을 어깨 높이로 올리고 손바닥이 앞을 보게 합니다. 숨을 내쉬며 두 손을 머리 위로 곧게 밀어 팔꿈치를 폅니다. 숨을 들이쉬며 손이 어깨 높이로 올 때까지 천천히 내립니다. 밀어 올릴 때 허리가 뒤로 꺾이기 쉬우니 배와 엉덩이에 힘을 줍니다. 밴드가 발에서 빠지면 튈 수 있으니 발바닥 가운데로 단단히 밟습니다. 어깨가 아프면 올리는 높이를 줄입니다. 쉽게: 더 약한 밴드를 쓰거나 한 팔씩 번갈아 밉니다. 어렵게: 발을 더 넓게 벌려 밴드를 팽팽하게 하거나 내리는 구간을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand on the middle of the band with feet shoulder-width apart. Hold the ends, bring your hands to shoulder height and face your palms forward. Breathe out and press both hands straight overhead until your elbows are straight. Breathe in and lower slowly until your hands are back at shoulder height. The lower back tends to arch as you press, so tighten your belly and glutes. The band can snap up if it slips, so stand on it firmly with the middle of your feet. If your shoulders hurt, press less high. Easier: Use a lighter band or press one arm at a time. Harder: Widen your stance to tighten the band or take 3 seconds to lower.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -188,8 +210,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '코어(상체 세우기)'],
     musclesEn: ['Quads', 'Glutes', 'Core (upright torso)'],
-    guideKo: '덤벨을 가슴 앞에 세로로 들고 스쿼트합니다. 팔꿈치가 무릎 안쪽을 향하게 깊게 앉습니다.',
-    guideEn: 'Hold a dumbbell vertically at your chest and squat deep, elbows tracking inside your knees.',
+    guideKo:
+        '덤벨 하나를 세로로 세워 두 손으로 가슴 앞에 듭니다. 발을 어깨너비보다 조금 넓게 벌리고 발끝을 살짝 바깥으로 둡니다. 숨을 들이쉬며 가슴을 편 채 엉덩이를 뒤로 빼고 허벅지가 바닥과 나란해지거나 조금 더 낮아질 때까지 앉습니다. 내려간 자세에서 팔꿈치는 무릎 안쪽에 둡니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어납니다. 덤벨 무게에 상체가 앞으로 숙여지기 쉬우니 덤벨을 가슴에 붙이고 등을 폅니다. 허리가 둥글게 말리거나 무릎이 아프면 깊이를 줄입니다. 쉽게: 덤벨 없이 하거나 뒤에 의자를 두고 엉덩이가 닿으면 일어납니다. 어렵게: 더 무거운 덤벨을 쓰거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Hold one dumbbell upright at your chest with both hands. Stand with feet slightly wider than shoulder-width, toes turned slightly out. Breathe in, keep your chest up and sit your hips back until your thighs are parallel to the floor or a little lower. At the bottom, keep your elbows inside your knees. Breathe out and push the floor away with your whole foot to stand. The weight tends to pull your torso forward, so keep the dumbbell against your chest and your back long. If your lower back rounds or your knees hurt, squat less deep. Easier: Do it without a dumbbell or stand up when your hips touch a chair behind you. Harder: Use a heavier dumbbell or pause for 2 seconds at the bottom.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -205,8 +229,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['등 바깥쪽(광배근)', '등 중앙', '이두'],
     musclesEn: ['Lats', 'Mid back', 'Biceps'],
-    guideKo: '상체를 숙이고 한 손으로 의자를 짚은 뒤, 덤벨을 골반 쪽으로 당깁니다. 등이 굽지 않게 합니다.',
-    guideEn: 'Hinge forward, support yourself on a chair, row the dumbbell toward your hip with a flat back.',
+    guideKo:
+        '벤치나 튼튼한 의자 앞에 서서 엉덩이를 뒤로 빼며 상체를 숙이고 한 손으로 벤치를 짚습니다. 반대 손으로 덤벨을 들고 등을 곧게 편 채 팔을 아래로 늘어뜨립니다. 숨을 내쉬며 팔꿈치를 뒤로 끌어 덤벨을 골반 옆까지 당깁니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내립니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 몸통을 비틀어 덤벨을 끌어올리기 쉬우니 어깨와 골반을 바닥과 나란히 둡니다. 등이 굽거나 허리가 아프면 무게를 줄입니다. 쉽게: 더 가벼운 덤벨을 쓰거나 같은 쪽 무릎도 벤치에 올려 몸을 받칩니다. 어렵게: 당긴 자세에서 2초 멈추거나 내리는 구간을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand in front of a bench or sturdy chair, push your hips back to lean your torso forward and put one hand on the bench. Hold a dumbbell in the other hand and let the arm hang straight down with your back flat. Breathe out and drive your elbow back to pull the dumbbell to the side of your hip. Breathe in and lower slowly until your arm is fully straight. After one side, do the same number of reps on the other side. It is easy to twist the trunk to heave the weight up, so keep your shoulders and hips level with the floor. If your back rounds or your lower back hurts, use less weight. Easier: Use a lighter dumbbell or also rest the same-side knee on the bench for support. Harder: Pause for 2 seconds at the top or take 3 seconds to lower.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -221,8 +247,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['앞·옆 어깨(삼각근)', '삼두'],
     musclesEn: ['Front & side delts', 'Triceps'],
-    guideKo: '덤벨을 어깨 높이에 들고 머리 위로 팔을 완전히 펴 올립니다. 허리가 꺾이지 않게 코어를 잠급니다.',
-    guideEn: 'Press dumbbells from shoulder height to full lockout overhead. Brace your core; don’t arch.',
+    guideKo:
+        '발을 어깨너비로 벌리고 서서 덤벨을 양손에 듭니다. 팔꿈치를 굽혀 덤벨을 귀 옆 높이에 두고 손바닥이 앞을 보게 합니다. 숨을 내쉬며 덤벨을 머리 위로 곧게 밀어 팔꿈치를 폅니다. 숨을 들이쉬며 덤벨이 귀 옆 높이로 올 때까지 천천히 내립니다. 밀어 올릴 때 허리가 뒤로 꺾이기 쉬우니 배와 엉덩이에 힘을 줍니다. 팔꿈치가 몸 뒤로 빠지지 않게 손목 바로 아래에 둡니다. 어깨가 아프면 무게나 올리는 높이를 줄입니다. 쉽게: 등받이 있는 의자에 앉아서 하거나 더 가벼운 덤벨을 씁니다. 어렵게: 한 팔씩 번갈아 밀거나 내리는 구간을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart, a dumbbell in each hand. Bend your elbows to hold the dumbbells beside your ears, palms facing forward. Breathe out and press the dumbbells straight overhead until your elbows are straight. Breathe in and lower slowly until the dumbbells are back beside your ears. The lower back tends to arch as you press, so tighten your belly and glutes. Keep your elbows directly under your wrists so they do not drift behind your body. If your shoulders hurt, reduce the weight or the height. Easier: Sit on a chair with a backrest or use lighter dumbbells. Harder: Press one arm at a time or take 3 seconds to lower.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -237,8 +265,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['이두(상완이두근)', '전완'],
     musclesEn: ['Biceps', 'Forearms'],
-    guideKo: '팔꿈치를 몸통에 고정하고 덤벨을 어깨까지 들어 올렸다가 천천히 내립니다.',
-    guideEn: 'Pin your elbows to your sides, curl to the shoulder, lower under control.',
+    guideKo:
+        '발을 골반너비로 벌리고 서서 덤벨을 양손에 들고 팔을 몸 옆으로 내립니다. 손바닥이 앞을 보게 하고 팔꿈치를 옆구리에 붙입니다. 숨을 내쉬며 팔꿈치를 고정한 채 덤벨을 어깨 앞까지 들어 올립니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내립니다. 상체를 뒤로 젖혀 반동을 쓰기 쉬우니 몸통을 세우고 팔만 움직입니다. 팔꿈치가 앞으로 나가면 어깨 힘을 쓰게 되니 옆구리에 붙여 둡니다. 손목이나 팔꿈치가 아프면 무게를 줄입니다. 쉽게: 더 가벼운 덤벨로 한 팔씩 번갈아 합니다. 어렵게: 내리는 구간을 3초에 걸쳐 하거나 꼭대기에서 1초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart, a dumbbell in each hand, arms down at your sides. Face your palms forward and pin your elbows to your sides. Breathe out and, keeping your elbows fixed, curl the dumbbells up to the front of your shoulders. Breathe in and lower slowly until your arms are fully straight. It is easy to lean back and swing, so keep your trunk upright and move only your arms. If your elbows drift forward your shoulders take over, so keep them at your sides. If your wrists or elbows hurt, use less weight. Easier: Use lighter dumbbells and curl one arm at a time. Harder: Take 3 seconds to lower or pause for 1 second at the top.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 70, upAngle: 140),
   ),
@@ -253,8 +283,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '무릎을 세우고 누워 발뒤꿈치로 바닥을 밀며 엉덩이를 들어 올립니다. 어깨-골반-무릎이 일직선이 되면 잠깐 조이고 내립니다.',
-    guideEn: 'Lie with knees bent, drive through your heels to lift your hips until shoulders-hips-knees align. Squeeze, then lower.',
+    guideKo:
+        '매트에 누워 무릎을 세우고 발을 골반너비로 벌려 엉덩이 가까이에 둡니다. 팔은 손바닥을 아래로 하여 몸 옆 바닥에 둡니다. 숨을 내쉬며 발뒤꿈치로 바닥을 밀어 엉덩이(대둔근)를 들어 올립니다. 어깨·골반·무릎이 일직선이 되면 엉덩이를 1초 조입니다. 숨을 들이쉬며 엉덩이를 천천히 바닥으로 내립니다. 허리를 꺾어 높이만 올리기 쉬우니 갈비뼈를 내리고 엉덩이 힘으로 올립니다. 허리가 아프면 올리는 높이를 줄입니다. 쉽게: 올리는 높이를 줄이고 멈추지 않고 내립니다. 어렵게: 한 다리를 들고 하거나 골반 위에 덤벨을 올립니다.',
+    guideEn:
+        'Lie on a mat with knees bent and feet hip-width apart, close to your hips. Rest your arms on the floor at your sides, palms down. Breathe out and drive through your heels to lift your hips (glutes). When shoulders, hips and knees form a straight line, squeeze your glutes for 1 second. Breathe in and lower your hips slowly to the floor. It is easy to arch the lower back just to get higher, so keep your ribs down and lift with your glutes. If your lower back hurts, lift less high. Easier: Lift less high and lower without pausing. Harder: Do it with one leg raised or place a dumbbell on your hips.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 130, upAngle: 165),
@@ -269,8 +301,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허리·척추 안정근', '엉덩이', '코어'],
     musclesEn: ['Spinal stabilisers', 'Glutes', 'Core'],
-    guideKo: '네발기기 자세에서 반대쪽 팔과 다리를 동시에 곧게 뻗었다가 돌아옵니다. 골반이 흔들리지 않게 합니다.',
-    guideEn: 'From all fours, extend opposite arm and leg together, return. Keep your hips level.',
+    guideKo:
+        '매트에 손과 무릎을 대고 엎드립니다. 손은 어깨 아래, 무릎은 골반 아래에 두고 등을 평평하게 폅니다. 숨을 내쉬며 한쪽 팔을 앞으로, 반대쪽 다리를 뒤로 뻗어 몸통과 같은 높이까지 올립니다. 1~2초 버틴 뒤 숨을 들이쉬며 처음 자세로 돌아옵니다. 팔과 다리를 바꿔 양쪽을 번갈아 같은 횟수로 합니다. 다리를 높이 들면 허리가 꺾이고 골반이 돌아가니 발뒤꿈치를 뒤로 밀듯이 뻗습니다. 허리가 아프면 팔다리를 드는 높이를 낮춥니다. 쉽게: 팔만 또는 다리만 따로 뻗습니다. 어렵게: 돌아올 때 팔꿈치와 무릎을 배 아래에서 맞댄 뒤 다시 뻗습니다.',
+    guideEn:
+        'Get on your hands and knees on a mat. Set your hands under your shoulders and knees under your hips, back flat. Breathe out and reach one arm forward and the opposite leg back until both are level with your trunk. Hold for 1–2 seconds, then breathe in and return to the start. Switch arm and leg and alternate sides for the same number of reps. Lifting the leg too high arches the lower back and tilts the hips, so reach back as if pushing with your heel. If your lower back hurts, lift your arm and leg less high. Easier: Extend only the arm or only the leg. Harder: On the way back, touch elbow to knee under your belly, then extend again.',
     difficulty: 1,
     core: true,
   ),
@@ -284,8 +318,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['허리(척추기립근)', '엉덩이', '등 상부'],
     musclesEn: ['Lower back (erectors)', 'Glutes', 'Upper back'],
-    guideKo: '엎드려서 팔과 다리를 동시에 바닥에서 들어 올려 버팁니다.',
-    guideEn: 'Lie face down and lift arms and legs off the floor. Hold.',
+    guideKo:
+        '매트에 엎드려 팔을 머리 위로 곧게 뻗고 다리는 골반 너비로 폅니다. 시선은 바닥에 두어 목을 길게 유지합니다. 숨을 내쉬며 팔과 가슴, 다리를 동시에 바닥에서 조금 들어 올립니다. 엉덩이(대둔근)와 허리(척추기립근)에 힘을 준 채 숨을 참지 않고 고르게 쉬며 버팁니다. 높이 들려고 고개를 젖히거나 허리를 꺾기 쉬우니 손끝과 발끝을 멀리 뻗는다는 느낌으로 듭니다. 허리가 찌릿하면 드는 높이를 낮추거나 멈춥니다. 쉽게: 오른팔과 왼다리만 들고 버틴 뒤 반대쪽으로 바꿉니다. 어렵게: 든 자세에서 팔꿈치를 옆구리 쪽으로 당겼다가 다시 뻗기를 반복합니다.',
+    guideEn:
+        'Lie face down on a mat with your arms straight overhead and legs hip-width apart. Look at the floor to keep your neck long. Breathe out and lift your arms, chest and legs a little off the floor together. Squeeze your glutes and lower back (erectors) and hold, breathing evenly. Do not throw your head back or over-arch to get higher; reach long through your fingers and toes instead. If your lower back pinches, lift lower or stop. Easier: Lift only the right arm and left leg, hold, then switch sides. Harder: While holding, pull your elbows to your ribs and reach out again, over and over.',
     difficulty: 1,
     core: true,
   ),
@@ -302,8 +338,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.chest,
     musclesKo: ['가슴 아래쪽·중앙', '삼두', '앞쪽 어깨'],
     musclesEn: ['Lower & mid chest', 'Triceps', 'Front delts'],
-    guideKo: '탁자나 벤치처럼 튼튼한 곳에 손을 짚고 푸시업합니다. 손이 높을수록 쉬워지므로 푸시업이 어려운 분께 좋습니다.',
-    guideEn: 'Push up with your hands on a sturdy table or bench. The higher the hands, the easier - a good push-up entry point.',
+    guideKo:
+        '밀리지 않는 튼튼한 벤치나 탁자 가장자리를 어깨너비보다 조금 넓게 짚습니다. 발을 뒤로 보내 머리부터 발뒤꿈치까지 한 줄로 만듭니다. 숨을 들이쉬며 팔꿈치를 굽혀 가슴이 벤치에 닿을 듯한 곳까지 내려갑니다. 숨을 내쉬며 손바닥으로 벤치를 밀어 팔을 폅니다. 엉덩이가 처지거나 솟기 쉬우니 배와 엉덩이에 힘을 줘 몸을 곧게 지킵니다. 팔꿈치가 양옆으로 활짝 벌어지면 어깨가 불편할 수 있으니 팔꿈치를 몸통 쪽으로 조금 모읍니다. 손목이나 어깨가 아프면 범위를 줄이거나 멈춥니다. 쉽게: 더 높은 탁자나 벽을 짚습니다. 어렵게: 더 낮은 받침을 쓰거나 3초에 걸쳐 천천히 내려갑니다.',
+    guideEn:
+        'Place your hands slightly wider than shoulder-width on the edge of a sturdy bench or table that will not slide. Walk your feet back until your body is one line from head to heels. Breathe in and bend your elbows until your chest almost touches the bench. Breathe out and push the bench away to straighten your arms. Hips tend to sag or pike, so tighten your abs and glutes to stay straight. Flared elbows can bother the shoulders, so keep them angled a little toward your body. If your wrists or shoulders hurt, shorten the range or stop. Easier: Use a higher table or a wall. Harder: Use a lower surface or take 3 seconds to lower.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -317,8 +355,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.shoulders,
     musclesKo: ['앞쪽 어깨(전면 삼각근)', '삼두', '윗가슴 약간'],
     musclesEn: ['Front delts', 'Triceps', 'Upper chest (a little)'],
-    guideKo: '엉덩이를 높이 들어 몸을 ㅅ자로 만든 뒤, 정수리가 바닥에 닿을 듯 내려갔다가 밀어 올립니다. 맨몸 어깨 운동의 기본입니다.',
-    guideEn: 'Hips high in an inverted V, lower the crown of your head toward the floor and press back up. The bodyweight shoulder press.',
+    guideKo:
+        '손을 어깨너비보다 조금 넓게 바닥에 짚고 발을 손 쪽으로 걸어와 엉덩이를 높이 듭니다. 몸을 ㅅ자로 만들고 무릎은 편안한 만큼만 폅니다. 숨을 들이쉬며 팔꿈치를 굽혀 정수리를 두 손보다 조금 앞쪽 바닥에 닿기 직전까지 내립니다. 숨을 내쉬며 바닥을 밀어 팔을 펴고 처음 자세로 돌아옵니다. 엉덩이가 내려가 일반 푸시업처럼 되기 쉬우니 엉덩이를 높이 둔 채 머리만 내린다는 느낌으로 합니다. 머리를 바닥에 찧지 않게 천천히 내려갑니다. 어깨나 손목이 아프면 범위를 줄이거나 멈춥니다. 쉽게: 내려가는 깊이를 절반으로 줄입니다. 어렵게: 발을 의자 위에 올립니다.',
+    guideEn:
+        'Place your hands slightly wider than shoulder-width on the floor and walk your feet toward them to lift your hips high. Form an inverted V, straightening your knees only as far as is comfortable. Breathe in and bend your elbows to lower the crown of your head to just above the floor, slightly in front of your hands. Breathe out and press the floor away to straighten your arms and return. Hips tend to drop into a regular push-up, so keep them high and think of lowering only the head. Lower slowly so your head does not hit the floor. If your shoulders or wrists hurt, shorten the range or stop. Easier: Lower only halfway. Harder: Put your feet up on a chair.',
     difficulty: 3,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -332,8 +372,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.triceps,
     musclesKo: ['삼두', '가슴 안쪽(흉근 내측)'],
     musclesEn: ['Triceps', 'Inner chest'],
-    guideKo: '양손 엄지와 검지를 붙여 다이아몬드를 만들고 가슴 아래에 두고 푸시업합니다. 팔꿈치가 옆으로 벌어지지 않게 합니다.',
-    guideEn: 'Hands together in a diamond under your chest. Keep the elbows tucked as you press.',
+    guideKo:
+        '가슴 아래 바닥에 두 손을 모아 엄지끼리, 검지끼리 맞대어 마름모를 만듭니다. 다리를 뒤로 뻗어 머리부터 발뒤꿈치까지 한 줄로 만듭니다. 숨을 들이쉬며 팔꿈치를 옆구리 가까이 둔 채 굽혀 가슴이 손등에 닿을 듯한 곳까지 내려갑니다. 숨을 내쉬며 바닥을 밀어 팔을 끝까지 폅니다. 팔꿈치가 옆으로 벌어지기 쉬우니 팔꿈치가 발 쪽을 향하게 합니다. 허리가 처지면 배와 엉덩이에 힘을 다시 줍니다. 손목이나 팔꿈치가 아프면 두 손 사이를 조금 벌립니다. 쉽게: 무릎을 바닥에 대거나 손을 벤치에 올립니다. 어렵게: 3초에 걸쳐 내려가거나 발을 낮은 받침에 올립니다.',
+    guideEn:
+        'Put your hands together on the floor under your chest, thumbs touching and index fingers touching to form a diamond. Extend your legs back so your body is one line from head to heels. Breathe in and bend your elbows close to your ribs until your chest almost touches the backs of your hands. Breathe out and press the floor away until your arms are straight. Elbows tend to flare out, so point them toward your feet. If your lower back sags, re-tighten your abs and glutes. If your wrists or elbows hurt, move your hands a little apart. Easier: Drop your knees to the floor or put your hands on a bench. Harder: Take 3 seconds to lower or put your feet on a low step.',
     difficulty: 3,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -347,8 +389,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.triceps,
     musclesKo: ['삼두', '가슴 아래쪽', '앞쪽 어깨'],
     musclesEn: ['Triceps', 'Lower chest', 'Front delts'],
-    guideKo: '튼튼한 의자 앞에 등을 대고 손을 짚은 뒤, 팔꿈치를 90도까지 굽혀 몸을 내렸다가 밀어 올립니다. 어깨가 솟지 않게 합니다.',
-    guideEn: 'Hands on a sturdy chair behind you, lower until the elbows hit 90 degrees, press back up. Keep the shoulders down.',
+    guideKo:
+        '움직이지 않는 의자나 벤치 끝에 걸터앉아 엉덩이 바로 옆 가장자리를 손으로 잡습니다. 손가락은 앞을 향하게 하고 엉덩이를 의자 앞으로 빼 팔로 몸을 받칩니다. 다리는 앞으로 뻗어 발뒤꿈치를 바닥에 둡니다. 숨을 들이쉬며 팔꿈치를 뒤로 굽혀 팔꿈치가 직각이 될 때까지 엉덩이를 수직으로 내립니다. 숨을 내쉬며 손바닥으로 의자를 눌러 팔을 폅니다. 어깨가 귀 쪽으로 솟거나 엉덩이가 의자에서 멀어지기 쉬우니 어깨를 내리고 등을 의자 가까이 둡니다. 어깨 앞쪽이 아프면 더 얕게 내려가거나 멈춥니다. 쉽게: 무릎을 굽혀 발바닥을 몸 가까이 둡니다. 어렵게: 발을 다른 의자 위에 올립니다.',
+    guideEn:
+        'Sit on the edge of a chair or bench that will not move and grip the edge right beside your hips. Point your fingers forward and slide your hips off the front so your arms hold you up. Extend your legs forward with your heels on the floor. Breathe in and bend your elbows straight back, lowering your hips straight down until the elbows reach a right angle. Breathe out and press into the chair to straighten your arms. Shoulders tend to shrug up and hips drift away from the chair, so keep your shoulders down and your back close to the chair. If the front of your shoulder hurts, lower less or stop. Easier: Bend your knees and bring your feet closer. Harder: Put your feet up on another chair.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -362,8 +406,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.back,
     musclesKo: ['등 중앙(능형근)', '광배근', '이두', '뒤쪽 어깨'],
     musclesEn: ['Mid back (rhomboids)', 'Lats', 'Biceps', 'Rear delts'],
-    guideKo: '튼튼한 탁자 밑에 누워 가장자리를 잡고, 몸을 일직선으로 유지한 채 가슴이 탁자에 닿도록 당깁니다. 철봉 없이 하는 당기기 운동입니다.',
-    guideEn: 'Lie under a sturdy table, grip the edge, and pull your chest to it with the body in one line. Pulling work without a bar.',
+    guideKo:
+        '무게를 실어도 움직이지 않는 허리 높이의 봉이나 튼튼한 탁자 아래에 누워 가장자리를 어깨너비보다 조금 넓게 잡습니다. 다리를 뻗어 발뒤꿈치를 바닥에 두고 팔을 편 채 매달립니다. 몸은 머리부터 발뒤꿈치까지 한 줄로 굳힙니다. 숨을 내쉬며 날개뼈(견갑골)를 모으고 팔꿈치를 뒤로 당겨 가슴을 봉이나 탁자 쪽으로 끌어올립니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내려옵니다. 엉덩이가 처지거나 턱만 내밀기 쉬우니 엉덩이에 힘을 주고 가슴이 먼저 올라가게 합니다. 어깨나 손목이 아프면 범위를 줄이거나 멈춥니다. 쉽게: 무릎을 굽혀 발바닥을 바닥에 둡니다. 어렵게: 발을 의자에 올리거나 맨 위에서 2초 멈춥니다.',
+    guideEn:
+        'Lie under a waist-high bar or a sturdy table that will not move under your weight and grip the edge slightly wider than shoulder-width. Extend your legs with your heels on the floor and hang with straight arms. Keep your body rigid in one line from head to heels. Breathe out, squeeze your shoulder blades together and pull your elbows back to bring your chest up to the bar or table. Breathe in and lower slowly until your arms are fully straight. Hips tend to sag and the chin tends to poke forward, so squeeze your glutes and lead with your chest. If your shoulders or wrists hurt, shorten the range or stop. Easier: Bend your knees and put your feet flat on the floor. Harder: Put your feet on a chair or pause for 2 seconds at the top.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -377,8 +423,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.back,
     musclesKo: ['등 중앙', '광배근', '이두'],
     musclesEn: ['Mid back', 'Lats', 'Biceps'],
-    guideKo: '수건을 문고리나 기둥에 걸고 양끝을 잡은 뒤, 몸을 뒤로 기울인 자세에서 가슴 쪽으로 당깁니다. 발 위치로 강도를 조절합니다.',
-    guideEn: 'Loop a towel around a post or door handle, lean back holding both ends, and row toward your chest. Move your feet to change the load.',
+    guideKo:
+        '튼튼한 수건을 움직이지 않는 기둥이나 닫아서 잠근 문의 손잡이에 감아 걸고 양끝을 한 손씩 잡습니다. 발을 기둥 가까이에 두고 팔이 펴질 때까지 몸을 뒤로 기울입니다. 몸은 머리부터 발뒤꿈치까지 한 줄로 둡니다. 숨을 내쉬며 날개뼈(견갑골)를 모으고 팔꿈치를 옆구리 뒤로 당겨 가슴을 손 쪽으로 끌어옵니다. 숨을 들이쉬며 팔을 천천히 펴 돌아갑니다. 엉덩이를 뒤로 빼거나 어깨를 으쓱하기 쉬우니 몸을 판자처럼 굳히고 어깨를 내립니다. 수건이 빠지면 뒤로 넘어지니 당기기 전에 체중을 조금 실어 단단한지 확인합니다. 쉽게: 발을 뒤로 옮겨 몸을 더 세웁니다. 어렵게: 발을 기둥 쪽으로 더 넣어 몸을 더 눕힙니다.',
+    guideEn:
+        'Wrap a strong towel around a fixed post or the handle of a closed, locked door and hold one end in each hand. Set your feet close to the post and lean back until your arms are straight. Keep your body in one line from head to heels. Breathe out, squeeze your shoulder blades together and pull your elbows back past your ribs to bring your chest to your hands. Breathe in and straighten your arms slowly to return. Hips tend to drop back and shoulders tend to shrug, so stay stiff like a plank and keep your shoulders down. A slipping towel means a fall backward, so test it with a little weight before you pull. Easier: Step your feet back to stand more upright. Harder: Walk your feet further toward the post to lean back more.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -390,10 +438,12 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     pattern: MovementPattern.upperPull,
     part: BodyPart.biceps,
-    musclesKo: ['이두', '광배근 아래쪽'],
-    musclesEn: ['Biceps', 'Lower lats'],
-    guideKo: '손바닥이 몸쪽을 보게 잡고 인버티드 로우를 합니다. 이두에 자극이 크게 들어갑니다.',
-    guideEn: 'Row with an underhand grip - the bodyweight way to load the biceps.',
+    musclesKo: ['이두', '광배근', '등 중앙(능형근)'],
+    musclesEn: ['Biceps', 'Lats', 'Mid back (rhomboids)'],
+    guideKo:
+        '무게를 실어도 움직이지 않는 허리 높이의 낮은 봉을 손바닥이 얼굴을 보게 어깨너비로 잡습니다. 봉 아래로 몸을 넣어 다리를 뻗고 발뒤꿈치를 바닥에 둡니다. 팔을 편 채 몸을 머리부터 발뒤꿈치까지 한 줄로 굳힙니다. 숨을 내쉬며 팔꿈치를 옆구리에 붙여 뒤로 당기고 가슴 아래쪽을 봉 가까이 끌어올립니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내려옵니다. 손목이 꺾이거나 엉덩이가 처지기 쉬우니 손목을 곧게 두고 엉덩이에 힘을 줍니다. 팔꿈치 안쪽이나 손목이 아프면 범위를 줄이거나 멈춥니다. 쉽게: 무릎을 굽혀 발바닥을 바닥에 두거나 더 높은 봉을 잡습니다. 어렵게: 발을 의자에 올리거나 3초에 걸쳐 내려옵니다.',
+    guideEn:
+        'Grip a waist-high bar that will not move under your weight with your palms facing your face, hands shoulder-width apart. Slide under the bar, extend your legs and rest your heels on the floor. Hang with straight arms and keep your body rigid from head to heels. Breathe out, pull your elbows back along your ribs and bring your lower chest up to the bar. Breathe in and lower slowly until your arms are fully straight. Wrists tend to bend and hips tend to sag, so keep your wrists straight and squeeze your glutes. If the inside of your elbow or your wrist hurts, shorten the range or stop. Easier: Bend your knees with feet flat on the floor, or use a higher bar. Harder: Put your feet on a chair or take 3 seconds to lower.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 90, upAngle: 150),
   ),
@@ -407,8 +457,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞', '엉덩이', '균형(코어)'],
     musclesEn: ['Quads', 'Glutes', 'Balance (core)'],
-    guideKo: '뒷발을 의자에 올리고 앞다리로만 앉았다 일어섭니다. 앞무릎이 발끝을 크게 넘지 않게 합니다.',
-    guideEn: 'Back foot on a chair, sink onto the front leg and drive up. Keep the front knee tracking over the foot.',
+    guideKo:
+        '무릎 높이의 의자나 벤치를 등지고 큰 걸음 하나만큼 앞에 섭니다. 한쪽 발등을 의자에 올리고 손은 허리에 둡니다. 숨을 들이쉬며 앞다리 무릎을 굽혀 앞 허벅지가 바닥과 나란해질 때까지 엉덩이를 수직으로 내립니다. 숨을 내쉬며 앞발 전체로 바닥을 밀어 일어섭니다. 앞무릎이 안쪽으로 무너지기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 무릎이 아프면 내려가는 깊이를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 벽이나 의자 등받이를 한 손으로 잡거나 뒷발을 바닥에 두고 합니다. 어렵게: 양손에 덤벨을 들거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand one big step in front of a knee-high chair or bench, facing away from it. Rest the top of one foot on the chair and put your hands on your hips. Breathe in and bend the front knee, lowering your hips straight down until the front thigh is parallel to the floor. Breathe out and push the floor away with your whole front foot to stand. The front knee tends to cave in, so keep it pointing the same way as your toes. If your knee hurts, do not go as deep. After one side, do the same number of reps on the other. Easier: Hold a wall or chair back with one hand, or keep the back foot on the floor. Harder: Hold a dumbbell in each hand or pause for 2 seconds at the bottom.',
     difficulty: 3,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -423,8 +475,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞(대퇴사두, 버티기)'],
     musclesEn: ['Quads (isometric)'],
-    guideKo: '벽에 등을 대고 무릎이 90도가 되도록 앉은 자세로 버팁니다.',
-    guideEn: 'Back against the wall, knees at 90 degrees, hold.',
+    guideKo:
+        '벽에 등을 대고 서서 발을 벽에서 두 발 길이쯤 앞으로 내딛습니다. 발은 골반 너비로 벌리고 발끝은 앞을 향하게 둡니다. 등을 벽에 붙인 채 미끄러져 내려가 허벅지가 바닥과 나란해지면 멈춥니다. 무릎은 발목 바로 위에 두어 직각을 만듭니다. 숨을 참지 않고 고르게 쉬며 정한 시간만큼 버팁니다. 손으로 허벅지를 짚고 버티기 쉬우니 팔은 가슴 앞에 모으거나 옆으로 내립니다. 무릎이 아프면 더 높은 자세로 올라와 버팁니다. 쉽게: 허벅지가 바닥과 나란해지기 전의 높은 위치에서 버팁니다. 어렵게: 버티는 시간을 늘리거나 한쪽 발을 바닥에서 살짝 듭니다.',
+    guideEn:
+        'Stand with your back against a wall and step your feet about two foot-lengths away from it. Set your feet hip-width apart with toes pointing forward. Slide down the wall with your back flat against it and stop when your thighs are parallel to the floor. Keep your knees right above your ankles at a right angle. Hold for the set time, breathing evenly without holding your breath. It is tempting to rest your hands on your thighs, so cross your arms over your chest or let them hang instead. If your knees hurt, slide up to a higher position and hold there. Easier: Hold a higher position before your thighs reach parallel. Harder: Hold longer or lift one foot slightly off the floor.',
     difficulty: 1,
     lowerBody: true,
   ),
@@ -438,8 +492,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.legs,
     musclesKo: ['종아리(비복근·가자미근)'],
     musclesEn: ['Calves (gastrocnemius, soleus)'],
-    guideKo: '계단 끝에 앞꿈치만 올리고 뒤꿈치를 최대한 들었다가 아래로 충분히 내립니다.',
-    guideEn: 'Balls of the feet on a step, rise as high as you can, then let the heels drop below the step.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 손은 허리에 둡니다. 균형이 어려우면 벽이나 의자를 가볍게 짚습니다. 숨을 내쉬며 앞꿈치로 바닥을 눌러 뒤꿈치를 최대한 높이 듭니다. 맨 위에서 1초 멈춰 종아리(비복근·가자미근)를 조입니다. 숨을 들이쉬며 뒤꿈치를 천천히 바닥까지 내립니다. 발목이 바깥으로 꺾이거나 반동으로 튀기 쉬우니 엄지발가락 쪽에 체중을 싣고 천천히 움직입니다. 발목이나 발뒤꿈치 힘줄(아킬레스건)이 아프면 범위를 줄이거나 멈춥니다. 쉽게: 벽을 짚고 낮게만 듭니다. 어렵게: 계단 끝에 앞꿈치만 올려 뒤꿈치를 계단 아래까지 내리거나 한 발로 합니다.',
+    guideEn:
+        'Stand with feet hip-width apart and hands on your hips. If balance is hard, lightly touch a wall or chair. Breathe out and press through the balls of your feet to lift your heels as high as you can. Pause for 1 second at the top and squeeze your calves (gastrocnemius, soleus). Breathe in and lower your heels slowly back to the floor. Ankles tend to roll outward and reps tend to bounce, so keep your weight over the big toes and move slowly. If your ankle or Achilles tendon hurts, shorten the range or stop. Easier: Hold a wall and rise only partway. Harder: Stand with the balls of your feet on a step and let the heels drop below it, or do it on one leg.',
     difficulty: 1,
     lowerBody: true,
   ),
@@ -453,8 +509,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.glutes,
     musclesKo: ['엉덩이(대둔근)', '햄스트링', '골반 안정'],
     musclesEn: ['Glutes', 'Hamstrings', 'Pelvic stability'],
-    guideKo: '누워서 한 다리를 들고 반대쪽 발뒤꿈치로 밀어 골반을 들어 올립니다. 골반이 기울지 않게 합니다.',
-    guideEn: 'Lying down, lift one leg and drive through the other heel. Keep the hips level.',
+    guideKo:
+        '등을 대고 누워 한쪽 무릎을 세우고 발바닥을 엉덩이 가까이에 둡니다. 반대쪽 다리는 천장 쪽으로 뻗고 팔은 몸 옆 바닥에 둡니다. 숨을 내쉬며 세운 발의 뒤꿈치로 바닥을 밀어 어깨부터 무릎까지 한 줄이 될 때까지 골반을 들어 올립니다. 숨을 들이쉬며 엉덩이를 천천히 바닥 가까이 내립니다. 골반이 든 다리 쪽으로 기울거나 허리가 꺾이기 쉬우니 배에 힘을 주고 엉덩이(대둔근)로 밀어 양쪽 골반 높이를 맞춥니다. 허리가 아프면 드는 높이를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 두 발을 모두 바닥에 두고 합니다. 어렵게: 맨 위에서 3초 멈추거나 받친 발을 의자에 올립니다.',
+    guideEn:
+        'Lie on your back with one knee bent and that foot flat on the floor close to your hips. Extend the other leg toward the ceiling and rest your arms on the floor by your sides. Breathe out and drive through the planted heel to lift your hips until your shoulders and knee form one line. Breathe in and lower your hips slowly to just above the floor. The pelvis tends to tilt toward the raised leg and the lower back tends to arch, so tighten your abs, push with your glutes and keep both hips level. If your lower back hurts, do not lift as high. After one side, do the same number of reps on the other. Easier: Keep both feet on the floor. Harder: Pause for 3 seconds at the top or put the planted foot on a chair.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 130, upAngle: 165),
@@ -469,8 +527,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.glutes,
     musclesKo: ['햄스트링', '엉덩이', '허리(척추기립근)'],
     musclesEn: ['Hamstrings', 'Glutes', 'Lower back (erectors)'],
-    guideKo: '손을 머리 뒤에 대고 무릎을 약간 굽힌 채 엉덩이를 뒤로 밀며 상체를 숙였다가 일어섭니다. 허리를 곧게 유지합니다.',
-    guideEn: 'Hands behind the head, soft knees, push the hips back and hinge forward, then stand. Keep a flat back.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 양손을 머리 뒤에 가볍게 댑니다. 무릎은 살짝만 굽히고 가슴을 폅니다. 숨을 들이쉬며 엉덩이를 뒤로 빼면서 등을 편 채 상체를 숙입니다. 허벅지 뒤(햄스트링)가 당기는 곳이나 상체가 바닥과 거의 나란한 곳까지 내려갑니다. 숨을 내쉬며 엉덩이(대둔근)에 힘을 줘 골반을 앞으로 밀며 일어섭니다. 등이 둥글게 말리거나 무릎이 많이 굽혀지기 쉬우니 등이 말리기 직전 깊이에서 멈춥니다. 허리가 아프면 숙이는 범위를 줄입니다. 쉽게: 손을 허리에 두고 절반만 숙입니다. 어렵게: 3초에 걸쳐 내려가거나 덤벨을 가슴에 안고 합니다.',
+    guideEn:
+        'Stand with feet hip-width apart and rest your hands lightly behind your head. Bend your knees only slightly and lift your chest. Breathe in and push your hips back as you tip your torso forward with a flat back. Go down until you feel a stretch in the back of your thighs (hamstrings) or your torso is nearly parallel to the floor. Breathe out, squeeze your glutes and drive your hips forward to stand. The back tends to round and the knees tend to bend too much, so stop just before your back starts to round. If your lower back hurts, do not bend as far. Easier: Put your hands on your hips and bend only halfway. Harder: Take 3 seconds to lower or hug a dumbbell to your chest.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 110, upAngle: 165),
@@ -485,8 +545,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.core,
     musclesKo: ['옆구리(복사근)', '요방형근', '엉덩이 측면'],
     musclesEn: ['Obliques', 'Quadratus lumborum', 'Glute medius'],
-    guideKo: '옆으로 누워 팔꿈치로 상체를 받치고 몸을 일직선으로 들어 버팁니다. 양쪽 모두 합니다.',
-    guideEn: 'On your side, prop up on the elbow and hold the body in one line. Do both sides.',
+    guideKo:
+        '옆으로 누워 아래쪽 팔꿈치를 어깨 바로 아래에 두고 아래팔로 바닥을 짚습니다. 두 다리를 곧게 뻗어 발을 포개고 위쪽 손은 허리에 둡니다. 숨을 내쉬며 골반을 들어 머리부터 발까지 한 줄로 만듭니다. 숨을 참지 않고 고르게 쉬며 정한 시간만큼 버팁니다. 골반이 아래로 처지거나 엉덩이가 뒤로 빠지기 쉬우니 옆구리(복사근)와 엉덩이에 힘을 줘 골반을 앞으로 밀어 줍니다. 받친 어깨가 아프면 멈춥니다. 한쪽을 마치면 반대쪽도 같은 시간만큼 합니다. 쉽게: 아래쪽 무릎을 굽혀 바닥에 대고 버팁니다. 어렵게: 위쪽 다리를 들어 올리거나 위쪽 팔을 천장으로 뻗습니다.',
+    guideEn:
+        'Lie on your side with the bottom elbow right under your shoulder and your forearm on the floor. Straighten both legs, stack your feet and put your top hand on your hip. Breathe out and lift your hips so your body is one line from head to feet. Hold for the set time, breathing evenly without holding your breath. Hips tend to sag down or drift back, so tighten your side (obliques) and glutes and push your hips forward. If the supporting shoulder hurts, stop. After one side, hold the other side for the same time. Easier: Bend the bottom knee and rest it on the floor. Harder: Raise the top leg or reach the top arm to the ceiling.',
     difficulty: 2,
     core: true,
   ),
@@ -500,8 +562,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.core,
     musclesKo: ['복부 깊은 층(복횡근)', '코어 안정'],
     musclesEn: ['Deep abs (transversus)', 'Core stability'],
-    guideKo: '누워서 팔과 무릎을 들고, 반대쪽 팔다리를 천천히 뻗었다가 돌아옵니다. 허리가 바닥에서 뜨지 않게 합니다.',
-    guideEn: 'On your back, arms and knees up, slowly extend opposite arm and leg. Keep your lower back pressed down.',
+    guideKo:
+        '등을 대고 누워 두 팔을 천장으로 뻗습니다. 두 무릎을 직각으로 굽혀 엉덩이 위로 들어 올립니다. 배 깊은 곳(복횡근)에 힘을 줘 허리를 바닥에 붙입니다. 숨을 내쉬며 오른팔은 머리 위로, 왼다리는 앞으로 천천히 뻗어 바닥 가까이까지 내립니다. 숨을 들이쉬며 처음 자세로 돌아온 뒤 반대쪽 팔다리로 같은 동작을 합니다. 팔다리를 내릴 때 허리가 바닥에서 뜨기 쉬우니 허리가 뜨기 직전 높이까지만 내립니다. 허리가 아프면 범위를 줄이거나 멈춥니다. 쉽게: 팔은 그대로 두고 다리만 번갈아 뻗습니다. 어렵게: 뻗은 자세에서 3초 멈춥니다.',
+    guideEn:
+        'Lie on your back and reach both arms toward the ceiling. Bend both knees to a right angle and lift them over your hips. Tighten your deep abs (transversus) to press your lower back into the floor. Breathe out and slowly reach your right arm overhead and your left leg forward until both are just above the floor. Breathe in, return to the start, then repeat with the opposite arm and leg. The lower back tends to lift as the limbs go down, so lower only as far as you can before it lifts. If your lower back hurts, shorten the range or stop. Easier: Keep your arms up and extend only the legs, one at a time. Harder: Pause for 3 seconds in the extended position.',
     difficulty: 1,
     core: true,
   ),
@@ -515,8 +579,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.core,
     musclesKo: ['복직근', '옆구리(복사근)'],
     musclesEn: ['Rectus abdominis', 'Obliques'],
-    guideKo: '누워서 반대쪽 팔꿈치와 무릎을 번갈아 맞댑니다. 목을 당기지 말고 복근으로 말아 올립니다.',
-    guideEn: 'Alternate opposite elbow to knee. Curl with the abs - do not yank on your neck.',
+    guideKo:
+        '등을 대고 누워 양손을 머리 뒤에 가볍게 대고 팔꿈치를 옆으로 엽니다. 두 무릎을 직각으로 들어 올리고 어깨뼈가 바닥에서 뜰 만큼 상체를 말아 올립니다. 숨을 내쉬며 몸통을 비틀어 오른쪽 팔꿈치와 왼쪽 무릎을 가까이 가져갑니다. 이때 오른다리는 바닥에 닿지 않게 앞으로 뻗습니다. 숨을 들이쉬며 가운데로 돌아온 뒤 반대쪽으로 같은 동작을 번갈아 합니다. 손으로 목을 당기거나 팔꿈치만 움직이기 쉬우니 어깨 전체를 돌린다는 느낌으로 배(복직근·복사근)로 비틉니다. 허리가 바닥에서 뜨거나 목이 아프면 다리를 더 높이 뻗고 속도를 늦춥니다. 쉽게: 발을 바닥에 두고 한쪽 무릎씩만 당겨 팔꿈치와 맞댑니다. 어렵게: 비튼 자세마다 2초 멈추거나 뻗는 다리를 바닥 가까이 낮춥니다.',
+    guideEn:
+        'Lie on your back with your hands lightly behind your head and elbows open wide. Lift both knees to a right angle and curl up until your shoulder blades leave the floor. Breathe out and twist your torso to bring your right elbow and left knee close together. At the same time extend your right leg forward without letting it touch the floor. Breathe in, return to the middle, then repeat to the other side and keep alternating. It is easy to pull on the neck or move only the elbows, so rotate your whole shoulder and twist with your abs (rectus abdominis, obliques). If your lower back lifts off the floor or your neck hurts, extend the leg higher and slow down. Easier: Keep your feet on the floor and bring up one knee at a time to meet the elbow. Harder: Pause for 2 seconds in each twist or lower the extended leg closer to the floor.',
     difficulty: 2,
     core: true,
   ),
@@ -530,8 +596,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.core,
     musclesKo: ['코어', '고관절 굴곡근', '심폐'],
     musclesEn: ['Core', 'Hip flexors', 'Cardio'],
-    guideKo: '플랭크 자세에서 무릎을 가슴 쪽으로 번갈아 빠르게 당깁니다. 엉덩이가 솟지 않게 합니다.',
-    guideEn: 'From a plank, drive the knees to the chest alternately. Keep your hips low.',
+    guideKo:
+        '어깨 바로 아래 바닥을 두 손으로 짚고 다리를 뒤로 뻗어 팔을 편 플랭크를 만듭니다. 머리부터 발뒤꿈치까지 한 줄로 두고 배에 힘을 줍니다. 한쪽 무릎을 가슴 쪽으로 빠르게 당깁니다. 그 발을 뒤로 보내면서 동시에 반대쪽 무릎을 당겨 달리듯 번갈아 반복합니다. 숨을 참지 않고 발을 바꾸는 리듬에 맞춰 짧게 내쉬고 들이쉽니다. 엉덩이가 솟거나 어깨가 손보다 뒤로 밀리기 쉬우니 어깨를 손 위에 두고 엉덩이 높이를 지킵니다. 손목이나 허리가 아프면 속도를 늦추거나 멈춥니다. 쉽게: 한 발씩 천천히 걸어 들어오듯 하거나 손을 벤치에 올립니다. 어렵게: 속도를 높이거나 무릎을 반대쪽 팔꿈치 쪽으로 당깁니다.',
+    guideEn:
+        'Place your hands on the floor right under your shoulders and extend your legs back into a straight-arm plank. Keep one line from head to heels and tighten your abs. Drive one knee quickly toward your chest. Send that foot back as the other knee drives forward, alternating as if running. Do not hold your breath; breathe out and in with short breaths in rhythm with your feet. Hips tend to pike up and shoulders tend to drift behind the hands, so keep your shoulders over your hands and your hips level. If your wrists or lower back hurt, slow down or stop. Easier: Step one foot in at a time slowly, or put your hands on a bench. Harder: Go faster or drive each knee toward the opposite elbow.',
     difficulty: 2,
     core: true,
   ),
@@ -545,8 +613,10 @@ const List<ExerciseDef> kExercises = [
     part: BodyPart.core,
     musclesKo: ['복직근', '복부 깊은 층', '고관절 굴곡근'],
     musclesEn: ['Rectus abdominis', 'Deep abs', 'Hip flexors'],
-    guideKo: '누워서 허리를 바닥에 붙인 채 팔과 다리를 살짝 들어 바나나 모양으로 버팁니다.',
-    guideEn: 'Lower back glued to the floor, lift the arms and legs slightly into a banana shape and hold.',
+    guideKo:
+        '바닥에 누워 팔을 귀 옆으로 곧게 뻗고 다리를 모아 폅니다. 배에 힘을 주어 허리를 바닥에 눌러 붙입니다. 어깨뼈와 다리를 바닥에서 한 뼘쯤 들어 몸을 얕은 바나나 모양으로 만듭니다. 그 자세로 정한 시간 동안 버팁니다. 숨을 참지 않고 짧고 고르게 쉽니다. 허리가 바닥에서 뜨기 쉬우니 뜨면 다리를 더 높이 듭니다. 목이나 허리가 아프면 멈추고 쉽니다. 쉽게: 무릎을 굽혀 가슴 쪽으로 당기고 팔은 몸 옆으로 뻗습니다. 어렵게: 팔다리를 바닥에 더 가깝게 낮추거나 몸을 앞뒤로 작게 흔듭니다.',
+    guideEn:
+        'Lie on your back with arms straight by your ears and legs together. Brace your abs and press your lower back into the floor. Lift your shoulder blades and legs about a hand-width off the floor into a shallow banana shape. Hold that shape for the set time. Do not hold your breath; keep it short and even. The lower back tends to lift, so raise your legs higher if it does. Stop and rest if your neck or lower back hurts. Easier: Bend your knees toward your chest and reach your arms along your sides. Harder: Lower your arms and legs closer to the floor or rock gently back and forth.',
     difficulty: 3,
     core: true,
   ),
@@ -561,8 +631,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴', '삼두', '앞쪽 어깨'],
     musclesEn: ['Chest', 'Triceps', 'Front delts'],
-    guideKo: '무릎을 바닥에 대고 발을 들어 올린 채, 어깨 아래에 손을 짚습니다. 무릎부터 머리까지 일직선을 유지하며 가슴을 바닥 가까이 내렸다가 밀어 올립니다.',
-    guideEn: 'Kneel with feet lifted, hands under shoulders. Keep a straight line from knees to head, lower your chest close to the floor and press back up.',
+    guideKo:
+        '무릎을 바닥에 대고 손을 어깨 아래에 짚습니다. 엉덩이를 앞으로 내밀어 무릎부터 머리까지 한 줄로 만듭니다. 발끝은 바닥에 가볍게 둡니다. 숨을 들이쉬며 팔꿈치를 굽혀 가슴을 바닥에서 한 뼘 위까지 내립니다. 숨을 내쉬며 손바닥으로 바닥을 밀어 팔을 폅니다. 엉덩이만 뒤에 남기 쉬우니 배와 엉덩이에 힘을 주어 몸통을 함께 움직입니다. 손목이나 어깨가 아프면 내려가는 깊이를 줄입니다. 쉽게: 손을 의자나 탁자 위에 짚고 합니다. 어렵게: 3초에 걸쳐 천천히 내려가거나 무릎을 떼고 일반 푸시업을 합니다.',
+    guideEn:
+        'Kneel and place your hands under your shoulders. Push your hips forward to make a straight line from knees to head. Rest your toes lightly on the floor. Breathe in and bend your elbows to lower your chest to a hand-width above the floor. Breathe out and press the floor away to straighten your arms. The hips tend to stay behind, so tighten your abs and glutes and move the torso as one piece. If your wrists or shoulders hurt, lower less deep. Easier: Put your hands on a chair or table. Harder: Take 3 seconds to lower, or lift your knees and do full push-ups.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -576,8 +648,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴 바깥쪽', '앞쪽 어깨', '삼두'],
     musclesEn: ['Outer chest', 'Front delts', 'Triceps'],
-    guideKo: '손을 어깨너비의 1.5배로 넓게 짚습니다. 팔꿈치가 바깥으로 벌어지며 가슴이 내려가고, 가슴을 모으듯 밀어 올립니다.',
-    guideEn: 'Hands 1.5 times shoulder width. Elbows flare as the chest lowers; squeeze the chest to press back up.',
+    guideKo:
+        '손을 어깨너비의 1.5배로 넓게 짚고 손끝을 살짝 바깥으로 돌립니다. 발끝으로 버텨 머리부터 발뒤꿈치까지 한 줄로 만듭니다. 숨을 들이쉬며 팔꿈치를 옆으로 굽혀 가슴을 바닥에서 한 뼘 위까지 내립니다. 숨을 내쉬며 가슴을 모으듯 바닥을 밀어 올라옵니다. 허리가 처지기 쉬우니 배와 엉덩이에 힘을 줍니다. 팔꿈치가 어깨 높이까지 벌어지기 쉬우니 팔꿈치를 어깨보다 조금 아래로 둡니다. 어깨 앞쪽이 아프면 손 간격을 좁히거나 깊이를 줄입니다. 쉽게: 무릎을 바닥에 대고 합니다. 어렵게: 내려간 자세에서 2초 멈추거나 발을 낮은 받침 위에 올립니다.',
+    guideEn:
+        'Place your hands 1.5 times shoulder-width apart, fingers turned slightly out. Hold yourself on your toes in a straight line from head to heels. Breathe in and bend your elbows out to the sides to lower your chest to a hand-width above the floor. Breathe out and press up as if squeezing your chest together. The lower back tends to sag, so tighten your abs and glutes. Elbows tend to flare up to shoulder height, so keep them slightly below your shoulders. If the front of your shoulder hurts, narrow your hands or lower less deep. Easier: Do it with your knees on the floor. Harder: Pause for 2 seconds at the bottom or put your feet on a low step.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -591,8 +665,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴 위쪽', '앞쪽 어깨', '삼두'],
     musclesEn: ['Upper chest', 'Front delts', 'Triceps'],
-    guideKo: '발을 의자나 계단 위에 올리고 손은 바닥에 짚습니다. 몸을 일직선으로 유지한 채 이마가 바닥에 가까워질 때까지 내렸다가 밀어 올립니다.',
-    guideEn: 'Feet up on a chair or step, hands on the floor. Body straight, lower until your forehead nears the floor, then press up.',
+    guideKo:
+        '흔들리지 않는 의자나 계단을 벽에 붙여 둡니다. 손을 어깨너비보다 조금 넓게 바닥에 짚고 발끝을 의자 앉는 판 위에 올립니다. 배와 엉덩이에 힘을 주어 머리부터 발까지 한 줄로 만듭니다. 숨을 들이쉬며 팔꿈치를 굽혀 이마가 바닥에서 한 뼘 위에 올 때까지 내려갑니다. 숨을 내쉬며 바닥을 밀어 팔을 폅니다. 허리가 처지거나 엉덩이가 솟기 쉬우니 몸통을 한 줄로 둔 채 움직입니다. 어깨나 손목이 아프면 발을 더 낮은 곳에 올립니다. 쉽게: 발을 낮은 계단 한 칸에 올립니다. 어렵게: 발 받침을 더 높이거나 3초에 걸쳐 천천히 내려갑니다.',
+    guideEn:
+        'Set a stable chair or step against a wall. Place your hands on the floor slightly wider than your shoulders and put your toes on the chair seat. Tighten your abs and glutes to make a straight line from head to feet. Breathe in and bend your elbows until your forehead is a hand-width above the floor. Breathe out and press the floor away to straighten your arms. The lower back tends to sag or the hips pike up, so keep the torso in one line as you move. If your shoulders or wrists hurt, put your feet on something lower. Easier: Put your feet on a single low step. Harder: Raise the foot support or take 3 seconds to lower.',
     difficulty: 3,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -606,8 +682,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴 한쪽', '삼두', '앞쪽 어깨'],
     musclesEn: ['One side of the chest', 'Triceps', 'Front delts'],
-    guideKo: '손을 넓게 짚고 한쪽 팔을 옆으로 곧게 편 채, 반대쪽 팔을 굽혀 그쪽 손 위로 가슴을 내립니다. 좌우를 번갈아 합니다.',
-    guideEn: 'Wide hands; keep one arm straight out to the side and bend the other, lowering the chest over that hand. Alternate sides.',
+    guideKo:
+        '손을 어깨너비의 두 배쯤으로 넓게 짚고 발끝으로 버텨 몸을 한 줄로 만듭니다. 숨을 들이쉬며 한쪽 팔꿈치를 굽혀 가슴을 그쪽 손 위 한 뼘까지 내립니다. 이때 반대쪽 팔은 손을 바닥에 짚은 채 옆으로 곧게 폅니다. 숨을 내쉬며 굽힌 팔로 바닥을 밀어 가운데로 돌아옵니다. 좌우를 번갈아 같은 횟수로 합니다. 골반이 굽힌 쪽으로 돌아가기 쉬우니 배에 힘을 주어 골반을 바닥과 나란히 둡니다. 편 팔의 팔꿈치나 어깨가 아프면 내려가는 깊이를 줄입니다. 쉽게: 무릎을 바닥에 대고 합니다. 어렵게: 편 팔의 손끝만 바닥에 대어 굽힌 팔에 몸무게를 더 싣습니다.',
+    guideEn:
+        'Place your hands about twice shoulder-width apart and hold a straight line on your toes. Breathe in and bend one elbow to lower your chest to a hand-width above that hand. Keep the other arm straight out to the side with its hand on the floor. Breathe out and press with the bent arm to return to the centre. Alternate sides for the same number of reps. The hips tend to rotate toward the bent arm, so brace your abs and keep the pelvis level with the floor. If the elbow or shoulder of the straight arm hurts, lower less deep. Easier: Do it with your knees on the floor. Harder: Rest only the fingertips of the straight arm on the floor to load the bent arm more.',
     difficulty: 4,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -621,8 +699,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부', '어깨 안정근', '복사근'],
     musclesEn: ['Abs', 'Shoulder stabilisers', 'Obliques'],
-    guideKo: '팔을 편 플랭크에서 한 손으로 반대쪽 어깨를 가볍게 두드리고 제자리로 돌아옵니다. 골반이 좌우로 흔들리지 않게 발을 넓게 둡니다.',
-    guideEn: 'From a straight-arm plank, tap the opposite shoulder with one hand and return. Feet wide so the hips do not rock.',
+    guideKo:
+        '손을 어깨 바로 아래에 짚고 팔을 편 플랭크 자세를 만듭니다. 발은 골반보다 넓게 벌립니다. 배와 엉덩이에 힘을 주어 머리부터 발뒤꿈치까지 한 줄로 둡니다. 숨을 내쉬며 한 손을 떼어 반대쪽 어깨를 가볍게 두드립니다. 숨을 들이쉬며 손을 제자리에 내려놓고 반대 손으로 같은 횟수만큼 합니다. 골반이 좌우로 흔들리기 쉬우니 받치는 손으로 바닥을 밀며 천천히 합니다. 손목이나 어깨가 아프면 멈춥니다. 쉽게: 무릎을 바닥에 대거나 발을 더 넓게 벌립니다. 어렵게: 발을 모으거나 어깨를 두드린 손을 2초 동안 떼고 있습니다.',
+    guideEn:
+        'Place your hands directly under your shoulders in a straight-arm plank. Set your feet wider than your hips. Tighten your abs and glutes to keep a straight line from head to heels. Breathe out, lift one hand and lightly tap the opposite shoulder. Breathe in, put the hand back down and repeat with the other hand for the same number of reps. The hips tend to rock side to side, so push the floor with the supporting hand and move slowly. Stop if your wrists or shoulders hurt. Easier: Put your knees on the floor or set your feet wider. Harder: Bring your feet together or keep the tapping hand off the floor for 2 seconds.',
     difficulty: 2,
     core: true,
   ),
@@ -636,8 +716,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['복부', '어깨', '허벅지 앞'],
     musclesEn: ['Abs', 'Shoulders', 'Quads'],
-    guideKo: '네발 자세에서 무릎을 바닥에서 한 뼘 띄우고 등을 평평하게 유지합니다. 무릎이 바닥에 닿지 않게 버팁니다.',
-    guideEn: 'On all fours, lift the knees a hand-width off the floor with a flat back. Hold without the knees touching down.',
+    guideKo:
+        '손을 어깨 아래에, 무릎을 골반 아래에 두고 네발 자세를 만듭니다. 발끝을 세워 바닥을 딛습니다. 배에 힘을 주고 등을 평평하게 만든 뒤 무릎을 바닥에서 한 뼘쯤 띄웁니다. 그 높이를 지키며 정한 시간 동안 버팁니다. 숨을 참지 않고 고르게 쉽니다. 엉덩이가 높이 솟기 쉬우니 엉덩이를 어깨 높이로 낮춥니다. 손목이 아프면 멈추고 손목을 풉니다. 쉽게: 10초 버티고 무릎을 내려 쉬기를 되풀이합니다. 어렵게: 한 손이나 한 발을 번갈아 바닥에서 살짝 뗍니다.',
+    guideEn:
+        'Get on all fours with hands under shoulders and knees under hips. Tuck your toes onto the floor. Brace your abs, flatten your back and lift your knees about a hand-width off the floor. Keep that height and hold for the set time. Do not hold your breath; breathe evenly. The hips tend to rise, so lower them to shoulder height. If your wrists hurt, stop and loosen them. Easier: Hold for 10 seconds, rest your knees down, and repeat. Harder: Lift one hand or one foot slightly off the floor, alternating.',
     difficulty: 2,
     core: true,
   ),
@@ -651,8 +733,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['어깨', '삼두', '코어'],
     musclesEn: ['Shoulders', 'Triceps', 'Core'],
-    guideKo: '벽을 등지고 발로 벽을 타고 올라가 손을 벽 가까이 짚습니다. 팔을 곧게 펴고 몸을 일직선으로 버팁니다.',
-    guideEn: 'Walk your feet up the wall until your hands are close to it. Arms locked, body in one line, hold.',
+    guideKo:
+        '벽을 등지고 서서 손을 어깨너비로 바닥에 짚습니다. 발로 벽을 한 걸음씩 타고 올라가며 손을 벽 쪽으로 옮깁니다. 배가 벽을 향한 채 팔꿈치를 곧게 펴고 몸을 한 줄로 버팁니다. 숨을 참지 않고 고르게 쉽니다. 허리가 꺾이기 쉬우니 배와 엉덩이에 힘을 주어 갈비뼈를 안으로 당깁니다. 팔에 힘이 남아 있을 때 손을 앞으로 걸어 나오며 발을 내립니다. 손목이나 어깨가 아프거나 어지러우면 바로 내려옵니다. 쉽게: 몸이 45도쯤 기운 높이까지만 올라가 버팁니다. 어렵게: 손을 벽에 더 가까이 옮기거나 버티는 시간을 늘립니다.',
+    guideEn:
+        'Stand facing away from a wall and place your hands on the floor shoulder-width apart. Walk your feet up the wall one step at a time while moving your hands toward the wall. With your belly facing the wall, lock your elbows and hold your body in one line. Do not hold your breath; breathe evenly. The lower back tends to arch, so tighten your abs and glutes and pull your ribs in. Walk your hands forward and bring your feet down while your arms still have strength left. Come down at once if your wrists or shoulders hurt or you feel dizzy. Easier: Walk up only until your body is at about 45 degrees and hold there. Harder: Move your hands closer to the wall or hold longer.',
     difficulty: 4,
   ),
   ExerciseDef(
@@ -665,8 +749,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 위쪽'],
     musclesEn: ['Upper abs'],
-    guideKo: '무릎을 세우고 누워 손을 귀 옆에 둡니다. 허리는 바닥에 붙인 채 어깨뼈만 바닥에서 들어 올렸다가 내립니다.',
-    guideEn: 'Lie with knees bent, hands by your ears. Keep the lower back down and lift only the shoulder blades off the floor.',
+    guideKo:
+        '매트에 누워 무릎을 세우고 발바닥을 바닥에 둡니다. 손끝을 귀 옆에 가볍게 대고 팔꿈치를 옆으로 벌립니다. 숨을 내쉬며 배를 말아 어깨뼈가 바닥에서 뜰 때까지 상체를 올립니다. 허리는 바닥에 붙인 채로 둡니다. 숨을 들이쉬며 천천히 내려갑니다. 손으로 머리를 당기기 쉬우니 턱과 가슴 사이에 주먹 하나 간격을 둡니다. 목이 아프면 멈춥니다. 쉽게: 팔을 앞으로 뻗어 손이 무릎 쪽으로 미끄러지게 합니다. 어렵게: 올라간 자세에서 2초 멈추거나 팔을 머리 위로 뻗습니다.',
+    guideEn:
+        'Lie on a mat with knees bent and feet flat on the floor. Rest your fingertips lightly by your ears with elbows out to the sides. Breathe out and curl your abs to lift your upper body until the shoulder blades leave the floor. Keep your lower back on the floor. Breathe in and lower slowly. The hands tend to pull on the head, so keep a fist-width gap between chin and chest. Stop if your neck hurts. Easier: Reach your arms forward and slide your hands toward your knees. Harder: Pause for 2 seconds at the top or reach your arms overhead.',
     difficulty: 1,
     core: true,
   ),
@@ -680,8 +766,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 아래쪽'],
     musclesEn: ['Lower abs'],
-    guideKo: '누워서 무릎을 90도로 들고, 복근으로 골반을 말아 무릎을 가슴 쪽으로 당겼다가 천천히 내립니다. 반동을 쓰지 않습니다.',
-    guideEn: 'Lie with knees up at 90°. Curl the pelvis to bring the knees toward the chest, then lower slowly. No swinging.',
+    guideKo:
+        '매트에 누워 팔을 몸 옆에 두고 손바닥으로 바닥을 짚습니다. 다리를 들어 무릎을 90도로 굽히고 정강이를 바닥과 나란히 둡니다. 숨을 내쉬며 배 아래쪽에 힘을 주어 골반을 말아 올립니다. 엉덩이가 바닥에서 살짝 뜨고 무릎이 가슴 위로 올 때까지 당깁니다. 숨을 들이쉬며 엉덩이를 천천히 내려 처음 자세로 돌아옵니다. 다리를 휘둘러 반동을 쓰기 쉬우니 2초에 걸쳐 올리고 2초에 걸쳐 내립니다. 허리가 바닥에서 뜨며 아프면 다리를 덜 내립니다. 쉽게: 엉덩이를 들지 않고 무릎만 가슴 쪽으로 당깁니다. 어렵게: 그림 첫 장처럼 다리를 천장으로 곧게 세운 자세에서 시작합니다.',
+    guideEn:
+        'Lie on a mat with arms by your sides and palms on the floor. Lift your legs with knees bent at 90° and shins parallel to the floor. Breathe out and tighten your lower abs to curl your pelvis up. Pull until your hips leave the floor slightly and your knees are over your chest. Breathe in and lower your hips slowly back to the start. The legs tend to swing for momentum, so take 2 seconds up and 2 seconds down. If your lower back lifts off the floor and hurts, lower your legs less. Easier: Keep your hips down and only draw your knees toward your chest. Harder: Start with your legs straight up toward the ceiling, as in the first picture.',
     difficulty: 2,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 70, upAngle: 100),
@@ -696,8 +784,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 전체', '고관절 굴곡근'],
     musclesEn: ['Whole abs', 'Hip flexors'],
-    guideKo: '팔다리를 편 채 누워, 상체와 다리를 동시에 들어 손이 발끝에 닿게 V자를 만듭니다. 천천히 내려 바닥에 닿기 직전에 멈춥니다.',
-    guideEn: 'Lie extended, lift torso and legs together so the hands reach the toes in a V. Lower slowly, stopping just above the floor.',
+    guideKo:
+        '매트에 누워 팔을 머리 위로 뻗고 다리를 모아 곧게 폅니다. 숨을 내쉬며 상체와 다리를 동시에 들어 올립니다. 손이 발끝에 닿아 몸이 V자가 될 때까지 접습니다. 이때 엉덩이만 바닥에 닿습니다. 숨을 들이쉬며 천천히 펴서 팔다리가 바닥에 닿기 직전까지 내립니다. 반동으로 튕겨 올라오기 쉬우니 내려가는 속도를 늦춥니다. 허리가 아프면 멈추고 쉬운 변형으로 바꿉니다. 쉽게: 무릎을 굽혀 가슴으로 당기며 상체를 일으킵니다. 어렵게: V자 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Lie on a mat with arms reaching overhead and legs straight together. Breathe out and lift your torso and legs at the same time. Fold until your hands reach your toes and your body makes a V. Only your hips touch the floor at this point. Breathe in and open slowly until your arms and legs are just above the floor. It is easy to bounce up with momentum, so slow down the lowering. If your lower back hurts, stop and switch to the easier version. Easier: Bend your knees and pull them to your chest as you sit up. Harder: Pause for 2 seconds in the V.',
     difficulty: 3,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 80, upAngle: 150),
@@ -712,8 +802,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복사근', '복부'],
     musclesEn: ['Obliques', 'Abs'],
-    guideKo: '앉아서 상체를 뒤로 기울이고 발을 띄웁니다. 두 손을 모아 좌우로 몸통을 돌려 손이 엉덩이 옆 바닥에 닿게 합니다.',
-    guideEn: 'Sit leaning back with feet lifted. Hands together, rotate the torso side to side so the hands touch the floor by each hip.',
+    guideKo:
+        '매트에 앉아 무릎을 굽히고 상체를 45도쯤 뒤로 기울입니다. 두 손을 가슴 앞에서 모으고 발을 바닥에서 살짝 띄웁니다. 숨을 내쉬며 몸통을 한쪽으로 돌려 모은 손을 엉덩이 옆 바닥에 가볍게 댑니다. 숨을 들이쉬며 가운데로 돌아온 뒤 반대쪽으로 똑같이 돌립니다. 좌우를 번갈아 같은 횟수로 합니다. 팔만 움직이기 쉬우니 가슴과 어깨가 손을 따라 함께 돌게 합니다. 등이 둥글게 말리거나 허리가 아프면 상체를 더 세우고 범위를 줄입니다. 쉽게: 발뒤꿈치를 바닥에 대고 합니다. 어렵게: 덤벨이나 물병을 두 손으로 들고 합니다.',
+    guideEn:
+        'Sit on a mat with knees bent and lean your torso back about 45 degrees. Bring your hands together in front of your chest and lift your feet slightly off the floor. Breathe out and rotate your torso to one side until your hands lightly touch the floor by your hip. Breathe in, return to the centre and rotate the same way to the other side. Alternate sides for the same number of reps. It is easy to move only the arms, so let your chest and shoulders turn with your hands. If your back rounds or your lower back hurts, sit taller and reduce the range. Easier: Keep your heels on the floor. Harder: Hold a dumbbell or water bottle in both hands.',
     difficulty: 2,
     core: true,
   ),
@@ -727,8 +819,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['복부 아래쪽', '고관절 굴곡근'],
     musclesEn: ['Lower abs', 'Hip flexors'],
-    guideKo: '누워서 다리를 바닥에서 한 뼘 띄우고 곧게 편 채 작게 위아래로 교차합니다. 허리가 뜨면 다리를 조금 더 올립니다.',
-    guideEn: 'Lie back, legs straight a hand-width off the floor, and scissor them up and down in small kicks. If the lower back lifts, raise the legs a little.',
+    guideKo:
+        '매트에 누워 팔을 몸 옆에 두고 손바닥으로 바닥을 짚습니다. 배에 힘을 주어 허리를 바닥에 붙입니다. 두 다리를 곧게 펴서 바닥에서 한 뼘쯤 띄웁니다. 한쪽 다리를 조금 올리고 다른 쪽을 내리며 작고 빠르게 번갈아 찹니다. 숨을 참지 않고 고르게 쉬며 정한 시간 동안 이어 갑니다. 허리가 바닥에서 뜨기 쉬우니 뜨면 다리를 더 높이 듭니다. 허리가 아프면 멈춥니다. 쉽게: 손을 엉덩이 밑에 깔거나 무릎을 살짝 굽힙니다. 어렵게: 머리와 어깨를 바닥에서 살짝 들고 합니다.',
+    guideEn:
+        'Lie on a mat with arms by your sides and palms on the floor. Brace your abs and press your lower back into the floor. Straighten both legs and lift them about a hand-width off the floor. Raise one leg a little as the other lowers, kicking in small, quick alternations. Do not hold your breath; breathe evenly and keep going for the set time. The lower back tends to lift, so raise your legs higher if it does. Stop if your lower back hurts. Easier: Tuck your hands under your hips or bend your knees slightly. Harder: Lift your head and shoulders slightly off the floor as you kick.',
     difficulty: 2,
     core: true,
   ),
@@ -742,8 +836,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '등 위쪽을 의자나 소파 모서리에 기대고 발을 바닥에 둡니다. 엉덩이를 조이며 골반을 무릎 높이까지 밀어 올렸다가 내립니다.',
-    guideEn: 'Upper back on the edge of a chair or sofa, feet flat. Squeeze the glutes to drive the hips up to knee height, then lower.',
+    guideKo:
+        '흔들리지 않는 의자나 소파 앞에 앉아 어깨뼈 아래쪽을 모서리에 기댑니다. 무릎을 굽히고 발을 골반 너비로 벌려 바닥에 둡니다. 숨을 내쉬며 발뒤꿈치로 바닥을 밀어 골반을 무릎 높이까지 올립니다. 위에서 엉덩이(대둔근)를 1초 조입니다. 숨을 들이쉬며 엉덩이가 바닥에 닿기 직전까지 천천히 내립니다. 허리를 꺾어 높이 올리기 쉬우니 턱을 당기고 갈비뼈를 내린 채 엉덩이 힘으로 올립니다. 허리나 목이 아프면 멈추고 등을 기댄 위치를 다시 맞춥니다. 쉽게: 바닥에 누워 엉덩이를 들어 올리는 동작(글루트 브리지)으로 바꿉니다. 어렵게: 한쪽 다리를 들고 한 다리로 하거나 골반 위에 무게를 올립니다.',
+    guideEn:
+        'Sit in front of a stable chair or sofa and rest the bottom of your shoulder blades on its edge. Bend your knees and place your feet flat, hip-width apart. Breathe out and push through your heels to lift your hips to knee height. Squeeze your glutes for 1 second at the top. Breathe in and lower slowly until your hips are just above the floor. It is easy to arch the lower back to get higher, so tuck your chin, keep your ribs down and lift with your glutes. If your lower back or neck hurts, stop and reset where your back rests. Easier: Switch to a glute bridge, lying on the floor and lifting your hips. Harder: Lift one leg and do it single-leg, or place a weight on your hips.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 110, upAngle: 165),
@@ -758,8 +854,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이 옆(중둔근)'],
     musclesEn: ['Side glutes (gluteus medius)'],
-    guideKo: '네발 자세에서 무릎을 90도로 굽힌 채 한쪽 다리를 옆으로 들어 올립니다. 골반이 돌아가지 않게 배에 힘을 줍니다.',
-    guideEn: 'On all fours, keep the knee bent at 90° and lift one leg out to the side. Brace so the pelvis does not rotate.',
+    guideKo:
+        '매트 위에서 손을 어깨 아래에, 무릎을 골반 아래에 두고 네발 자세를 만듭니다. 숨을 내쉬며 무릎을 90도로 굽힌 채 한쪽 다리를 옆으로 들어 올립니다. 허벅지가 골반 높이에 오거나 골반이 돌아가기 직전까지만 올립니다. 숨을 들이쉬며 천천히 내립니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 몸통이 반대쪽으로 기울기 쉬우니 배에 힘을 주고 양손으로 바닥을 고르게 누릅니다. 허리나 엉덩이 관절(고관절)이 아프면 드는 높이를 줄입니다. 쉽게: 드는 높이를 절반으로 줄입니다. 어렵게: 무릎 위에 밴드를 걸거나 올린 자세에서 2초 멈춥니다.',
+    guideEn:
+        'On a mat, get on all fours with hands under shoulders and knees under hips. Breathe out and lift one leg out to the side with the knee bent at 90°. Lift only until the thigh reaches hip height or just before the pelvis starts to rotate. Breathe in and lower slowly. Finish one side, then do the same number of reps on the other. The torso tends to lean away, so brace your abs and press both hands evenly into the floor. If your lower back or hip joint hurts, lift less high. Easier: Lift only half as high. Harder: Loop a band above your knees or pause for 2 seconds at the top.',
     difficulty: 1,
     lowerBody: true,
   ),
@@ -773,8 +871,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '네발 자세에서 무릎을 굽힌 채 발바닥이 천장을 향하게 한쪽 다리를 뒤로 차올립니다. 허리가 꺾이지 않는 높이까지만 올립니다.',
-    guideEn: 'On all fours, kick one bent leg up behind you with the sole facing the ceiling. Only as high as the lower back stays neutral.',
+    guideKo:
+        '매트 위에서 손을 어깨 아래에, 무릎을 골반 아래에 두고 네발 자세를 만듭니다. 숨을 내쉬며 무릎을 굽힌 채 한쪽 다리를 뒤로 들어 발바닥이 천장을 향하게 합니다. 허벅지가 몸통과 한 줄이 되는 높이에서 엉덩이(대둔근)를 조입니다. 숨을 들이쉬며 무릎이 바닥에 닿기 직전까지 천천히 내립니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 다리를 높이 차려고 허리를 꺾기 쉬우니 배에 힘을 주고 허리가 움직이지 않는 높이까지만 올립니다. 허리가 아프면 드는 높이를 줄입니다. 쉽게: 팔꿈치를 바닥에 대고 엎드린 자세에서 합니다. 어렵게: 발목에 무게를 차거나 올린 자세에서 2초 멈춥니다.',
+    guideEn:
+        'On a mat, get on all fours with hands under shoulders and knees under hips. Breathe out and lift one bent leg behind you so the sole faces the ceiling. Squeeze your glute when the thigh is in line with your torso. Breathe in and lower slowly until the knee is just above the floor. Finish one side, then do the same number of reps on the other. It is easy to arch the lower back to kick higher, so brace your abs and lift only as high as your lower back stays still. If your lower back hurts, lift less high. Easier: Do it resting on your forearms. Harder: Wear an ankle weight or pause for 2 seconds at the top.',
     difficulty: 1,
     lowerBody: true,
   ),
@@ -788,8 +888,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 안쪽(내전근)', '엉덩이', '허벅지 앞'],
     musclesEn: ['Inner thighs (adductors)', 'Glutes', 'Quads'],
-    guideKo: '발을 어깨너비보다 넓게 벌리고 발끝을 45도 바깥으로 둡니다. 무릎이 발끝 방향으로 벌어지게 앉았다가 일어납니다.',
-    guideEn: 'Feet wider than shoulders, toes out at 45°. Squat with the knees tracking over the toes and stand back up.',
+    guideKo:
+        '발을 어깨너비의 1.5배쯤으로 넓게 벌리고 발끝을 45도 바깥으로 둡니다. 두 손은 가슴 앞에 모아 균형을 잡습니다. 숨을 들이쉬며 가슴을 편 채 엉덩이를 아래로 내려 허벅지가 바닥과 나란해질 때까지 앉습니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어납니다. 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 상체가 앞으로 숙여지면 그 깊이에서 멈춥니다. 무릎이나 사타구니가 아프면 발 간격과 깊이를 줄입니다. 쉽게: 의자 등받이를 잡고 반만 앉습니다. 어렵게: 덤벨을 두 손으로 다리 사이에 들거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand with feet about 1.5 times shoulder-width apart, toes turned out 45°. Bring your hands together at your chest for balance. Breathe in, keep your chest up and lower your hips straight down until your thighs are parallel to the floor. Breathe out and push the floor away with your whole foot to stand. Knees tend to cave in, so press them out in line with your toes. If your torso tips forward, stop at that depth. If your knees or groin hurt, narrow your stance and squat less deep. Easier: Hold the back of a chair and squat halfway. Harder: Hold a dumbbell with both hands between your legs or pause for 2 seconds at the bottom.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -804,8 +906,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '종아리'],
     musclesEn: ['Quads', 'Glutes', 'Calves'],
-    guideKo: '스쿼트로 앉았다가 힘껏 뛰어오른 뒤 무릎을 부드럽게 굽히며 소리 없이 착지합니다. 착지 바로 다음 스쿼트로 이어갑니다.',
-    guideEn: 'Squat down, jump as high as you can, and land softly with bent knees. Flow straight into the next squat.',
+    guideKo:
+        '발을 어깨너비로 벌리고 섭니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 허벅지가 바닥과 나란해질 때까지 앉습니다. 팔은 엉덩이 뒤로 보냅니다. 숨을 내쉬며 발바닥으로 바닥을 힘껏 밀어 뛰어오르고 팔을 머리 위로 뻗습니다. 발 앞쪽부터 닿은 뒤 무릎을 굽혀 소리 없이 착지하고 그대로 다음 스쿼트로 이어갑니다. 착지할 때 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 무릎이나 발목이 아프면 멈추고 점프 높이를 낮춥니다. 쉽게: 뛰지 않고 일어설 때 발뒤꿈치만 드는 스쿼트로 합니다. 어렵게: 앉은 자세에서 1초 멈췄다가 더 높이 뜁니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart. Breathe in and sit your hips back until your thighs are parallel to the floor. Swing your arms back behind your hips. Breathe out, push hard through your feet to jump, and reach your arms overhead. Land on the balls of your feet first, bend your knees to land quietly, and flow straight into the next squat. Knees tend to cave in on landing, so keep them in line with your toes. If your knees or ankles hurt, stop and jump lower. Easier: Skip the jump and just rise onto your toes as you stand. Harder: Pause for 1 second at the bottom, then jump higher.',
     difficulty: 3,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 165),
@@ -820,8 +924,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '발목 안정근'],
     musclesEn: ['Quads', 'Glutes', 'Ankle stabilisers'],
-    guideKo: '한 다리를 앞으로 뻗은 채 다른 다리로 끝까지 앉았다가 일어납니다. 처음엔 의자나 문틀을 잡고 연습합니다.',
-    guideEn: 'One leg held out in front, squat all the way down on the other and stand. Hold a chair or door frame at first.',
+    guideKo:
+        '한 발로 서서 반대쪽 다리를 앞으로 곧게 뻗어 듭니다. 두 팔은 앞으로 나란히 뻗어 균형을 잡습니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 버티는 다리의 무릎을 굽혀 엉덩이가 발뒤꿈치 가까이 올 때까지 천천히 내려갑니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어납니다. 발뒤꿈치가 뜨거나 무릎이 안쪽으로 쏠리기 쉬우니 뒤꿈치를 바닥에 붙이고 무릎을 발끝과 같은 방향으로 둡니다. 무릎이 아프거나 허리가 심하게 말리면 그 깊이에서 멈춥니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 의자나 문틀을 잡고 하거나 의자에 앉았다 일어나는 한 다리 스쿼트로 합니다. 어렵게: 맨 아래에서 2초 멈추거나 덤벨을 가슴 앞에 듭니다.',
+    guideEn:
+        'Stand on one leg and hold the other leg straight out in front. Reach both arms forward for balance. Breathe in, sit your hips back, and bend the standing knee to lower slowly until your hips are close to your heel. Breathe out and push the floor away with your whole foot to stand. The heel tends to lift and the knee tends to cave in, so keep the heel down and the knee in line with your toes. If your knee hurts or your lower back rounds a lot, stop at that depth. Finish one side, then do the same number on the other. Easier: Hold a chair or door frame, or do single-leg sit-to-stands from a chair. Harder: Pause for 2 seconds at the bottom or hold a dumbbell at your chest.',
     difficulty: 5,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 90, upAngle: 160),
@@ -836,8 +942,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '허벅지 앞', '햄스트링'],
     musclesEn: ['Glutes', 'Quads', 'Hamstrings'],
-    guideKo: '한 발을 뒤로 크게 내딛고 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 앞발로 밀며 돌아옵니다. 무릎이 편한 런지입니다.',
-    guideEn: 'Step one foot back and lower until the rear knee nearly touches the floor. Drive through the front foot to return. Kinder on the knees.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 두 손을 허리에 올립니다. 숨을 들이쉬며 한 발을 뒤로 크게 내딛고 발 앞쪽으로 바닥을 짚습니다. 두 무릎을 굽혀 뒷무릎이 바닥에 닿기 직전까지 곧게 내려갑니다. 숨을 내쉬며 앞발 발바닥 전체로 바닥을 밀어 처음 자세로 돌아옵니다. 상체가 앞으로 쏠리거나 앞무릎이 안쪽으로 모이기 쉬우니 가슴을 세우고 무릎을 발끝과 같은 방향으로 둡니다. 무릎이 아프면 내려가는 깊이를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 벽이나 의자를 한 손으로 잡고 절반만 내려갑니다. 어렵게: 양손에 덤벨을 들거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart, hands on your hips. Breathe in, step one foot far back, and land on the ball of that foot. Bend both knees and lower straight down until the rear knee is just above the floor. Breathe out and push through the whole front foot to return to standing. The torso tends to tip forward and the front knee tends to cave in, so keep your chest up and the knee in line with your toes. If your knees hurt, lower less deep. Finish one side, then do the same number on the other. Easier: Hold a wall or chair with one hand and lower only halfway. Harder: Hold dumbbells or pause for 2 seconds at the bottom.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -852,8 +960,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 안쪽', '엉덩이', '허벅지 앞'],
     musclesEn: ['Inner thighs', 'Glutes', 'Quads'],
-    guideKo: '한 발을 옆으로 크게 내딛고 그쪽 무릎을 굽혀 앉습니다. 반대 다리는 곧게 편 채 발바닥을 바닥에 둡니다.',
-    guideEn: 'Step wide to one side and sit into that knee. Keep the other leg straight with the foot flat.',
+    guideKo:
+        '발끝이 정면을 향하게 발을 골반 너비로 벌리고 서서 두 팔을 앞으로 뻗습니다. 숨을 들이쉬며 한 발을 옆으로 크게 내딛고 그쪽 무릎을 굽혀 엉덩이를 뒤로 빼며 앉습니다. 반대쪽 다리는 곧게 편 채 발바닥 전체를 바닥에 붙입니다. 숨을 내쉬며 굽힌 쪽 발로 바닥을 밀어 처음 자세로 돌아옵니다. 굽힌 무릎이 안쪽으로 쏠리기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 허벅지 안쪽이나 무릎이 아프면 보폭과 깊이를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 보폭을 좁히고 절반만 앉습니다. 어렵게: 덤벨을 가슴 앞에 들거나 앉은 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart, toes pointing forward, arms reaching forward. Breathe in, step one foot far out to the side, bend that knee, and sit your hips back. Keep the other leg straight with the whole foot flat on the floor. Breathe out and push off the bent-leg foot to return to standing. The bent knee tends to cave in, so keep it in line with your toes. If your inner thigh or knee hurts, shorten the step and the depth. Finish one side, then do the same number on the other. Easier: Take a shorter step and sit only halfway. Harder: Hold a dumbbell at your chest or pause for 2 seconds at the bottom.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -868,8 +978,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '무릎 높이의 의자나 계단에 한 발을 올리고 그 발로만 밀어 올라섭니다. 뒷발로 차지 않고 천천히 내려옵니다.',
-    guideEn: 'Put one foot on a knee-high chair or step and drive up through that foot only. Lower slowly without pushing off the back foot.',
+    guideKo:
+        '벽에 붙여 둔 무릎 높이의 튼튼한 의자나 계단 앞에 서서 한 발을 발바닥 전체로 올립니다. 상체를 살짝 앞으로 기울이고 배에 힘을 줍니다. 숨을 내쉬며 올린 발로만 밀어 무릎과 엉덩이를 펴고 올라섭니다. 숨을 들이쉬며 같은 발로 버티면서 반대 발을 천천히 바닥에 내립니다. 바닥의 뒷발로 차고 올라가기 쉬우니 뒷발은 발끝만 가볍게 대고 시작합니다. 올라설 때 무릎이 안쪽으로 쏠리거나 아프면 더 낮은 높이로 바꿉니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 낮은 계단에서 하거나 벽을 한 손으로 짚습니다. 어렵게: 양손에 덤벨을 들거나 3초에 걸쳐 내려옵니다.',
+    guideEn:
+        'Stand in front of a sturdy knee-high chair or step set against a wall, and place one whole foot on it. Lean your torso slightly forward and brace your abs. Breathe out and drive through the top foot only, straightening the knee and hip to stand up on it. Breathe in and lower the other foot slowly to the floor, controlling with the same leg. It is easy to push off the back foot, so start with only its toes resting lightly on the floor. If the knee caves in or hurts as you step up, switch to a lower step. Finish one side, then do the same number on the other. Easier: Use a low step or keep one hand on a wall. Harder: Hold dumbbells or take 3 seconds to lower.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 165),
@@ -884,8 +996,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['햄스트링'],
     musclesEn: ['Hamstrings'],
-    guideKo: '무릎을 꿇고 발목을 소파 밑이나 파트너에게 고정합니다. 몸을 일직선으로 유지한 채 천천히 앞으로 넘어지다가 손으로 받고, 햄스트링으로 당겨 돌아옵니다.',
-    guideEn: 'Kneel with the ankles anchored. Body straight, lower forward as slowly as you can, catch with the hands, and pull back with the hamstrings.',
+    guideKo:
+        '무릎 밑에 매트나 수건을 깔고 무릎을 꿇습니다. 발목을 소파 밑이나 파트너의 손에 단단히 고정하고 두 손은 가슴 앞에 둡니다. 숨을 들이쉬며 무릎부터 머리까지 일직선을 유지한 채 몸을 앞으로 최대한 천천히 기울입니다. 더 버틸 수 없으면 두 손으로 바닥을 짚어 몸을 받습니다. 숨을 내쉬며 손으로 바닥을 살짝 밀고 허벅지 뒤(햄스트링)로 당겨 처음 자세로 돌아옵니다. 엉덩이가 뒤로 빠지며 허리가 접히기 쉬우니 엉덩이(대둔근)에 힘을 주어 골반을 앞으로 밉니다. 허벅지 뒤가 찌릿하거나 쥐가 나면 바로 멈춥니다. 쉽게: 기울이는 범위를 절반으로 줄이거나 앞에 놓은 의자를 손으로 짚습니다. 어렵게: 손으로 밀지 않고 허벅지 뒤 힘만으로 올라옵니다.',
+    guideEn:
+        'Kneel on a mat or folded towel. Anchor your ankles firmly under a sofa or in a partner\'s hands, and hold your hands in front of your chest. Breathe in and lean your body forward as slowly as you can, keeping a straight line from knees to head. When you can no longer hold, catch yourself with both hands on the floor. Breathe out, push lightly off the floor, and pull back up with the backs of your thighs (hamstrings). The hips tend to shoot back and fold, so squeeze your glutes and keep the pelvis pushed forward. If the back of your thigh twinges or cramps, stop right away. Easier: Lean only half as far or catch yourself on a chair placed in front. Harder: Come back up with the hamstrings alone, without pushing off your hands.',
     difficulty: 5,
     lowerBody: true,
   ),
@@ -899,8 +1013,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['전신', '심폐', '종아리'],
     musclesEn: ['Full body', 'Cardio', 'Calves'],
-    guideKo: '뛰면서 발을 벌리고 팔을 머리 위로 모았다가, 다시 뛰며 제자리로 돌아옵니다. 발끝으로 가볍게 착지합니다.',
-    guideEn: 'Jump the feet apart while raising the arms overhead, then jump back together. Land lightly on the balls of the feet.',
+    guideKo:
+        '발을 모으고 팔을 몸 옆에 붙여 곧게 섭니다. 가볍게 뛰면서 발을 어깨너비보다 넓게 벌리고 두 팔을 옆으로 들어 머리 위에서 모읍니다. 다시 뛰면서 발을 모으고 팔을 몸 옆으로 내립니다. 숨을 참지 않고 박자에 맞춰 고르게 쉽니다. 발뒤꿈치로 쿵쿵 떨어지기 쉬우니 발 앞쪽으로 가볍게 착지하고 무릎을 살짝 굽힙니다. 무릎이나 발목이 아프면 멈추고, 어깨가 불편하면 팔을 어깨 높이까지만 듭니다. 쉽게: 뛰지 않고 한 발씩 옆으로 내딛으며 팔을 올립니다. 어렵게: 박자를 빠르게 하거나 발을 벌릴 때 살짝 앉습니다.',
+    guideEn:
+        'Stand tall with feet together and arms at your sides. Hop lightly, jump your feet wider than shoulder-width, and raise your arms out to the sides until your hands meet overhead. Hop again, bring your feet together, and lower your arms to your sides. Do not hold your breath; breathe evenly with the rhythm. It is easy to thud down on the heels, so land lightly on the balls of your feet with knees slightly bent. If your knees or ankles hurt, stop; if your shoulders are uncomfortable, raise the arms only to shoulder height. Easier: Skip the jump and step one foot out at a time as you raise your arms. Harder: Speed up the rhythm or dip into a small squat as the feet go wide.',
     difficulty: 1,
     lowerBody: true,
   ),
@@ -914,8 +1030,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['심폐', '고관절 굴곡근', '종아리'],
     musclesEn: ['Cardio', 'Hip flexors', 'Calves'],
-    guideKo: '제자리에서 무릎을 허리 높이까지 빠르게 번갈아 올리며 뜁니다. 팔은 달리듯 흔듭니다.',
-    guideEn: 'Run on the spot, driving each knee up to hip height fast. Pump the arms as if sprinting.',
+    guideKo:
+        '발을 골반 너비로 벌리고 곧게 서서 팔꿈치를 굽힙니다. 제자리에서 달리듯 한쪽 무릎을 골반 높이까지 빠르게 끌어올립니다. 그 발이 바닥에 닿는 순간 반대쪽 무릎을 올리며 좌우를 번갈아 이어갑니다. 올린 무릎의 반대쪽 팔을 앞으로 보내며 달리듯 팔을 흔듭니다. 숨을 참지 않고 짧고 고르게 쉬면서 정해진 시간 동안 박자를 유지합니다. 상체가 뒤로 젖혀지기 쉬우니 배에 힘을 주고 가슴을 세웁니다. 발 앞쪽으로 가볍게 착지하고 무릎이나 발목이 아프면 멈춥니다. 쉽게: 뛰지 않고 제자리걸음으로 무릎을 번갈아 높이 듭니다. 어렵게: 박자를 더 빠르게 하거나 골반 높이에 둔 손바닥을 무릎으로 칩니다.',
+    guideEn:
+        'Stand tall with feet hip-width apart and elbows bent. Run on the spot, driving one knee quickly up to hip height. As that foot touches down, drive the other knee up and keep alternating. Swing the arm opposite the raised knee forward, pumping your arms as if running. Do not hold your breath; breathe short and evenly and keep the rhythm for the set time. The torso tends to lean back, so brace your abs and keep your chest up. Land lightly on the balls of your feet, and stop if your knees or ankles hurt. Easier: March on the spot without jumping, lifting each knee high. Harder: Go faster, or hold your palms at hip height and tap them with your knees.',
     difficulty: 2,
     lowerBody: true,
   ),
@@ -929,8 +1047,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이 옆', '허벅지 앞', '심폐'],
     musclesEn: ['Side glutes', 'Quads', 'Cardio'],
-    guideKo: '한 발로 옆으로 크게 뛰어 반대 발로 착지하고, 뒷발은 뒤로 교차합니다. 스케이트 타듯 좌우로 반복합니다.',
-    guideEn: 'Leap sideways off one foot and land on the other, sweeping the free leg behind. Repeat side to side like a skater.',
+    guideKo:
+        '한 발로 서서 무릎을 살짝 굽히고 반대쪽 다리는 뒤로 교차해 발끝을 띄웁니다. 상체를 조금 앞으로 숙이고 배에 힘을 줍니다. 숨을 내쉬며 디딘 발로 바닥을 밀어 옆으로 크게 뜁니다. 숨을 들이쉬며 반대 발로 착지하고 무릎과 엉덩이를 굽혀 충격을 받습니다. 뒷다리는 뒤로 교차하고 팔은 스케이트를 타듯 흔들며 좌우로 반복합니다. 착지한 무릎이 안쪽으로 꺾이기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 무릎이나 발목이 아프면 멈추고 뛰는 폭을 줄입니다. 쉽게: 뛰지 않고 옆으로 한 걸음씩 내딛으며 뒷발 끝을 바닥에 댑니다. 어렵게: 더 멀리 뛰고 착지한 자세에서 1초 버팁니다.',
+    guideEn:
+        'Stand on one foot with the knee slightly bent and the other leg crossed behind, toes off the floor. Lean your torso slightly forward and brace your abs. Breathe out and push off the standing foot to leap wide to the side. Breathe in as you land on the other foot, bending the knee and hip to absorb the impact. Sweep the free leg behind and swing your arms like a skater, repeating side to side. The landing knee tends to buckle inward, so keep it in line with your toes. If your knees or ankles hurt, stop and shorten the leap. Easier: Step side to side without jumping and tap the back toes on the floor. Harder: Leap farther and hold each landing for 1 second.',
     difficulty: 3,
     lowerBody: true,
   ),
@@ -942,10 +1062,12 @@ const List<ExerciseDef> kExercises = [
     nameEn: 'Chin-up',
     equipment: Equipment.bar,
     countMode: CountMode.reps,
-    musclesKo: ['이두', '광배근', '등 위쪽'],
-    musclesEn: ['Biceps', 'Lats', 'Upper back'],
-    guideKo: '손바닥이 몸을 향하게 어깨너비로 봉을 잡고 매달립니다. 턱이 봉 위로 올라올 때까지 당겼다가 팔을 다 펴며 내려옵니다.',
-    guideEn: 'Hang with palms facing you, hands shoulder-width. Pull until the chin clears the bar, then lower to straight arms.',
+    musclesKo: ['광배근', '이두', '등 위쪽'],
+    musclesEn: ['Lats', 'Biceps', 'Upper back'],
+    guideKo:
+        '손바닥이 몸을 향하게 봉을 어깨너비로 잡고 팔을 다 펴고 매달립니다. 어깨를 귀에서 멀리 끌어내리고 배에 힘을 줍니다. 숨을 내쉬며 팔꿈치를 옆구리 쪽으로 당겨 턱이 봉 위로 올라올 때까지 몸을 끌어올립니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내려옵니다. 다리를 차거나 몸을 흔들어 올라가기 쉬우니 흔들림이 멎은 뒤에 다음 횟수를 시작합니다. 턱만 내밀어 봉을 넘기지 말고 가슴을 봉 쪽으로 가져갑니다. 팔꿈치나 어깨, 손목이 아프면 멈춥니다. 쉽게: 의자를 딛고 올라간 자세에서 천천히 내려오기만 하거나 봉에 건 밴드에 발을 올립니다. 어렵게: 위에서 2초 멈추거나 4초에 걸쳐 내려옵니다.',
+    guideEn:
+        'Grip the bar shoulder-width with palms facing you and hang with arms fully straight. Pull your shoulders down away from your ears and brace your abs. Breathe out and pull your elbows down toward your sides until your chin clears the bar. Breathe in and lower slowly until your arms are fully straight. It is easy to kick or swing to get up, so let the swing settle before each rep. Bring your chest toward the bar instead of just poking your chin over it. If your elbows, shoulders or wrists hurt, stop. Easier: Step up on a chair to the top position and only lower slowly, or loop a band over the bar and stand in it. Harder: Pause for 2 seconds at the top or take 4 seconds to lower.',
     difficulty: 3,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
   ),
@@ -959,8 +1081,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 아래쪽', '고관절 굴곡근', '악력'],
     musclesEn: ['Lower abs', 'Hip flexors', 'Grip'],
-    guideKo: '봉에 매달려 무릎을 굽힌 채 가슴 쪽으로 끌어올렸다가 천천히 내립니다. 몸이 흔들리지 않게 내린 뒤 잠깐 멈춥니다.',
-    guideEn: 'Hang from the bar and draw the bent knees up toward the chest, then lower slowly. Pause at the bottom so you do not swing.',
+    guideKo:
+        '봉을 어깨너비로 잡고 팔과 다리를 펴고 매달립니다. 어깨를 귀에서 멀리 끌어내리고 배에 힘을 줍니다. 숨을 내쉬며 무릎을 굽혀 가슴 쪽으로 끌어올리고 끝에서 골반을 살짝 말아 올립니다. 숨을 들이쉬며 다리를 천천히 내립니다. 반동으로 다리를 차올리기 쉬우니 내린 뒤 잠깐 멈춰 흔들림을 없앱니다. 내릴 때 허리가 심하게 꺾이지 않게 배의 힘을 끝까지 유지합니다. 어깨나 허리가 아프거나 손이 미끄러지면 내려옵니다. 쉽게: 무릎을 골반 높이까지만 올리거나 바닥에 누워 무릎을 당기는 동작으로 바꿉니다. 어렵게: 위에서 2초 멈추거나 다리를 펴고 올립니다.',
+    guideEn:
+        'Grip the bar shoulder-width and hang with arms and legs straight. Pull your shoulders down away from your ears and brace your abs. Breathe out, bend your knees and draw them up toward your chest, curling your pelvis up slightly at the top. Breathe in and lower your legs slowly. It is easy to kick the legs up with momentum, so pause briefly at the bottom to kill the swing. Keep your abs tight all the way down so your lower back does not arch hard. If your shoulders or lower back hurt, or your grip slips, come down. Easier: Raise the knees only to hip height, or do knee tucks lying on your back. Harder: Pause for 2 seconds at the top or raise straight legs.',
     difficulty: 3,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 160),
@@ -975,8 +1099,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부 전체', '고관절 굴곡근', '악력'],
     musclesEn: ['Whole abs', 'Hip flexors', 'Grip'],
-    guideKo: '봉에 매달려 다리를 곧게 편 채 바닥과 평행할 때까지 들어 올렸다가 천천히 내립니다. 반동을 쓰지 않습니다.',
-    guideEn: 'Hang and raise straight legs until parallel to the floor, then lower slowly. No swinging.',
+    guideKo:
+        '봉을 어깨너비로 잡고 팔과 다리를 펴고 매달립니다. 어깨를 귀에서 멀리 끌어내리고 배에 힘을 줍니다. 숨을 내쉬며 두 다리를 곧게 편 채 바닥과 나란해질 때까지 들어 올립니다. 숨을 들이쉬며 다리를 천천히 내리고 몸이 흔들리지 않게 멈춥니다. 반동을 쓰거나 무릎이 굽기 쉬우니 속도를 늦추고 버틸 수 있는 높이까지만 올립니다. 내릴 때 허리가 꺾이지 않게 배의 힘을 유지합니다. 어깨나 허리가 아프거나 손이 미끄러지면 내려옵니다. 쉽게: 무릎을 굽혀 올리는 행잉 니 레이즈로 합니다. 어렵게: 나란한 높이를 넘겨 발끝을 봉 쪽으로 더 올립니다.',
+    guideEn:
+        'Grip the bar shoulder-width and hang with arms and legs straight. Pull your shoulders down away from your ears and brace your abs. Breathe out and raise both legs, kept straight, until they are parallel to the floor. Breathe in, lower the legs slowly, and stop without letting your body swing. It is easy to use momentum or bend the knees, so slow down and raise only as high as you can control. Keep your abs tight on the way down so your lower back does not arch. If your shoulders or lower back hurt, or your grip slips, come down. Easier: Do hanging knee raises with bent knees. Harder: Go past parallel and bring your toes up toward the bar.',
     difficulty: 4,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -991,8 +1117,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['악력', '전완', '어깨 안정근'],
     musclesEn: ['Grip', 'Forearms', 'Shoulder stabilisers'],
-    guideKo: '봉을 어깨너비로 잡고 팔을 편 채 매달립니다. 어깨를 귀에서 떨어뜨리고 버팁니다. 풀업을 위한 악력 훈련입니다.',
-    guideEn: 'Hang from the bar with straight arms, shoulders pulled down away from the ears. Grip work for pull-ups.',
+    guideKo:
+        '봉을 어깨너비로 잡고 엄지까지 감아 쥡니다. 발을 바닥에서 떼고 팔을 편 채 매달립니다. 어깨를 귀에서 멀리 끌어내려 목을 길게 만듭니다. 배에 힘을 주어 몸이 흔들리지 않게 하고 정해진 시간 동안 버팁니다. 숨을 참지 않고 고르게 쉽니다. 어깨가 귀까지 올라간 채 축 늘어지기 쉬우니 날개뼈(견갑골)를 아래로 당긴 자세를 유지합니다. 어깨나 팔꿈치가 아프면 멈추고, 손이 풀리기 전에 발을 딛고 내려옵니다. 쉽게: 발끝을 의자나 바닥에 살짝 대고 체중을 덜어 매달립니다. 어렵게: 버티는 시간을 늘리거나 한 손씩 번갈아 매달립니다.',
+    guideEn:
+        'Grip the bar shoulder-width and wrap your thumbs around it. Lift your feet off the floor and hang with straight arms. Pull your shoulders down away from your ears so your neck feels long. Brace your abs to keep your body still and hold for the set time. Do not hold your breath; breathe evenly. It is easy to sag with the shoulders shrugged up to the ears, so keep your shoulder blades pulled down. If your shoulders or elbows hurt, stop, and step down before your grip gives out. Easier: Keep your toes lightly on a chair or the floor to take some weight off. Harder: Hold longer or hang from one hand at a time, alternating.',
     difficulty: 1,
   ),
   // ---------- resistance band, 2026-09-21 expansion ----------
@@ -1007,8 +1135,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '밴드를 발로 밟고 양 끝을 어깨에 걸칩니다. 밴드 저항을 이기며 스쿼트를 합니다. 일어설 때 저항이 가장 큽니다.',
-    guideEn: 'Stand on the band with the ends over your shoulders and squat against it. The resistance peaks as you stand.',
+    guideKo:
+        '밴드 가운데를 두 발로 단단히 밟고 발을 어깨너비로 벌립니다. 밴드 양 끝을 잡아 어깨 앞까지 올리고 팔꿈치를 몸 가까이 둡니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 허벅지가 바닥과 나란해질 때까지 앉습니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 밴드를 늘이며 일어납니다. 일어설수록 밴드가 세게 당겨 상체가 앞으로 숙여지기 쉬우니 가슴을 세우고 손을 어깨에 붙여 둡니다. 무릎이 안쪽으로 모이지 않게 발끝과 같은 방향으로 벌립니다. 무릎이나 허리가 아프면 앉는 깊이를 줄입니다. 쉽게: 얇은 밴드를 쓰거나 밴드 없이 스쿼트를 합니다. 어렵게: 두꺼운 밴드를 쓰거나 밴드를 짧게 잡습니다.',
+    guideEn:
+        'Stand firmly on the middle of the band with both feet, shoulder-width apart. Hold the ends of the band in front of your shoulders with elbows close to your body. Breathe in and sit your hips back until your thighs are parallel to the floor. Breathe out and push through your whole foot to stand, stretching the band. The band pulls harder as you rise and tips the torso forward, so keep your chest up and your hands pinned to your shoulders. Keep your knees pressed out in line with your toes so they do not cave in. If your knees or lower back hurt, squat less deep. Easier: Use a lighter band or squat without one. Harder: Use a heavier band or grip it shorter.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -1024,8 +1154,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이 옆(중둔근)'],
     musclesEn: ['Side glutes (gluteus medius)'],
-    guideKo: '밴드를 무릎 위에 두르고 살짝 앉은 자세로 옆걸음을 합니다. 발이 모이지 않게 밴드 장력을 유지합니다.',
-    guideEn: 'Band above the knees, in a quarter squat, step sideways. Keep tension so the feet never come together.',
+    guideKo:
+        '고리 밴드를 두 무릎 바로 위에 두르고 발을 골반 너비로 벌려 무릎과 엉덩이를 살짝 굽힙니다. 한 발을 옆으로 내딛어 밴드를 팽팽하게 늘입니다. 반대 발을 골반 너비까지만 천천히 따라 옮깁니다. 한 방향으로 정한 걸음 수를 간 뒤 반대 방향으로 같은 걸음 수를 돌아옵니다. 숨을 참지 않고 걸음에 맞춰 고르게 쉽니다. 발이 모이거나 무릎이 안쪽으로 쏠리기 쉬우니 밴드가 늘 팽팽하도록 무릎을 바깥으로 밉니다. 무릎이나 골반 옆이 아프면 멈추고 더 약한 밴드로 바꿉니다. 쉽게: 밴드 없이 하거나 덜 앉은 자세로 합니다. 어렵게: 밴드를 발목에 두르거나 더 낮게 앉습니다.',
+    guideEn:
+        'Loop a mini band just above both knees, stand with feet hip-width apart, and bend your knees and hips slightly. Step one foot out to the side until the band is taut. Bring the other foot in slowly, only back to hip width. Take the set number of steps one way, then the same number back the other way. Do not hold your breath; breathe evenly with your steps. The feet tend to drift together and the knees cave in, so keep pressing your knees out so the band stays taut. If your knees or the sides of your hips hurt, stop and switch to a lighter band. Easier: Do it without a band or stand taller. Harder: Put the band around your ankles or sit lower.',
     difficulty: 1,
     lowerBody: true,
   ),
@@ -1040,8 +1172,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '엉덩이 옆'],
     musclesEn: ['Glutes', 'Side glutes'],
-    guideKo: '무릎 위에 밴드를 두르고 누워 무릎을 바깥으로 밀며 엉덩이를 들어 올립니다. 위에서 엉덩이를 꽉 조입니다.',
-    guideEn: 'Band above the knees, lie back and press the knees outward as you lift the hips. Squeeze hard at the top.',
+    guideKo:
+        '고리 밴드를 두 무릎 바로 위에 두르고 누워 무릎을 세웁니다. 발은 골반 너비로 벌려 엉덩이 가까이 두고 팔은 몸 옆 바닥에 둡니다. 숨을 내쉬며 무릎을 바깥으로 밀어 밴드를 팽팽하게 한 채 발뒤꿈치로 바닥을 눌러 엉덩이를 들어 올립니다. 어깨와 골반과 무릎이 일직선이 되면 엉덩이(대둔근)를 조이고 1초 멈춥니다. 숨을 들이쉬며 엉덩이를 천천히 내립니다. 허리를 꺾어 더 높이 올리기 쉬우니 갈비뼈를 내리고 배에 힘을 줍니다. 무릎이 안쪽으로 모이거나 허리가 아프면 올리는 높이를 줄입니다. 쉽게: 밴드 없이 하거나 얇은 밴드를 씁니다. 어렵게: 위에서 3초 멈추거나 한 다리를 펴고 한쪽씩 합니다.',
+    guideEn:
+        'Loop a mini band just above both knees, lie on your back, and bend your knees. Set your feet hip-width apart close to your hips, arms on the floor by your sides. Breathe out, press your knees out to keep the band taut, and drive through your heels to lift your hips. When shoulders, hips and knees form a straight line, squeeze your glutes and pause for 1 second. Breathe in and lower your hips slowly. It is easy to arch the lower back to get higher, so keep your ribs down and your abs braced. If your knees cave in or your lower back hurts, lift less high. Easier: Do it without a band or use a lighter band. Harder: Hold the top for 3 seconds or extend one leg and work one side at a time.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 120, upAngle: 165),
@@ -1057,8 +1191,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['뒤쪽 어깨', '등 위쪽(승모근 중·하부)'],
     musclesEn: ['Rear delts', 'Mid & lower traps'],
-    guideKo: '밴드를 얼굴 높이에 고정하고 양손으로 잡아 얼굴 쪽으로 당깁니다. 팔꿈치를 높게, 손은 귀 옆까지 벌립니다.',
-    guideEn: 'Anchor the band at face height and pull it toward your face, elbows high, hands finishing beside the ears.',
+    guideKo:
+        '밴드를 얼굴 높이의 문고리나 기둥에 단단히 걸고 당겨서 빠지지 않는지 확인합니다. 밴드 양 끝을 잡고 팔을 앞으로 뻗은 채 밴드가 팽팽해질 때까지 뒤로 물러섭니다. 숨을 내쉬며 팔꿈치를 어깨 높이로 들어 옆으로 벌리면서 밴드를 얼굴 쪽으로 당깁니다. 두 손이 귀 옆에 오고 날개뼈(견갑골)가 모이면 1초 멈춥니다. 숨을 들이쉬며 팔을 천천히 앞으로 폅니다. 상체를 뒤로 젖히거나 어깨를 으쓱하기 쉬우니 갈비뼈를 내리고 어깨를 귀에서 멀리 둡니다. 어깨 앞쪽이 아프면 당기는 범위를 줄입니다. 쉽게: 얇은 밴드를 쓰거나 고정한 곳에 더 가까이 섭니다. 어렵게: 끝에서 2초 멈추거나 더 뒤로 물러서 밴드를 팽팽하게 합니다.',
+    guideEn:
+        'Anchor the band securely at face height on a door handle or post, and tug it to check it will not slip. Hold both ends with arms straight in front and step back until the band is taut. Breathe out, lift your elbows to shoulder height and out to the sides, and pull the band toward your face. When your hands are beside your ears and your shoulder blades squeeze together, pause for 1 second. Breathe in and straighten your arms forward slowly. It is easy to lean back or shrug, so keep your ribs down and your shoulders away from your ears. If the front of your shoulder hurts, pull through a smaller range. Easier: Use a lighter band or stand closer to the anchor. Harder: Pause for 2 seconds at the end or step farther back for more tension.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 150),
   ),
@@ -1073,8 +1209,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['광배근', '이두'],
     musclesEn: ['Lats', 'Biceps'],
-    guideKo: '밴드를 문 위나 봉에 걸고 무릎을 꿇거나 앉아 양 끝을 잡습니다. 팔꿈치를 옆구리로 끌어내리며 가슴을 폅니다.',
-    guideEn: 'Loop the band over a door top or bar, kneel or sit holding the ends. Pull the elbows down to the ribs with the chest up.',
+    guideKo:
+        '밴드 가운데를 문 위나 튼튼한 봉에 걸고 그 아래에 무릎을 꿇습니다. 양 끝을 잡고 팔을 머리 위로 뻗어 밴드를 팽팽하게 만듭니다. 숨을 내쉬며 팔꿈치를 옆구리 쪽으로 끌어내려 손이 어깨 높이에 올 때까지 당깁니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 팔을 폅니다. 어깨가 귀 쪽으로 올라가기 쉬우니 날개뼈(견갑골)를 먼저 아래로 내리고 당깁니다. 허리가 뒤로 젖혀지면 배에 힘을 주어 갈비뼈를 내립니다. 밴드가 풀리면 얼굴에 맞을 수 있으니 걸린 곳이 단단한지 먼저 확인합니다. 쉽게: 저항이 약한 밴드를 쓰거나 한쪽 무릎을 세워 균형을 잡습니다. 어렵게: 더 두꺼운 밴드를 쓰거나 당긴 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Loop the middle of the band over a door top or a sturdy bar and kneel under it. Hold both ends and reach your arms straight up until the band is taut. Breathe out and pull your elbows down toward your ribs until your hands reach shoulder height. Breathe in and straighten your arms slowly without letting the band pull you up. Shoulders tend to rise toward the ears, so draw your shoulder blades down first, then pull. If your lower back arches, tighten your abs and bring your ribs down. A band that slips can snap into your face, so check the anchor is secure before you start. Easier: Use a lighter band or raise one knee for balance. Harder: Use a thicker band or pause for 2 seconds at the bottom.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 150),
   ),
@@ -1089,8 +1227,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴', '삼두', '앞쪽 어깨'],
     musclesEn: ['Chest', 'Triceps', 'Front delts'],
-    guideKo: '밴드를 등 뒤로 돌려 양손에 잡고 가슴 높이에서 앞으로 밀어 팔을 폅니다. 어깨가 앞으로 말리지 않게 가슴을 폅니다.',
-    guideEn: 'Band around your back, press both hands forward at chest height to straight arms. Keep the chest open.',
+    guideKo:
+        '밴드를 등 뒤 날개뼈 높이에 두르고 겨드랑이 아래로 빼서 양 끝을 잡습니다. 발을 어깨너비로 벌리고 서서 주먹을 가슴 옆에 둡니다. 숨을 내쉬며 양손을 가슴 높이에서 앞으로 밀어 팔을 폅니다. 숨을 들이쉬며 밴드의 힘을 버티면서 천천히 주먹을 가슴 옆으로 되돌립니다. 어깨가 앞으로 말리기 쉬우니 가슴을 펴고 날개뼈(견갑골)를 뒤로 모은 채 밉니다. 팔꿈치가 어깨 높이까지 들리면 어깨보다 조금 낮게 내립니다. 손목이 꺾이거나 어깨 앞쪽이 아프면 더 약한 밴드로 바꿉니다. 쉽게: 얇은 밴드를 쓰거나 밴드를 길게 잡습니다. 어렵게: 밴드를 짧게 잡거나 한 발을 앞에 두고 한 팔씩 밉니다.',
+    guideEn:
+        'Wrap the band around your back at shoulder-blade height, bring it under your armpits and hold both ends. Stand with feet shoulder-width apart, fists beside your chest. Breathe out and press both hands forward at chest height until your arms are straight. Breathe in and bring your fists back to your chest slowly, resisting the band. Shoulders tend to roll forward, so keep your chest open and your shoulder blades pulled back as you press. If your elbows lift to shoulder height, drop them slightly below the shoulders. If your wrists bend back or the front of your shoulders hurts, switch to a lighter band. Easier: Use a thinner band or hold the band longer. Harder: Hold the band shorter, or stagger your feet and press one arm at a time.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 90, upAngle: 150),
   ),
@@ -1105,8 +1245,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['이두', '전완'],
     musclesEn: ['Biceps', 'Forearms'],
-    guideKo: '밴드를 밟고 양 끝을 잡아 팔꿈치를 옆구리에 붙인 채 손을 어깨까지 말아 올립니다. 내릴 때 천천히 저항합니다.',
-    guideEn: 'Stand on the band, elbows pinned to the sides, curl the hands to the shoulders. Resist slowly on the way down.',
+    guideKo:
+        '발을 골반 너비로 벌려 밴드 가운데를 밟고 양 끝을 잡습니다. 팔을 몸 옆으로 내리고 손바닥이 앞을 보게 합니다. 숨을 내쉬며 팔꿈치를 옆구리에 붙인 채 손을 어깨 앞까지 말아 올립니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 팔을 끝까지 폅니다. 팔꿈치가 앞으로 나가거나 몸을 뒤로 젖히기 쉬우니 위팔을 옆구리에 고정합니다. 손목이 꺾이지 않게 주먹과 아래팔을 일직선으로 둡니다. 밴드가 발에서 빠지면 다칠 수 있으니 발바닥 가운데로 단단히 밟습니다. 쉽게: 한 발로만 밟아 밴드를 느슨하게 합니다. 어렵게: 발을 넓게 벌려 밟거나 내리는 동작을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand on the middle of the band with feet hip-width apart and hold both ends. Let your arms hang at your sides, palms facing forward. Breathe out and curl your hands to the front of your shoulders with your elbows pinned to your sides. Breathe in and straighten your arms all the way slowly, without letting the band pull you down. Elbows tend to drift forward and the body tends to lean back, so keep your upper arms fixed against your ribs. Keep your fists in line with your forearms so the wrists do not bend. A band that slips off your feet can hurt you, so stand firmly on it with the middle of your feet. Easier: Stand on the band with one foot only so it is slacker. Harder: Stand on it with feet wide, or take 3 seconds to lower.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 60, upAngle: 150),
   ),
@@ -1121,8 +1263,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['삼두'],
     musclesEn: ['Triceps'],
-    guideKo: '밴드를 위에 고정하고 팔꿈치를 옆구리에 붙인 채 손을 아래로 밀어 팔을 폅니다. 팔꿈치가 움직이지 않게 합니다.',
-    guideEn: 'Anchor the band high, elbows at your sides, push the hands down to straight arms. The elbows stay still.',
+    guideKo:
+        '밴드를 문 위나 봉처럼 머리보다 높은 곳에 고정하고 마주 보고 섭니다. 양 끝을 잡고 팔꿈치를 옆구리에 붙여 직각으로 굽힙니다. 숨을 내쉬며 위팔은 그대로 두고 손을 허벅지 옆까지 눌러 팔을 폅니다. 숨을 들이쉬며 손이 가슴 높이에 올 때까지 천천히 되돌립니다. 팔꿈치가 앞뒤로 흔들리기 쉬우니 위팔을 옆구리에 붙여 둡니다. 상체를 숙여 몸무게로 누르면 허리를 세우고 팔 뒤쪽(삼두)의 힘으로 폅니다. 팔꿈치가 아프면 끝까지 세게 펴지 않고 범위를 줄입니다. 쉽게: 얇은 밴드를 쓰거나 고정한 곳에 한 걸음 다가섭니다. 어렵게: 한 걸음 물러서 밴드를 더 팽팽하게 하거나 편 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Anchor the band above head height, such as over a door top or a bar, and stand facing it. Hold both ends with your elbows pinned to your sides and bent to a right angle. Breathe out and push your hands down to the sides of your thighs until your arms are straight, upper arms still. Breathe in and return slowly until your hands reach chest height. Elbows tend to swing forward and back, so keep your upper arms against your ribs. If you lean over and push with your body weight, stand tall and straighten with the back of your arms (triceps). If your elbows hurt, do not snap them straight and shorten the range. Easier: Use a thinner band or step closer to the anchor. Harder: Step back so the band is tighter, or pause for 2 seconds with your arms straight.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 160),
   ),
@@ -1138,8 +1282,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '햄스트링'],
     musclesEn: ['Quads', 'Glutes', 'Hamstrings'],
-    guideKo: '양손에 덤벨을 들고 한 발을 앞으로 내딛어 뒷무릎이 바닥 가까이 갈 때까지 내려갑니다. 상체는 세운 채 앞발로 밀어 돌아옵니다.',
-    guideEn: 'Dumbbells at your sides, step forward and lower until the rear knee nears the floor. Torso upright, push back through the front foot.',
+    guideKo:
+        '양손에 덤벨을 들고 팔을 몸 옆으로 내린 채 발을 골반 너비로 벌려 섭니다. 숨을 들이쉬며 한 발을 크게 앞으로 내딛고 뒷무릎이 바닥 바로 위에 올 때까지 내려갑니다. 숨을 내쉬며 앞발 발바닥 전체로 바닥을 밀어 처음 자리로 돌아옵니다. 앞무릎이 안쪽으로 무너지기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 상체가 앞으로 쏠리면 보폭을 조금 넓히고 가슴을 세웁니다. 무릎이 아프면 내려가는 깊이를 줄입니다. 한쪽을 마치면 반대쪽 발도 같은 횟수로 합니다. 쉽게: 덤벨 없이 하거나 절반 깊이까지만 내려갑니다. 어렵게: 더 무거운 덤벨을 들거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart, a dumbbell in each hand, arms hanging at your sides. Breathe in, take a long step forward and lower until your rear knee is just above the floor. Breathe out and push the floor away with your whole front foot to return to the start. The front knee tends to cave in, so keep it pointing the same way as your toes. If your torso tips forward, take a slightly longer step and lift your chest. If your knees hurt, lower less deep. When one side is done, do the same number of reps with the other leg. Easier: Do it without dumbbells or go only halfway down. Harder: Use heavier dumbbells or pause for 2 seconds at the bottom.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -1155,8 +1301,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['햄스트링', '엉덩이', '허리'],
     musclesEn: ['Hamstrings', 'Glutes', 'Lower back'],
-    guideKo: '덤벨을 허벅지 앞에 들고 무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 상체를 숙입니다. 덤벨이 정강이 중간까지 내려가면 엉덩이를 밀어 일어납니다.',
-    guideEn: 'Dumbbells in front of the thighs, knees soft, push the hips back and hinge forward. When the dumbbells reach mid-shin, drive the hips forward to stand.',
+    guideKo:
+        '발을 골반 너비로 벌리고 덤벨을 허벅지 앞에 손등이 앞을 보게 듭니다. 무릎을 살짝 굽힌 채 숨을 들이쉬며 엉덩이를 뒤로 빼고 상체를 숙입니다. 덤벨을 다리 가까이 붙여 정강이 중간까지 내립니다. 숨을 내쉬며 엉덩이(대둔근)에 힘을 주고 골반을 앞으로 밀어 일어섭니다. 등이 둥글게 말리기 쉬우니 가슴을 펴고 등을 곧게 폅니다. 무릎을 많이 굽혀 스쿼트처럼 앉게 되면 엉덩이를 더 뒤로 보냅니다. 허리가 아프거나 등이 말리기 시작하면 그 높이에서 멈춥니다. 쉽게: 덤벨을 무릎 높이까지만 내립니다. 어렵게: 내리는 동작을 3초에 걸쳐 하거나 한 다리로 섭니다.',
+    guideEn:
+        'Stand with feet hip-width apart, dumbbells in front of your thighs, knuckles facing forward. With knees slightly bent, breathe in, push your hips back and hinge your torso forward. Keep the dumbbells close to your legs and lower them to mid-shin. Breathe out, squeeze your glutes and drive your hips forward to stand. The back tends to round, so keep your chest open and your back flat. If you bend your knees a lot and sit like a squat, send your hips further back instead. If your lower back hurts or your back starts to round, stop at that height. Easier: Lower the dumbbells only to knee height. Harder: Take 3 seconds to lower, or stand on one leg.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -1172,8 +1320,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '덤벨을 들고 무릎 높이 발판에 한 발을 올려 그 발로만 밀어 올라섭니다. 천천히 내려와 같은 발로 반복합니다.',
-    guideEn: 'Holding dumbbells, step onto a knee-high box driving through the top foot only. Lower slowly and repeat on the same leg.',
+    guideKo:
+        '양손에 덤벨을 들고 흔들리지 않는 무릎 높이 발판에 한 발을 발바닥 전체가 닿게 올립니다. 숨을 내쉬며 올린 발로만 발판을 눌러 무릎과 엉덩이를 펴고 올라섭니다. 숨을 들이쉬며 같은 발로 버티면서 뒷발을 천천히 바닥에 내립니다. 바닥에 있는 발로 튕겨 오르기 쉬우니 뒷발은 가볍게 떼기만 합니다. 올린 쪽 무릎이 안쪽으로 모이면 무릎을 발끝과 같은 방향으로 벌립니다. 무릎이 아프면 더 낮은 발판으로 바꿉니다. 정한 횟수를 마치면 반대쪽 발도 같은 횟수로 합니다. 쉽게: 덤벨 없이 낮은 계단에서 합니다. 어렵게: 발판을 높이거나 내려오는 동작을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Hold a dumbbell in each hand and place one whole foot on a stable knee-high box. Breathe out and press through the top foot only, straightening the knee and hip to stand on the box. Breathe in and lower the rear foot to the floor slowly, controlling with the same leg. It is easy to bounce off the floor foot, so just lift it lightly. If the knee of the top leg caves in, press it out in line with your toes. If your knee hurts, switch to a lower box. When the set is done, do the same number of reps with the other leg. Easier: Do it without dumbbells on a low step. Harder: Use a higher box or take 3 seconds to lower.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 165),
@@ -1189,8 +1339,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴', '삼두', '앞쪽 어깨'],
     musclesEn: ['Chest', 'Triceps', 'Front delts'],
-    guideKo: '바닥에 누워 무릎을 세우고 덤벨을 가슴 위로 밀어 올립니다. 팔꿈치가 바닥에 닿을 때까지만 내리므로 어깨가 안전합니다.',
-    guideEn: 'Lie on the floor with knees bent and press the dumbbells over the chest. The floor stops the elbows, which keeps the shoulders safe.',
+    guideKo:
+        '바닥에 누워 무릎을 세우고 발바닥을 바닥에 붙입니다. 양손에 덤벨을 들고 위팔을 몸통에서 비스듬히 벌려 팔꿈치를 바닥에 댑니다. 숨을 내쉬며 덤벨을 어깨 위로 밀어 올려 팔을 폅니다. 숨을 들이쉬며 위팔 뒤쪽이 바닥에 가볍게 닿을 때까지 천천히 내립니다. 팔꿈치를 바닥에 쿵 떨어뜨리기 쉬우니 닿기 직전에 속도를 줄입니다. 팔꿈치가 어깨 높이까지 옆으로 벌어지면 겨드랑이를 반쯤 닫습니다. 손목이 뒤로 꺾이거나 어깨가 아프면 무게를 줄입니다. 쉽게: 가벼운 덤벨로 하거나 한 팔씩 번갈아 밉니다. 어렵게: 내린 자세에서 2초 멈추거나 다리를 곧게 펴고 합니다.',
+    guideEn:
+        'Lie on the floor with knees bent and feet flat. Hold a dumbbell in each hand with your upper arms angled out from your torso and your elbows resting on the floor. Breathe out and press the dumbbells up over your shoulders until your arms are straight. Breathe in and lower slowly until the backs of your upper arms lightly touch the floor. It is easy to drop the elbows onto the floor, so slow down just before they touch. If your elbows flare out to shoulder height, tuck them about halfway in. If your wrists bend back or your shoulders hurt, use less weight. Easier: Use light dumbbells or press one arm at a time. Harder: Pause for 2 seconds at the bottom or do it with legs straight.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 160),
   ),
@@ -1205,8 +1357,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆쪽 어깨(측면 삼각근)'],
     musclesEn: ['Side delts'],
-    guideKo: '덤벨을 몸 옆에 들고 팔꿈치를 살짝 굽힌 채 팔을 옆으로 어깨 높이까지 올립니다. 어깨를 으쓱하지 않습니다.',
-    guideEn: 'Dumbbells at your sides, elbows slightly bent, raise the arms out to shoulder height. Do not shrug.',
+    guideKo:
+        '발을 골반 너비로 벌리고 덤벨을 몸 옆에 손바닥이 몸을 보게 듭니다. 팔꿈치를 살짝 굽힌 채 숨을 내쉬며 팔을 옆으로 들어 올립니다. 손과 팔꿈치가 어깨 높이에 오면 멈춥니다. 숨을 들이쉬며 덤벨이 툭 떨어지지 않게 천천히 내립니다. 어깨를 으쓱하기 쉬우니 어깨를 귀에서 멀리 내린 채 듭니다. 몸을 흔들어 반동으로 올리게 되면 무게를 줄입니다. 어깨가 집히듯 아프면 어깨보다 낮은 높이까지만 듭니다. 쉽게: 더 가벼운 덤벨로 하거나 한 팔씩 번갈아 듭니다. 어렵게: 올린 자세에서 2초 멈추거나 내리는 동작을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand with feet hip-width apart, dumbbells at your sides, palms facing your body. With elbows slightly bent, breathe out and raise your arms out to the sides. Stop when your hands and elbows reach shoulder height. Breathe in and lower slowly so the dumbbells do not drop. It is easy to shrug, so keep your shoulders down away from your ears as you lift. If you swing your body to get the weights up, use less weight. If you feel a pinch in the shoulder, lift only to below shoulder height. Easier: Use lighter dumbbells or raise one arm at a time. Harder: Pause for 2 seconds at the top or take 3 seconds to lower.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -1220,8 +1374,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['앞쪽 어깨(전면 삼각근)'],
     musclesEn: ['Front delts'],
-    guideKo: '덤벨을 허벅지 앞에 들고 팔을 편 채 앞으로 어깨 높이까지 올렸다가 천천히 내립니다. 몸을 뒤로 젖히지 않습니다.',
-    guideEn: 'Dumbbells in front of the thighs, raise straight arms forward to shoulder height and lower slowly. No leaning back.',
+    guideKo:
+        '발을 골반 너비로 벌리고 덤벨을 허벅지 앞에 손등이 앞을 보게 듭니다. 숨을 내쉬며 팔을 편 채 덤벨을 앞으로 어깨 높이까지 들어 올립니다. 숨을 들이쉬며 천천히 허벅지 앞으로 내립니다. 몸을 뒤로 젖히며 반동으로 올리기 쉬우니 배에 힘을 주고 상체를 세웁니다. 어깨가 귀 쪽으로 올라가면 무게를 줄입니다. 팔꿈치는 잠그지 않고 아주 살짝 굽혀 둡니다. 어깨 앞쪽이 아프면 어깨보다 낮은 높이까지만 듭니다. 쉽게: 가벼운 덤벨로 한 팔씩 번갈아 듭니다. 어렵게: 올린 자세에서 2초 멈추거나 내리는 동작을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand with feet hip-width apart, dumbbells in front of your thighs, knuckles facing forward. Breathe out and raise the dumbbells forward to shoulder height with straight arms. Breathe in and lower slowly to the front of your thighs. It is easy to lean back and swing the weights up, so tighten your abs and stay upright. If your shoulders rise toward your ears, use less weight. Keep your elbows unlocked with a very slight bend. If the front of your shoulder hurts, lift only to below shoulder height. Easier: Use light dumbbells and raise one arm at a time. Harder: Pause for 2 seconds at the top or take 3 seconds to lower.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -1235,8 +1391,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['이두', '상완근', '전완'],
     musclesEn: ['Biceps', 'Brachialis', 'Forearms'],
-    guideKo: '손바닥이 서로 마주 보게 덤벨을 들고 팔꿈치를 옆구리에 붙인 채 어깨까지 말아 올립니다. 손목을 돌리지 않습니다.',
-    guideEn: 'Palms facing each other, elbows at your sides, curl the dumbbells to the shoulders without rotating the wrists.',
+    guideKo:
+        '발을 골반 너비로 벌리고 덤벨을 몸 옆에 손바닥이 서로 마주 보게 듭니다. 숨을 내쉬며 팔꿈치를 옆구리에 붙인 채 덤벨을 어깨 앞까지 말아 올립니다. 올리는 동안 손목을 돌리지 않고 엄지가 위를 향하게 둡니다. 숨을 들이쉬며 천천히 팔을 끝까지 폅니다. 팔꿈치가 앞으로 나가거나 몸을 흔들기 쉬우니 위팔을 옆구리에 고정합니다. 손목이 꺾이지 않게 주먹과 아래팔을 일직선으로 둡니다. 팔꿈치나 손목이 아프면 무게를 줄입니다. 쉽게: 앉아서 하거나 한 팔씩 번갈아 올립니다. 어렵게: 더 무거운 덤벨을 쓰거나 내리는 동작을 3초에 걸쳐 합니다.',
+    guideEn:
+        'Stand with feet hip-width apart, dumbbells at your sides, palms facing each other. Breathe out and curl the dumbbells to the front of your shoulders with your elbows pinned to your sides. Do not rotate your wrists on the way up and keep your thumbs pointing up. Breathe in and straighten your arms all the way slowly. Elbows tend to drift forward and the body tends to swing, so keep your upper arms fixed against your ribs. Keep your fists in line with your forearms so the wrists do not bend. If your elbows or wrists hurt, use less weight. Easier: Do it seated or curl one arm at a time. Harder: Use heavier dumbbells or take 3 seconds to lower.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 60, upAngle: 150),
   ),
@@ -1251,8 +1409,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['삼두'],
     musclesEn: ['Triceps'],
-    guideKo: '상체를 숙이고 팔꿈치를 몸통 옆 높이에 고정한 채 덤벨을 뒤로 밀어 팔을 폅니다. 팔꿈치 위치가 움직이면 무게가 무거운 것입니다.',
-    guideEn: 'Hinge forward, pin the elbow at your side and extend the dumbbell back to a straight arm. If the elbow drifts, the weight is too heavy.',
+    guideKo:
+        '한 손으로 벤치를 짚고 엉덩이를 뒤로 빼며 상체를 바닥과 거의 나란하게 숙입니다. 반대 손에 덤벨을 들고 위팔을 몸통 옆에 붙여 팔꿈치를 직각으로 굽힙니다. 숨을 내쉬며 위팔은 그대로 두고 덤벨을 뒤로 밀어 팔을 곧게 폅니다. 숨을 들이쉬며 천천히 팔꿈치를 직각으로 되돌립니다. 팔꿈치가 아래로 떨어지거나 팔 전체를 흔들기 쉬우니 위팔을 몸통 높이에 고정합니다. 허리가 아프면 벤치를 짚은 팔에 체중을 더 싣고 등을 곧게 폅니다. 정한 횟수를 마치면 반대쪽 팔도 같은 횟수로 합니다. 쉽게: 더 가벼운 덤벨을 쓰거나 범위를 줄입니다. 어렵게: 편 자세에서 2초 멈추거나 벤치 없이 양팔을 동시에 합니다.',
+    guideEn:
+        'Place one hand on a bench, push your hips back and hinge your torso until it is nearly parallel to the floor. Hold a dumbbell in the other hand, pin the upper arm to your side and bend the elbow to a right angle. Breathe out and push the dumbbell back until the arm is straight, upper arm still. Breathe in and return slowly to a right angle at the elbow. The elbow tends to drop and the whole arm tends to swing, so keep the upper arm fixed at torso height. If your lower back hurts, put more weight on the bench hand and flatten your back. When the set is done, do the same number of reps with the other arm. Easier: Use a lighter dumbbell or shorten the range. Harder: Pause for 2 seconds with the arm straight, or do both arms at once without the bench.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 160),
   ),
@@ -1267,8 +1427,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['승모근 상부'],
     musclesEn: ['Upper traps'],
-    guideKo: '덤벨을 몸 옆에 들고 어깨를 귀 쪽으로 곧게 으쓱 올렸다가 천천히 내립니다. 어깨를 돌리지 않습니다.',
-    guideEn: 'Dumbbells at your sides, shrug the shoulders straight up toward the ears and lower slowly. No rolling.',
+    guideKo:
+        '발을 골반 너비로 벌리고 덤벨을 몸 옆에 손바닥이 몸을 보게 듭니다. 팔을 편 채 숨을 내쉬며 어깨를 귀 쪽으로 곧게 끌어올립니다. 가장 높은 곳에서 1초 멈춥니다. 숨을 들이쉬며 어깨를 천천히 끝까지 내립니다. 어깨를 앞뒤로 돌리기 쉬우니 위아래로만 움직입니다. 팔꿈치를 굽혀 팔 힘으로 들게 되면 무게를 줄입니다. 목이 아프면 턱을 살짝 당기고 올리는 높이를 줄입니다. 쉽게: 가벼운 덤벨로 하거나 맨몸으로 동작만 익힙니다. 어렵게: 더 무거운 덤벨을 쓰거나 위에서 3초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart, dumbbells at your sides, palms facing your body. With arms straight, breathe out and lift your shoulders straight up toward your ears. Pause for 1 second at the top. Breathe in and lower your shoulders slowly all the way down. It is easy to roll the shoulders forward and back, so move them only up and down. If you bend your elbows and lift with your arms, use less weight. If your neck hurts, tuck your chin slightly and shrug less high. Easier: Use light dumbbells or practise the movement with no weight. Harder: Use heavier dumbbells or pause for 3 seconds at the top.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -1282,8 +1444,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '어깨', '삼두'],
     musclesEn: ['Quads', 'Glutes', 'Shoulders', 'Triceps'],
-    guideKo: '덤벨을 어깨에 올리고 스쿼트로 앉았다가 일어나는 힘으로 그대로 머리 위까지 밀어 올립니다. 한 동작으로 이어집니다.',
-    guideEn: 'Dumbbells at the shoulders, squat down and use the drive up to press them overhead in one continuous movement.',
+    guideKo:
+        '발을 어깨너비로 벌리고 덤벨을 어깨 앞에 손바닥이 서로 마주 보게 올립니다. 숨을 들이쉬며 가슴을 세운 채 허벅지가 바닥과 나란해질 때까지 앉습니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 빠르게 일어섭니다. 일어서는 힘을 이어 덤벨을 머리 위로 밀어 팔을 곧게 폅니다. 덤벨을 어깨로 내리면서 바로 다음 스쿼트로 이어 갑니다. 앉을 때 팔꿈치가 떨어져 상체가 숙여지기 쉬우니 팔꿈치를 앞으로 들어 둡니다. 머리 위에서 허리가 젖혀지면 배에 힘을 주고 무게를 줄입니다. 쉽게: 가벼운 덤벨로 스쿼트와 밀기를 끊어서 합니다. 어렵게: 더 무거운 덤벨을 쓰거나 쉬지 않고 이어서 반복합니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart, dumbbells at the front of your shoulders, palms facing each other. Breathe in and squat with your chest up until your thighs are parallel to the floor. Breathe out and push the floor away with your whole foot to stand up fast. Carry that drive into pressing the dumbbells overhead until your arms are straight. Lower the dumbbells to your shoulders and go straight into the next squat. Elbows tend to drop in the squat and tip the torso forward, so keep them lifted in front. If your lower back arches at the top, tighten your abs and use less weight. Easier: Use light dumbbells and do the squat and the press as two separate moves. Harder: Use heavier dumbbells or repeat without pausing.',
     difficulty: 3,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 165),
@@ -1299,8 +1463,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['등', '복부', '어깨 안정근'],
     musclesEn: ['Back', 'Abs', 'Shoulder stabilisers'],
-    guideKo: '덤벨 두 개를 잡고 플랭크 자세를 만든 뒤 한쪽 덤벨을 옆구리까지 당겨 올립니다. 골반이 돌아가지 않게 발을 넓게 둡니다.',
-    guideEn: 'Plank on two dumbbells and row one up to the ribs. Feet wide so the hips do not twist.',
+    guideKo:
+        '각진 덤벨 두 개를 어깨너비로 바닥에 놓고 손잡이를 잡아 팔을 편 엎드린 자세를 만듭니다. 발을 어깨너비보다 넓게 벌리고 머리부터 발뒤꿈치까지 일직선을 만듭니다. 숨을 내쉬며 한쪽 덤벨을 팔꿈치가 등 위로 올라올 때까지 옆구리 쪽으로 당깁니다. 숨을 들이쉬며 덤벨을 천천히 바닥에 내려놓습니다. 좌우를 번갈아 같은 횟수로 합니다. 골반이 돌아가기 쉬우니 배와 엉덩이에 힘을 주어 골반을 바닥과 나란하게 둡니다. 덤벨이 구르면 손목을 다칠 수 있으니 손목을 곧게 세우고 덤벨을 어깨 바로 아래에 둡니다. 쉽게: 무릎을 바닥에 대고 합니다. 어렵게: 발 간격을 좁히거나 당기기 사이에 팔굽혀펴기를 한 번 넣습니다.',
+    guideEn:
+        'Set two hex dumbbells on the floor shoulder-width apart, grip the handles and get into a straight-arm plank. Place your feet wider than shoulder-width and make a straight line from head to heels. Breathe out and row one dumbbell toward your ribs until the elbow rises above your back. Breathe in and set the dumbbell down slowly. Alternate sides for the same number of reps. The hips tend to twist, so tighten your abs and glutes and keep your hips level with the floor. A rolling dumbbell can hurt your wrist, so keep your wrists straight and the dumbbells directly under your shoulders. Easier: Do it with your knees on the floor. Harder: Bring your feet closer together or add a push-up between rows.',
     difficulty: 3,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 90, upAngle: 160),
@@ -1316,8 +1482,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '허벅지가 바닥과 평행한 스쿼트 자세에서 멈춰 버팁니다. 뒤꿈치를 바닥에 붙이고 가슴을 세웁니다.',
-    guideEn: 'Hold the bottom of a squat with thighs parallel to the floor. Heels down, chest up.',
+    guideKo:
+        '발을 어깨너비로 벌리고 발끝을 살짝 바깥으로 둡니다. 엉덩이를 뒤로 빼며 허벅지가 바닥과 나란해질 때까지 앉습니다. 팔을 앞으로 나란히 뻗어 균형을 잡고 그 자세로 정한 시간 동안 버팁니다. 버티는 동안 숨을 참지 않고 고르게 쉽니다. 뒤꿈치가 뜨기 쉬우니 발바닥 전체로 바닥을 누릅니다. 무릎이 안쪽으로 모이면 무릎을 발끝과 같은 방향으로 벌립니다. 무릎이 아프거나 허리가 둥글게 말리면 조금 높이 올라와서 버팁니다. 쉽게: 등을 벽에 기대고 버티거나 덜 깊이 앉습니다. 어렵게: 버티는 시간을 늘리거나 덤벨을 가슴 앞에 듭니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart, toes turned slightly out. Sit your hips back and lower until your thighs are parallel to the floor. Reach your arms straight forward for balance and hold that position for the set time. Do not hold your breath and keep breathing evenly. Heels tend to lift, so press your whole foot into the floor. If your knees cave in, press them out in line with your toes. If your knees hurt or your lower back rounds, come up a little and hold there. Easier: Hold with your back against a wall or sit less deep. Harder: Hold for longer or hold a dumbbell at your chest.',
     difficulty: 2,
     lowerBody: true,
   ),
@@ -1331,8 +1499,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복사근', '엉덩이 옆'],
     musclesEn: ['Obliques', 'Side glutes'],
-    guideKo: '사이드 플랭크에서 엉덩이를 바닥에 닿기 직전까지 내렸다가 다시 일직선보다 조금 높게 올립니다.',
-    guideEn: 'From a side plank, lower the hip until it nearly touches the floor, then lift it slightly above the straight line.',
+    guideKo:
+        '옆으로 누워 아래쪽 손을 어깨 바로 아래 바닥에 짚고 팔을 폅니다. 두 발을 포개고 위쪽 손을 골반에 올린 뒤 몸을 들어 머리부터 발까지 일직선을 만듭니다. 숨을 들이쉬며 엉덩이를 바닥에 닿기 직전까지 천천히 내립니다. 숨을 내쉬며 옆구리(복사근)의 힘으로 엉덩이를 일직선보다 조금 높게 들어 올립니다. 엉덩이가 뒤로 빠지거나 가슴이 바닥 쪽으로 돌아가기 쉬우니 몸 앞면이 정면을 보게 합니다. 짚은 어깨가 귀 쪽으로 주저앉으면 어깨에 무리가 가니 손으로 바닥을 밀어냅니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 팔꿈치와 아래쪽 무릎을 바닥에 대고 합니다. 어렵게: 위쪽 다리를 들고 하거나 위쪽 골반에 덤벨을 올립니다.',
+    guideEn:
+        'Lie on your side, place the bottom hand on the floor directly under your shoulder and straighten the arm. Stack your feet, rest the top hand on your hip and lift your body into a straight line from head to feet. Breathe in and lower your hip slowly until it nearly touches the floor. Breathe out and lift the hip slightly above the straight line using your side abs (obliques). The hips tend to drift back and the chest tends to turn toward the floor, so keep the front of your body facing forward. If the supporting shoulder sinks toward your ear it gets strained, so push the floor away with your hand. When one side is done, do the same number of reps on the other side. Easier: Do it on your elbow with the bottom knee on the floor. Harder: Lift the top leg or rest a dumbbell on your top hip.',
     difficulty: 3,
     core: true,
   ),
@@ -1346,8 +1516,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부', '어깨', '햄스트링'],
     musclesEn: ['Abs', 'Shoulders', 'Hamstrings'],
-    guideKo: '서서 손을 바닥에 짚고 손으로 걸어 나가 플랭크를 만든 뒤, 다시 손으로 걸어 돌아와 일어섭니다. 다리는 되도록 편 채 유지합니다.',
-    guideEn: 'Bend down, walk the hands out to a plank, then walk them back and stand up. Keep the legs as straight as you can.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 상체를 숙여 두 손을 발 앞 바닥에 짚습니다. 다리는 되도록 편 채 손을 한 손씩 앞으로 걸어 보냅니다. 손이 어깨 아래에 오고 몸이 일자가 되는 플랭크(엎드려 뻗친 자세)까지 갑니다. 다시 손을 발 쪽으로 걸어 돌아와 천천히 일어섭니다. 움직이는 동안 숨을 참지 않고 고르게 쉽니다. 플랭크에서 허리가 아래로 처지기 쉬우니 배와 엉덩이에 힘을 주어 몸을 일자로 만듭니다. 허벅지 뒤(햄스트링)가 많이 당기거나 손목이 아프면 무릎을 조금 굽히고 걸어 나가는 거리를 줄입니다. 쉽게: 무릎을 굽힌 채 손을 짚고 절반만 걸어 나갔다 돌아옵니다. 어렵게: 플랭크에서 푸시업을 한 번 하고 돌아옵니다.',
+    guideEn:
+        'Stand with feet hip-width apart, fold forward and place both hands on the floor in front of your feet. Keep your legs as straight as you can and walk your hands forward one at a time. Go until your hands are under your shoulders and your body is one straight line in a plank. Walk your hands back toward your feet and stand up slowly. Breathe steadily the whole time and do not hold your breath. Hips tend to sag in the plank, so tighten your belly and glutes to keep the body straight. If the backs of your thighs (hamstrings) pull hard or your wrists hurt, bend your knees a little and walk out a shorter distance. Easier: Bend your knees, place your hands down and walk out only halfway before coming back. Harder: Do one push-up in the plank before walking back.',
     difficulty: 2,
     core: true,
   ),
@@ -1361,8 +1533,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부', '허리', '엉덩이'],
     musclesEn: ['Abs', 'Lower back', 'Glutes'],
-    guideKo: '버드독으로 팔다리를 뻗은 뒤, 팔꿈치와 무릎을 몸 아래에서 맞닿게 당겼다가 다시 뻗습니다. 등이 흔들리지 않게 합니다.',
-    guideEn: 'From the bird dog reach, draw the elbow and knee together under the body, then extend again. Keep the back still.',
+    guideKo:
+        '매트 위에서 손은 어깨 아래, 무릎은 골반 아래에 두고 네발 자세를 만듭니다. 숨을 들이쉬며 한쪽 팔을 앞으로, 반대쪽 다리를 뒤로 바닥과 나란하게 뻗습니다. 숨을 내쉬며 등을 살짝 둥글게 말고 뻗었던 팔꿈치와 무릎을 배 아래에서 맞닿게 당깁니다. 다시 들이쉬며 팔과 다리를 길게 뻗습니다. 골반이 옆으로 돌아가거나 몸이 흔들리기 쉬우니 배에 힘을 주고 천천히 움직입니다. 다리를 엉덩이보다 높이 들어 허리가 꺾이면 드는 높이를 낮춥니다. 정한 횟수를 마치면 반대쪽 팔다리로 같은 횟수를 합니다. 쉽게: 두 손은 바닥에 둔 채 다리만 뻗었다 당깁니다. 어렵게: 뻗은 자세와 당긴 자세에서 2초씩 멈춥니다.',
+    guideEn:
+        'Start on all fours on a mat with hands under shoulders and knees under hips. Breathe in and reach one arm forward and the opposite leg back, both parallel to the floor. Breathe out, round your back slightly and draw that elbow and knee together under your belly. Breathe in and reach the arm and leg long again. The pelvis tends to twist and the body wobbles, so tighten your belly and move slowly. If lifting the leg above hip height makes your lower back arch, lift it lower. After your reps, switch to the other arm and leg for the same number. Easier: Keep both hands on the floor and only extend and tuck the leg. Harder: Pause for 2 seconds in both the reach and the crunch.',
     difficulty: 2,
     core: true,
   ),
@@ -1376,8 +1550,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['삼두', '엉덩이', '코어'],
     musclesEn: ['Triceps', 'Glutes', 'Core'],
-    guideKo: '앉아서 손을 뒤에 짚고 엉덩이를 들어 올린 채 손과 발로 앞뒤로 걷습니다. 엉덩이가 바닥에 닿지 않게 합니다.',
-    guideEn: 'Sit, hands behind you, lift the hips and walk on hands and feet. Do not let the hips touch the floor.',
+    guideKo:
+        '바닥에 앉아 무릎을 세우고 발을 골반 너비로 둡니다. 두 손은 엉덩이 뒤 바닥에 짚고 손가락이 발 쪽을 향하게 합니다. 손과 발로 바닥을 밀어 엉덩이를 바닥에서 들어 올립니다. 한 손과 반대쪽 발을 함께 내딛는 식으로 앞으로 몇 걸음 걷고, 같은 방법으로 뒤로 돌아옵니다. 정한 시간 동안 숨을 참지 않고 고르게 쉽니다. 엉덩이가 처져 바닥에 닿기 쉬우니 엉덩이(대둔근)에 힘을 주어 높이를 지킵니다. 손목이나 어깨가 아프면 걸음 폭을 줄이거나 멈춥니다. 쉽게: 걷지 않고 엉덩이를 든 자세로 버팁니다. 어렵게: 엉덩이를 무릎 높이 가까이 올린 채 걷습니다.',
+    guideEn:
+        'Sit on the floor with knees bent and feet hip-width apart. Place both hands on the floor behind your hips with fingers pointing toward your feet. Push through hands and feet to lift your hips off the floor. Step one hand and the opposite foot together to walk a few steps forward, then walk back the same way. Breathe steadily for the set time and do not hold your breath. Hips tend to sag and touch the floor, so squeeze your glutes to keep them up. If your wrists or shoulders hurt, take smaller steps or stop. Easier: Do not walk and just hold the lifted position. Harder: Walk with your hips raised close to knee height.',
     difficulty: 2,
     core: true,
   ),
@@ -1391,8 +1567,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '종아리'],
     musclesEn: ['Quads', 'Glutes', 'Calves'],
-    guideKo: '무릎 높이의 튼튼한 상자나 계단 앞에 서서 팔을 휘두르며 뛰어올라 두 발로 착지합니다. 내려올 때는 뛰지 말고 걸어 내려옵니다.',
-    guideEn: 'Face a sturdy knee-high box, swing the arms and jump up landing on both feet. Step down rather than jumping down.',
+    guideKo:
+        '무릎 높이의 튼튼한 상자 앞에 한 걸음쯤 떨어져 발을 어깨너비로 벌리고 섭니다. 숨을 들이쉬며 팔을 뒤로 빼고 엉덩이를 뒤로 보내 반쯤 앉습니다. 숨을 내쉬며 팔을 앞으로 휘두르고 두 발로 바닥을 세게 밀어 뛰어오릅니다. 두 발바닥 전체가 상자 위에 올라오게 무릎을 굽혀 조용히 착지한 뒤 일어섭니다. 내려올 때는 뛰지 않고 한 발씩 걸어 내려옵니다. 착지할 때 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 지쳐서 발이 상자에 걸릴 것 같으면 멈추거나 더 낮은 상자로 바꿉니다. 쉽게: 낮은 계단이나 발판에 뛰어오르거나 한 발씩 걸어 올라갑니다. 어렵게: 상자 높이를 조금씩 올립니다.',
+    guideEn:
+        'Stand about one step away from a sturdy knee-high box with feet shoulder-width apart. Breathe in, swing your arms back and sit your hips back into a half squat. Breathe out, swing your arms forward and push hard off both feet to jump up. Land quietly with both whole feet on the box and knees bent, then stand tall. Step down one foot at a time instead of jumping down. Knees tend to cave in on landing, so keep them in line with your toes. If you are tired and might clip the box, stop or switch to a lower box. Easier: Jump onto a low step or platform, or step up one foot at a time. Harder: Raise the box height little by little.',
     difficulty: 3,
     lowerBody: true,
   ),
@@ -1406,8 +1584,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '허벅지 앞', '햄스트링'],
     musclesEn: ['Glutes', 'Quads', 'Hamstrings'],
-    guideKo: '반쯤 앉았다가 팔을 앞으로 휘두르며 앞으로 멀리 뛰고, 무릎을 굽혀 부드럽게 착지합니다.',
-    guideEn: 'Dip into a half squat, swing the arms and leap forward as far as you can, landing softly with bent knees.',
+    guideKo:
+        '앞에 넉넉한 빈 공간을 두고 발을 어깨너비로 벌려 섭니다. 숨을 들이쉬며 팔을 뒤로 빼고 엉덩이를 뒤로 보내 반쯤 앉습니다. 숨을 내쉬며 팔을 앞으로 힘껏 휘두르고 두 발로 바닥을 밀어 앞으로 멀리 뜁니다. 두 발로 동시에 착지하며 무릎과 엉덩이를 굽혀 충격을 받아냅니다. 착지할 때 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 미끄러운 바닥에서는 하지 않습니다. 무릎이나 발목이 아프면 뛰는 거리를 줄입니다. 쉽게: 절반 힘으로 짧게 뛰고 조용한 착지에 집중합니다. 어렵게: 착지하자마자 쉬지 않고 이어서 다시 뜁니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart and plenty of clear space in front of you. Breathe in, swing your arms back and sit your hips back into a half squat. Breathe out, swing your arms forward hard and push off both feet to leap as far forward as you can. Land on both feet at once and bend your knees and hips to absorb the landing. Knees tend to cave in on landing, so keep them in line with your toes. Do not do this on a slippery floor. If your knees or ankles hurt, jump a shorter distance. Easier: Jump short at half effort and focus on a quiet landing. Harder: Jump again right after landing without resting.',
     difficulty: 3,
     lowerBody: true,
   ),
@@ -1421,8 +1601,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴', '어깨', '삼두', '코어'],
     musclesEn: ['Chest', 'Shoulders', 'Triceps', 'Core'],
-    guideKo: '엉덩이를 높이 든 V자에서 시작해 머리를 바닥 가까이 스치듯 내리며 앞으로 밀어, 팔을 펴고 가슴을 든 자세로 끝냅니다. 다시 엉덩이를 올려 돌아옵니다.',
-    guideEn: 'Start in an inverted V, dive the head forward close to the floor and push through to straight arms with the chest up. Push the hips back up to return.',
+    guideKo:
+        '손을 어깨너비보다 조금 넓게 짚고 발도 넓게 벌려 엉덩이를 높이 든 ㅅ자 자세를 만듭니다. 숨을 들이쉬며 팔꿈치를 굽혀 머리와 가슴을 두 손 사이 바닥 가까이로 내립니다. 가슴이 바닥을 스치듯 앞으로 지나가게 합니다. 숨을 내쉬며 팔을 펴고 골반은 낮춘 채 가슴을 앞으로 들어 올립니다. 다시 엉덩이를 뒤로 높이 밀어 올려 처음 자세로 돌아옵니다. 끝 자세에서 어깨가 귀 쪽으로 올라가고 허리만 꺾이기 쉬우니 어깨를 내리고 엉덩이에 힘을 줍니다. 허리나 어깨가 아프면 가슴을 드는 높이를 줄입니다. 쉽게: 무릎을 바닥에 대고 같은 순서로 합니다. 어렵게: 돌아올 때도 가슴을 바닥 가까이 스치며 같은 길을 거꾸로 지나갑니다.',
+    guideEn:
+        'Place your hands slightly wider than shoulder-width and your feet wide, hips high in an inverted V. Breathe in and bend your elbows to lower your head and chest toward the floor between your hands. Let your chest skim forward just above the floor. Breathe out, straighten your arms and lift your chest forward while your hips stay low. Push your hips back up high to return to the start. Shoulders tend to shrug and the lower back takes all the bend at the top, so pull your shoulders down and squeeze your glutes. If your lower back or shoulders hurt, lift your chest less. Easier: Do the same sequence with your knees on the floor. Harder: Return along the same path in reverse, skimming your chest close to the floor.',
     difficulty: 3,
   ),
   ExerciseDef(
@@ -1435,8 +1617,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴', '삼두', '앞쪽 어깨'],
     musclesEn: ['Chest', 'Triceps', 'Front delts'],
-    guideKo: '푸시업 바닥에서 폭발적으로 밀어 손이 바닥에서 떨어지면 박수를 치고 다시 손을 짚습니다. 팔꿈치를 굽혀 착지합니다.',
-    guideEn: 'Press up explosively so the hands leave the floor, clap, and land with bent elbows.',
+    guideKo:
+        '손을 어깨너비보다 조금 넓게 짚고 머리부터 발뒤꿈치까지 일자로 만듭니다. 숨을 들이쉬며 팔꿈치를 굽혀 가슴을 바닥 가까이 내립니다. 숨을 내쉬며 바닥을 힘껏 밀어 손이 바닥에서 뜨게 합니다. 발끝은 바닥에 둔 채 가슴 아래에서 박수를 한 번 칩니다. 손을 원래 자리에 짚고 팔꿈치를 굽히며 부드럽게 내려갑니다. 팔을 편 채 착지하거나 허리가 처지기 쉬우니 팔꿈치를 살짝 굽혀 받고 배에 힘을 줍니다. 손목이나 어깨가 아프면 멈춥니다. 쉽게: 박수 없이 손만 살짝 띄우거나 무릎을 바닥에 대고 합니다. 어렵게: 발을 낮은 발판에 올리고 합니다.',
+    guideEn:
+        'Place your hands slightly wider than shoulder-width and hold a straight line from head to heels. Breathe in and bend your elbows to lower your chest close to the floor. Breathe out and push the floor away hard so your hands leave the floor. Keep your toes on the floor and clap once under your chest. Put your hands back in place and bend your elbows to lower softly. Landing on locked arms or letting the hips sag is common, so catch yourself with slightly bent elbows and a tight belly. If your wrists or shoulders hurt, stop. Easier: Skip the clap and just lift your hands slightly, or do it on your knees. Harder: Put your feet on a low platform.',
     difficulty: 4,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 160),
   ),
@@ -1450,8 +1634,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['복부', '고관절 굴곡근', '삼두'],
     musclesEn: ['Abs', 'Hip flexors', 'Triceps'],
-    guideKo: '바닥이나 의자 두 개를 손으로 짚고 팔을 편 채 다리를 앞으로 곧게 들어 몸을 L자로 버팁니다. 처음엔 무릎을 굽혀도 됩니다.',
-    guideEn: 'Hands on the floor or two chairs, arms locked, lift straight legs forward into an L and hold. Bent knees are fine at first.',
+    guideKo:
+        '다리를 앞으로 뻗고 앉아 두 손을 엉덩이 바로 옆 바닥에 짚습니다. 손가락은 앞을 향하게 하고 팔꿈치를 끝까지 폅니다. 어깨를 귀에서 멀어지게 내리며 손으로 바닥을 눌러 엉덩이를 띄웁니다. 배에 힘을 주어 두 다리를 곧게 편 채 바닥에서 들어 올리고 몸을 L자로 버팁니다. 버티는 동안 숨을 참지 않고 짧고 고르게 쉽니다. 어깨가 으쓱 올라가고 등이 굽기 쉬우니 가슴을 펴고 바닥을 계속 밀어냅니다. 손목이나 어깨가 아프면 내려와 쉽니다. 쉽게: 튼튼한 의자 두 개를 짚고 무릎을 굽혀 가슴 쪽으로 당긴 채 버팁니다. 어렵게: 다리를 골반보다 높이 들거나 버티는 시간을 늘립니다.',
+    guideEn:
+        'Sit with your legs straight in front and place both hands on the floor right beside your hips. Point your fingers forward and lock your elbows. Pull your shoulders down away from your ears and press into the floor to lift your hips. Tighten your belly, lift both straight legs off the floor and hold your body in an L. Take short, steady breaths while you hold and do not hold your breath. Shoulders tend to shrug and the back rounds, so lift your chest and keep pushing the floor away. If your wrists or shoulders hurt, come down and rest. Easier: Hold on two sturdy chairs with your knees bent and tucked toward your chest. Harder: Lift your legs above hip height or hold longer.',
     difficulty: 4,
     core: true,
   ),
@@ -1465,8 +1651,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['광배근', '가슴', '삼두', '코어'],
     musclesEn: ['Lats', 'Chest', 'Triceps', 'Core'],
-    guideKo: '폭발적인 풀업으로 가슴이 봉 위까지 올라오면 손목을 넘겨 봉 위에서 딥스로 팔을 폅니다. 풀업 10회가 되면 시도합니다.',
-    guideEn: 'An explosive pull-up brings the chest over the bar; roll the wrists over and press out like a dip. Try it once you can do ten pull-ups.',
+    guideKo:
+        '봉을 어깨너비보다 조금 넓게, 손등이 내 쪽을 보게 잡고 팔을 펴 매달립니다. 배에 힘을 주고 다리를 모아 몸이 흔들리지 않게 합니다. 숨을 내쉬며 봉을 아래로 끌어내리듯 힘껏 당겨 가슴을 봉 높이까지 올립니다. 곧바로 두 팔꿈치를 뒤에서 위로 넘기며 가슴을 봉 위로 기울입니다. 봉을 아래로 밀어 팔을 끝까지 폅니다. 숨을 들이쉬며 같은 길을 거꾸로 천천히 내려옵니다. 한쪽 팔꿈치만 먼저 넘기면 어깨와 팔꿈치에 무리가 가기 쉬우니 두 팔꿈치를 함께 넘기고, 아프면 멈춥니다. 쉽게: 가슴이 봉에 닿을 만큼 높이 당기는 턱걸이와 봉 위에서 하는 딥스를 따로 연습합니다. 어렵게: 다리 반동 없이 천천히 올라갑니다.',
+    guideEn:
+        'Grip the bar slightly wider than shoulder-width with the backs of your hands facing you and hang with straight arms. Tighten your belly and keep your legs together so your body does not swing. Breathe out and pull hard, as if dragging the bar down, until your chest reaches bar height. Right away, drive both elbows from behind to above the bar and lean your chest over it. Push the bar down until your arms are fully straight. Breathe in and lower slowly along the same path in reverse. Letting one elbow go over first can strain the shoulder and elbow, so bring both over together and stop if it hurts. Easier: Practise high pull-ups that bring your chest to the bar and dips on top of the bar separately. Harder: Go up slowly with no leg swing.',
     difficulty: 5,
   ),
   ExerciseDef(
@@ -1479,8 +1667,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '고관절 굴곡근', '심폐'],
     musclesEn: ['Quads', 'Hip flexors', 'Cardio'],
-    guideKo: '제자리에서 뛰어올라 공중에서 무릎을 가슴 쪽으로 당겼다가 발끝으로 부드럽게 착지합니다.',
-    guideEn: 'Jump straight up, pull the knees toward the chest in the air, and land softly on the balls of the feet.',
+    guideKo:
+        '발을 골반 너비로 벌리고 팔을 몸 옆에 두고 섭니다. 숨을 들이쉬며 무릎을 살짝 굽혀 앉고 팔을 뒤로 뺍니다. 숨을 내쉬며 바닥을 힘껏 밀어 위로 곧게 뛰어오릅니다. 공중에서 두 무릎을 가슴 쪽으로 빠르게 끌어올립니다. 다리를 다시 펴고 발 앞쪽부터 닿으며 무릎을 굽혀 조용히 착지합니다. 상체를 숙여 가슴을 무릎으로 가져가기 쉬우니 가슴은 세운 채 무릎을 끌어올립니다. 착지할 때 무릎이 안쪽으로 모이거나 무릎·발목이 아프면 높이를 줄이거나 멈춥니다. 쉽게: 무릎을 당기지 않고 제자리에서 낮게 뛰거나 한 번 뛸 때마다 자세를 다시 잡습니다. 어렵게: 착지하자마자 쉬지 않고 이어서 뜁니다.',
+    guideEn:
+        'Stand with feet hip-width apart and arms by your sides. Breathe in, bend your knees slightly and swing your arms back. Breathe out and push hard off the floor to jump straight up. Pull both knees quickly toward your chest in the air. Straighten your legs again, touch down on the balls of your feet and bend your knees to land quietly. It is common to fold the chest down to the knees, so keep your chest up and bring the knees to it. If your knees cave in on landing or your knees or ankles hurt, jump lower or stop. Easier: Jump low on the spot without tucking, or reset your stance after every jump. Harder: Jump again right after landing without resting.',
     difficulty: 3,
     lowerBody: true,
   ),
@@ -1494,8 +1684,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['허리(척추기립근)', '엉덩이', '뒤쪽 어깨'],
     musclesEn: ['Lower back', 'Glutes', 'Rear delts'],
-    guideKo: '엎드려 팔다리를 뻗고 팔·가슴·다리를 동시에 들어 올린 채 버팁니다. 시선은 바닥을 봅니다.',
-    guideEn: 'Lie face down, arms extended, lift arms, chest and legs together and hold. Keep the eyes on the floor.',
+    guideKo:
+        '매트에 엎드려 두 팔을 머리 위로 뻗고 다리는 골반 너비로 곧게 폅니다. 시선은 바닥을 보아 목을 길게 둡니다. 숨을 내쉬며 엉덩이(대둔근)와 허리(척추기립근)에 힘을 주어 팔·가슴·허벅지를 바닥에서 한 뼘쯤 함께 들어 올립니다. 배와 골반은 바닥에 붙인 채 버팁니다. 버티는 동안 숨을 참지 않고 고르게 쉽니다. 고개를 젖혀 앞을 보거나 너무 높이 들어 허리가 꺾이기 쉬우니 높이보다 몸을 길게 늘인다는 느낌으로 듭니다. 허리가 아프면 높이를 낮추거나 멈춥니다. 쉽게: 팔을 몸 옆에 두고 가슴만 들거나 한쪽 팔과 반대쪽 다리만 듭니다. 어렵게: 버티는 시간을 늘리거나 든 채로 팔다리를 작게 위아래로 흔듭니다.',
+    guideEn:
+        'Lie face down on a mat with both arms reaching overhead and legs straight, hip-width apart. Keep your eyes on the floor so your neck stays long. Breathe out, tighten your glutes and lower back (spinal erectors) and lift your arms, chest and thighs together about a hand-width off the floor. Keep your belly and pelvis on the floor and hold. Breathe steadily while you hold and do not hold your breath. Looking forward or lifting too high tends to pinch the lower back, so think of reaching long rather than high. If your lower back hurts, lift lower or stop. Easier: Keep your arms by your sides and lift only your chest, or lift just one arm and the opposite leg. Harder: Hold longer, or make small up-and-down flutters with arms and legs while lifted.',
     difficulty: 2,
     core: true,
   ),
@@ -1509,8 +1701,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복부', '엉덩이', '허리'],
     musclesEn: ['Abs', 'Glutes', 'Lower back'],
-    guideKo: '팔꿈치 플랭크에서 한 다리를 곧게 편 채 엉덩이 높이까지 들었다가 내립니다. 골반이 돌아가지 않게 합니다.',
-    guideEn: 'From a forearm plank, lift one straight leg to hip height and lower. Keep the pelvis level.',
+    guideKo:
+        '매트에 엎드려 팔꿈치를 어깨 바로 아래에 두고 아래팔을 바닥에 댑니다. 발끝을 세워 몸을 들고 머리부터 발뒤꿈치까지 일자로 만듭니다. 숨을 내쉬며 한쪽 다리를 곧게 편 채 엉덩이 높이까지 들어 올립니다. 숨을 들이쉬며 천천히 내리고 반대쪽 다리도 같은 횟수로 번갈아 합니다. 다리를 들 때 골반이 옆으로 돌아가거나 허리가 꺾이기 쉬우니 배와 엉덩이에 힘을 주고 엉덩이 높이까지만 듭니다. 허리가 아프거나 엉덩이가 처지면 멈추고 쉽니다. 쉽게: 무릎을 바닥에 댄 플랭크에서 한 다리씩 뒤로 뻗어 듭니다. 어렵게: 다리를 든 자세에서 2~3초 멈춥니다.',
+    guideEn:
+        'Lie face down on a mat with elbows directly under your shoulders and forearms on the floor. Tuck your toes, lift your body and make a straight line from head to heels. Breathe out and lift one straight leg up to hip height. Breathe in, lower it slowly and alternate with the other leg for the same number of reps. The pelvis tends to twist and the lower back arches as the leg lifts, so tighten your belly and glutes and lift only to hip height. If your lower back hurts or your hips sag, stop and rest. Easier: Hold the plank on your knees and reach one leg back and up at a time. Harder: Pause for 2–3 seconds with the leg lifted.',
     difficulty: 2,
     core: true,
   ),
@@ -1525,8 +1719,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['복부 전체', '고관절 굴곡근'],
     musclesEn: ['Whole abs', 'Hip flexors'],
-    guideKo: '누워 머리와 어깨를 들고 다리를 45도로 뻗은 채, 팔을 곧게 펴 위아래로 작게 흔듭니다. 5번 들이쉬고 5번 내쉬며 버팁니다.',
-    guideEn: 'Lie back with head and shoulders lifted, legs at 45°, and pump the straight arms up and down. Breathe in for five pumps, out for five.',
+    guideKo:
+        '매트에 누워 두 팔을 몸 옆에 길게 두고 손바닥이 바닥을 보게 합니다. 턱을 살짝 당겨 머리와 어깨를 바닥에서 들고 시선은 배꼽 쪽을 봅니다. 두 다리를 모아 비스듬히 위로 곧게 뻗습니다. 팔을 편 채 바닥에서 한 뼘쯤 띄워 위아래로 작고 빠르게 흔듭니다. 다섯 번 흔드는 동안 들이쉬고 다음 다섯 번 동안 내쉬기를 정한 시간 동안 이어 갑니다. 허리가 바닥에서 뜨거나 목에 힘이 들어가기 쉬우니 배에 힘을 주어 허리를 바닥에 붙입니다. 허리가 뜨면 다리를 더 높이 들고, 목이 아프면 머리를 내려놓습니다. 쉽게: 무릎을 굽혀 정강이를 바닥과 나란히 두고 합니다. 어렵게: 허리가 뜨지 않는 데까지 다리를 바닥 쪽으로 낮춥니다.',
+    guideEn:
+        'Lie on your back on a mat with both arms long by your sides, palms down. Tuck your chin slightly, lift your head and shoulders off the floor and look toward your navel. Squeeze your legs together and reach them straight up on a diagonal. Keep your arms straight, hover them about a hand-width off the floor and pump them up and down in small, quick beats. Breathe in for five pumps and out for the next five, and keep going for the set time. The lower back tends to lift and the neck tenses, so tighten your belly and press your lower back into the floor. If your back lifts, raise your legs higher; if your neck hurts, rest your head down. Easier: Bend your knees with shins parallel to the floor. Harder: Lower your legs toward the floor as far as you can without your back lifting.',
     difficulty: 2,
     core: true,
   ),
@@ -1540,8 +1736,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '햄스트링', '코어'],
     musclesEn: ['Glutes', 'Hamstrings', 'Core'],
-    guideKo: '힙브릿지 자세를 유지한 채 한 무릎씩 가슴 쪽으로 들어 올립니다. 골반이 기울지 않게 엉덩이 높이를 유지합니다.',
-    guideEn: 'Hold a glute bridge and lift one knee toward the chest at a time. Keep the hips level and high.',
+    guideKo:
+        '매트에 누워 무릎을 세우고 발을 골반 너비로 엉덩이 가까이 둡니다. 팔은 몸 옆 바닥에 두고 손바닥으로 바닥을 누릅니다. 발뒤꿈치로 바닥을 밀어 어깨부터 무릎까지 일자가 되게 엉덩이를 들어 올립니다. 숨을 내쉬며 엉덩이 높이를 지킨 채 한쪽 무릎을 굽힌 그대로 가슴 쪽으로 들어 올립니다. 숨을 들이쉬며 발을 내려놓고 반대쪽 무릎도 같은 횟수로 번갈아 듭니다. 발을 뗄 때 골반이 한쪽으로 기울거나 엉덩이가 내려가기 쉬우니 딛고 있는 쪽 엉덩이(대둔근)에 힘을 주고 천천히 듭니다. 허리가 꺾이거나 허벅지 뒤(햄스트링)에 쥐가 나면 엉덩이를 조금 낮추거나 쉽니다. 쉽게: 발을 바닥에서 살짝만 뗐다 놓습니다. 어렵게: 무릎을 든 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Lie on your back on a mat with knees bent and feet hip-width apart, close to your hips. Rest your arms on the floor by your sides and press your palms down. Push through your heels and lift your hips until shoulders, hips and knees form a straight line. Breathe out, keep your hips at that height and lift one knee, still bent, toward your chest. Breathe in, set the foot down and alternate with the other knee for the same number of reps. The pelvis tends to tilt and the hips drop as a foot leaves the floor, so squeeze the glute of the standing leg and lift slowly. If your lower back arches or the back of your thigh (hamstring) cramps, lower your hips a little or rest. Easier: Lift each foot just slightly off the floor and set it back. Harder: Pause for 2 seconds with the knee lifted.',
     difficulty: 2,
     lowerBody: true,
   ),
@@ -1555,8 +1753,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.time,
     musclesKo: ['복부 아래쪽', '고관절 굴곡근'],
     musclesEn: ['Lower abs', 'Hip flexors'],
-    guideKo: '누워 무릎을 90도로 들어 정강이가 바닥과 평행한 자세를 유지합니다. 허리가 바닥에서 뜨지 않게 버팁니다.',
-    guideEn: 'Lie back with knees at 90° and shins parallel to the floor. Hold with the lower back pressed down.',
+    guideKo:
+        '매트에 누워 무릎을 세우고 두 손으로 머리 뒤를 가볍게 받칩니다. 배에 힘을 주어 허리를 바닥에 붙입니다. 한 다리씩 들어 올려 무릎이 골반 바로 위에 오게 합니다. 무릎을 직각으로 굽혀 정강이가 바닥과 나란한 자세로 버팁니다. 버티는 동안 숨을 참지 않고 고르게 쉽니다. 무릎이 가슴 쪽으로 당겨지거나 허리가 바닥에서 뜨기 쉬우니 무릎을 골반 위에 두고 배꼽을 바닥 쪽으로 누릅니다. 허리가 계속 뜨거나 아프면 발을 내려놓고 쉽니다. 쉽게: 한 발은 바닥에 둔 채 한 다리씩 번갈아 들고 버팁니다. 어렵게: 허리를 붙인 채 한 발씩 번갈아 내려 발끝으로 바닥을 살짝 찍고 돌아옵니다.',
+    guideEn:
+        'Lie on your back on a mat with knees bent and both hands lightly supporting the back of your head. Tighten your belly and press your lower back into the floor. Lift one leg at a time until your knees are directly above your hips. Bend your knees to a right angle with shins parallel to the floor and hold. Breathe steadily while you hold and do not hold your breath. Knees tend to drift toward the chest or the lower back lifts off the floor, so keep your knees over your hips and press your navel down. If your back keeps lifting or hurts, put your feet down and rest. Easier: Keep one foot on the floor and hold one leg up at a time. Harder: With your back pressed down, lower one foot at a time to tap the toes on the floor and return.',
     difficulty: 1,
     core: true,
   ),
@@ -1572,8 +1772,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['광배근', '등 중앙', '뒤쪽 어깨', '이두'],
     musclesEn: ['Lats', 'Mid back', 'Rear delts', 'Biceps'],
-    guideKo: '상체를 45도 숙이고 등을 편 채 양손 덤벨을 옆구리까지 당겨 올립니다. 팔꿈치가 등 뒤로 지나가게 하고 천천히 내립니다.',
-    guideEn: 'Hinge to 45° with a flat back and row both dumbbells to the ribs, elbows passing behind the torso. Lower slowly.',
+    guideKo:
+        '양손에 덤벨을 들고 발을 골반 너비로 벌려 섭니다. 무릎을 살짝 굽히고 엉덩이를 뒤로 빼며 등을 편 채 상체를 45도쯤 숙입니다. 손바닥이 서로 마주 보게 덤벨을 잡고 팔을 어깨 아래로 늘어뜨립니다. 숨을 내쉬며 팔꿈치를 몸 가까이 붙여 뒤로 당기고 덤벨을 옆구리까지 끌어올립니다. 위에서 날개뼈(견갑골)를 등 가운데로 모은 뒤 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내립니다. 상체를 들썩여 반동으로 당기거나 등이 둥글게 말리기 쉬우니 무게를 줄이고 상체 각도를 고정합니다. 허리가 아프면 멈춥니다. 쉽게: 한 손으로 의자를 짚고 한 팔씩 당기며 반대쪽도 같은 횟수로 합니다. 어렵게: 위에서 2초 멈추거나 덤벨 무게를 올립니다.',
+    guideEn:
+        'Hold a dumbbell in each hand and stand with feet hip-width apart. Bend your knees slightly, push your hips back and lean your torso forward to about 45° with a flat back. Grip the dumbbells with palms facing each other and let your arms hang under your shoulders. Breathe out, pull your elbows back close to your body and row the dumbbells up to your ribs. Squeeze your shoulder blades together at the top, then breathe in and lower slowly until your arms are straight. Jerking the torso for momentum or rounding the back is common, so use less weight and keep your torso angle fixed. If your lower back hurts, stop. Easier: Support one hand on a chair and row one arm at a time, same reps on each side. Harder: Pause for 2 seconds at the top or use heavier dumbbells.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 90, upAngle: 160),
   ),
@@ -1588,8 +1790,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['앞쪽·옆쪽 어깨', '삼두'],
     musclesEn: ['Front & side delts', 'Triceps'],
-    guideKo: '손바닥이 얼굴을 향하게 덤벨을 가슴 앞에 들고, 밀어 올리며 손바닥을 앞으로 돌려 머리 위에서 팔을 폅니다. 내리며 다시 돌려 돌아옵니다.',
-    guideEn: 'Start with palms facing you at chest height; press up while rotating the palms forward to lock out overhead, and reverse on the way down.',
+    guideKo:
+        '발을 어깨너비로 벌리고 서서 배와 엉덩이에 힘을 줍니다. 덤벨을 가슴 위쪽 높이에 들고 손바닥이 얼굴을 향하게, 팔꿈치는 몸 앞에 둡니다. 숨을 내쉬며 팔꿈치를 옆으로 벌리면서 손바닥을 앞으로 돌려 덤벨을 밀어 올립니다. 귀 높이를 지나 머리 위에서 팔을 끝까지 폅니다. 숨을 들이쉬며 손바닥을 다시 얼굴 쪽으로 돌리면서 같은 길로 가슴 앞까지 내립니다. 밀어 올릴 때 허리가 뒤로 꺾이기 쉬우니 갈비뼈를 내리고 배에 힘을 줍니다. 어깨가 집히듯 아프면 무게를 줄이거나 멈춥니다. 쉽게: 등받이가 있는 의자에 앉아 가벼운 덤벨로 합니다. 어렵게: 3초에 걸쳐 천천히 내리거나 덤벨 무게를 올립니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart and tighten your belly and glutes. Hold the dumbbells at upper-chest height with palms facing your face and elbows in front of your body. Breathe out, open your elbows out to the sides while turning your palms forward and press the dumbbells up. Pass ear height and straighten your arms fully overhead. Breathe in and lower along the same path to your chest, turning your palms back toward your face. The lower back tends to arch as you press, so pull your ribs down and keep your belly tight. If you feel a pinching pain in your shoulders, use less weight or stop. Easier: Sit on a chair with a backrest and use light dumbbells. Harder: Take 3 seconds to lower or use heavier dumbbells.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 160),
   ),
@@ -1604,8 +1808,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['가슴', '앞쪽 어깨'],
     musclesEn: ['Chest', 'Front delts'],
-    guideKo: '바닥에 누워 덤벨을 가슴 위에서 팔꿈치를 살짝 굽힌 채 양옆으로 벌렸다가 가슴을 모으듯 다시 위에서 모읍니다.',
-    guideEn: 'Lie on the floor, dumbbells over the chest with soft elbows; open the arms wide, then squeeze the chest to bring them back together.',
+    guideKo:
+        '바닥에 누워 무릎을 세우고 발바닥을 바닥에 붙입니다. 덤벨을 양손에 들고 손바닥이 마주 보게 가슴 위로 뻗으며 팔꿈치는 살짝 굽힙니다. 숨을 들이쉬며 팔꿈치 각도를 그대로 둔 채 팔을 양옆으로 크게 벌려 위팔이 바닥에 가볍게 닿을 때까지 내립니다. 숨을 내쉬며 가슴(대흉근)을 모으는 느낌으로 큰 나무를 안듯 덤벨을 가슴 위로 되돌립니다. 내려갈 때 팔꿈치가 점점 접히면 프레스가 되니 팔꿈치 각도를 처음 그대로 지킵니다. 팔을 바닥에 툭 떨어뜨리지 말고 천천히 내려놓습니다. 어깨 앞쪽이 아프면 벌리는 범위를 줄이거나 무게를 낮춥니다. 쉽게: 더 가벼운 덤벨로 팔꿈치를 조금 더 굽혀서 합니다. 어렵게: 3초에 걸쳐 천천히 내리거나 위에서 1초 동안 가슴을 조입니다.',
+    guideEn:
+        'Lie on the floor with knees bent and feet flat. Hold a dumbbell in each hand over your chest, palms facing each other, elbows slightly bent. Breathe in and open your arms wide to the sides, keeping the same elbow angle, until your upper arms lightly touch the floor. Breathe out and squeeze your chest (pecs) to bring the dumbbells back over your chest, as if hugging a big tree. If your elbows bend more on the way down, it turns into a press, so keep the elbow angle fixed. Lower your arms slowly instead of dropping them onto the floor. If the front of your shoulder hurts, open less wide or use lighter weights. Easier: Use lighter dumbbells and bend your elbows a little more. Harder: Take 3 seconds to lower, or squeeze your chest for 1 second at the top.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -1617,10 +1823,12 @@ const List<ExerciseDef> kExercises = [
     nameEn: 'Dumbbell pullover',
     equipment: Equipment.dumbbell,
     countMode: CountMode.reps,
-    musclesKo: ['광배근', '가슴', '삼두'],
-    musclesEn: ['Lats', 'Chest', 'Triceps'],
-    guideKo: '누워 덤벨 하나를 두 손으로 가슴 위에 들고, 팔을 살짝 굽힌 채 머리 뒤로 내렸다가 가슴 위로 되돌립니다. 갈비뼈가 들리지 않게 합니다.',
-    guideEn: 'Lie back holding one dumbbell over the chest with both hands; with soft elbows lower it behind the head and pull it back over the chest. Keep the ribs down.',
+    musclesKo: ['가슴', '광배근', '삼두'],
+    musclesEn: ['Chest', 'Lats', 'Triceps'],
+    guideKo:
+        '바닥에 누워 무릎을 세우고 발바닥을 바닥에 붙입니다. 덤벨 하나를 두 손으로 감싸 쥐고 가슴 위로 들며 팔꿈치는 살짝 굽힙니다. 숨을 들이쉬며 팔꿈치 각도를 그대로 둔 채 덤벨을 머리 뒤로 반원을 그리며 바닥 가까이까지 내립니다. 숨을 내쉬며 겨드랑이 아래 옆등(광배근)과 가슴으로 당겨 덤벨을 가슴 위로 되돌립니다. 내릴 때 갈비뼈가 들리고 허리가 뜨기 쉬우니 배에 힘을 주어 허리를 바닥 쪽으로 누릅니다. 팔꿈치가 많이 접히면 팔 뒤쪽(삼두) 운동이 되니 팔꿈치 각도를 고정합니다. 어깨가 찝히거나 아프면 내리는 범위를 줄입니다. 쉽게: 가벼운 덤벨로 정수리 위까지만 내립니다. 어렵게: 벤치에 등을 대고 누워 더 깊이 내리거나 3초에 걸쳐 천천히 내립니다.',
+    guideEn:
+        'Lie on the floor with knees bent and feet flat. Hold one dumbbell with both hands over your chest, elbows slightly bent. Breathe in and, keeping the same elbow angle, lower the dumbbell in an arc behind your head until it is close to the floor. Breathe out and pull with the side of your back under the armpits (lats) and your chest to bring it back over the chest. Ribs tend to flare and the lower back lifts on the way down, so brace your abs and press your lower back toward the floor. If your elbows bend a lot, it becomes a triceps exercise, so keep the elbow angle fixed. If your shoulders pinch or hurt, shorten the range. Easier: Use a light dumbbell and stop when it is above the top of your head. Harder: Lie back on a bench to go deeper, or take 3 seconds to lower.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -1634,8 +1842,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '허벅지 안쪽', '햄스트링', '허리'],
     musclesEn: ['Glutes', 'Inner thighs', 'Hamstrings', 'Lower back'],
-    guideKo: '발을 넓게 벌리고 발끝을 바깥으로 둔 채 두 손으로 덤벨 하나를 다리 사이에서 잡습니다. 등을 편 채 엉덩이를 밀어 일어섭니다.',
-    guideEn: 'Wide stance, toes out, one dumbbell held between the legs with both hands. Flat back, drive the hips forward to stand.',
+    guideKo:
+        '발을 어깨너비보다 훨씬 넓게 벌리고 발끝을 바깥으로 돌립니다. 덤벨 하나를 두 발 사이 바닥에 두고 엉덩이를 낮춰 두 손으로 잡습니다. 가슴을 펴고 등을 곧게 만든 뒤 숨을 내쉬며 발바닥으로 바닥을 밀어 일어섭니다. 다 일어서면 엉덩이(대둔근)를 조여 골반을 폅니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 무릎을 굽혀 덤벨을 다리 사이로 바닥 가까이 내립니다. 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 등이 둥글게 말리면 그 깊이에서 멈춥니다. 쉽게: 덤벨을 낮은 받침 위에 올려 덜 내려갑니다. 어렵게: 더 무거운 덤벨을 쓰거나 3초에 걸쳐 내려갑니다.',
+    guideEn:
+        'Stand with feet much wider than shoulder-width, toes turned out. Put one dumbbell on the floor between your feet, lower your hips and grip it with both hands. Lift your chest and flatten your back, then breathe out and push the floor away to stand. At the top, squeeze your glutes to bring your hips fully forward. Breathe in, push your hips back and bend your knees to lower the dumbbell between your legs close to the floor. Knees tend to cave in, so press them out in line with your toes. If your back starts to round, stop at that depth. Easier: Set the dumbbell on a low block so you lower less. Harder: Use a heavier dumbbell or take 3 seconds to lower.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -1651,8 +1861,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '코어'],
     musclesEn: ['Quads', 'Glutes', 'Core'],
-    guideKo: '덤벨을 가슴 앞에 세워 들고 런지를 합니다. 상체가 앞으로 쏠리지 않게 팔꿈치를 몸에 붙입니다.',
-    guideEn: 'Hold a dumbbell upright at the chest and lunge. Keep the elbows tucked so the torso stays upright.',
+    guideKo:
+        '덤벨 하나를 세로로 세워 두 손으로 윗머리를 받쳐 가슴 앞에 붙이고 섭니다. 숨을 들이쉬며 한 발을 크게 앞으로 내딛고 뒤 무릎이 바닥 바로 위에 올 때까지 두 무릎을 굽힙니다. 숨을 내쉬며 앞발 발바닥 전체로 바닥을 밀어 처음 자리로 돌아옵니다. 상체가 앞으로 쏠리기 쉬우니 팔꿈치를 옆구리에 붙이고 가슴을 세웁니다. 앞 무릎이 안쪽으로 무너지지 않게 무릎을 발끝과 같은 방향으로 둡니다. 무릎이 아프면 내려가는 깊이를 줄입니다. 한쪽을 마치면 반대쪽 다리도 같은 횟수로 합니다. 쉽게: 덤벨 없이 하거나 발을 뒤로 빼는 런지로 바꿉니다. 어렵게: 내려간 자세에서 2초 멈추거나 더 무거운 덤벨을 듭니다.',
+    guideEn:
+        'Stand holding one dumbbell upright at your chest, both hands cupping the top end. Breathe in, take a big step forward and bend both knees until the back knee is just above the floor. Breathe out and push through the whole front foot to return to the start. The torso tends to tip forward, so tuck your elbows to your sides and keep your chest up. Keep the front knee in line with your toes so it does not cave in. If your knees hurt, lower less deep. After one side, do the same number of reps with the other leg. Easier: Do it without a dumbbell, or step backward into the lunge instead. Harder: Pause for 2 seconds at the bottom or hold a heavier dumbbell.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -1668,8 +1880,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '햄스트링', '어깨', '전신'],
     musclesEn: ['Glutes', 'Hamstrings', 'Shoulders', 'Full body'],
-    guideKo: '덤벨을 다리 사이 바닥에 두고 한 손으로 잡아 엉덩이를 펴는 힘으로 한 번에 머리 위까지 끌어올립니다. 팔로 드는 게 아니라 다리로 던집니다.',
-    guideEn: 'Dumbbell on the floor between the feet; grip with one hand and use the hip drive to pull it overhead in one motion. The legs throw it, the arm just guides.',
+    guideKo:
+        '발을 어깨너비보다 조금 넓게 벌리고 앉아 두 발 사이 바닥의 덤벨을 한 손으로 잡고 등을 곧게 폅니다. 숨을 내쉬며 다리와 엉덩이를 힘차게 펴서 덤벨을 몸 가까이 수직으로 끌어올립니다. 덤벨이 가슴 높이를 지날 때 팔꿈치를 높이 들었다가 손을 뒤집어 머리 위에서 팔을 곧게 펴 받습니다. 숨을 들이쉬며 덤벨을 몸 가까이 천천히 내려 바닥으로 되돌립니다. 팔 힘으로만 들기 쉬우니 다리와 엉덩이를 펴는 힘으로 덤벨을 띄웁니다. 등이 말리거나 머리 위에서 팔이 흔들리면 무게를 낮춥니다. 한쪽을 마치면 반대쪽 팔도 같은 횟수로 합니다. 쉽게: 가벼운 덤벨을 무릎 높이에서 시작해 올립니다. 어렵게: 무게를 올리거나 바닥에 내려놓지 않고 이어서 합니다.',
+    guideEn:
+        'Stand with feet a bit wider than shoulder-width, squat down, grip the dumbbell on the floor between your feet with one hand and flatten your back. Breathe out and drive your legs and hips straight to pull the dumbbell straight up close to your body. As it passes chest height, lift your elbow high, then flip your hand under and catch it overhead with a straight arm. Breathe in and lower the dumbbell slowly, close to your body, back to the floor. It is easy to lift with the arm only, so let the leg and hip drive float the dumbbell. If your back rounds or the arm wobbles overhead, use a lighter weight. After one side, do the same number of reps with the other arm. Easier: Use a light dumbbell and start from knee height. Harder: Go heavier, or link the reps without setting the dumbbell down.',
     difficulty: 4,
     lowerBody: true,
   ),
@@ -1685,8 +1899,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '햄스트링', '등', '전완'],
     musclesEn: ['Glutes', 'Hamstrings', 'Back', 'Forearms'],
-    guideKo: '스윙처럼 다리 사이에서 케틀벨을 당겨 올리되, 팔꿈치를 몸에 붙이고 손을 뒤집어 어깨 앞 랙 자세로 받습니다. 케틀벨이 팔을 치지 않게 부드럽게 돌립니다.',
-    guideEn: 'Swing the bell up from between the legs, keep the elbow close and roll the hand so the bell lands softly in the rack at the shoulder.',
+    guideKo:
+        '발을 어깨너비보다 조금 넓게 벌리고 엉덩이를 뒤로 빼며 상체를 숙여 한 손으로 케틀벨을 다리 사이에 늘어뜨립니다. 숨을 내쉬며 엉덩이를 앞으로 힘차게 펴서 케틀벨을 몸 가까이 띄워 올립니다. 팔꿈치를 옆구리에 붙인 채 손을 손잡이 안으로 돌려 넣어 케틀벨을 어깨 앞 아래팔 바깥쪽에 부드럽게 얹습니다. 숨을 들이쉬며 케틀벨을 몸 가까이 내려 다시 다리 사이로 보냅니다. 케틀벨이 몸에서 멀리 돌면 아래팔을 세게 치니 옷 지퍼를 올리듯 몸에 붙여 올립니다. 등이 둥글게 말리거나 손목이 뒤로 꺾이면 무게를 낮춥니다. 한쪽을 마치면 반대쪽 팔도 같은 횟수로 합니다. 쉽게: 가벼운 케틀벨로 허벅지 높이에서 시작해 받는 동작만 연습합니다. 어렵게: 받은 뒤 머리 위로 밀어 올리는 동작을 잇거나 양손에 하나씩 듭니다.',
+    guideEn:
+        'Stand with feet a bit wider than shoulder-width, push your hips back, lean forward and let the kettlebell hang between your legs in one hand. Breathe out and snap your hips forward to float the bell up close to your body. Keep your elbow against your side and slide your hand around the handle so the bell lands softly on the outside of your forearm in front of the shoulder. Breathe in and drop the bell close to your body back between your legs. If the bell swings far from your body it bangs the forearm, so pull it up close like zipping a jacket. If your back rounds or your wrist bends back, use a lighter bell. After one side, do the same number of reps with the other arm. Easier: Use a light bell, start from thigh height and practise only the catch. Harder: Add an overhead press after the catch, or use a bell in each hand.',
     difficulty: 3,
     lowerBody: true,
   ),
@@ -1701,8 +1917,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '햄스트링', '어깨', '등'],
     musclesEn: ['Glutes', 'Hamstrings', 'Shoulders', 'Back'],
-    guideKo: '한 팔 스윙의 힘으로 케틀벨을 머리 위까지 한 번에 올리고, 정점에서 손을 돌려 추가 손등 위에 얹히게 받습니다.',
-    guideEn: 'A one-arm swing carries the bell overhead in one movement; punch the hand through at the top so the bell settles on the back of the wrist.',
+    guideKo:
+        '발을 어깨너비보다 조금 넓게 벌리고 엉덩이를 뒤로 빼며 상체를 숙여 한 손으로 케틀벨을 다리 사이 뒤로 보냅니다. 숨을 내쉬며 엉덩이를 앞으로 힘차게 펴서 케틀벨을 몸 가까이 위로 띄웁니다. 케틀벨이 얼굴 높이를 지날 때 손을 위로 찔러 넣듯 뻗어 머리 위에서 팔을 곧게 펴고 케틀벨을 손목 뒤에 얹습니다. 숨을 들이쉬며 케틀벨을 몸 가까이 떨어뜨려 다시 다리 사이 뒤로 보냅니다. 케틀벨이 크게 원을 그리며 넘어오면 아래팔을 세게 치니 몸 가까이 끌어올려 손을 빠르게 뻗습니다. 머리 위에서 어깨가 아프거나 허리가 젖혀지면 멈추고 무게를 낮춥니다. 한쪽을 마치면 반대쪽 팔도 같은 횟수로 합니다. 쉽게: 한 손 스윙과 클린을 먼저 익히고 가벼운 케틀벨로 합니다. 어렵게: 무게를 올리거나 정해진 시간 동안 쉬지 않고 이어서 합니다.',
+    guideEn:
+        'Stand with feet a bit wider than shoulder-width, push your hips back, lean forward and hike the kettlebell back between your legs with one hand. Breathe out and snap your hips forward to float the bell up close to your body. As it passes face height, punch your hand up through the handle, lock your arm out overhead and let the bell rest on the back of your wrist. Breathe in and let the bell drop close to your body back between your legs. If the bell flips over in a big arc it bangs the forearm, so pull it up close and punch your hand through fast. If your shoulder hurts overhead or your lower back arches, stop and use a lighter bell. After one side, do the same number of reps with the other arm. Easier: Learn the one-arm swing and the clean first, and use a light bell. Harder: Go heavier, or keep going without rest for a set time.',
     difficulty: 4,
     lowerBody: true,
   ),
@@ -1717,8 +1935,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['코어', '어깨', '엉덩이', '전신'],
     musclesEn: ['Core', 'Shoulders', 'Glutes', 'Full body'],
-    guideKo: '누워 한 팔로 케틀벨을 천장으로 든 채 팔꿈치→손→무릎 순서로 일어나 서고, 같은 순서를 거꾸로 밟아 눕습니다. 케틀벨은 항상 천장을 향합니다.',
-    guideEn: 'Lying down with the bell pressed to the ceiling, rise to the elbow, the hand, a knee and then standing; reverse the steps to lie back down. The bell always points up.',
+    guideKo:
+        '바닥에 누워 한 손으로 케틀벨을 천장 쪽으로 곧게 들고 같은 쪽 무릎을 세웁니다. 시선을 케틀벨에 두고 반대쪽 팔꿈치, 손 순서로 바닥을 짚으며 상체를 일으킵니다. 엉덩이를 들어 편 다리를 몸 아래로 빼 무릎을 꿇은 뒤 상체를 세워 일어섭니다. 같은 순서를 거꾸로 밟아 천천히 누운 뒤 반대쪽 팔로도 같은 횟수를 합니다. 숨은 참지 않고 단계마다 고르게 쉽니다. 서두르면 케틀벨 든 팔이 기울기 쉬우니 단계마다 잠깐 멈춰 팔을 바닥과 수직으로 세웁니다. 어깨나 손목이 불안하면 바로 내려놓고 무게를 낮춥니다. 쉽게: 케틀벨 없이 주먹 위에 신발을 올려 떨어뜨리지 않게 연습합니다. 어렵게: 무게를 올리거나 단계마다 2초씩 멈춥니다.',
+    guideEn:
+        'Lie on your back, press the kettlebell straight toward the ceiling with one hand and bend the knee on the same side. Keep your eyes on the bell and rise onto the opposite elbow, then onto that hand. Lift your hips, sweep the straight leg under you to kneel, then bring your torso upright and stand. Reverse the same steps to lie back down slowly, then do the same number of reps with the other arm. Do not hold your breath; breathe evenly at each step. Rushing makes the bell arm tilt, so pause briefly at each step and keep the arm vertical. If your shoulder or wrist feels unstable, set the bell down at once and use a lighter one. Easier: Practise without a bell, balancing a shoe on your fist. Harder: Go heavier or pause for 2 seconds at each step.',
     difficulty: 4,
     core: true,
   ),
@@ -1733,8 +1953,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['어깨', '코어', '삼두'],
     musclesEn: ['Shoulders', 'Core', 'Triceps'],
-    guideKo: '케틀벨을 뒤집어 두 손으로 잡고 머리 주위로 천천히 원을 그립니다. 팔꿈치를 최대한 몸에 가깝게 유지하고 방향을 번갈아 합니다.',
-    guideEn: 'Hold the bell upside down with both hands and circle it slowly around the head, elbows tucked. Alternate directions.',
+    guideKo:
+        '발을 어깨너비로 벌리고 서서 케틀벨을 거꾸로 뒤집어 손잡이 양옆을 두 손으로 잡아 가슴 앞에 둡니다. 케틀벨을 한쪽 귀 옆으로 올려 머리 뒤를 지나 반대쪽 귀 옆으로 돌린 뒤 가슴 앞으로 되돌립니다. 팔꿈치는 머리 가까이 붙이고 케틀벨이 머리에 스치듯 가깝게 돌립니다. 숨은 참지 않고 한 바퀴에 한 번씩 고르게 쉽니다. 머리나 몸통이 케틀벨을 따라 같이 돌기 쉬우니 배와 엉덩이에 힘을 주어 몸통을 고정합니다. 허리가 뒤로 젖혀지거나 어깨가 아프면 원을 작게 그리거나 무게를 낮춥니다. 한 방향을 마치면 반대 방향으로도 같은 횟수를 돕니다. 쉽게: 가벼운 케틀벨로 천천히 돕니다. 어렵게: 한쪽 무릎을 꿇은 자세로 하거나 무게를 올립니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart, turn the kettlebell upside down and hold the sides of the handle with both hands at your chest. Lift the bell beside one ear, pass it behind your head to the other ear, then bring it back to your chest. Keep your elbows close to your head and circle the bell as if it brushes your hair. Do not hold your breath; take one even breath per circle. The head and torso tend to follow the bell, so tighten your abs and glutes to keep your torso still. If your lower back arches or your shoulders hurt, make a smaller circle or use a lighter bell. After one direction, do the same number of circles the other way. Easier: Circle slowly with a light bell. Harder: Do it half-kneeling or use a heavier bell.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -1748,8 +1970,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복사근', '어깨', '햄스트링'],
     musclesEn: ['Obliques', 'Shoulders', 'Hamstrings'],
-    guideKo: '한 팔로 케틀벨을 머리 위에 든 채 엉덩이를 옆으로 밀며 반대쪽 손을 다리 안쪽을 따라 바닥까지 내립니다. 시선은 계속 케틀벨을 봅니다.',
-    guideEn: 'Bell locked out overhead in one hand; push the hips sideways and slide the other hand down the inside of the leg toward the floor. Keep your eyes on the bell.',
+    guideKo:
+        '발을 어깨너비보다 넓게 벌려 두 발끝을 케틀벨 반대쪽으로 비스듬히 돌리고, 한 손으로 케틀벨을 머리 위로 곧게 들어 시선을 케틀벨에 둡니다. 숨을 들이쉬며 엉덩이를 케틀벨 쪽 뒤로 밀고 상체를 반대쪽으로 숙여 빈손을 다리 안쪽을 따라 정강이나 발목까지 내립니다. 숨을 내쉬며 옆구리(복사근)와 엉덩이 힘으로 상체를 세워 돌아옵니다. 케틀벨 든 팔이 앞이나 옆으로 기울기 쉬우니 내려가는 내내 팔을 바닥과 수직으로 둡니다. 허리를 둥글게 말아 내려가지 말고 등이 펴지는 깊이까지만 숙입니다. 어깨가 불안하거나 허리가 아프면 멈추고 무게를 낮춥니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 케틀벨 없이 팔만 들고 하거나 빈손을 무릎까지만 내립니다. 어렵게: 무게를 올리거나 빈손이 바닥에 닿을 때까지 내려갑니다.',
+    guideEn:
+        'Stand with feet wider than shoulder-width and turn both toes diagonally away from the bell side, then press the kettlebell straight overhead with one hand and look at it. Breathe in, push your hips back toward the bell side and lean your torso the other way, sliding your free hand down the inside of the leg to the shin or ankle. Breathe out and use your side abs (obliques) and glutes to stand back up. The bell arm tends to tilt forward or sideways, so keep it vertical the whole way. Do not round your back to get lower; lean only as far as your back stays flat. If your shoulder feels unstable or your lower back hurts, stop and use a lighter bell. After one side, do the same number of reps on the other side. Easier: Do it with no bell and just the arm raised, or slide the free hand only to the knee. Harder: Go heavier or lower until the free hand touches the floor.',
     difficulty: 3,
     core: true,
   ),
@@ -1765,8 +1989,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '밴드를 뒤쪽 낮은 곳에 고정하고 등지고 서서 다리 사이로 잡습니다. 엉덩이를 뒤로 빼며 숙였다가 엉덩이를 조이며 일어섭니다.',
-    guideEn: 'Anchor the band low behind you and hold it between the legs. Hinge the hips back, then squeeze the glutes to stand tall.',
+    guideKo:
+        '밴드를 등 뒤 낮은 곳(발목에서 무릎 높이)에 단단히 고정합니다. 고정한 곳을 등지고 서서 다리 사이로 밴드를 두 손으로 잡고 밴드가 팽팽해질 때까지 앞으로 걸어 나옵니다. 발을 어깨너비보다 조금 넓게 벌리고 무릎을 살짝 굽힙니다. 숨을 들이쉬며 등을 편 채 엉덩이를 뒤로 빼고 손이 다리 사이 뒤로 끌려가게 상체를 숙입니다. 숨을 내쉬며 엉덩이(대둔근)를 조여 골반을 앞으로 밀고 똑바로 섭니다. 팔로 밴드를 당기기 쉬우니 팔은 편 채 줄처럼 두고 엉덩이 힘으로만 일어섭니다. 허리가 둥글게 말리거나 아프면 숙이는 범위를 줄입니다. 쉽게: 더 약한 밴드를 쓰거나 고정한 곳에 가까이 섭니다. 어렵게: 더 멀리 서거나 일어선 자세에서 엉덩이를 2초 조입니다.',
+    guideEn:
+        'Anchor the band firmly at a low point behind you (ankle to knee height). Face away from the anchor, hold the band with both hands between your legs and walk forward until it is taut. Set your feet a bit wider than shoulder-width and bend your knees slightly. Breathe in, keep your back flat and push your hips back so your hands are pulled back between your legs. Breathe out, squeeze your glutes to drive your hips forward and stand tall. It is easy to pull with the arms, so keep them straight like ropes and stand up with the hips only. If your back rounds or hurts, hinge less deep. Easier: Use a lighter band or stand closer to the anchor. Harder: Stand farther away or squeeze your glutes for 2 seconds at the top.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -1782,8 +2008,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복사근', '복부'],
     musclesEn: ['Obliques', 'Abs'],
-    guideKo: '밴드를 높은 곳에 고정하고 옆으로 서서 두 손으로 잡아 반대쪽 무릎 방향으로 대각선으로 당깁니다. 팔이 아니라 몸통을 돌립니다.',
-    guideEn: 'Anchor the band high, stand side-on and pull it diagonally down toward the opposite knee. Turn the torso, not just the arms.',
+    guideKo:
+        '밴드를 머리보다 높은 곳에 단단히 고정하고 고정한 곳이 옆에 오게 섭니다. 발을 어깨너비보다 조금 넓게 벌리고 두 손을 모아 고정한 쪽 어깨 위에서 밴드를 잡습니다. 숨을 내쉬며 팔을 거의 편 채 몸통을 돌려 밴드를 반대쪽 무릎 바깥까지 대각선으로 당겨 내립니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 처음 자리로 돌아옵니다. 팔만 휘두르기 쉬우니 가슴과 배꼽이 손을 따라 함께 돌게 합니다. 허리가 아프면 도는 범위를 줄이고 더 약한 밴드로 바꿉니다. 한쪽을 마치면 반대쪽으로 돌아서서 같은 횟수로 합니다. 쉽게: 약한 밴드로 가슴 높이까지만 당깁니다. 어렵게: 더 멀리 서서 밴드를 팽팽하게 하거나 내려간 자세에서 1초 멈춥니다.',
+    guideEn:
+        'Anchor the band firmly above head height and stand side-on to the anchor. Set your feet a bit wider than shoulder-width and hold the band with both hands together above the shoulder nearer the anchor. Breathe out and, with arms nearly straight, turn your torso to pull the band diagonally down to the outside of the opposite knee. Breathe in and return slowly to the start without letting the band yank you back. It is easy to swing only the arms, so let your chest and belly button turn with your hands. If your lower back hurts, turn less far and switch to a lighter band. After one side, face the other way and do the same number of reps. Easier: Use a light band and pull only to chest height. Harder: Stand farther away to tighten the band, or pause for 1 second at the bottom.',
     difficulty: 2,
     core: true,
   ),
@@ -1798,8 +2026,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆쪽 어깨', '승모근 상부'],
     musclesEn: ['Side delts', 'Upper traps'],
-    guideKo: '밴드를 밟고 양손을 몸 앞에 모아 잡은 채 팔꿈치를 옆으로 높이 들어 손을 가슴 높이까지 끌어올립니다.',
-    guideEn: 'Stand on the band, hands together in front, and lead with the elbows out to the sides to pull the hands up to chest height.',
+    guideKo:
+        '밴드 가운데를 두 발로 밟고 발을 골반 너비로 섭니다. 손등이 앞을 보게 밴드를 어깨너비로 잡고 허벅지 앞에 둡니다. 숨을 내쉬며 팔꿈치를 양옆으로 벌려 올리며 손을 몸 가까이 가슴 위쪽까지 끌어올립니다. 팔꿈치가 어깨 높이에 오면 멈춥니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 내립니다. 손목이 팔꿈치보다 높이 올라가기 쉬우니 팔꿈치가 손보다 먼저 올라가게 합니다. 어깨가 찝히는 느낌이 들면 손 간격을 넓히고 올리는 높이를 낮춥니다. 쉽게: 밴드를 길게 잡아 저항을 줄입니다. 어렵게: 밴드를 짧게 잡거나 위에서 1초 멈춥니다.',
+    guideEn:
+        'Stand on the middle of the band with feet hip-width apart. Hold the band with a shoulder-width grip, backs of the hands facing forward, in front of your thighs. Breathe out and lead with your elbows out to the sides to pull your hands up close to your body to upper-chest height. Stop when your elbows reach shoulder height. Breathe in and lower slowly without letting the band pull you down. Wrists tend to rise above the elbows, so let the elbows go up first. If your shoulders pinch, widen your grip and pull less high. Easier: Hold the band longer for less resistance. Harder: Hold the band shorter or pause for 1 second at the top.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 165),
   ),
@@ -1814,8 +2044,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆쪽 어깨'],
     musclesEn: ['Side delts'],
-    guideKo: '밴드를 밟고 양 끝을 잡아 팔꿈치를 살짝 굽힌 채 팔을 옆으로 어깨 높이까지 올립니다.',
-    guideEn: 'Stand on the band and raise the arms out to shoulder height with a slight bend in the elbows.',
+    guideKo:
+        '밴드 가운데를 두 발로 밟고 발을 골반 너비로 섭니다. 밴드 양 끝을 잡고 손바닥이 몸을 보게 허벅지 옆에 둡니다. 숨을 내쉬며 팔꿈치를 살짝 굽힌 채 팔을 양옆으로 벌려 어깨 높이까지 올립니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 내립니다. 어깨가 귀 쪽으로 으쓱 올라가기 쉬우니 어깨를 내리고 팔꿈치가 손을 이끌게 합니다. 몸을 흔들어 반동을 쓰게 되면 밴드를 길게 잡아 저항을 줄입니다. 어깨가 아프면 올리는 높이를 낮춥니다. 쉽게: 한 팔씩 번갈아 하거나 밴드를 길게 잡습니다. 어렵게: 밴드를 짧게 잡거나 위에서 2초 멈춥니다.',
+    guideEn:
+        'Stand on the middle of the band with feet hip-width apart. Hold the ends with palms facing your body, hands beside your thighs. Breathe out and, with elbows slightly bent, raise your arms out to the sides up to shoulder height. Breathe in and lower slowly without letting the band pull you down. Shoulders tend to shrug toward the ears, so keep them down and let the elbows lead the hands. If you start rocking your body for momentum, hold the band longer to reduce the resistance. If your shoulders hurt, raise less high. Easier: Raise one arm at a time or hold the band longer. Harder: Hold the band shorter or pause for 2 seconds at the top.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -1829,8 +2061,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['햄스트링', '엉덩이', '허리'],
     musclesEn: ['Hamstrings', 'Glutes', 'Lower back'],
-    guideKo: '밴드를 밟고 양 끝을 짧게 잡아 엉덩이를 뒤로 빼며 숙였다가, 등을 편 채 엉덩이를 밀어 일어섭니다. 일어설수록 저항이 커집니다.',
-    guideEn: 'Stand on the band holding it short, hinge the hips back, then stand with a flat back. The resistance builds as you rise.',
+    guideKo:
+        '밴드 가운데를 두 발로 밟고 발을 골반 너비로 섭니다. 엉덩이를 뒤로 빼며 상체를 숙여 밴드 양쪽을 발 가까이에서 짧게 잡습니다. 등을 곧게 펴고 무릎은 살짝만 굽힙니다. 숨을 내쉬며 발바닥으로 바닥을 밀고 엉덩이를 앞으로 밀어 똑바로 섭니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 손이 다리를 따라 내려가게 숙입니다. 등이 둥글게 말리기 쉬우니 가슴을 펴고 손을 다리 가까이 둡니다. 허리가 아프면 숙이는 범위를 줄입니다. 쉽게: 밴드를 길게 잡아 저항을 줄입니다. 어렵게: 더 짧게 잡거나 두꺼운 밴드로 바꿉니다.',
+    guideEn:
+        'Stand on the middle of the band with feet hip-width apart. Push your hips back, lean forward and grip both sides of the band short, close to your feet. Flatten your back and keep only a slight bend in the knees. Breathe out, push the floor away and drive your hips forward to stand tall. Breathe in, push your hips back and let your hands travel down along your legs as you hinge. The back tends to round, so lift your chest and keep your hands close to your legs. If your lower back hurts, hinge less deep. Easier: Hold the band longer for less resistance. Harder: Hold it shorter or switch to a thicker band.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -1847,8 +2081,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이(대둔근)', '햄스트링', '척추기립근(허리)', '코어'],
     musclesEn: ['Glutes', 'Hamstrings', 'Spinal erectors', 'Core'],
-    guideKo: '발을 어깨너비보다 조금 넓게, 케틀벨을 다리 사이로 뒤로 보냈다가 엉덩이를 앞으로 튕기며 가슴 높이까지 띄웁니다. 팔로 들지 말고 엉덩이 힘으로 던지듯. 등은 곧게, 무릎은 살짝만 굽힙니다.',
-    guideEn: 'Feet a bit wider than the shoulders, hike the bell back between the legs and snap the hips forward to float it to chest height. The hips throw it, the arms only guide. Flat back, knees soft.',
+    guideKo:
+        '발을 어깨너비보다 조금 넓게 벌리고 두 손으로 케틀벨 손잡이를 잡습니다. 숨을 들이쉬며 무릎을 살짝 굽히고 엉덩이를 뒤로 빼 케틀벨을 다리 사이 뒤로 보냅니다. 숨을 짧게 내쉬며 엉덩이를 앞으로 힘차게 펴서 케틀벨을 가슴 높이까지 띄웁니다. 다 섰을 때는 엉덩이(대둔근)와 배에 힘을 주어 몸을 일직선으로 세웁니다. 케틀벨이 내려오면 아래팔이 허벅지 안쪽에 닿을 때까지 기다렸다가 다시 엉덩이를 뒤로 뺍니다. 팔로 들어 올리거나 스쿼트처럼 깊이 앉기 쉬우니 팔은 줄처럼 두고 엉덩이를 뒤로 빼는 움직임으로 합니다. 등이 둥글게 말리거나 허리가 아프면 멈추고 무게를 낮춥니다. 쉽게: 케틀벨을 들고 엉덩이를 뒤로 뺐다 펴는 데드리프트부터 익힙니다. 어렵게: 무게를 올리거나 한 손 스윙으로 바꿉니다.',
+    guideEn:
+        'Stand with feet a bit wider than shoulder-width and hold the kettlebell handle with both hands. Breathe in, bend your knees slightly and push your hips back to hike the bell back between your legs. Breathe out sharply and snap your hips forward to float the bell up to chest height. At the top, tighten your glutes and abs so your body stands in a straight line. As the bell falls, wait until your forearms touch your inner thighs, then push your hips back again. It is easy to lift with the arms or to squat down, so keep the arms loose like ropes and move by pushing the hips back. If your back rounds or your lower back hurts, stop and use a lighter bell. Easier: First learn the kettlebell deadlift, pushing the hips back and standing up. Harder: Go heavier or switch to one-hand swings.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -1864,8 +2100,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞(대퇴사두)', '엉덩이(대둔근)', '코어(상체 세우기)'],
     musclesEn: ['Quads', 'Glutes', 'Core (upright torso)'],
-    guideKo: '케틀벨 손잡이 양옆(혼)을 잡아 가슴 앞에 붙이고 팔꿈치가 무릎 안쪽을 향하게 깊게 앉습니다. 상체는 세우고 발뒤꿈치는 바닥에.',
-    guideEn: 'Hold the bell by the horns against your chest and squat deep, elbows tracking inside the knees. Chest up, heels down.',
+    guideKo:
+        '발을 어깨너비보다 조금 넓게 벌리고 발끝을 살짝 바깥으로 둡니다. 케틀벨을 거꾸로 세워 손잡이 양옆을 두 손으로 잡고 가슴 앞에 붙입니다. 숨을 들이쉬며 상체를 세운 채 엉덩이를 뒤로 빼고 허벅지가 바닥과 나란해질 때까지 앉습니다. 내려간 자세에서 팔꿈치가 무릎 안쪽에 오게 합니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어섭니다. 발뒤꿈치가 뜨거나 무릎이 안쪽으로 모이기 쉬우니 뒤꿈치를 바닥에 붙이고 무릎을 발끝과 같은 방향으로 벌립니다. 허리가 둥글게 말리거나 무릎이 아프면 그 깊이에서 멈춥니다. 쉽게: 뒤에 의자를 두고 엉덩이가 닿으면 일어납니다. 어렵게: 내려간 자세에서 2초 멈추거나 무게를 올립니다.',
+    guideEn:
+        'Stand with feet a bit wider than shoulder-width, toes turned slightly out. Turn the kettlebell upside down, hold the sides of the handle with both hands and keep it against your chest. Breathe in, keep your torso upright, sit your hips back and squat until your thighs are parallel to the floor. At the bottom, let your elbows come inside your knees. Breathe out and push the floor away with your whole foot to stand. Heels tend to lift and knees to cave in, so keep your heels down and press your knees out in line with your toes. If your lower back rounds or your knees hurt, stop at that depth. Easier: Put a chair behind you and stand up when your hips touch it. Harder: Pause for 2 seconds at the bottom or use a heavier bell.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -1881,8 +2119,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['햄스트링', '엉덩이(대둔근)', '척추기립근(허리)'],
     musclesEn: ['Hamstrings', 'Glutes', 'Spinal erectors'],
-    guideKo: '케틀벨을 발 사이 바닥에 두고 엉덩이를 뒤로 빼며 손잡이를 잡습니다. 등을 곧게 편 채 엉덩이를 앞으로 밀어 일어서고, 같은 길로 내려놓습니다. 스윙을 배우기 전 힌지 연습으로 좋습니다.',
-    guideEn: 'Bell on the floor between the feet; hinge the hips back to grab the handle, then stand by driving the hips forward with a flat back. Lower the same way. The hinge drill that leads into the swing.',
+    guideKo:
+        '케틀벨을 두 발 사이 바닥에 두고 발을 어깨너비보다 조금 넓게 벌립니다. 엉덩이를 뒤로 빼며 상체를 숙여 두 손으로 손잡이를 잡습니다. 숨을 내쉬며 등을 편 채 엉덩이를 앞으로 밀어 똑바로 일어섭니다. 숨을 들이쉬며 엉덩이를 다시 뒤로 빼서 같은 길로 내려놓습니다. 등이 둥글게 말리기 쉬우니 가슴을 펴고 케틀벨을 몸 가까이 둡니다. 다 일어섰을 때 허리를 뒤로 젖히지 않습니다. 허리가 아프면 멈추고 무게를 줄입니다. 쉽게: 케틀벨을 낮은 받침 위에 올려 숙이는 깊이를 줄입니다. 어렵게: 더 무거운 케틀벨을 쓰거나 3초에 걸쳐 천천히 내립니다.',
+    guideEn:
+        'Set the kettlebell on the floor between your feet, feet a little wider than shoulder-width. Push your hips back and bend down to grip the handle with both hands. Breathe out and stand tall by driving your hips forward with a flat back. Breathe in, push your hips back again and lower the bell along the same path. The back tends to round, so lift your chest and keep the bell close to your body. Do not lean back at the top. If your lower back hurts, stop and use a lighter bell. Easier: Put the bell on a low block so you bend less. Harder: Use a heavier bell or take 3 seconds to lower it.',
     difficulty: 1,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -1898,8 +2138,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['어깨(삼각근)', '삼두', '코어'],
     musclesEn: ['Shoulders (deltoids)', 'Triceps', 'Core'],
-    guideKo: '케틀벨을 한 손으로 어깨 앞 랙 자세(손목 곧게, 벨이 팔뚝 바깥에 얹힘)로 들고 머리 위로 밀어 올립니다. 갈비뼈가 벌어지지 않게 배에 힘을 주고, 한쪽씩 번갈아 합니다.',
-    guideEn: 'Rack the bell at one shoulder (straight wrist, bell resting on the outside of the forearm) and press overhead. Brace so the ribs stay down; alternate sides.',
+    guideKo:
+        '발을 어깨너비로 벌리고 서서 한 손으로 케틀벨을 어깨 앞에 들고 반대 손은 허리에 둡니다. 손목을 곧게 세우고 케틀벨 몸통을 팔뚝 바깥쪽에 얹습니다. 숨을 내쉬며 팔꿈치가 다 펴질 때까지 머리 위로 밀어 올립니다. 숨을 들이쉬며 같은 길로 어깨 앞까지 천천히 내립니다. 허리가 뒤로 젖혀지기 쉬우니 배와 엉덩이에 힘을 주어 갈비뼈를 내립니다. 어깨가 아프면 올리는 높이를 줄이거나 멈춥니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 더 가벼운 케틀벨을 쓰거나 의자에 앉아서 합니다. 어렵게: 위에서 2초 멈추고 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart, hold the kettlebell at one shoulder and rest the other hand on your hip. Keep the wrist straight with the bell resting on the outside of your forearm. Breathe out and press overhead until the elbow is fully straight. Breathe in and lower slowly along the same path to the shoulder. The lower back tends to arch, so tighten your abs and glutes to keep the ribs down. If your shoulder hurts, press less high or stop. Finish one side, then do the same number of reps on the other. Easier: Use a lighter bell or press while seated on a chair. Harder: Pause 2 seconds at the top and take 3 seconds to lower.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 160),
   ),
@@ -1914,8 +2156,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['광배근', '등 중앙(능형근·승모근 중부)', '이두'],
     musclesEn: ['Lats', 'Mid back (rhomboids, mid traps)', 'Biceps'],
-    guideKo: '한 손과 무릎을 벤치(또는 의자)에 대고 상체를 바닥과 평행하게 만든 뒤, 다른 손의 케틀벨을 갈비뼈 옆까지 당깁니다. 팔꿈치는 몸 옆으로, 어깨는 비틀지 않습니다.',
-    guideEn: 'One hand and knee on a bench, torso parallel to the floor; row the bell to the ribs with the other hand, elbow close to the body, shoulders square.',
+    guideKo:
+        '한 손으로 벤치를 짚고 두 발은 바닥에 어깨너비로 두어 무릎을 살짝 굽힙니다. 등을 곧게 펴고 상체를 바닥과 거의 나란하게 숙인 뒤 반대 손으로 케틀벨을 잡아 팔을 늘어뜨립니다. 숨을 내쉬며 팔꿈치를 몸 옆에 붙여 뒤로 끌고 케틀벨을 갈비뼈 옆까지 당깁니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 내립니다. 몸통을 비틀어 올리기 쉬우니 양쪽 어깨를 바닥과 나란하게 둡니다. 허리가 둥글게 말리면 멈추고 무게를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 가벼운 케틀벨을 쓰고 짚은 손과 같은 쪽 무릎도 벤치에 올려 몸을 받칩니다. 어렵게: 위에서 2초 멈추고 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Put one hand on a bench and keep both feet on the floor shoulder-width apart with knees slightly bent. Flatten your back, lean your torso almost parallel to the floor and let the kettlebell hang from the other hand. Breathe out and pull the bell to the side of your ribs, driving the elbow back close to your body. Breathe in and lower slowly until the arm is straight. The torso tends to twist, so keep both shoulders level with the floor. If your lower back rounds, stop and use a lighter bell. Finish one side, then do the same number of reps on the other. Easier: Use a lighter bell and put the same-side knee on the bench for support. Harder: Pause 2 seconds at the top and take 3 seconds to lower.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 90, upAngle: 160),
   ),
@@ -1928,10 +2172,12 @@ const List<ExerciseDef> kExercises = [
     nameEn: 'Cossack squat',
     equipment: Equipment.none,
     countMode: CountMode.reps,
-    musclesKo: ['허벅지 안쪽', '허벅지 앞', '엉덩이'],
-    musclesEn: ['Inner thighs', 'Quads', 'Glutes'],
-    guideKo: '다리를 넓게 벌리고 서서 한쪽 발뒤꿈치 위로 깊이 앉습니다. 반대쪽 다리는 곧게 펴고 발끝을 위로 세웁니다. 가슴을 세운 채 좌우를 번갈아 합니다.',
-    guideEn: 'Stand wide and sit deep over one heel while the other leg stays straight with the toes up. Keep the chest tall and alternate sides.',
+    musclesKo: ['허벅지 앞', '엉덩이', '허벅지 안쪽'],
+    musclesEn: ['Quads', 'Glutes', 'Inner thighs'],
+    guideKo:
+        '발을 어깨너비의 두 배쯤 넓게 벌리고 서서 두 손을 가슴 앞에서 맞잡습니다. 숨을 들이쉬며 몸무게를 한쪽으로 옮겨 그쪽 발뒤꿈치 위로 깊이 앉습니다. 반대쪽 다리는 곧게 펴고 발끝을 위로 세웁니다. 숨을 내쉬며 굽힌 다리로 바닥을 밀어 가운데로 일어선 뒤 반대쪽으로 앉습니다. 굽힌 쪽 뒤꿈치가 뜨기 쉬우니 뒤꿈치를 바닥에 붙일 수 있는 깊이까지만 내려갑니다. 굽힌 무릎은 발끝과 같은 방향을 향하게 합니다. 무릎이나 사타구니가 아프면 깊이를 줄입니다. 쉽게: 의자나 문틀을 잡고 허벅지가 바닥과 나란해지는 높이까지만 앉습니다. 어렵게: 덤벨을 가슴 앞에 들거나 다 일어서지 않고 낮은 자세로 좌우를 옮깁니다.',
+    guideEn:
+        'Stand with feet about twice shoulder-width apart and clasp your hands in front of your chest. Breathe in, shift your weight to one side and sit deep over that heel. Keep the other leg straight with the toes pointing up. Breathe out, push the floor with the bent leg to return to the middle, then sit to the other side. The heel of the bent leg tends to lift, so go only as deep as you can keep it down. Point the bent knee the same way as your toes. If your knee or groin hurts, go less deep. Easier: Hold a chair or door frame and sit only until your thigh is parallel to the floor. Harder: Hold a dumbbell at your chest or shift side to side while staying low.',
     difficulty: 3,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 100, upAngle: 160),
@@ -1946,8 +2192,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['삼두', '어깨', '복근'],
     musclesEn: ['Triceps', 'Shoulders', 'Abs'],
-    guideKo: '팔꿈치 플랭크에서 한 손씩 바닥을 짚어 팔을 펴 올라가고, 다시 한 팔씩 팔꿈치로 내려옵니다. 골반이 좌우로 흔들리지 않게 버팁니다.',
-    guideEn: 'From a forearm plank, press up one hand at a time to straight arms, then lower back to the forearms. Keep the hips from rocking.',
+    guideKo:
+        '팔꿈치를 어깨 아래에 두고 엎드려 팔뚝과 발끝으로 몸을 받칩니다. 머리부터 발뒤꿈치까지 한 줄이 되게 배와 엉덩이에 힘을 줍니다. 한 손씩 차례로 팔꿈치가 있던 자리를 짚고 팔을 펴 올라갑니다. 다시 한 팔씩 팔꿈치를 내려 처음 자세로 돌아옵니다. 올라갈 때 숨을 내쉬고 내려올 때 들이쉽니다. 골반이 좌우로 흔들리기 쉬우니 발을 조금 넓게 벌리고 천천히 합니다. 허리가 처지거나 손목·어깨가 아프면 멈춥니다. 쉽게: 무릎을 바닥에 대고 합니다. 어렵게: 발을 모으고 하거나 횟수마다 먼저 짚는 손을 바꿉니다.',
+    guideEn:
+        'Start face down on your forearms and toes with elbows under your shoulders. Tighten your abs and glutes so your body is one line from head to heels. Place one hand, then the other, where your elbows were and press up to straight arms. Lower back down one forearm at a time to the start. Breathe out as you press up and breathe in as you lower. The hips tend to rock side to side, so set your feet a little wider and move slowly. If your lower back sags or your wrists or shoulders hurt, stop. Easier: Do it with your knees on the floor. Harder: Keep your feet together or switch the leading hand every rep.',
     difficulty: 3,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 100, upAngle: 150),
@@ -1962,8 +2210,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복근 위쪽'],
     musclesEn: ['Upper abs'],
-    guideKo: '누워서 두 다리를 곧게 위로 올리고, 어깨를 바닥에서 떼며 손끝으로 발끝을 향해 뻗습니다. 목을 당기지 말고 배로 올라옵니다.',
-    guideEn: 'Lie with both legs straight up and reach the fingertips toward the toes by lifting the shoulders. Rise with the abs, not the neck.',
+    guideKo:
+        '매트에 누워 두 다리를 모아 천장 쪽으로 곧게 올립니다. 두 팔도 천장 쪽으로 뻗습니다. 숨을 내쉬며 어깨와 등 위쪽을 바닥에서 떼고 손끝을 발끝 쪽으로 뻗습니다. 숨을 들이쉬며 어깨가 바닥에 닿을 때까지 천천히 내려옵니다. 목을 앞으로 당겨 올라오기 쉬우니 턱과 가슴 사이에 주먹 하나 간격을 두고 배 힘으로 올라옵니다. 다리가 앞뒤로 흔들리지 않게 엉덩이 위에 세워 둡니다. 목이나 허리가 아프면 멈춥니다. 쉽게: 무릎을 살짝 굽히고 손끝을 정강이 쪽으로 뻗습니다. 어렵게: 위에서 2초 멈추거나 가벼운 덤벨을 두 손으로 들고 합니다.',
+    guideEn:
+        'Lie on a mat and raise both legs together straight toward the ceiling. Reach both arms toward the ceiling too. Breathe out, lift your shoulders and upper back off the floor and reach your fingertips toward your toes. Breathe in and lower slowly until your shoulders touch the floor. People tend to pull the neck forward, so keep a fist of space between chin and chest and rise with your abs. Keep your legs stacked over your hips so they do not swing. If your neck or lower back hurts, stop. Easier: Bend your knees slightly and reach toward your shins. Harder: Pause 2 seconds at the top or hold a light dumbbell in both hands.',
     difficulty: 2,
     core: true,
   ),
@@ -1977,8 +2227,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['승모근 아래쪽', '뒤쪽 어깨'],
     musclesEn: ['Lower traps', 'Rear delts'],
-    guideKo: '엎드려 두 팔을 Y자로 뻗고 엄지를 위로 한 채 팔을 바닥에서 들어 올립니다. 허리를 꺾지 말고 날개뼈를 아래로 모읍니다.',
-    guideEn: 'Lie face down with the arms in a Y, thumbs up, and lift the arms off the floor. Pull the shoulder blades down; do not arch the lower back.',
+    guideKo:
+        '매트에 엎드려 이마를 바닥 가까이 두고 다리를 곧게 폅니다. 두 팔을 머리 위 비스듬히 뻗어 Y자를 만들고 엄지를 위로 세웁니다. 숨을 내쉬며 날개뼈(견갑골)를 엉덩이 쪽으로 끌어내리듯 모아 두 팔을 바닥에서 들어 올립니다. 위에서 1초 멈춘 뒤 숨을 들이쉬며 천천히 내립니다. 허리를 꺾어 가슴을 높이 들기 쉬우니 가슴은 바닥 가까이 두고 팔만 조금 듭니다. 어깨가 귀 쪽으로 으쓱 올라가지 않게 합니다. 어깨나 목이 아프면 드는 범위를 줄입니다. 쉽게: 한 팔씩 번갈아 들거나 팔꿈치를 굽혀 W자로 듭니다. 어렵게: 양손에 물병이나 아주 가벼운 덤벨을 들고 위에서 3초 멈춥니다.',
+    guideEn:
+        'Lie face down on a mat with your forehead near the floor and legs straight. Reach both arms overhead at an angle to make a Y, thumbs up. Breathe out, draw your shoulder blades down toward your hips and lift both arms off the floor. Pause 1 second at the top, then breathe in and lower slowly. People tend to arch the lower back to lift the chest, so keep the chest near the floor and lift only the arms a little. Do not shrug your shoulders toward your ears. If your shoulders or neck hurt, lift less high. Easier: Lift one arm at a time or bend the elbows into a W. Harder: Hold water bottles or very light dumbbells and pause 3 seconds at the top.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -1991,8 +2243,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['종아리'],
     musclesEn: ['Calves'],
-    guideKo: '벽을 짚고 한 발로 서서 뒤꿈치를 최대한 높이 들었다가 천천히 내립니다. 무릎은 편 채로 합니다.',
-    guideEn: 'Hands on a wall, stand on one foot and rise as high as you can onto the ball of the foot, then lower slowly. Keep the knee straight.',
+    guideKo:
+        '두 손으로 벽을 짚고 한 발로 서서 반대쪽 다리는 무릎을 굽혀 뒤로 듭니다. 선 다리의 무릎을 편 채 숨을 내쉬며 뒤꿈치를 최대한 높이 듭니다. 위에서 1초 멈춘 뒤 숨을 들이쉬며 뒤꿈치를 천천히 내립니다. 반동으로 튕기기 쉬우니 올라갈 때와 내려올 때 속도를 같게 합니다. 발목이 바깥으로 꺾이지 않게 엄지발가락 쪽으로 바닥을 누릅니다. 발목이나 발뒤꿈치 위 힘줄(아킬레스건)이 아프면 멈춥니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 두 발로 함께 올라갑니다. 어렵게: 계단 끝에 앞꿈치만 걸치고 뒤꿈치를 계단 아래까지 내렸다가 올라갑니다.',
+    guideEn:
+        'Put both hands on a wall, stand on one foot and bend the other knee to lift that foot behind you. Keep the standing knee straight, breathe out and raise your heel as high as you can. Pause 1 second at the top, then breathe in and lower the heel slowly. People tend to bounce, so move up and down at the same speed. Press through the big-toe side so the ankle does not roll outward. If your ankle or the tendon above your heel (Achilles tendon) hurts, stop. Finish one side, then do the same number of reps on the other. Easier: Rise on both feet together. Harder: Stand with only the ball of your foot on a step and lower the heel below the step before rising.',
     difficulty: 2,
     lowerBody: true,
   ),
@@ -2006,8 +2260,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['복근', '엉덩이 굽힘근', '광배근'],
     musclesEn: ['Abs', 'Hip flexors', 'Lats'],
-    guideKo: '철봉에 매달려 다리를 곧게 편 채 발끝이 봉에 닿을 때까지 들어 올립니다. 반동 없이 천천히 내립니다.',
-    guideEn: 'Hang from the bar and lift straight legs until the toes touch the bar. Lower slowly without swinging.',
+    guideKo:
+        '철봉을 어깨너비보다 조금 넓게 손등이 보이게 잡고 매달립니다. 어깨를 귀에서 멀리 끌어내리고 배에 힘을 줍니다. 숨을 내쉬며 다리를 곧게 편 채 들어 올려 발끝을 두 손 사이의 봉에 댑니다. 숨을 들이쉬며 다리를 천천히 내려 매달린 자세로 돌아옵니다. 몸을 앞뒤로 흔들어 반동으로 올리기 쉬우니 내려온 뒤 흔들림을 멈추고 다음 횟수를 합니다. 어깨 힘을 풀고 축 늘어져 매달리지 않습니다. 어깨나 허리가 아프거나 손이 미끄러지면 바로 내려옵니다. 쉽게: 무릎을 굽혀 가슴까지 올리거나 편 다리를 골반 높이까지만 올립니다. 어렵게: 5초에 걸쳐 다리를 내립니다.',
+    guideEn:
+        'Hang from the bar with an overhand grip a little wider than shoulder-width. Pull your shoulders down away from your ears and tighten your abs. Breathe out and lift straight legs until your toes touch the bar between your hands. Breathe in and lower your legs slowly back to the hang. People tend to swing for momentum, so stop the swing at the bottom before the next rep. Do not hang loose with relaxed shoulders. If your shoulders or lower back hurt or your grip slips, come down right away. Easier: Bring bent knees to your chest or lift straight legs only to hip height. Harder: Take 5 seconds to lower your legs.',
     difficulty: 5,
     core: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 160),
@@ -2022,8 +2278,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['햄스트링', '엉덩이', '허리(기립근)'],
     musclesEn: ['Hamstrings', 'Glutes', 'Lower back'],
-    guideKo: '밴드를 발로 밟고 목 뒤로 걸친 뒤, 무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 상체를 숙입니다. 등을 편 채 엉덩이 힘으로 일어섭니다.',
-    guideEn: 'Stand on the band with it looped behind the neck. Push the hips back with soft knees and a flat back, then stand up with the glutes.',
+    guideKo:
+        '발을 어깨너비로 벌려 밴드를 밟고 밴드의 반대쪽을 목 뒤 어깨 위에 걸칩니다. 두 손으로 어깨 앞의 밴드를 잡아 목이 눌리지 않게 합니다. 숨을 들이쉬며 무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼고 상체가 바닥과 거의 나란해질 때까지 숙입니다. 숨을 내쉬며 엉덩이(대둔근)에 힘을 주어 엉덩이를 앞으로 밀고 일어섭니다. 등이 둥글게 말리기 쉬우니 가슴을 펴고 시선은 한 걸음 앞 바닥에 둡니다. 무릎을 많이 굽혀 스쿼트처럼 앉지 않습니다. 허리가 아프거나 허벅지 뒤가 심하게 당기면 숙이는 깊이를 줄입니다. 쉽게: 밴드 없이 두 손을 가슴에 모으고 같은 동작을 합니다. 어렵게: 더 두꺼운 밴드를 쓰거나 3초에 걸쳐 숙입니다.',
+    guideEn:
+        'Stand on the band with feet shoulder-width apart and loop the other end behind your neck across your shoulders. Hold the band in front of your shoulders with both hands so it does not press on your neck. Breathe in, keep your knees slightly bent, push your hips back and lean forward until your torso is almost parallel to the floor. Breathe out, squeeze your glutes and drive your hips forward to stand. The back tends to round, so lift your chest and look at the floor one step ahead. Do not bend the knees so much that it turns into a squat. If your lower back hurts or your hamstrings pull hard, lean less far. Easier: Do the same move without a band, hands at your chest. Harder: Use a thicker band or take 3 seconds to lean forward.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 110, upAngle: 165),
@@ -2038,8 +2296,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['광배근', '삼두 긴갈래'],
     musclesEn: ['Lats', 'Long head of triceps'],
-    guideKo: '밴드를 머리 위 높은 곳에 걸고, 팔을 편 채 허벅지 옆까지 원을 그리며 당겨 내립니다. 팔꿈치를 굽히지 않습니다.',
-    guideEn: 'Anchor the band overhead and sweep straight arms down in an arc to the thighs. Do not bend the elbows.',
+    guideKo:
+        '밴드를 문 위나 철봉처럼 머리보다 높은 곳에 단단히 겁니다. 한 걸음 물러서서 발을 어깨너비로 벌리고 두 손으로 밴드 양 끝을 잡아 팔을 위로 뻗습니다. 숨을 내쉬며 팔을 편 채 큰 원을 그리듯 손을 허벅지 옆까지 당겨 내립니다. 숨을 들이쉬며 같은 길로 천천히 팔을 올립니다. 팔꿈치를 굽혀 당기기 쉬우니 팔꿈치 각도를 처음부터 끝까지 그대로 둡니다. 허리가 젖혀지지 않게 배에 힘을 주고 갈비뼈를 내립니다. 어깨가 아프면 팔을 올리는 높이를 줄입니다. 쉽게: 얇은 밴드를 쓰거나 밴드를 건 곳에 더 가까이 섭니다. 어렵게: 뒤로 더 물러서거나 허벅지 옆에서 2초 멈춥니다.',
+    guideEn:
+        'Anchor the band firmly above head height, such as over a door or on a pull-up bar. Step back one pace, stand with feet shoulder-width apart and hold the band ends with arms reaching up. Breathe out and sweep straight arms down in a wide arc until your hands are beside your thighs. Breathe in and raise your arms slowly along the same path. People tend to bend the elbows to pull, so keep the elbow angle the same from start to finish. Tighten your abs and keep your ribs down so your lower back does not arch. If your shoulders hurt, raise your arms less high. Easier: Use a thinner band or stand closer to the anchor. Harder: Step farther back or pause 2 seconds beside your thighs.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -2052,8 +2312,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['앞쪽 어깨'],
     musclesEn: ['Front delts'],
-    guideKo: '밴드를 밟고 서서 양 끝을 잡고, 팔을 편 채 어깨 높이까지 앞으로 들어 올립니다. 몸을 뒤로 젖히지 않습니다.',
-    guideEn: 'Stand on the band holding the ends and raise straight arms forward to shoulder height. Do not lean back.',
+    guideKo:
+        '발을 골반 너비로 벌려 밴드 가운데를 밟고 섭니다. 양손에 밴드 끝을 하나씩 잡고 손등이 앞을 보게 허벅지 옆에 둡니다. 숨을 내쉬며 팔을 편 채 두 손을 어깨 높이까지 앞으로 들어 올립니다. 숨을 들이쉬며 밴드에 끌려가지 않게 천천히 내립니다. 몸을 뒤로 젖혀 반동을 쓰기 쉬우니 배에 힘을 주고 상체를 세워 둡니다. 어깨가 귀 쪽으로 으쓱 올라가지 않게 합니다. 어깨가 아프면 올리는 높이를 줄입니다. 쉽게: 얇은 밴드를 쓰거나 한 팔씩 번갈아 듭니다. 어렵게: 밴드를 짧게 잡거나 어깨 높이에서 2초 멈춥니다.',
+    guideEn:
+        'Stand on the middle of the band with feet hip-width apart. Hold one end in each hand beside your thighs, knuckles facing forward. Breathe out and raise both straight arms forward to shoulder height. Breathe in and lower slowly without letting the band pull you down. People tend to lean back for momentum, so tighten your abs and stay upright. Do not shrug your shoulders toward your ears. If your shoulders hurt, raise less high. Easier: Use a thinner band or raise one arm at a time. Harder: Grip the band shorter or pause 2 seconds at shoulder height.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -2067,8 +2329,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆구리(복사근)'],
     musclesEn: ['Obliques'],
-    guideKo: '한 손에 덤벨을 들고 서서 상체를 옆으로 기울였다가 반대쪽 옆구리 힘으로 세웁니다. 앞뒤로 숙이지 않습니다.',
-    guideEn: 'Hold one dumbbell at your side, bend sideways and come back up with the opposite obliques. Do not lean forward or back.',
+    guideKo:
+        '발을 어깨너비로 벌리고 서서 한 손에 덤벨을 들어 허벅지 옆에 둡니다. 반대 손은 머리 뒤에 가볍게 댑니다. 숨을 들이쉬며 덤벨 쪽으로 상체를 옆으로 기울여 덤벨을 무릎 옆 쪽으로 내립니다. 숨을 내쉬며 반대쪽 옆구리(복사근) 힘으로 상체를 똑바로 세웁니다. 상체가 앞으로 숙여지거나 골반이 옆으로 밀리기 쉬우니 벽에 등을 댄 것처럼 옆으로만 움직입니다. 허리가 아프면 기울이는 범위를 줄입니다. 한쪽을 마치면 덤벨을 바꿔 들고 반대쪽도 같은 횟수로 합니다. 쉽게: 덤벨 없이 손을 허벅지 옆에 대고 합니다. 어렵게: 더 무거운 덤벨을 쓰거나 3초에 걸쳐 기울입니다.',
+    guideEn:
+        'Stand with feet shoulder-width apart and hold one dumbbell beside your thigh. Rest the other hand lightly behind your head. Breathe in and bend sideways toward the dumbbell so it slides down toward the side of your knee. Breathe out and pull your torso upright with the obliques on the opposite side. The torso tends to lean forward or the hips shift sideways, so move only sideways as if your back were against a wall. If your lower back hurts, bend less far. Finish one side, then switch hands and do the same number of reps on the other. Easier: Do it without a dumbbell, hand on your thigh. Harder: Use a heavier dumbbell or take 3 seconds to bend down.',
     difficulty: 1,
     core: true,
   ),
@@ -2083,8 +2347,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['삼두'],
     musclesEn: ['Triceps'],
-    guideKo: '누워서 덤벨을 어깨 위로 곧게 든 뒤, 팔꿈치만 굽혀 이마 옆으로 내렸다가 폅니다. 위팔은 세운 채 움직이지 않습니다.',
-    guideEn: 'Lie on your back with the dumbbells above the shoulders. Bend only the elbows to lower them beside the forehead, then extend. Upper arms stay vertical.',
+    guideKo:
+        '바닥이나 벤치에 누워 무릎을 세우고 발바닥을 바닥에 붙입니다. 양손에 덤벨을 들고 손바닥이 마주 보게 하여 어깨 위로 팔을 곧게 폅니다. 숨을 들이쉬며 위팔은 세운 채 팔꿈치만 굽혀 덤벨을 이마 양옆까지 천천히 내립니다. 숨을 내쉬며 팔꿈치를 펴서 처음 자세로 올립니다. 팔꿈치가 바깥으로 벌어지기 쉬우니 팔꿈치를 어깨너비로 모읍니다. 덤벨이 얼굴에 닿지 않게 머리 옆으로 내립니다. 팔꿈치가 아프면 내리는 깊이나 무게를 줄입니다. 쉽게: 덤벨 하나를 두 손으로 잡고 합니다. 어렵게: 3초에 걸쳐 내리거나 위팔을 머리 쪽으로 조금 기울인 채 합니다.',
+    guideEn:
+        'Lie on the floor or a bench with knees bent and feet flat. Hold a dumbbell in each hand, palms facing each other, arms straight above your shoulders. Breathe in, keep your upper arms upright and bend only the elbows to lower the dumbbells slowly to either side of your forehead. Breathe out and straighten your elbows back to the start. The elbows tend to flare out, so keep them shoulder-width apart. Lower the dumbbells beside your head so they never touch your face. If your elbows hurt, lower less far or use lighter dumbbells. Easier: Hold one dumbbell with both hands. Harder: Take 3 seconds to lower or keep your upper arms tilted slightly toward your head.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 150),
   ),
@@ -2099,8 +2365,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['이두'],
     musclesEn: ['Biceps'],
-    guideKo: '벤치에 앉아 팔꿈치를 허벅지 안쪽에 대고 덤벨을 어깨 쪽으로 감아 올립니다. 팔꿈치는 허벅지에서 떼지 않습니다.',
-    guideEn: 'Sit on a bench with the elbow braced inside the thigh and curl the dumbbell to the shoulder. The elbow stays on the thigh.',
+    guideKo:
+        '벤치 끝에 앉아 다리를 넓게 벌리고 상체를 조금 숙입니다. 한 손에 덤벨을 들고 그 팔꿈치를 같은 쪽 허벅지 안쪽에 대며 반대 손은 무릎에 올립니다. 숨을 내쉬며 팔꿈치를 굽혀 덤벨을 어깨 쪽으로 감아 올립니다. 숨을 들이쉬며 팔이 거의 펴질 때까지 천천히 내립니다. 팔꿈치가 허벅지에서 떨어지기 쉬우니 몸통은 그대로 두고 팔뚝만 움직입니다. 손목이나 팔꿈치가 아프면 무게를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 더 가벼운 덤벨을 쓰거나 반대 손으로 살짝 받쳐 올립니다. 어렵게: 위에서 2초 조이고 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Sit on the end of a bench with legs wide and lean forward slightly. Hold a dumbbell in one hand, brace that elbow against the inside of the same-side thigh and rest the other hand on your knee. Breathe out and bend the elbow to curl the dumbbell toward your shoulder. Breathe in and lower slowly until the arm is almost straight. The elbow tends to lift off the thigh, so keep your torso still and move only the forearm. If your wrist or elbow hurts, use a lighter dumbbell. Finish one side, then do the same number of reps on the other. Easier: Use a lighter dumbbell or help a little with the other hand. Harder: Squeeze 2 seconds at the top and take 3 seconds to lower.',
     difficulty: 1,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 70, upAngle: 140),
   ),
@@ -2115,8 +2383,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '양손에 덤벨을 들고 뒷발을 벤치에 올린 뒤, 앞다리로 허벅지가 바닥과 평행해질 때까지 내려갑니다. 앞무릎이 안으로 모이지 않게 합니다.',
-    guideEn: 'Dumbbells at your sides, rear foot on a bench. Lower on the front leg until the thigh is parallel; keep the front knee from caving in.',
+    guideKo:
+        '양손에 덤벨을 들고 벤치를 등진 채 큰 걸음 하나 앞에 섭니다. 한 발을 뒤로 뻗어 발끝이나 발등을 벤치에 올립니다. 숨을 들이쉬며 앞다리 무릎을 굽혀 앞 허벅지가 바닥과 나란해질 때까지 곧게 내려갑니다. 숨을 내쉬며 앞발바닥 전체로 바닥을 밀어 일어섭니다. 앞무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 무릎이 아프거나 균형을 잃으면 내려가는 깊이를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 덤벨 없이 하거나 한 손으로 벽을 짚습니다. 어렵게: 더 무거운 덤벨을 들거나 아래에서 2초 멈춥니다.',
+    guideEn:
+        'Hold a dumbbell in each hand and stand one big step in front of a bench, facing away from it. Reach one foot back and rest the toes or top of the foot on the bench. Breathe in, bend the front knee and lower straight down until the front thigh is parallel to the floor. Breathe out and push the floor with your whole front foot to stand. The front knee tends to cave in, so keep it pointing the same way as your toes. If your knee hurts or you lose balance, go less deep. Finish one side, then do the same number of reps on the other. Easier: Do it without dumbbells or hold a wall with one hand. Harder: Use heavier dumbbells or pause 2 seconds at the bottom.',
     difficulty: 3,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -2132,8 +2402,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['엉덩이', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '등 위쪽을 벤치에 대고 덤벨을 골반 위에 올린 뒤, 엉덩이를 들어 몸통과 허벅지를 일직선으로 만듭니다. 위에서 엉덩이를 조입니다.',
-    guideEn: 'Upper back on a bench, dumbbell on the hips. Drive the hips up until torso and thighs are level, squeezing the glutes at the top.',
+    guideKo:
+        '벤치 옆 바닥에 앉아 날개뼈(견갑골) 아래쪽을 벤치 모서리에 댑니다. 무릎을 세워 발을 골반 너비로 두고 덤벨을 골반 위에 올려 두 손으로 잡습니다. 숨을 내쉬며 발뒤꿈치로 바닥을 밀어 몸통과 허벅지가 한 줄이 될 때까지 엉덩이를 들어 올립니다. 위에서 엉덩이(대둔근)를 1초 조입니다. 숨을 들이쉬며 엉덩이가 바닥에 닿기 직전까지 천천히 내립니다. 위에서 허리를 꺾어 더 올리기 쉬우니 턱을 살짝 당기고 갈비뼈를 내립니다. 허리나 목이 아프면 멈추고 벤치에 닿는 위치를 다시 맞춥니다. 쉽게: 덤벨 없이 맨몸으로 합니다. 어렵게: 더 무거운 덤벨을 쓰거나 한 다리를 들고 합니다.',
+    guideEn:
+        'Sit on the floor beside a bench and rest the bottom of your shoulder blades on its edge. Bend your knees with feet hip-width apart and hold a dumbbell on your hips with both hands. Breathe out and push through your heels to lift your hips until your torso and thighs form one line. Squeeze your glutes for 1 second at the top. Breathe in and lower slowly until your hips are just above the floor. People tend to arch the lower back to go higher, so tuck your chin slightly and keep your ribs down. If your lower back or neck hurts, stop and reset where the bench touches your back. Easier: Do it with body weight only. Harder: Use a heavier dumbbell or lift one leg off the floor.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 110, upAngle: 165),
@@ -2149,8 +2421,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆구리(복사근)', '복근'],
     musclesEn: ['Obliques', 'Abs'],
-    guideKo: '앉아서 상체를 뒤로 기울이고 덤벨을 든 채 몸통을 좌우로 돌립니다. 팔이 아니라 몸통이 돌아야 합니다.',
-    guideEn: 'Sit leaning back, hold one dumbbell and rotate the torso side to side. The torso turns, not just the arms.',
+    guideKo:
+        '바닥에 앉아 무릎을 굽히고 덤벨 하나를 두 손으로 가슴 앞에 잡습니다. 등을 편 채 상체를 뒤로 비스듬히 기울이고 발을 바닥에서 살짝 띄웁니다. 숨을 내쉬며 옆구리(복사근) 힘으로 가슴과 어깨를 함께 한쪽으로 돌려 덤벨을 골반 옆으로 가져갑니다. 숨을 들이쉬며 가운데로 돌아온 뒤 반대쪽도 같은 방법으로 돌립니다. 팔만 좌우로 흔들기 쉬우니 시선과 가슴이 덤벨을 따라가게 합니다. 등이 둥글게 말리면 상체를 조금 더 세웁니다. 허리가 아프면 도는 범위를 줄이거나 멈춥니다. 쉽게: 발뒤꿈치를 바닥에 내려놓고 덤벨 없이 합니다. 어렵게: 더 무거운 덤벨을 쓰거나 양쪽 끝에서 1초씩 멈춥니다.',
+    guideEn:
+        'Sit on the floor with knees bent and hold one dumbbell at your chest with both hands. Lean your torso back at a slant with a flat back and lift your feet slightly off the floor. Breathe out and use your side abs (obliques) to turn your chest and shoulders together to one side until the dumbbell is beside your hip. Breathe in as you return to the center, then turn to the other side the same way. It is easy to swing only the arms, so let your eyes and chest follow the dumbbell. If your back starts to round, sit a little more upright. If your lower back hurts, turn less or stop. Easier: Rest your heels on the floor and do it without a dumbbell. Harder: Use a heavier dumbbell or pause for 1 second on each side.',
     difficulty: 2,
     core: true,
   ),
@@ -2163,10 +2437,12 @@ const List<ExerciseDef> kExercises = [
     nameEn: 'Dumbbell deadlift',
     equipment: Equipment.dumbbell,
     countMode: CountMode.reps,
-    musclesKo: ['엉덩이', '햄스트링', '허리(기립근)'],
-    musclesEn: ['Glutes', 'Hamstrings', 'Lower back'],
-    guideKo: '덤벨을 발 앞에 두고 등을 편 채 엉덩이를 뒤로 빼 잡은 뒤, 다리와 엉덩이로 밀며 일어섭니다. 덤벨은 몸 가까이 지나갑니다.',
-    guideEn: 'Hinge with a flat back to grip the dumbbells by the feet, then stand up by driving with the legs and hips. Keep the dumbbells close.',
+    musclesKo: ['엉덩이', '햄스트링', '허리(기립근)', '허벅지 앞'],
+    musclesEn: ['Glutes', 'Hamstrings', 'Lower back', 'Quads'],
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 양손에 든 덤벨을 허벅지 앞에 둡니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 무릎을 굽혀 덤벨을 다리를 따라 정강이 중간까지 내립니다. 등은 곧게 펴고 시선은 두세 걸음 앞 바닥에 둡니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀고 엉덩이(대둔근)를 앞으로 밀어 똑바로 섭니다. 등이 둥글게 말리기 쉬우니 가슴을 펴고 덤벨을 몸 가까이 붙입니다. 다 일어섰을 때 허리를 뒤로 젖히지 않습니다. 허리가 아프면 내려가는 깊이를 줄이거나 멈춥니다. 쉽게: 덤벨을 무릎 바로 아래까지만 내립니다. 어렵게: 덤벨을 바닥 가까이까지 내리거나 3초에 걸쳐 천천히 내려갑니다.',
+    guideEn:
+        'Stand with feet hip-width apart and hold the dumbbells in front of your thighs. Breathe in, push your hips back and bend your knees to lower the dumbbells along your legs to mid-shin. Keep your back flat and look at the floor two or three steps ahead. Breathe out, push the floor away with your whole foot and drive your hips (glutes) forward to stand tall. The back tends to round, so keep your chest open and the dumbbells close to your body. Do not lean back at the top. If your lower back hurts, lower less or stop. Easier: Lower the dumbbells only to just below the knees. Harder: Lower the dumbbells close to the floor or take 3 seconds on the way down.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 100, upAngle: 165),
@@ -2182,8 +2458,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆구리(복사근)', '복근'],
     musclesEn: ['Obliques', 'Abs'],
-    guideKo: '덤벨 하나를 두 손으로 잡고 한쪽 골반 옆에서 반대쪽 어깨 위로 대각선으로 들어 올립니다. 몸통을 돌려 움직입니다.',
-    guideEn: 'Hold one dumbbell in both hands and swing it diagonally from one hip to above the opposite shoulder, rotating the torso.',
+    guideKo:
+        '발을 어깨너비보다 넓게 벌리고 무릎을 살짝 굽힌 채 덤벨 하나를 두 손으로 한쪽 골반 옆에 듭니다. 숨을 내쉬며 몸통을 반대쪽으로 돌리면서 팔을 편 채 덤벨을 반대쪽 어깨 위로 대각선으로 들어 올립니다. 숨을 들이쉬며 같은 길로 천천히 골반 옆까지 내립니다. 팔 힘으로만 휘두르기 쉬우니 뒤쪽 발뒤꿈치를 들어 골반과 가슴이 덤벨을 따라 돌게 합니다. 허리가 뒤로 젖혀지거나 아프면 올리는 높이를 줄입니다. 한쪽을 정한 횟수만큼 한 뒤 반대쪽도 같은 횟수로 합니다. 쉽게: 덤벨 없이 두 손을 모아 같은 길로 움직입니다. 어렵게: 더 무거운 덤벨을 쓰거나 내리는 구간을 3초로 늘립니다.',
+    guideEn:
+        'Stand with feet wider than shoulder-width, knees slightly bent, and hold one dumbbell in both hands beside one hip. Breathe out, rotate your torso to the other side and lift the dumbbell diagonally with straight arms to above the opposite shoulder. Breathe in and lower it slowly along the same path to the hip. It is easy to swing with the arms only, so lift your back heel and let your hips and chest turn with the dumbbell. If your lower back arches or hurts, do not lift as high. Finish your reps on one side, then do the same number on the other side. Easier: Clasp your hands with no dumbbell and follow the same path. Harder: Use a heavier dumbbell or take 3 seconds to lower it.',
     difficulty: 2,
     core: true,
   ),
@@ -2198,8 +2476,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['삼두'],
     musclesEn: ['Triceps'],
-    guideKo: '덤벨을 두 손으로 머리 위에 든 뒤, 팔꿈치만 굽혀 머리 뒤로 내렸다가 폅니다. 팔꿈치가 벌어지지 않게 귀 옆에 둡니다.',
-    guideEn: 'Hold one dumbbell overhead in both hands, lower it behind the head by bending only the elbows, then extend. Keep the elbows by the ears.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 덤벨 하나를 두 손으로 잡아 머리 위로 뻗습니다. 위팔은 귀 옆에 붙여 세웁니다. 숨을 들이쉬며 팔꿈치만 굽혀 덤벨을 머리 뒤로 천천히 내립니다. 아래팔이 바닥과 나란해질 만큼 내려가면 숨을 내쉬며 팔 뒤쪽(삼두근) 힘으로 팔꿈치를 폅니다. 팔꿈치가 바깥으로 벌어지기 쉬우니 위팔을 귀 옆에 모아 둡니다. 허리가 뒤로 젖혀지지 않게 배에 힘을 줍니다. 어깨나 팔꿈치가 아프면 내리는 깊이를 줄이거나 멈춥니다. 쉽게: 의자에 앉아 가벼운 덤벨로 합니다. 어렵게: 더 무거운 덤벨을 쓰거나 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Stand with feet hip-width apart and hold one dumbbell in both hands, arms straight overhead. Keep your upper arms upright beside your ears. Breathe in and bend only the elbows to lower the dumbbell slowly behind your head. When your forearms are about parallel to the floor, breathe out and straighten the elbows using the back of your arms (triceps). Elbows tend to flare out, so keep your upper arms close to your ears. Tighten your abs so your lower back does not arch. If your shoulders or elbows hurt, lower less or stop. Easier: Sit on a chair and use a light dumbbell. Harder: Use a heavier dumbbell or take 3 seconds to lower it.',
     difficulty: 2,
     repSpec: RepSpec(joint: TrackJoint.elbow, downAngle: 80, upAngle: 150),
   ),
@@ -2214,8 +2494,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['뒤쪽 어깨', '등 중앙(능형근)'],
     musclesEn: ['Rear delts', 'Mid back (rhomboids)'],
-    guideKo: '상체를 숙이고 팔꿈치를 살짝 굽힌 채 덤벨을 양옆으로 날개처럼 들어 올립니다. 상체 각도는 그대로 둡니다.',
-    guideEn: 'Hinge forward and, with a slight elbow bend, raise the dumbbells out to the sides like wings. Keep the torso angle fixed.',
+    guideKo:
+        '양손에 덤벨을 들고 발을 골반 너비로 벌려 섭니다. 무릎을 살짝 굽히고 엉덩이를 뒤로 빼며 등을 편 채 상체를 숙여 팔을 어깨 아래로 늘어뜨립니다. 숨을 내쉬며 팔꿈치를 살짝 굽힌 채 날개뼈(견갑골)를 모으면서 덤벨을 양옆으로 어깨 높이까지 들어 올립니다. 숨을 들이쉬며 천천히 처음 자리로 내립니다. 상체를 들썩여 반동을 쓰기 쉬우니 상체 각도를 그대로 두고 가벼운 덤벨을 씁니다. 허리가 둥글게 말리거나 아프면 상체를 조금 세우거나 멈춥니다. 쉽게: 의자 끝에 앉아 상체를 허벅지 쪽으로 숙이고 합니다. 어렵게: 덤벨이 가장 높은 곳에서 1초 멈춥니다.',
+    guideEn:
+        'Hold a dumbbell in each hand and stand with feet hip-width apart. Bend your knees slightly, push your hips back and lean forward with a flat back so your arms hang below your shoulders. Breathe out and, with a slight elbow bend, squeeze your shoulder blades together as you raise the dumbbells out to the sides to shoulder height. Breathe in and lower them slowly to the start. It is easy to bob the torso for momentum, so keep the torso angle fixed and use light dumbbells. If your lower back rounds or hurts, stand a little taller or stop. Easier: Sit on the edge of a chair and lean your chest toward your thighs. Harder: Pause for 1 second at the top.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -2229,8 +2511,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['옆구리(복사근)', '복근'],
     musclesEn: ['Obliques', 'Abs'],
-    guideKo: '앉아서 상체를 뒤로 기울이고 케틀벨을 두 손으로 잡아 좌우 골반 옆으로 옮깁니다. 몸통을 돌려 움직입니다.',
-    guideEn: 'Sit leaning back, hold the kettlebell in both hands and move it from hip to hip by rotating the torso.',
+    guideKo:
+        '바닥에 앉아 무릎을 굽히고 발뒤꿈치를 바닥에 둡니다. 케틀벨 손잡이 양옆을 두 손으로 잡아 가슴 앞에 듭니다. 등을 편 채 상체를 뒤로 비스듬히 기울입니다. 숨을 내쉬며 가슴과 어깨를 함께 한쪽으로 돌려 케틀벨을 골반 옆으로 내립니다. 숨을 들이쉬며 가운데로 돌아온 뒤 반대쪽으로 똑같이 돌립니다. 케틀벨을 바닥에 내려놓고 쉬기 쉬우니 바닥에 닿기 직전에 멈춰 방향을 바꿉니다. 등이 둥글게 말리거나 허리가 아프면 상체를 더 세우거나 멈춥니다. 쉽게: 가벼운 케틀벨로 도는 범위를 줄입니다. 어렵게: 발을 바닥에서 살짝 띄우고 합니다.',
+    guideEn:
+        'Sit on the floor with knees bent and heels on the floor. Hold the kettlebell by the sides of the handle with both hands at your chest. Lean your torso back at a slant with a flat back. Breathe out and turn your chest and shoulders together to one side, lowering the kettlebell beside your hip. Breathe in as you return to the center, then turn to the other side the same way. It is easy to rest the kettlebell on the floor, so stop just before it touches and change direction. If your back rounds or your lower back hurts, sit more upright or stop. Easier: Use a light kettlebell and turn through a smaller range. Harder: Lift your feet slightly off the floor.',
     difficulty: 2,
     core: true,
   ),
@@ -2243,10 +2527,12 @@ const List<ExerciseDef> kExercises = [
     nameEn: 'Kettlebell high pull',
     equipment: Equipment.kettlebell,
     countMode: CountMode.reps,
-    musclesKo: ['어깨', '승모근', '엉덩이'],
-    musclesEn: ['Shoulders', 'Traps', 'Glutes'],
-    guideKo: '케틀벨을 발 사이에 두고 잡은 뒤, 엉덩이를 펴며 일어서는 힘으로 가슴 높이까지 끌어올립니다. 팔꿈치가 손보다 높게 올라갑니다.',
-    guideEn: 'Grip the bell between the feet, stand up explosively and pull it to chest height with the elbows above the hands.',
+    musclesKo: ['어깨', '승모근', '엉덩이', '햄스트링'],
+    musclesEn: ['Shoulders', 'Traps', 'Glutes', 'Hamstrings'],
+    guideKo:
+        '발을 어깨너비보다 조금 넓게 벌리고 케틀벨 손잡이를 두 손으로 위에서 잡습니다. 등을 편 채 엉덩이를 뒤로 빼고 무릎을 살짝 굽혀 케틀벨을 정강이 앞에 늘어뜨립니다. 숨을 내쉬며 엉덩이와 무릎을 힘차게 펴서 일어섭니다. 그 힘을 이어 팔꿈치를 옆 위로 끌어올려 케틀벨을 가슴 높이까지 당깁니다. 숨을 들이쉬며 케틀벨을 몸 가까이로 내리고 다시 엉덩이를 뒤로 뺍니다. 팔 힘만으로 들어 올리기 쉬우니 다리와 엉덩이로 먼저 일어선 뒤에 당깁니다. 어깨가 집히듯 아프면 당기는 높이를 명치까지로 낮춥니다. 쉽게: 가벼운 케틀벨로 일어서기와 당기기를 나누어 천천히 합니다. 어렵게: 더 무거운 케틀벨을 쓰거나 한 손으로 합니다.',
+    guideEn:
+        'Stand with feet a little wider than shoulder-width and grip the kettlebell handle with both hands, palms down. Keep your back flat, push your hips back and bend your knees slightly so the kettlebell hangs in front of your shins. Breathe out and stand up by straightening your hips and knees with power. Carry that drive into pulling your elbows up and out until the kettlebell reaches chest height. Breathe in, lower the kettlebell close to your body and push your hips back again. It is easy to lift with the arms only, so stand up with your legs and hips first, then pull. If you feel a pinching pain in the shoulder, pull only to the bottom of your breastbone. Easier: Use a light kettlebell and do the stand and the pull slowly as two separate steps. Harder: Use a heavier kettlebell or do it with one hand.',
     difficulty: 3,
     repSpec: RepSpec(joint: TrackJoint.hip, downAngle: 110, upAngle: 165),
   ),
@@ -2261,8 +2547,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '두 발을 앞뒤로 넓게 벌리고 서서, 발 위치는 그대로 둔 채 뒷무릎이 바닥에 닿기 직전까지 수직으로 내려갑니다. 상체는 세웁니다.',
-    guideEn: 'Stand in a long split stance and, without moving the feet, lower straight down until the back knee is just above the floor. Keep the torso upright.',
+    guideKo:
+        '한 발은 앞에, 다른 발은 뒤에 넓게 벌려 서고 뒷발은 뒤꿈치를 듭니다. 손은 허리에 두고 상체를 세웁니다. 숨을 들이쉬며 두 무릎을 굽혀 뒷무릎이 바닥에 닿기 직전까지 몸을 수직으로 내립니다. 숨을 내쉬며 앞발 전체로 바닥을 밀어 올라옵니다. 앞무릎이 안쪽으로 쏠리기 쉬우니 무릎이 발끝과 같은 방향을 향하게 합니다. 무릎이 아프면 내려가는 깊이를 줄입니다. 한쪽을 정한 횟수만큼 한 뒤 발을 바꿔 같은 횟수로 합니다. 쉽게: 벽이나 의자를 한 손으로 잡고 절반 깊이까지만 내려갑니다. 어렵게: 내려간 자세에서 2초 멈추거나 뒷발을 의자에 올립니다.',
+    guideEn:
+        'Stand in a long split stance, one foot forward and one back, with the back heel lifted. Put your hands on your hips and keep your torso upright. Breathe in and bend both knees to lower straight down until the back knee is just above the floor. Breathe out and push the floor away with your whole front foot to rise. The front knee tends to cave in, so keep it pointing the same way as your toes. If your knees hurt, lower less. Finish your reps on one side, then switch feet and do the same number. Easier: Hold a wall or chair with one hand and lower only halfway. Harder: Pause for 2 seconds at the bottom or put your back foot on a chair.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -2278,8 +2566,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '양손에 덤벨을 들고 두 발을 앞뒤로 넓게 벌린 뒤, 발은 그대로 두고 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 앞발 전체로 밀어 올라옵니다.',
-    guideEn: 'Dumbbells at your sides in a long split stance. Keep both feet planted and lower until the back knee is just above the floor, then drive up through the whole front foot.',
+    guideKo:
+        '양손에 덤벨을 들어 몸 옆에 늘어뜨리고 두 발을 앞뒤로 넓게 벌려 섭니다. 뒷발은 뒤꿈치를 들고 상체를 세웁니다. 숨을 들이쉬며 두 무릎을 굽혀 뒷무릎이 바닥에 닿기 직전까지 몸을 수직으로 내립니다. 숨을 내쉬며 앞발 전체로 바닥을 밀어 올라옵니다. 덤벨 무게에 상체가 앞으로 숙여지기 쉬우니 가슴을 펴고 어깨를 뒤로 당깁니다. 앞무릎이 안쪽으로 쏠리거나 아프면 내려가는 깊이를 줄입니다. 한쪽을 정한 횟수만큼 한 뒤 발을 바꿔 같은 횟수로 합니다. 쉽게: 덤벨 없이 맨몸으로 하거나 절반 깊이까지만 내려갑니다. 어렵게: 더 무거운 덤벨을 쓰거나 3초에 걸쳐 내려갑니다.',
+    guideEn:
+        'Hold a dumbbell in each hand at your sides and stand in a long split stance. Lift your back heel and keep your torso upright. Breathe in and bend both knees to lower straight down until the back knee is just above the floor. Breathe out and push the floor away with your whole front foot to rise. The weight tends to pull your torso forward, so keep your chest open and your shoulders back. If the front knee caves in or hurts, lower less. Finish your reps on one side, then switch feet and do the same number. Easier: Do it with no dumbbells or lower only halfway. Harder: Use heavier dumbbells or take 3 seconds on the way down.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),
@@ -2295,8 +2585,10 @@ const List<ExerciseDef> kExercises = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '케틀벨을 가슴 앞에 두 손으로 안고 한 발을 뒤로 크게 내딛어 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 앞발로 밀며 돌아옵니다.',
-    guideEn: 'Hold the bell at the chest, step one foot far back and lower until the rear knee nearly touches the floor. Drive through the front foot to return.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 케틀벨 손잡이 양옆을 두 손으로 잡아 가슴 앞에 붙입니다. 숨을 들이쉬며 한 발을 뒤로 크게 딛고 두 무릎을 굽혀 내려갑니다. 뒷무릎이 바닥에 닿기 직전에 멈춥니다. 숨을 내쉬며 앞발 전체로 바닥을 밀어 뒷발을 제자리로 가져옵니다. 케틀벨 무게에 상체가 앞으로 숙여지기 쉬우니 가슴을 펴고 케틀벨을 몸에 붙입니다. 앞무릎이 안쪽으로 쏠리거나 아프면 내려가는 깊이를 줄입니다. 한쪽 발로 정한 횟수만큼 한 뒤 반대쪽 발로 같은 횟수를 합니다. 쉽게: 케틀벨 없이 맨몸으로 하거나 뒤로 딛는 폭을 줄입니다. 어렵게: 더 무거운 케틀벨을 쓰거나 내려간 자세에서 2초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart and hold the kettlebell by the sides of the handle against your chest. Breathe in, step one foot far back and bend both knees to lower. Stop when the back knee is just above the floor. Breathe out and push the floor away with your whole front foot to bring the back foot home. The weight tends to tip your torso forward, so keep your chest open and the kettlebell against your body. If the front knee caves in or hurts, lower less. Finish your reps stepping back with one foot, then do the same number with the other foot. Easier: Do it with no kettlebell or take a shorter step back. Harder: Use a heavier kettlebell or pause for 2 seconds at the bottom.',
     difficulty: 2,
     lowerBody: true,
     repSpec: RepSpec(joint: TrackJoint.knee, downAngle: 110, upAngle: 160),

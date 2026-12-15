@@ -17,8 +17,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 중앙(대흉근)', '삼두', '앞쪽 어깨'],
     musclesEn: ['Mid chest', 'Triceps', 'Front delts'],
-    guideKo: '등받이에 등을 붙이고 손잡이가 가슴 중앙 높이에 오게 시트를 맞춥니다. 팔꿈치를 어깨선보다 살짝 아래로 유지하며 밀고, 천천히 되돌아옵니다.',
-    guideEn: 'Set the seat so the handles sit at mid-chest. Press with elbows slightly below shoulder line, return under control.',
+    guideKo:
+        '손잡이가 가슴 중앙 높이에 오도록 의자 높이를 맞추고 핀으로 무게를 고릅니다. 등받이에 등과 엉덩이를 붙이고 발바닥을 바닥에 댑니다. 손잡이를 잡고 팔꿈치를 어깨선보다 조금 아래에 둡니다. 숨을 내쉬며 팔꿈치가 다 펴지기 직전까지 손잡이를 앞으로 밉니다. 숨을 들이쉬며 가슴(대흉근)이 늘어나는 느낌이 들 때까지 천천히 되돌아옵니다. 어깨가 앞으로 말리며 등이 뜨기 쉬우니 날개뼈(견갑골)를 등받이에 붙여 둡니다. 어깨 앞쪽이 아프면 되돌아오는 깊이를 줄입니다. 쉽게: 무게를 낮추고 손잡이가 가슴 옆에 오기 전까지만 되돌아옵니다. 어렵게: 무게를 올리거나 3초에 걸쳐 되돌아옵니다.',
+    guideEn:
+        'Set the seat so the handles sit at mid-chest height and choose the weight with the pin. Press your back and hips against the pad and plant your feet on the floor. Grip the handles with your elbows slightly below shoulder line. Breathe out and press the handles forward until your elbows are almost straight. Breathe in and return slowly until you feel your chest (pecs) stretch. Shoulders tend to roll forward and lift the back off the pad, so keep your shoulder blades against the pad. If the front of your shoulder hurts, do not come back as far. Easier: Use less weight and stop before the handles reach the sides of your chest. Harder: Add weight or take 3 seconds to return.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -33,8 +35,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 중앙·아래쪽', '삼두', '앞쪽 어깨'],
     musclesEn: ['Mid & lower chest', 'Triceps', 'Front delts'],
-    guideKo: '견갑골을 모아 벤치에 고정하고 바를 가슴 아래쪽으로 내렸다가 밀어 올립니다. 무거운 중량은 반드시 보조자나 세이프티 바를 사용하세요.',
-    guideEn: 'Retract your shoulder blades, lower the bar to the lower chest, press up. Use a spotter or safety bars when heavy.',
+    guideKo:
+        '벤치에 누워 눈이 바 아래에 오게 하고 두 발을 바닥에 단단히 댑니다. 날개뼈(견갑골)를 모아 벤치에 누르고 바를 어깨너비보다 조금 넓게 잡아 어깨 위로 들어냅니다. 숨을 들이쉬며 바를 가슴 아래쪽에 닿기 직전까지 천천히 내립니다. 숨을 내쉬며 바를 어깨 위쪽으로 밀어 올립니다. 팔꿈치가 어깨 높이로 벌어지기 쉬우니 팔꿈치를 몸통에서 비스듬히 아래로 둡니다. 어깨 앞쪽이 아프면 내리는 깊이를 줄이거나 멈춥니다. 무거운 무게는 보조자나 안전 바를 꼭 씁니다. 쉽게: 원판 없이 빈 바나 가벼운 무게로 합니다. 어렵게: 바를 가슴 위에서 1~2초 멈춘 뒤 밉니다.',
+    guideEn:
+        'Lie on the bench with your eyes under the bar and plant both feet firmly on the floor. Squeeze your shoulder blades together into the bench, grip the bar a little wider than shoulder-width and lift it out over your shoulders. Breathe in and lower the bar slowly until it is just above your lower chest. Breathe out and press the bar back up over your shoulders. Elbows tend to flare out to shoulder height, so keep them angled down from your torso. If the front of your shoulder hurts, lower less or stop. Always use a spotter or safety bars with heavy weight. Easier: Use an empty bar or a light weight. Harder: Pause the bar for 1-2 seconds above your chest before pressing.',
     difficulty: 3,
     weighted: true,
     commonGym: true,
@@ -49,8 +53,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 안쪽·중앙(대흉근)'],
     musclesEn: ['Inner & mid chest'],
-    guideKo: '팔꿈치를 살짝 굽힌 채 고정하고 가슴 근육으로 팔을 모읍니다. 어깨가 앞으로 말리지 않게 합니다.',
-    guideEn: 'Keep a slight bend in the elbows and squeeze your arms together with the chest. Do not let the shoulders roll forward.',
+    guideKo:
+        '손잡이가 가슴 높이에 오도록 의자 높이를 맞추고 핀으로 가벼운 무게를 고릅니다. 등받이에 등과 머리를 붙이고 발바닥을 바닥에 댑니다. 팔을 양옆으로 벌려 손잡이를 잡고 팔꿈치를 살짝 굽힙니다. 숨을 내쉬며 팔꿈치 각도를 그대로 둔 채 가슴(대흉근) 힘으로 두 손잡이를 가슴 앞에서 모읍니다. 숨을 들이쉬며 가슴이 늘어나는 느낌이 들 때까지만 천천히 벌립니다. 어깨가 앞으로 말리기 쉬우니 날개뼈(견갑골)를 등받이에 붙이고 가슴을 폅니다. 어깨 앞쪽이 아프면 팔이 뒤로 가는 범위를 줄입니다. 쉽게: 무게를 낮추고 팔을 어깨선 앞까지만 벌립니다. 어렵게: 손잡이를 모은 자리에서 2초 멈춥니다.',
+    guideEn:
+        'Set the seat so the handles are at chest height and choose a light weight with the pin. Press your back and head against the pad and plant your feet on the floor. Open your arms to the sides, grip the handles and bend your elbows slightly. Breathe out and, keeping the same elbow angle, use your chest (pecs) to bring the handles together in front of your chest. Breathe in and open slowly only until you feel your chest stretch. Shoulders tend to roll forward, so keep your shoulder blades against the pad and your chest open. If the front of your shoulder hurts, do not let your arms go as far back. Easier: Use less weight and open your arms only to just in front of shoulder line. Harder: Pause for 2 seconds with the handles together.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -65,8 +71,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 아래쪽·안쪽'],
     musclesEn: ['Lower & inner chest'],
-    guideKo: '케이블을 어깨보다 높게 걸고 한 발을 앞으로 낸 자세에서 아래·앞으로 팔을 모읍니다.',
-    guideEn: 'Set the pulleys above shoulder height, stagger your stance, and sweep the handles down and together.',
+    guideKo:
+        '양쪽 도르래를 어깨보다 높게 맞추고 양쪽에 같은 무게로 핀을 꽂습니다. 손잡이를 하나씩 잡고 가운데에 서서 한 발을 앞으로 내고 상체를 살짝 숙입니다. 팔을 양옆으로 벌리고 팔꿈치를 살짝 굽힙니다. 숨을 내쉬며 큰 원을 그리듯 두 손을 아래 앞쪽으로 모아 아랫배 앞에서 만나게 합니다. 숨을 들이쉬며 가슴(대흉근)이 늘어나는 느낌이 들 때까지 천천히 벌립니다. 팔꿈치를 굽혔다 펴며 미는 동작이 되기 쉬우니 팔꿈치 각도를 그대로 둡니다. 어깨 앞쪽이 아프면 팔이 뒤로 가는 범위를 줄입니다. 쉽게: 무게를 낮추고 두 발을 더 넓게 벌려 섭니다. 어렵게: 두 손이 만난 자리에서 2초 멈춥니다.',
+    guideEn:
+        'Set both pulleys above shoulder height and pin the same weight on each side. Take one handle in each hand, stand in the middle with one foot forward and lean your torso slightly forward. Open your arms to the sides with a slight elbow bend. Breathe out and sweep both hands down and forward in a wide arc until they meet in front of your lower belly. Breathe in and open slowly until you feel your chest (pecs) stretch. It easily turns into a press with the elbows bending and straightening, so keep the elbow angle fixed. If the front of your shoulder hurts, do not let your arms go as far back. Easier: Use less weight and take a wider stance. Harder: Pause for 2 seconds where your hands meet.',
     difficulty: 2,
     weighted: true,
   ),
@@ -80,9 +88,11 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 위쪽(대흉근 상부)', '앞쪽 어깨', '삼두'],
     musclesEn: ['Upper chest', 'Front delts', 'Triceps'],
-    guideKo: '등받이를 30~45도로 세우고 윗가슴 높이에서 위·앞으로 밀어 올립니다.',
-    guideEn: 'Set the bench to 30-45 degrees, press up and forward from upper-chest height.',
-    difficulty: 2,
+    guideKo:
+        '손잡이가 윗가슴 높이에 오도록 의자 높이를 맞추고 핀으로 무게를 고릅니다. 비스듬한 등받이에 등과 엉덩이를 붙이고 발바닥을 바닥에 댑니다. 손잡이를 잡고 팔꿈치를 어깨선보다 조금 아래에 둡니다. 숨을 내쉬며 손잡이를 위쪽 앞으로 팔꿈치가 다 펴지기 직전까지 밉니다. 숨을 들이쉬며 손잡이가 윗가슴(대흉근 위쪽) 옆에 올 때까지 천천히 내립니다. 허리를 크게 띄워 밀기 쉬우니 엉덩이와 등을 등받이에 붙여 둡니다. 어깨 앞쪽이 아프면 내리는 깊이를 줄입니다. 쉽게: 무게를 낮추고 내리는 깊이를 줄입니다. 어렵게: 무게를 올리거나 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Set the seat so the handles sit at upper-chest height and choose the weight with the pin. Press your back and hips against the inclined pad and plant your feet on the floor. Grip the handles with your elbows slightly below shoulder line. Breathe out and press the handles up and forward until your elbows are almost straight. Breathe in and lower slowly until the handles are beside your upper chest (upper pecs). It is easy to arch your lower back off the pad to push, so keep your hips and back against the pad. If the front of your shoulder hurts, lower less. Easier: Use less weight and a shorter range. Harder: Add weight or take 3 seconds to lower.',
+    difficulty: 1,
     weighted: true,
   ),
   // ---------- back ----------
@@ -96,8 +106,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['등 바깥쪽(광배근)', '이두', '등 상부'],
     musclesEn: ['Lats', 'Biceps', 'Upper back'],
-    guideKo: '허벅지 패드를 조이고 가슴을 편 채 바를 쇄골 쪽으로 당깁니다. 상체를 뒤로 크게 젖히지 않습니다.',
-    guideEn: 'Lock your thighs under the pad, chest tall, pull the bar to your collarbone without leaning far back.',
+    guideKo:
+        '앉았을 때 허벅지가 패드 아래에 꼭 끼도록 패드 높이를 맞추고 핀으로 무게를 고릅니다. 바를 어깨너비보다 넓게 위에서 잡고 앉아 팔을 폅니다. 가슴을 펴고 상체를 아주 조금만 뒤로 기울입니다. 숨을 내쉬며 팔꿈치를 옆구리 쪽으로 끌어내려 바를 쇄골 가까이까지 당깁니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 올려 보냅니다. 상체를 뒤로 크게 젖혀 반동으로 당기기 쉬우니 무게를 낮추고 날개뼈(견갑골)를 먼저 아래로 내립니다. 어깨가 아프면 당기는 범위를 줄이고 바를 목 뒤로는 당기지 않습니다. 쉽게: 무게를 낮추고 바를 턱 높이까지만 당깁니다. 어렵게: 무게를 올리거나 바를 3초에 걸쳐 올려 보냅니다.',
+    guideEn:
+        'Set the thigh pad so your thighs fit snugly under it when seated and choose the weight with the pin. Grip the bar wider than shoulder-width with palms facing away, sit down and let your arms straighten. Lift your chest and lean back only slightly. Breathe out and drive your elbows down toward your sides to pull the bar close to your collarbone. Breathe in and let the bar rise slowly until your arms are straight. It is easy to lean far back and use momentum, so use less weight and pull your shoulder blades down first. If your shoulders hurt, pull through a smaller range and never pull the bar behind your neck. Easier: Use less weight and pull the bar only to chin height. Harder: Add weight or take 3 seconds to let the bar rise.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -112,8 +124,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['등 중앙(능형근·승모근 중부)', '광배근', '이두'],
     musclesEn: ['Mid back (rhomboids, mid traps)', 'Lats', 'Biceps'],
-    guideKo: '무릎을 살짝 굽히고 상체를 세운 채 손잡이를 배꼽 쪽으로 당깁니다. 견갑골을 먼저 모읍니다.',
-    guideEn: 'Knees slightly bent, torso upright, pull the handle to your navel - shoulder blades first.',
+    guideKo:
+        '핀으로 무게를 고른 뒤 발판에 두 발을 올리고 무릎을 살짝 굽혀 앉습니다. 손잡이를 두 손으로 잡고 허리를 세워 팔을 앞으로 폅니다. 숨을 내쉬며 날개뼈(견갑골)를 먼저 뒤로 모으고 손잡이를 배꼽 쪽으로 당깁니다. 팔꿈치가 몸통 옆을 스쳐 뒤로 지나가게 합니다. 숨을 들이쉬며 팔이 다 펴질 때까지 천천히 되돌립니다. 상체를 앞뒤로 흔들어 반동을 쓰기 쉬우니 상체를 세운 채 등과 팔로만 당깁니다. 허리가 둥글게 말리거나 아프면 무게를 낮추거나 멈춥니다. 쉽게: 무게를 낮추고 당긴 자리에서 멈추지 않고 이어서 합니다. 어렵게: 손잡이가 배에 닿은 자리에서 2초 멈춥니다.',
+    guideEn:
+        'Choose the weight with the pin, then sit with both feet on the footplate and knees slightly bent. Grip the handle with both hands, sit tall and let your arms reach forward. Breathe out, squeeze your shoulder blades back first and pull the handle toward your navel. Let your elbows brush past your sides and travel behind your torso. Breathe in and return slowly until your arms are straight. It is easy to rock the torso back and forth for momentum, so stay upright and pull only with your back and arms. If your lower back rounds or hurts, use less weight or stop. Easier: Use less weight and keep moving without a pause at the end. Harder: Pause for 2 seconds with the handle at your stomach.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -128,8 +142,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['광배근', '이두', '승모근 하부'],
     musclesEn: ['Lats', 'Biceps', 'Lower traps'],
-    guideKo: '무릎을 패드에 올리고 턱이 손잡이 높이에 올 때까지 당깁니다. 보조 중량이 클수록 쉬워집니다.',
-    guideEn: 'Kneel on the pad and pull until your chin reaches the handles. More assist weight makes it easier.',
+    guideKo:
+        '핀으로 보조 무게를 정하고 손잡이를 어깨너비보다 조금 넓게 손등이 보이게 잡습니다. 무릎을 패드에 올리고 팔을 편 채 매달립니다. 숨을 내쉬며 팔꿈치를 옆구리 쪽으로 끌어내려 턱이 손잡이 높이에 올 때까지 몸을 올립니다. 숨을 들이쉬며 팔이 거의 펴질 때까지 천천히 내려옵니다. 어깨가 귀 쪽으로 솟기 쉬우니 당기기 전에 어깨를 내리고 날개뼈(견갑골)를 모읍니다. 패드가 튀어 오르니 내릴 때는 손잡이를 잡은 채 한 무릎씩 내려옵니다. 어깨가 아프면 오르내리는 범위를 줄입니다. 쉽게: 보조 무게를 늘립니다. 어렵게: 보조 무게를 줄이거나 3초에 걸쳐 내려옵니다.',
+    guideEn:
+        'Set the assist weight with the pin and grip the handles slightly wider than shoulder-width, palms facing away. Kneel on the pad and hang with straight arms. Breathe out and drive your elbows down toward your ribs until your chin reaches handle height. Breathe in and lower slowly until your arms are almost straight. Shoulders tend to shrug up, so pull them down and squeeze your shoulder blades before each pull. The pad springs up, so keep hold of the handles and step off one knee at a time. If your shoulders hurt, shorten the range. Easier: Add more assist weight. Harder: Use less assist weight or take 3 seconds to lower.',
     difficulty: 2,
     weighted: true,
     commonGym: true,
@@ -144,8 +160,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['등 중앙 두께(능형근·승모근)', '광배근', '이두'],
     musclesEn: ['Mid-back thickness', 'Lats', 'Biceps'],
-    guideKo: '고관절을 접어 상체를 45도로 숙이고 허리를 편 채 바를 배 쪽으로 당깁니다.',
-    guideEn: 'Hinge to about 45 degrees with a flat back and row the bar toward your stomach.',
+    guideKo:
+        '바를 다리 사이에 두고 발을 어깨너비로 벌려 섭니다. 무릎을 살짝 굽히고 엉덩이를 뒤로 빼며 상체를 45도쯤 숙입니다. 허리를 편 채 손잡이를 잡고 팔을 폅니다. 숨을 내쉬며 팔꿈치를 뒤로 당겨 손잡이를 배 쪽으로 끌어올리고 날개뼈(견갑골)를 모읍니다. 숨을 들이쉬며 팔이 펴질 때까지 천천히 내립니다. 상체를 들썩여 반동으로 당기기 쉬우니 상체 각도를 고정하고 무게를 낮춥니다. 허리가 둥글게 말리면 바로 멈춥니다. 쉽게: 가슴 받침이 있는 로우 기구로 바꾸거나 무게를 줄입니다. 어렵게: 다 당긴 자세에서 1~2초 멈춥니다.',
+    guideEn:
+        'Straddle the bar with feet shoulder-width apart. Bend your knees slightly and push your hips back until your torso leans to about 45 degrees. Keep your back flat, grip the handle and straighten your arms. Breathe out and drive your elbows back to row the handle toward your stomach, squeezing your shoulder blades. Breathe in and lower slowly until your arms are straight. The torso tends to bob up to swing the weight, so lock the torso angle and use less weight. If your lower back rounds, stop at once. Easier: Switch to a chest-supported row machine or use less weight. Harder: Pause for 1–2 seconds at the top of the pull.',
     difficulty: 3,
     weighted: true,
   ),
@@ -159,8 +177,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['햄스트링', '엉덩이', '허리(척추기립근)', '등 상부', '악력'],
     musclesEn: ['Hamstrings', 'Glutes', 'Lower back', 'Upper back', 'Grip'],
-    guideKo: '바를 정강이에 붙이고 허리를 편 채 다리로 밀며 일어섭니다. 등이 굽으면 즉시 중량을 낮추세요.',
-    guideEn: 'Bar against the shins, flat back, drive through the legs. Drop the weight the moment your back rounds.',
+    guideKo:
+        '발을 골반 너비로 벌리고 바가 발 한가운데 위에 오도록 섭니다. 엉덩이를 뒤로 빼고 무릎을 굽혀 바를 어깨너비로 잡고 정강이를 바에 붙입니다. 가슴을 펴 허리를 곧게 만들고 숨을 들이쉬어 배에 힘을 줍니다. 바를 다리에 붙인 채 발바닥으로 바닥을 밀어 일어서고, 다 일어선 뒤 숨을 내쉽니다. 엉덩이를 뒤로 빼며 바를 허벅지와 정강이를 따라 천천히 내립니다. 등이 굽거나 바가 몸에서 멀어지기 쉬우니 그럴 때는 바로 무게를 낮춥니다. 일어선 자세에서 허리를 뒤로 젖히지 않습니다. 쉽게: 바를 받침대 위에 올려 무릎 높이에서 시작합니다. 어렵게: 바가 무릎 바로 아래에 왔을 때 1초 멈춥니다.',
+    guideEn:
+        'Stand with feet hip-width apart and the bar over the middle of your feet. Push your hips back, bend your knees, grip the bar at shoulder width and bring your shins to the bar. Lift your chest to flatten your back, then breathe in and brace your stomach. Keep the bar against your legs, push the floor away to stand up, and breathe out once you are upright. Push your hips back and lower the bar slowly along your thighs and shins. The back tends to round or the bar drifts away from the body, so drop the weight right away when that happens. Do not lean back at the top. Easier: Start from knee height with the bar on blocks. Harder: Pause for 1 second with the bar just below the knees.',
     difficulty: 4,
     weighted: true,
     commonGym: true,
@@ -176,8 +196,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.shoulders,
     musclesKo: ['앞·옆 어깨(삼각근)', '삼두'],
     musclesEn: ['Front & side delts', 'Triceps'],
-    guideKo: '손잡이가 어깨 높이에 오게 시트를 맞추고 머리 위로 밀어 올립니다. 허리가 젖혀지지 않게 코어를 잠급니다.',
-    guideEn: 'Handles at shoulder height, press overhead. Brace your core so your lower back does not arch.',
+    guideKo:
+        '핀으로 무게를 정하고 손잡이가 어깨 높이에 오도록 의자 높이를 맞춥니다. 등과 엉덩이를 등받이에 붙이고 발바닥을 바닥에 댑니다. 손잡이를 잡고 팔꿈치가 손목 바로 아래에 오게 합니다. 숨을 내쉬며 팔이 거의 펴질 때까지 머리 위로 밀어 올립니다. 숨을 들이쉬며 손잡이가 귀 높이에 올 때까지 천천히 내립니다. 허리가 등받이에서 뜨며 젖혀지기 쉬우니 배에 힘을 주고 무게를 낮춥니다. 어깨가 집히듯 아프면 내리는 깊이를 줄입니다. 쉽게: 무게를 한두 칸 낮추고 올리는 범위를 줄입니다. 어렵게: 3초에 걸쳐 내리거나 한 팔씩 밉니다.',
+    guideEn:
+        'Set the weight with the pin and adjust the seat so the handles sit at shoulder height. Keep your back and hips on the pad and your feet flat on the floor. Grip the handles with your elbows directly under your wrists. Breathe out and press overhead until your arms are almost straight. Breathe in and lower slowly until the handles reach ear height. The lower back tends to arch off the pad, so brace your stomach and use less weight. If your shoulders pinch, lower less deep. Easier: Drop the weight a plate or two and press through a shorter range. Harder: Take 3 seconds to lower or press one arm at a time.',
     difficulty: 2,
     weighted: true,
     commonGym: true,
@@ -192,8 +214,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.shoulders,
     musclesKo: ['옆 어깨(측면 삼각근)'],
     musclesEn: ['Side delts'],
-    guideKo: '팔꿈치를 살짝 굽힌 채 어깨 높이까지 옆으로 들어 올립니다. 반동을 쓰지 않습니다.',
-    guideEn: 'Raise to shoulder height with a slight elbow bend. No swinging.',
+    guideKo:
+        '어깨 관절이 기구 회전축과 같은 높이에 오도록 의자 높이를 맞춥니다. 팔꿈치를 살짝 굽혀 팔 바깥쪽을 패드에 대고 손잡이를 가볍게 잡습니다. 숨을 내쉬며 팔꿈치로 패드를 밀어 팔을 어깨 높이까지 옆으로 들어 올립니다. 숨을 들이쉬며 2~3초에 걸쳐 천천히 내립니다. 어깨를 으쓱하면 목 옆(승모근)에 힘이 실리니 어깨를 내린 채 듭니다. 상체를 흔들어 반동을 쓰게 되면 무게를 낮춥니다. 어깨가 아프면 올리는 높이를 낮춥니다. 쉽게: 무게를 낮추거나 한 팔씩 합니다. 어렵게: 맨 위에서 1~2초 멈춥니다.',
+    guideEn:
+        'Adjust the seat so your shoulder joints line up with the machine\'s pivots. Bend your elbows slightly, rest the outside of your arms against the pads and hold the handles lightly. Breathe out and push the pads with your elbows to raise your arms out to shoulder height. Breathe in and lower slowly over 2–3 seconds. Shrugging shifts the work to the side of the neck (traps), so keep your shoulders down as you lift. If you start swinging your torso, use less weight. If your shoulders hurt, raise less high. Easier: Use less weight or lift one arm at a time. Harder: Pause for 1–2 seconds at the top.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -208,8 +232,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.shoulders,
     musclesKo: ['뒤쪽 어깨(후면 삼각근)', '등 상부(능형근)'],
     musclesEn: ['Rear delts', 'Upper back (rhomboids)'],
-    guideKo: '가슴을 패드에 대고 팔을 뒤로 벌립니다. 승모근이 아니라 어깨 뒤쪽에 힘이 들어가야 합니다.',
-    guideEn: 'Chest on the pad, sweep the arms back. Feel it in the rear delts, not the traps.',
+    guideKo:
+        '손잡이가 어깨 높이에 오도록 의자 높이를 맞춥니다. 기구를 마주 보고 앉아 가슴을 패드에 붙이고 팔을 앞으로 뻗어 손잡이를 잡습니다. 숨을 내쉬며 팔꿈치를 살짝 굽힌 채 팔을 양옆으로 벌려 몸통 옆 선까지 보냅니다. 숨을 들이쉬며 천천히 처음 자리로 돌아옵니다. 어깨를 으쓱하면 목 옆(승모근)에 힘이 실리니 어깨를 내리고 어깨 뒤쪽(후면 삼각근)으로 벌립니다. 가슴이 패드에서 떨어지며 상체가 젖혀지면 무게를 낮춥니다. 어깨가 아프면 벌리는 범위를 줄입니다. 쉽게: 무게를 낮추고 편한 범위까지만 벌립니다. 어렵게: 다 벌린 자세에서 1~2초 멈춥니다.',
+    guideEn:
+        'Adjust the seat so the handles sit at shoulder height. Sit facing the machine with your chest on the pad and reach forward to hold the handles. Breathe out and, with a slight elbow bend, sweep your arms out to the sides until they are in line with your torso. Breathe in and return slowly to the start. Shrugging shifts the work to the side of the neck (traps), so keep your shoulders down and open with the back of the shoulders (rear delts). If your chest lifts off the pad and you lean back, use less weight. If your shoulders hurt, open less far. Easier: Use less weight and open only as far as is comfortable. Harder: Pause for 1–2 seconds with the arms fully open.',
     difficulty: 1,
     weighted: true,
   ),
@@ -224,8 +250,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.triceps,
     musclesKo: ['삼두(외측·내측두)'],
     musclesEn: ['Triceps (lateral & medial heads)'],
-    guideKo: '팔꿈치를 옆구리에 고정하고 손을 아래로 완전히 폅니다. 팔꿈치가 앞뒤로 움직이지 않게 합니다.',
-    guideEn: 'Pin your elbows to your sides and extend fully downward without letting the elbows drift.',
+    guideKo:
+        '도르래를 머리 위 높이에 두고 바를 손등이 위로 오게 어깨너비로 잡습니다. 발을 골반 너비로 벌리고 상체를 살짝 숙여 팔꿈치를 옆구리에 붙입니다. 숨을 내쉬며 팔이 완전히 펴질 때까지 바를 허벅지 쪽으로 눌러 내립니다. 숨을 들이쉬며 바가 가슴 높이에 올 때까지 천천히 올립니다. 팔꿈치가 앞뒤로 흔들리기 쉬우니 위팔을 몸통에 고정합니다. 어깨와 상체로 누르게 되면 무게를 낮춥니다. 팔꿈치나 손목이 아프면 범위를 줄입니다. 쉽게: 무게를 낮추거나 줄(로프) 손잡이로 바꿉니다. 어렵게: 다 편 자세에서 1초 멈추고 3초에 걸쳐 올립니다.',
+    guideEn:
+        'Set the pulley above head height and grip the bar at shoulder width, palms facing down. Stand with feet hip-width apart, lean forward slightly and pin your elbows to your sides. Breathe out and push the bar down toward your thighs until your arms are fully straight. Breathe in and let the bar rise slowly to chest height. Elbows tend to drift forward and back, so keep your upper arms fixed against your torso. If you start pushing with your shoulders and body, use less weight. If your elbows or wrists hurt, shorten the range. Easier: Use less weight or switch to a rope handle. Harder: Pause for 1 second at full extension and take 3 seconds to return.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -240,8 +268,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.biceps,
     musclesKo: ['이두(상완이두근)'],
     musclesEn: ['Biceps'],
-    guideKo: '팔꿈치를 고정한 채 손을 어깨까지 말아 올리고 천천히 내립니다.',
-    guideEn: 'Elbows fixed, curl to the shoulder, lower slowly.',
+    guideKo:
+        '도르래를 맨 아래에 두고 바를 손바닥이 위로 오게 어깨너비로 잡습니다. 기구 앞에 곧게 서서 팔을 펴고 팔꿈치를 옆구리에 붙입니다. 숨을 내쉬며 팔꿈치를 고정한 채 바를 어깨 앞까지 말아 올립니다. 숨을 들이쉬며 팔이 거의 펴질 때까지 2~3초에 걸쳐 내립니다. 팔꿈치가 앞으로 나가면 어깨가 대신 일하니 팔꿈치를 옆구리에 둡니다. 허리를 젖혀 반동을 쓰게 되면 무게를 낮춥니다. 손목이 아프면 굽은 바나 줄(로프) 손잡이로 바꿉니다. 쉽게: 무게를 낮추고 한 번씩 천천히 합니다. 어렵게: 맨 위에서 1초 멈추고 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Set the pulley at the bottom and grip the bar at shoulder width, palms facing up. Stand tall in front of the machine with arms straight and elbows at your sides. Breathe out and curl the bar up to the front of your shoulders with your elbows fixed. Breathe in and lower over 2–3 seconds until your arms are almost straight. If your elbows drift forward the shoulders take over, so keep them at your sides. If you lean back to swing the weight, use less weight. If your wrists hurt, switch to a curved bar or a rope handle. Easier: Use less weight and take each rep slowly. Harder: Pause for 1 second at the top and take 3 seconds to lower.',
     difficulty: 1,
     weighted: true,
     commonGym: true,
@@ -256,8 +286,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.triceps,
     musclesKo: ['삼두', '가슴 아래쪽'],
     musclesEn: ['Triceps', 'Lower chest'],
-    guideKo: '상체를 세운 채 팔꿈치를 90도까지 굽혔다가 밀어 폅니다. 어깨가 귀 쪽으로 솟지 않게 합니다.',
-    guideEn: 'Torso upright, bend to 90 degrees and press back up. Keep your shoulders down.',
+    guideKo:
+        '앉았을 때 손잡이가 가슴 옆 높이에 오도록 의자 높이를 맞춥니다. 등과 엉덩이를 등받이에 붙이고 손바닥이 서로 마주 보게 손잡이를 잡습니다. 숨을 내쉬며 팔이 거의 펴질 때까지 손잡이를 엉덩이 옆으로 눌러 내립니다. 숨을 들이쉬며 팔꿈치가 직각이 될 때까지 천천히 올립니다. 어깨가 귀 쪽으로 솟기 쉬우니 어깨를 내리고 가슴을 폅니다. 엉덩이가 의자에서 뜨면 무게를 낮춥니다. 어깨 앞쪽이 아프면 올리는 높이를 줄입니다. 쉽게: 무게를 낮추고 편한 범위만 움직입니다. 어렵게: 다 편 자세에서 1초 멈추고 3초에 걸쳐 올립니다.',
+    guideEn:
+        'Adjust the seat so the handles sit beside your chest when seated. Keep your back and hips on the pad and grip the handles with palms facing each other. Breathe out and push the handles down beside your hips until your arms are almost straight. Breathe in and let them rise slowly until your elbows reach 90 degrees. Shoulders tend to hike toward the ears, so keep them down and lift your chest. If your hips lift off the seat, use less weight. If the front of your shoulders hurts, let the handles rise less high. Easier: Use less weight and move only through a comfortable range. Harder: Pause for 1 second at full extension and take 3 seconds to return.',
     difficulty: 2,
     weighted: true,
   ),
@@ -269,10 +301,12 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     pattern: MovementPattern.upperPull,
     part: BodyPart.biceps,
-    musclesKo: ['이두 아래쪽(단두)', '상완근'],
-    musclesEn: ['Lower biceps (short head)', 'Brachialis'],
-    guideKo: '겨드랑이를 패드에 붙이고 팔을 완전히 편 상태에서 말아 올립니다.',
-    guideEn: 'Armpits against the pad, curl from full extension.',
+    musclesKo: ['이두(상완이두근)', '상완근'],
+    musclesEn: ['Biceps', 'Brachialis'],
+    guideKo:
+        '앉았을 때 겨드랑이가 패드 위쪽 끝에 닿도록 의자 높이를 맞춥니다. 위팔 뒤쪽을 패드에 붙이고 손바닥이 위로 오게 손잡이를 잡습니다. 숨을 내쉬며 팔뚝이 수직에 가까워질 때까지 손잡이를 말아 올립니다. 숨을 들이쉬며 팔이 거의 펴질 때까지 2~3초에 걸쳐 내립니다. 위팔이나 엉덩이가 들리기 쉬우니 위팔을 패드에 붙이고 무게를 낮춥니다. 맨 아래에서 팔을 툭 떨어뜨리지 않고 끝까지 힘을 준 채 내립니다. 팔꿈치 안쪽이 아프면 내리는 범위를 줄입니다. 쉽게: 무게를 낮추고 팔이 다 펴지기 조금 전에 다시 올립니다. 어렵게: 맨 위에서 1초 멈추거나 한 팔씩 합니다.',
+    guideEn:
+        'Adjust the seat so your armpits rest at the top edge of the pad. Keep the backs of your upper arms on the pad and grip the handles with palms facing up. Breathe out and curl the handles up until your forearms are close to vertical. Breathe in and lower over 2–3 seconds until your arms are almost straight. Upper arms or hips tend to lift, so keep your upper arms on the pad and use less weight. Do not let your arms drop at the bottom; stay tight all the way down. If the inside of your elbows hurts, lower less far. Easier: Use less weight and start the next curl just before your arms are fully straight. Harder: Pause for 1 second at the top or curl one arm at a time.',
     difficulty: 1,
     weighted: true,
   ),
@@ -287,8 +321,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞(대퇴사두)', '엉덩이', '햄스트링'],
     musclesEn: ['Quads', 'Glutes', 'Hamstrings'],
-    guideKo: '발을 어깨너비로 발판 중앙에 두고 무릎이 90도가 될 때까지 내렸다가 밉니다. 무릎을 끝까지 잠그지 않습니다.',
-    guideEn: 'Feet shoulder-width mid-platform, lower to 90 degrees and press. Do not hard-lock the knees at the top.',
+    guideKo:
+        '등받이 각도를 맞추고 엉덩이와 등을 패드에 붙여 앉습니다. 발을 어깨너비로 발판 가운데에 올리고 발끝을 살짝 바깥으로 둡니다. 발판을 살짝 밀어 안전 걸쇠를 풀고 옆 손잡이를 잡습니다. 숨을 들이쉬며 무릎이 직각쯤 될 때까지 천천히 내립니다. 숨을 내쉬며 발바닥 전체로 밀어 다리가 거의 펴질 때까지 올립니다. 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 엉덩이가 패드에서 말려 뜨면 허리에 부담이 가니 그 깊이에서 멈춥니다. 쉽게: 무게를 낮추고 내려가는 깊이를 줄입니다. 어렵게: 맨 아래에서 1~2초 멈추거나 한 다리씩 합니다.',
+    guideEn:
+        'Set the backrest angle and sit with your hips and back against the pad. Place your feet shoulder-width apart in the middle of the platform, toes turned slightly out. Push the platform up a little to release the safety catches and hold the side handles. Breathe in and lower slowly until your knees reach about 90 degrees. Breathe out and push with your whole foot until your legs are almost straight. Knees tend to cave in, so press them out in line with your toes. If your hips curl up off the pad, your lower back takes the load, so stop at that depth. Easier: Use less weight and lower less deep. Harder: Pause for 1–2 seconds at the bottom or press one leg at a time.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -304,8 +340,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞(대퇴사두, 고립)'],
     musclesEn: ['Quads (isolation)'],
-    guideKo: '무릎 회전축을 머신 축에 맞추고 다리를 곧게 폈다가 천천히 내립니다.',
-    guideEn: 'Align your knee with the machine pivot, extend fully, lower slowly.',
+    guideKo:
+        '무릎 관절이 기구 회전축과 나란하도록 등받이를 앞뒤로 맞춥니다. 패드가 발목 바로 위 정강이에 오게 맞추고 옆 손잡이를 잡습니다. 숨을 내쉬며 다리가 곧게 펴질 때까지 들어 올립니다. 맨 위에서 허벅지 앞(대퇴사두근)에 힘을 준 채 1초 멈춥니다. 숨을 들이쉬며 2~3초에 걸쳐 내립니다. 다리를 차올리듯 반동을 쓰면 엉덩이가 뜨니 엉덩이를 의자에 붙이고 무게를 낮춥니다. 무릎이 아프면 펴는 범위를 줄입니다. 쉽게: 무게를 낮추고 아프지 않은 범위만 폅니다. 어렵게: 한 다리씩 하거나 4초에 걸쳐 내립니다.',
+    guideEn:
+        'Slide the backrest so your knee joints line up with the machine\'s pivot. Set the pad on your shins just above the ankles and hold the side handles. Breathe out and lift until your legs are straight. Hold for 1 second at the top with the front of your thighs (quads) tight. Breathe in and lower over 2–3 seconds. Kicking the weight up lifts your hips, so keep your hips on the seat and use less weight. If your knees hurt, extend through a shorter range. Easier: Use less weight and extend only as far as is pain-free. Harder: Do one leg at a time or take 4 seconds to lower.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -321,8 +359,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['햄스트링(고립)'],
     musclesEn: ['Hamstrings (isolation)'],
-    guideKo: '패드를 발목 위쪽에 두고 무릎을 접어 당깁니다. 엉덩이가 들리지 않게 합니다.',
-    guideEn: 'Pad just above the ankles, curl the knees without letting your hips lift.',
+    guideKo:
+        '무릎 관절이 기구 회전축과 나란하도록 등받이를 맞춥니다. 아래 패드를 발목 바로 위 종아리 뒤쪽에 대고 허벅지 패드를 무릎 위쪽에 내려 고정합니다. 옆 손잡이를 잡고 등을 등받이에 붙입니다. 숨을 내쉬며 무릎을 접어 발뒤꿈치를 의자 아래로 끝까지 당깁니다. 숨을 들이쉬며 다리가 거의 펴질 때까지 2~3초에 걸쳐 돌아옵니다. 엉덩이가 들리거나 허리가 젖혀지기 쉬우니 엉덩이를 의자에 붙이고 무게를 낮춥니다. 허벅지 뒤나 무릎 뒤가 날카롭게 당기면 멈추고 범위를 줄입니다. 쉽게: 무게를 낮추고 편한 범위만 접습니다. 어렵게: 다 접은 자세에서 1초 멈추거나 한 다리씩 합니다.',
+    guideEn:
+        'Set the backrest so your knee joints line up with the machine\'s pivot. Place the lower pad behind your calves just above the ankles and lock the thigh pad down just above your knees. Hold the side handles and keep your back on the backrest. Breathe out and bend your knees to pull your heels under the seat as far as they go. Breathe in and return over 2–3 seconds until your legs are almost straight. Hips tend to lift or the lower back arches, so keep your hips on the seat and use less weight. If you feel a sharp pull behind the thigh or knee, stop and shorten the range. Easier: Use less weight and curl only through a comfortable range. Harder: Pause for 1 second fully curled or do one leg at a time.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -338,8 +378,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞', '엉덩이', '햄스트링'],
     musclesEn: ['Quads', 'Glutes', 'Hamstrings'],
-    guideKo: '바를 승모근 위에 올리고 발을 살짝 앞으로 둔 채 허벅지가 바닥과 평행할 때까지 앉습니다.',
-    guideEn: 'Bar across the traps, feet slightly forward, squat until the thighs are parallel.',
+    guideKo:
+        '바를 어깨보다 조금 낮은 높이에 걸어 두고 그 아래로 들어가 목 뒤 어깨 근육(승모근) 위에 올립니다. 발을 어깨너비로 벌려 바보다 반 걸음 앞에 둡니다. 바를 살짝 들어 손목을 돌려 걸쇠를 풉니다. 숨을 들이쉬며 엉덩이를 뒤로 빼고 허벅지가 바닥과 나란해질 때까지 앉습니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어납니다. 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 허리가 둥글게 말리면 그 깊이에서 멈춥니다. 쉽게: 무게 없이 바만 메고 절반 깊이까지 앉습니다. 어렵게: 앉은 자세에서 2초 멈추거나 무게를 올립니다.',
+    guideEn:
+        'Rack the bar a little below shoulder height, step under it and rest it on the muscle at the base of your neck (upper traps). Set your feet shoulder-width apart, half a step in front of the bar. Lift the bar slightly and rotate your wrists to unhook it. Breathe in, sit your hips back and lower until your thighs are parallel to the floor. Breathe out and push the floor away with your whole foot to stand. Knees tend to cave in, so press them out in line with your toes. If your lower back starts to round, stop at that depth. Easier: Use the empty bar and squat to half depth. Harder: Pause for 2 seconds at the bottom or add weight.',
     difficulty: 2,
     lowerBody: true,
     weighted: true,
@@ -355,8 +397,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.glutes,
     musclesKo: ['엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '견갑골을 벤치에 걸치고 발뒤꿈치로 밀어 골반을 들어 올립니다. 최고점에서 엉덩이를 조입니다.',
-    guideEn: 'Shoulder blades on the bench, drive through the heels, squeeze the glutes at the top.',
+    guideKo:
+        '벤치 앞에 앉아 날개뼈(견갑골) 아래쪽을 벤치 모서리에 걸칩니다. 무게를 골반이 접히는 곳에 올리고 두 손으로 잡습니다. 발은 어깨너비로 벌려, 다 올렸을 때 정강이가 바닥과 수직이 되는 자리에 둡니다. 숨을 내쉬며 발뒤꿈치로 바닥을 밀어 어깨에서 무릎까지 일직선이 될 때까지 골반을 올립니다. 맨 위에서 엉덩이(대둔근)를 1초 조인 뒤 숨을 들이쉬며 천천히 내립니다. 허리를 젖혀 높이를 채우기 쉬우니 턱을 당기고 갈비뼈를 내린 채 엉덩이 힘으로만 올립니다. 머리와 목이 아니라 등 위쪽으로 벤치를 누릅니다. 쉽게: 무게 없이 하거나 바닥에 누워서 합니다. 어렵게: 무게를 올리거나 한 다리로 합니다.',
+    guideEn:
+        'Sit in front of the bench and hook the bottom of your shoulder blades over its edge. Place the weight in the crease of your hips and hold it with both hands. Set your feet shoulder-width apart where your shins will be vertical at the top. Breathe out and drive through your heels to lift your hips until shoulders to knees form a straight line. Squeeze your glutes for 1 second at the top, then breathe in and lower slowly. It is easy to arch the lower back to gain height, so tuck your chin, keep your ribs down and lift with your glutes only. Press into the bench with your upper back, not your head and neck. Easier: Do it without weight or lying on the floor. Harder: Add weight or use one leg.',
     difficulty: 2,
     lowerBody: true,
     weighted: true,
@@ -372,8 +416,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['종아리(비복근·가자미근)'],
     musclesEn: ['Calves (gastrocnemius, soleus)'],
-    guideKo: '발 앞꿈치만 발판에 올리고 최대한 높이 들었다가 뒤꿈치를 아래로 충분히 내립니다.',
-    guideEn: 'Balls of the feet on the platform, rise as high as you can, then let the heels sink low.',
+    guideKo:
+        '어깨 패드가 어깨 바로 위에 오도록 높이를 맞춥니다. 발 앞꿈치만 발판 끝에 골반 너비로 올리고 손잡이를 잡습니다. 무릎을 살짝만 굽힌 채 숨을 내쉬며 뒤꿈치를 최대한 높이 들어 1초 멈춥니다. 숨을 들이쉬며 뒤꿈치가 발판보다 아래로 내려갈 때까지 천천히 내립니다. 통통 튀기듯 빠르게 하기 쉬우니 맨 아래에서 잠깐 멈춥니다. 발목이 바깥으로 꺾이기 쉬우니 엄지발가락 아래쪽으로 발판을 누릅니다. 발뒤꿈치 위 힘줄(아킬레스건)이 아프면 내리는 깊이를 줄입니다. 쉽게: 무게 없이 바닥이나 계단 끝에서 벽을 잡고 합니다. 어렵게: 맨 위에서 2초 멈추거나 한 발씩 합니다.',
+    guideEn:
+        'Set the shoulder pads so they sit just above your shoulders. Place only the balls of your feet on the edge of the platform, hip-width apart, and hold the handles. With knees only slightly bent, breathe out and raise your heels as high as you can, then hold for 1 second. Breathe in and lower slowly until your heels drop below the platform. It is easy to bounce quickly, so pause briefly at the bottom. Ankles tend to roll outward, so press into the platform under your big toes. If the tendon above your heel (Achilles) hurts, lower less deep. Easier: Do it without weight on the floor or a step edge while holding a wall. Harder: Hold for 2 seconds at the top or do one leg at a time.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -389,9 +435,11 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞(대퇴사두)', '엉덩이'],
     musclesEn: ['Quads', 'Glutes'],
-    guideKo: '등을 패드에 붙이고 발을 발판 가운데에 두고 앉았다 일어섭니다.',
-    guideEn: 'Back flat on the pad, feet mid-platform, squat and drive up.',
-    difficulty: 3,
+    guideKo:
+        '등과 머리를 패드에 붙이고 어깨를 어깨 패드 아래에 넣습니다. 발을 어깨너비로 발판 가운데에 두고 발끝을 살짝 바깥으로 둡니다. 다리를 펴서 옆의 안전 손잡이를 풉니다. 숨을 들이쉬며 허벅지가 발판과 나란해질 때까지 천천히 앉습니다. 숨을 내쉬며 발바닥 전체로 밀어 다리가 거의 펴질 때까지 올라옵니다. 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 뒤꿈치가 뜨거나 무릎이 아프면 발을 조금 앞에 두고 깊이를 줄입니다. 쉽게: 무게를 달지 않고 절반 깊이까지만 앉습니다. 어렵게: 앉은 자세에서 2초 멈추거나 3초에 걸쳐 내려갑니다.',
+    guideEn:
+        'Press your back and head against the pad and tuck your shoulders under the shoulder pads. Place your feet shoulder-width apart in the middle of the platform, toes turned slightly out. Straighten your legs and release the safety handles at your sides. Breathe in and lower slowly until your thighs are parallel to the platform. Breathe out and push with your whole foot until your legs are almost straight. Knees tend to cave in, so press them out in line with your toes. If your heels lift or your knees hurt, move your feet a little forward and squat less deep. Easier: Use no added weight and squat to half depth. Harder: Pause for 2 seconds at the bottom or take 3 seconds to lower.',
+    difficulty: 2,
     lowerBody: true,
     weighted: true,
   ),
@@ -405,8 +453,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.glutes,
     musclesKo: ['엉덩이 측면(중둔근)', '허벅지 안쪽(내전근)'],
     musclesEn: ['Glute medius', 'Adductors'],
-    guideKo: '상체를 고정한 채 다리를 천천히 벌리거나 모읍니다. 반동 없이 끝 범위에서 1초 멈춥니다.',
-    guideEn: 'Torso still, open or close the legs slowly, pausing a second at the end range.',
+    guideKo:
+        '등받이에 등과 엉덩이를 붙이고 앉아 패드가 무릎 바깥쪽에 닿게 맞춥니다. 무게 핀을 가볍게 꽂고 양손으로 옆 손잡이를 잡습니다. 숨을 내쉬며 무릎으로 패드를 밀어 다리를 벌리고 끝에서 1초 멈춥니다. 숨을 들이쉬며 무게판이 닿기 직전까지 천천히 모읍니다. 반동으로 튕기기 쉬우니 등을 등받이에 붙인 채 느리게 움직입니다. 엉덩이 관절(고관절)이 집히듯 아프면 벌리는 범위를 줄입니다. 모으기(허벅지 안쪽, 내전근)는 패드를 무릎 안쪽에 두고 같은 요령으로 다리를 모읍니다. 쉽게: 무게를 한 칸 낮추고 벌리는 범위를 줄입니다. 어렵게: 벌린 끝에서 2~3초 버티거나 돌아오는 길을 3초로 늦춥니다.',
+    guideEn:
+        'Sit with your back and hips against the pad and set the leg pads against the outside of your knees. Pick a light pin setting and hold the side handles. Breathe out and push the pads apart with your knees, then pause for 1 second at the end. Breathe in and bring the legs back slowly until the plates almost touch. It is easy to bounce, so keep your back on the pad and move slowly. If your hip joint pinches or hurts, open less wide. For the closing version (inner thighs, adductors), set the pads inside your knees and squeeze the legs together the same way. Easier: Drop the weight one step and open less wide. Harder: Hold the open position for 2-3 seconds or take 3 seconds on the way back.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -421,8 +471,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.glutes,
     musclesKo: ['햄스트링', '엉덩이', '허리(척추기립근)'],
     musclesEn: ['Hamstrings', 'Glutes', 'Lower back (erectors)'],
-    guideKo: '무릎을 약간 굽힌 채 엉덩이를 뒤로 밀며 바를 허벅지에 붙여 내립니다. 햄스트링이 당길 때 멈춥니다.',
-    guideEn: 'Soft knees, push the hips back, slide the bar down your thighs until the hamstrings stretch.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 바를 어깨너비로 위에서 잡아 허벅지 앞에 둡니다. 무릎을 살짝 굽힌 채 고정하고 가슴을 폅니다. 숨을 들이쉬며 엉덩이를 뒤로 밀고 바를 허벅지와 정강이에 스치듯 내립니다. 허벅지 뒤(햄스트링)가 팽팽하게 당기는 곳, 보통 무릎 바로 아래에서 멈춥니다. 숨을 내쉬며 엉덩이(대둔근)를 앞으로 밀어 똑바로 섭니다. 허리가 둥글게 말리거나 바가 몸에서 멀어지기 쉬우니 등을 곧게 펴고 바를 다리에 붙입니다. 허리가 아프면 멈추고 내려가는 깊이를 줄입니다. 쉽게: 빈 바나 가벼운 덤벨로 무릎 높이까지만 내립니다. 어렵게: 내려가는 길을 3초로 늦추거나 무게를 올립니다.',
+    guideEn:
+        'Stand with feet hip-width apart and hold the bar overhand at shoulder width in front of your thighs. Keep a slight, fixed bend in your knees and lift your chest. Breathe in, push your hips back and slide the bar down your thighs and shins. Stop where the back of your thighs (hamstrings) feels tight, usually just below the knees. Breathe out and drive your hips (glutes) forward to stand tall. The lower back tends to round and the bar drifts away, so keep your back flat and the bar against your legs. If your lower back hurts, stop and lower less far. Easier: Use an empty bar or light dumbbells and lower only to knee height. Harder: Take 3 seconds on the way down or add weight.',
     difficulty: 3,
     lowerBody: true,
     weighted: true,
@@ -438,8 +490,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.core,
     musclesKo: ['복직근(복부 위쪽)'],
     musclesEn: ['Upper abs'],
-    guideKo: '복근의 힘으로 상체를 말아 내리고 천천히 되돌아옵니다. 팔로 당기지 않습니다.',
-    guideEn: 'Curl the torso down with the abs, return slowly. Do not pull with the arms.',
+    guideKo:
+        '의자 높이를 손잡이가 가슴 앞에 오도록 맞추고 무게 핀을 가볍게 꽂습니다. 정강이를 아래 롤러 뒤에 대고 양손으로 가슴 앞 손잡이를 잡습니다. 숨을 내쉬며 배(복직근)를 조여 명치를 골반 쪽으로 당기듯 등을 둥글게 맙니다. 팔꿈치가 허벅지 쪽으로 내려온 곳에서 1초 멈춥니다. 숨을 들이쉬며 무게판이 닿기 직전까지 천천히 돌아옵니다. 팔로 손잡이를 끌어내리거나 엉덩이 관절만 접어 숙이기 쉬우니 팔은 고정하고 배를 접는다는 느낌으로 움직입니다. 허리나 목이 아프면 멈추고 무게와 범위를 줄입니다. 쉽게: 무게를 낮추고 절반만 말아 내립니다. 어렵게: 말아 내린 자세에서 2초 버티고 3초에 걸쳐 돌아옵니다.',
+    guideEn:
+        'Set the seat so the handles sit in front of your chest and pick a light pin setting. Hook your shins behind the lower rollers and hold the handles at your chest. Breathe out, tighten your abs and round your back as if pulling your ribs toward your hips. Pause for 1 second where your elbows have come down toward your thighs. Breathe in and return slowly until the plates almost touch. It is easy to pull with the arms or just fold at the hips, so keep the arms fixed and think of folding your belly. If your lower back or neck hurts, stop and reduce the weight and range. Easier: Lower the weight and curl only halfway down. Harder: Hold the curled position for 2 seconds and take 3 seconds to return.',
     difficulty: 1,
     core: true,
     weighted: true,
@@ -455,8 +509,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.core,
     musclesKo: ['허리(척추기립근)', '엉덩이', '햄스트링'],
     musclesEn: ['Lower back (erectors)', 'Glutes', 'Hamstrings'],
-    guideKo: '고관절을 접어 상체를 내렸다가 몸이 일직선이 될 때까지만 올립니다. 과신전하지 않습니다.',
-    guideEn: 'Hinge down, rise only until your body is in line - do not hyperextend.',
+    guideKo:
+        '골반 패드의 윗선이 골반뼈 바로 아래에 오도록 패드 높이를 맞춥니다. 허벅지 앞을 패드에 대고 발뒤꿈치를 롤러 아래에 건 뒤 팔을 가슴 앞에 포갭니다. 숨을 들이쉬며 등을 편 채 엉덩이 관절을 접어 상체를 천천히 숙입니다. 숨을 내쉬며 엉덩이(대둔근)와 허리(척추기립근)에 힘을 주어 머리부터 발끝까지 일직선이 될 때까지만 올립니다. 끝에서 허리를 뒤로 꺾어 젖히기 쉬우니 일직선에서 멈춥니다. 반동으로 튕겨 올리지 않고 2초에 걸쳐 올립니다. 허리가 아프거나 다리가 저리면 멈추고 숙이는 범위를 줄입니다. 쉽게: 숙이는 범위를 절반으로 줄입니다. 어렵게: 가슴 앞에 원판을 안거나 위에서 2초 멈춥니다.',
+    guideEn:
+        'Set the hip pad so its top edge sits just below your hip bones. Rest the front of your thighs on the pad, hook your heels under the rollers and cross your arms on your chest. Breathe in and, with a flat back, fold at the hips to lower your torso slowly. Breathe out, squeeze your glutes and lower back (erectors) and rise only until your body is a straight line from head to heels. It is easy to arch backward at the top, so stop at the straight line. Do not bounce up; take 2 seconds to rise. If your lower back hurts or your legs tingle, stop and lower less far. Easier: Cut the lowering range in half. Harder: Hug a weight plate to your chest or pause for 2 seconds at the top.',
     difficulty: 1,
     core: true,
     commonGym: true,
@@ -471,8 +527,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.core,
     musclesKo: ['옆구리(복사근)', '코어 회전'],
     musclesEn: ['Obliques', 'Rotational core'],
-    guideKo: '케이블을 대각선으로 당겨 몸통을 회전시킵니다. 팔이 아니라 몸통으로 돌립니다.',
-    guideEn: 'Pull the cable diagonally across the body, rotating from the torso, not the arms.',
+    guideKo:
+        '도르래를 머리 위 높이에 맞추고 무게 핀을 가볍게 꽂습니다. 기구를 옆에 두고 발을 어깨너비보다 조금 넓게 벌려 서서 양손으로 손잡이를 잡습니다. 숨을 내쉬며 팔을 거의 편 채 몸통을 돌려 손잡이를 반대쪽 골반 옆까지 대각선으로 당깁니다. 숨을 들이쉬며 같은 길로 천천히 돌아옵니다. 팔만 당기거나 허리만 비틀기 쉬우니 기구 쪽 발뒤꿈치를 들어 골반과 가슴이 함께 돌게 합니다. 허리가 아프면 멈추고 무게와 도는 범위를 줄입니다. 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 무게를 낮추고 손잡이를 배꼽 높이까지만 당깁니다. 어렵게: 끝에서 1초 멈추고 3초에 걸쳐 돌아옵니다.',
+    guideEn:
+        'Set the pulley above head height and pick a light pin setting. Stand side-on to the machine with feet a little wider than shoulder-width and hold the handle with both hands. Breathe out and, with arms almost straight, rotate your torso to pull the handle diagonally down to the outside of the opposite hip. Breathe in and return slowly along the same path. It is easy to pull with the arms or twist only the lower back, so lift the heel nearest the machine and let hips and chest turn together. If your lower back hurts, stop and reduce the weight and rotation. Finish one side, then do the same number on the other side. Easier: Lower the weight and pull only to navel height. Harder: Pause for 1 second at the end and take 3 seconds to return.',
     difficulty: 2,
     core: true,
     weighted: true,
@@ -488,8 +546,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.cardio,
     musclesKo: ['심폐', '하체 전반'],
     musclesEn: ['Cardio', 'Whole lower body'],
-    guideKo: '대화는 가능하지만 노래는 힘든 정도(중강도)로 유지합니다. ACSM 권고: 주 150분 이상 중강도 유산소.',
-    guideEn: 'Hold a moderate pace - you can talk but not sing. ACSM: 150+ min of moderate cardio a week.',
+    guideKo:
+        '벨트 양옆 발판에 서서 안전 클립을 옷에 끼우고 느린 속도로 시작합니다. 벨트 가운데에서 시선을 정면에 두고 가슴을 편 채 걷거나 가볍게 뜁니다. 팔꿈치를 굽혀 팔을 앞뒤로 흔들고 발은 몸 바로 아래에 가볍게 딛습니다. 숨은 참지 않고 고르게 쉬며 말은 할 수 있지만 노래는 어려운 정도의 속도를 유지합니다. 손잡이를 꽉 잡고 기대거나 아래를 내려다보기 쉬우니 손은 가볍게만 대고 고개를 듭니다. 어지럽거나 무릎·발목이 아프면 속도를 낮추고 멈춥니다. 끝낼 때는 2~3분 천천히 걸은 뒤 벨트가 멈추면 내려옵니다. 쉽게: 경사 없이 편한 걷기 속도로 10분부터 시작합니다. 어렵게: 경사를 올리거나 빠르게 1분, 천천히 2분을 번갈아 합니다.',
+    guideEn:
+        'Stand on the side rails, clip the safety key to your clothes and start at a slow speed. Stay in the middle of the belt, look straight ahead and walk or jog lightly with your chest up. Bend your elbows, swing your arms back and forth and land softly with your feet under your body. Do not hold your breath; keep a steady pace where you can talk but not sing. It is easy to grip the rails and lean or to look down, so touch the rails only lightly and keep your head up. If you feel dizzy or your knees or ankles hurt, slow down and stop. To finish, walk slowly for 2-3 minutes and step off after the belt stops. Easier: Start with 10 minutes of comfortable walking with no incline. Harder: Raise the incline or alternate 1 minute fast with 2 minutes slow.',
     difficulty: 1,
     commonGym: true,
   ),
@@ -503,8 +563,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.cardio,
     musclesKo: ['심폐', '등', '하체', '전신'],
     musclesEn: ['Cardio', 'Back', 'Legs', 'Full body'],
-    guideKo: '다리 → 몸통 → 팔 순서로 밀고, 반대 순서로 돌아옵니다.',
-    guideEn: 'Drive legs, then torso, then arms - reverse the order on the recovery.',
+    guideKo:
+        '발을 발판에 올려 끈을 발볼 위에서 조이고 손잡이를 위에서 어깨너비로 잡습니다. 무릎을 굽혀 좌석을 앞으로 당기고 팔을 편 채 상체를 살짝 앞으로 기울여 시작합니다. 숨을 내쉬며 먼저 다리로 발판을 밀고, 이어서 상체를 조금 뒤로 젖히고, 마지막에 손잡이를 갈비뼈 아래로 당깁니다. 숨을 들이쉬며 팔을 펴고, 상체를 앞으로 기울이고, 무릎을 굽히는 순서로 돌아옵니다. 팔부터 당기거나 등을 둥글게 말기 쉬우니 다리로 먼저 밀고 가슴을 편 채 움직입니다. 숨은 참지 않고 동작에 맞춰 고르게 쉽니다. 허리가 아프면 멈추고 뒤로 젖히는 각도와 세기를 줄입니다. 쉽게: 저항 단계를 낮추고 다리로 미는 동작만 따로 연습합니다. 어렵게: 30초 세게, 30초 가볍게를 번갈아 합니다.',
+    guideEn:
+        'Put your feet on the footplates, tighten the straps over the balls of your feet and hold the handle overhand at shoulder width. Bend your knees to slide the seat forward and start with arms straight and torso leaning slightly forward. Breathe out and push with the legs first, then lean back a little, then pull the handle to just below your ribs. Breathe in and return in reverse: straighten the arms, lean forward, then bend the knees. It is easy to pull with the arms first or round the back, so drive with the legs first and keep your chest up. Do not hold your breath; breathe evenly with each stroke. If your lower back hurts, stop and reduce the lean-back and the effort. Easier: Lower the resistance and practise the leg drive on its own. Harder: Alternate 30 seconds hard with 30 seconds easy.',
     difficulty: 2,
     commonGym: true,
   ),
@@ -518,8 +580,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.cardio,
     musclesKo: ['심폐', '허벅지 앞'],
     musclesEn: ['Cardio', 'Quads'],
-    guideKo: '안장 높이는 페달이 가장 낮을 때 무릎이 살짝 굽는 정도로 맞춥니다.',
-    guideEn: 'Set the saddle so your knee is slightly bent at the bottom of the stroke.',
+    guideKo:
+        '자전거 옆에 섰을 때 안장이 골반뼈 높이에 오도록 맞춥니다. 앉아서 페달이 가장 낮을 때 무릎이 살짝 굽는지 확인하고 발볼을 페달 가운데에 올려 끈을 조입니다. 손잡이를 가볍게 잡고 가슴을 편 채 상체를 조금만 앞으로 기울입니다. 무릎이 발끝과 같은 방향을 향하게 하며 일정한 빠르기로 페달을 둥글게 돌립니다. 숨은 참지 않고 고르게 쉬며 말은 할 수 있는 정도의 세기를 유지합니다. 안장이 너무 낮으면 무릎이 깊이 굽고 너무 높으면 엉덩이가 좌우로 흔들리니 높이를 다시 맞춥니다. 무릎이 아프면 저항을 낮추고 멈춥니다. 쉽게: 저항을 가장 낮게 두고 10분부터 시작합니다. 어렵게: 저항을 올리거나 30초 빠르게, 1분 천천히를 번갈아 합니다.',
+    guideEn:
+        'Standing beside the bike, set the saddle level with your hip bone. Sit and check that your knee is slightly bent at the bottom of the stroke, then place the ball of each foot on the pedal and tighten the straps. Hold the handlebars lightly and lean forward only a little with your chest up. Pedal in smooth circles at a steady speed with your knees pointing the same way as your toes. Do not hold your breath; keep an effort where you can still talk. A saddle that is too low bends the knees deeply and one that is too high rocks the hips, so reset the height. If your knees hurt, lower the resistance and stop. Easier: Use the lowest resistance and start with 10 minutes. Harder: Raise the resistance or alternate 30 seconds fast with 1 minute slow.',
     difficulty: 1,
     commonGym: true,
   ),
@@ -535,8 +599,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 중앙(대흉근)', '삼두', '앞쪽 어깨'],
     musclesEn: ['Mid chest', 'Triceps', 'Front delts'],
-    guideKo: '바가 가슴 중앙 위에 오도록 벤치를 놓고, 견갑골을 모은 채 바를 가슴 아래쪽까지 내렸다가 밀어 올립니다. 레일이 궤적을 잡아주니 보조자 없이도 안전합니다.',
-    guideEn: 'Line the bar up over mid-chest, retract the shoulder blades, lower to the lower chest and press. The rails fix the path, so it is safe without a spotter.',
+    guideKo:
+        '벤치를 스미스 머신 가운데에 놓고 누웠을 때 바가 가슴 가운데 위에 오도록 위치를 맞춥니다. 안전 멈춤 장치를 바가 가슴에 닿기 직전 높이에 맞춥니다. 바를 어깨너비보다 조금 넓게 잡고 날개뼈(견갑골)를 모아 등에 붙인 뒤 손목을 돌려 바를 걸쇠에서 풉니다. 숨을 들이쉬며 팔꿈치를 몸통에서 45도쯤 벌린 채 바를 가슴 가운데까지 천천히 내립니다. 숨을 내쉬며 발로 바닥을 누르고 팔이 펴질 때까지 밀어 올립니다. 어깨가 앞으로 말리거나 엉덩이가 벤치에서 뜨기 쉬우니 가슴을 편 채 엉덩이를 붙입니다. 어깨 앞쪽이 아프면 멈추고 내리는 깊이를 줄입니다. 쉽게: 빈 바로 가슴 위 한 뼘 높이까지만 내립니다. 어렵게: 가슴 위에서 1초 멈추거나 무게를 올립니다.',
+    guideEn:
+        'Place the bench in the middle of the Smith machine so the bar sits over mid-chest when you lie down. Set the safety stops just above the height where the bar would touch your chest. Grip the bar a little wider than shoulder-width, pull your shoulder blades together against the bench and rotate your wrists to unhook the bar. Breathe in and lower the bar slowly to mid-chest with elbows about 45 degrees from your torso. Breathe out, press your feet into the floor and push until your arms are straight. Shoulders tend to roll forward and hips lift off the bench, so keep your chest open and hips down. If the front of your shoulder hurts, stop and lower less deep. Easier: Use an empty bar and lower only to a hand\'s width above the chest. Harder: Pause for 1 second above the chest or add weight.',
     difficulty: 2,
     weighted: true,
   ),
@@ -550,8 +616,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 위쪽(대흉근 상부)', '앞쪽 어깨', '삼두'],
     musclesEn: ['Upper chest', 'Front delts', 'Triceps'],
-    guideKo: '벤치를 30~45도로 세우고 바가 쇄골 바로 위에 오게 합니다. 팔꿈치를 몸통에서 45도 정도 벌린 채 내렸다가 밀어 올립니다.',
-    guideEn: 'Set the bench at 30-45°, bar above the collarbone. Lower with elbows about 45° from the torso, then press.',
+    guideKo:
+        '벤치 등받이를 30~45도로 세우고 앉았을 때 바가 쇄골 바로 위에 오도록 벤치를 놓습니다. 바를 어깨너비보다 조금 넓게 잡고 날개뼈(견갑골)를 모아 등받이에 붙입니다. 손목을 돌려 걸쇠를 풀고 팔을 편 자세에서 시작합니다. 숨을 들이쉬며 팔꿈치를 몸통에서 45도쯤 벌린 채 바를 가슴 위쪽 가까이까지 내립니다. 숨을 내쉬며 팔이 펴질 때까지 밀어 올립니다. 허리를 크게 꺾거나 어깨가 귀 쪽으로 솟기 쉬우니 엉덩이와 등을 등받이에 붙이고 어깨를 내립니다. 어깨 앞쪽이 아프면 멈추고 내리는 깊이를 줄입니다. 쉽게: 빈 바로 하고 등받이를 30도로 낮춥니다. 어렵게: 가슴 위에서 1초 멈추거나 무게를 올립니다.',
+    guideEn:
+        'Set the bench back to 30-45 degrees and place it so the bar sits just above your collarbone when seated. Grip the bar a little wider than shoulder-width and pull your shoulder blades together against the pad. Rotate your wrists to unhook the bar and start with arms straight. Breathe in and lower the bar close to your upper chest with elbows about 45 degrees from your torso. Breathe out and press until your arms are straight. It is easy to arch the lower back hard or shrug the shoulders, so keep hips and back on the pad and shoulders down. If the front of your shoulder hurts, stop and lower less deep. Easier: Use an empty bar and drop the bench to 30 degrees. Harder: Pause for 1 second above the upper chest or add weight.',
     difficulty: 2,
     weighted: true,
   ),
@@ -565,8 +633,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.chest,
     musclesKo: ['가슴 아래쪽(대흉근 하부)', '삼두'],
     musclesEn: ['Lower chest', 'Triceps'],
-    guideKo: '손잡이가 가슴 아래쪽 높이에 오게 시트를 맞추고, 아래·앞 방향으로 밀어냅니다. 어깨가 앞으로 말리지 않게 가슴을 편 채 유지합니다.',
-    guideEn: 'Set the handles at lower-chest height and press down and forward. Keep the chest open so the shoulders do not roll in.',
+    guideKo:
+        '손잡이가 가슴 아래쪽 높이에 오도록 좌석 높이를 맞추고 무게 핀을 꽂습니다. 등과 엉덩이를 등받이에 붙이고 발을 바닥에 단단히 딛습니다. 손잡이를 잡고 날개뼈(견갑골)를 모아 가슴을 폅니다. 숨을 내쉬며 손잡이를 앞·아래 방향으로 팔이 거의 펴질 때까지 밉니다. 숨을 들이쉬며 가슴이 늘어나는 곳까지 천천히 돌아옵니다. 어깨가 앞으로 말리거나 등이 등받이에서 뜨기 쉬우니 가슴을 편 채 등을 붙입니다. 어깨 앞쪽이 아프면 멈추고 돌아오는 범위를 줄입니다. 쉽게: 무게를 낮추고 돌아오는 범위를 줄입니다. 어렵게: 다 민 자세에서 1초 조이고 3초에 걸쳐 돌아옵니다.',
+    guideEn:
+        'Set the seat so the handles sit at lower-chest height and choose the weight with the pin. Keep your back and hips against the pad and plant your feet on the floor. Hold the handles, pull your shoulder blades together and open your chest. Breathe out and press the handles forward and down until your arms are almost straight. Breathe in and return slowly until your chest feels stretched. Shoulders tend to roll forward and the back lifts off the pad, so keep your chest open and your back on the pad. If the front of your shoulder hurts, stop and shorten the return. Easier: Lower the weight and shorten the return. Harder: Squeeze for 1 second at full press and take 3 seconds to return.',
     difficulty: 1,
     weighted: true,
   ),
@@ -581,9 +651,11 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['광배근', '등 상부(승모근 중부·능형근)', '이두'],
     musclesEn: ['Lats', 'Upper back (mid traps, rhomboids)', 'Biceps'],
-    guideKo: '가슴을 패드에 붙이고 위쪽 손잡이를 잡아 팔꿈치를 아래·뒤로 당깁니다. 어깨가 귀 쪽으로 솟지 않게 견갑골을 먼저 내립니다.',
-    guideEn: 'Chest on the pad, grab the high handles and pull the elbows down and back. Depress the shoulder blades first so the shoulders stay away from the ears.',
-    difficulty: 2,
+    guideKo:
+        '팔을 뻗었을 때 손잡이가 눈높이보다 조금 위에 오도록 좌석 높이를 맞춥니다. 가슴을 패드에 붙이고 발을 바닥에 단단히 딛습니다. 위쪽 손잡이를 잡고 팔을 편 채 어깨를 귀에서 멀리 내립니다. 숨을 내쉬며 팔꿈치를 아래·뒤로 당겨 손잡이를 가슴 옆까지 가져옵니다. 숨을 들이쉬며 팔이 펴지고 등이 늘어날 때까지 천천히 돌아옵니다. 어깨가 솟거나 상체를 뒤로 젖혀 당기기 쉬우니 날개뼈(견갑골)를 먼저 내리고 가슴을 패드에서 떼지 않습니다. 어깨가 아프면 멈추고 당기는 범위를 줄입니다. 쉽게: 무게를 낮추고 한 번마다 팔을 다 편 뒤 다시 당깁니다. 어렵게: 한 팔씩 하거나 당긴 끝에서 2초 멈춥니다.',
+    guideEn:
+        'Set the seat so the handles sit a little above eye level when your arms are extended. Keep your chest on the pad and plant your feet on the floor. Grab the high handles with arms straight and draw your shoulders down away from your ears. Breathe out and pull your elbows down and back until the handles reach the sides of your chest. Breathe in and return slowly until your arms are straight and your back is stretched. It is easy to shrug or lean back to pull, so lower your shoulder blades first and keep your chest on the pad. If your shoulder hurts, stop and shorten the pull. Easier: Lower the weight and fully straighten the arms before each pull. Harder: Pull one arm at a time or pause for 2 seconds at the end.',
+    difficulty: 1,
     weighted: true,
   ),
   ExerciseDef(
@@ -596,9 +668,11 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['광배근 아래쪽', '등 중앙(능형근)', '이두'],
     musclesEn: ['Lower lats', 'Mid back (rhomboids)', 'Biceps'],
-    guideKo: '가슴을 패드에 붙이고 낮은 손잡이를 배꼽 쪽으로 당깁니다. 팔꿈치가 몸 옆을 스치듯 지나가게 하고, 당길 때 상체를 뒤로 젖히지 않습니다.',
-    guideEn: 'Chest on the pad, pull the low handles toward the navel with elbows brushing the sides. Do not lean back to finish the pull.',
-    difficulty: 2,
+    guideKo:
+        '가슴 패드가 가슴 가운데에 닿도록 좌석 높이를 맞추고 무게를 정합니다. 가슴을 패드에 붙이고 발을 발판이나 바닥에 단단히 딛습니다. 낮은 손잡이를 잡고 팔을 편 채 가슴을 폅니다. 숨을 내쉬며 팔꿈치가 옆구리를 스치게 뒤로 당겨 손잡이를 배꼽 옆까지 가져옵니다. 숨을 들이쉬며 팔이 펴질 때까지 천천히 돌아옵니다. 상체를 뒤로 젖히거나 어깨가 솟기 쉬우니 가슴을 패드에 붙인 채 어깨를 내리고 당깁니다. 허리나 어깨가 아프면 멈추고 무게를 줄입니다. 쉽게: 무게를 낮추고 당기는 범위를 조금 줄입니다. 어렵게: 당긴 끝에서 2초 멈추거나 한 팔씩 합니다.',
+    guideEn:
+        'Set the seat so the chest pad sits on mid-chest and choose the weight. Keep your chest on the pad and plant your feet on the footplate or floor. Hold the low handles with arms straight and chest up. Breathe out and pull your elbows back, brushing your sides, until the handles reach beside your navel. Breathe in and return slowly until your arms are straight. It is easy to lean back or shrug, so keep your chest on the pad and your shoulders down as you pull. If your lower back or shoulder hurts, stop and reduce the weight. Easier: Lower the weight and shorten the pull a little. Harder: Pause for 2 seconds at the end or pull one arm at a time.',
+    difficulty: 1,
     weighted: true,
   ),
   ExerciseDef(
@@ -611,8 +685,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['등 중앙(능형근·승모근 중부)', '광배근', '뒤쪽 어깨'],
     musclesEn: ['Mid back (rhomboids, mid traps)', 'Lats', 'Rear delts'],
-    guideKo: '가슴 패드에 몸을 고정하고 손잡이를 당기며 견갑골을 모읍니다. 되돌아갈 때 견갑골이 앞으로 벌어지는 것까지 천천히 느낍니다.',
-    guideEn: 'Brace against the chest pad, pull and squeeze the shoulder blades together, then let them protract slowly on the return.',
+    guideKo:
+        '가슴 패드가 가슴 가운데에 닿고 손잡이가 명치 높이에 오도록 좌석 높이를 맞춥니다. 양쪽 레버에 같은 무게의 원판을 끼웁니다. 가슴을 패드에 붙이고 발을 발판에 딛은 뒤 팔을 뻗어 손잡이를 잡습니다. 숨을 내쉬며 팔꿈치를 뒤로 당기고 날개뼈(견갑골)를 등 가운데로 모읍니다. 숨을 들이쉬며 날개뼈가 앞으로 벌어질 때까지 천천히 팔을 폅니다. 상체를 뒤로 젖히거나 어깨를 으쓱하며 당기기 쉬우니 가슴을 패드에 붙이고 어깨를 내립니다. 어깨나 허리가 아프면 멈추고 무게를 줄입니다. 쉽게: 원판 없이 레버만으로 동작을 익힙니다. 어렵게: 당긴 끝에서 2초 멈추거나 한 팔씩 합니다.',
+    guideEn:
+        'Set the seat so the chest pad sits on mid-chest and the handles are level with the bottom of your breastbone. Load the same weight plate on each lever. Keep your chest on the pad, put your feet on the footrests and reach forward to hold the handles. Breathe out, pull your elbows back and squeeze your shoulder blades toward the middle of your back. Breathe in and straighten your arms slowly until your shoulder blades spread forward. It is easy to lean back or shrug as you pull, so keep your chest on the pad and your shoulders down. If your shoulder or lower back hurts, stop and reduce the weight. Easier: Learn the movement with the empty levers. Harder: Pause for 2 seconds at the end or pull one arm at a time.',
     difficulty: 1,
     weighted: true,
   ),
@@ -626,8 +702,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['광배근', '등 중앙(능형근)', '척추기립근(허리)', '이두'],
     musclesEn: ['Lats', 'Mid back (rhomboids)', 'Spinal erectors', 'Biceps'],
-    guideKo: '상체를 45도 정도 숙이고 무릎을 살짝 굽힌 채 바를 배꼽 쪽으로 당깁니다. 허리는 곧게, 반동 없이 등으로 당깁니다. 언더그립으로 잡으면 이두와 광배 아래쪽이 더 쓰입니다.',
-    guideEn: 'Hinge to about 45° with soft knees and row the bar to the navel, back flat and no bouncing. An underhand grip shifts work to the biceps and lower lats.',
+    guideKo:
+        '바를 무릎 아래 높이에 걸어 두고 발을 골반 너비로 벌려 바 가까이 섭니다. 무릎을 살짝 굽히고 엉덩이를 뒤로 빼며 등을 편 채 상체를 45도쯤 숙입니다. 바를 어깨너비보다 조금 넓게 위에서 잡고 손목을 돌려 걸쇠를 풉니다. 숨을 내쉬며 팔꿈치를 뒤로 당겨 바를 배꼽 쪽으로 끌어올립니다. 숨을 들이쉬며 팔이 펴질 때까지 천천히 내립니다. 상체를 들썩여 반동을 쓰거나 허리가 둥글게 말리기 쉬우니 배에 힘을 주고 상체 각도를 고정합니다. 허리가 아프면 멈추고 무게를 줄이거나 상체를 덜 숙입니다. 쉽게: 빈 바로 하고 상체를 조금 더 세웁니다. 어렵게: 당긴 끝에서 1초 멈추고 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Hook the bar below knee height and stand close to it with feet hip-width apart. Bend your knees slightly, push your hips back and lean your torso to about 45 degrees with a flat back. Grip the bar overhand a little wider than shoulder-width and rotate your wrists to unhook it. Breathe out and pull your elbows back to row the bar toward your navel. Breathe in and lower slowly until your arms are straight. It is easy to heave the torso or round the lower back, so brace your belly and keep the torso angle fixed. If your lower back hurts, stop and reduce the weight or lean forward less. Easier: Use an empty bar and stand a little more upright. Harder: Pause for 1 second at the top and take 3 seconds to lower.',
     difficulty: 3,
     weighted: true,
   ),
@@ -641,8 +719,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.back,
     musclesKo: ['햄스트링', '엉덩이(대둔근)', '척추기립근(허리)', '광배근'],
     musclesEn: ['Hamstrings', 'Glutes', 'Spinal erectors', 'Lats'],
-    guideKo: '바를 정강이에 붙이고 엉덩이를 뒤로 뺀 채 허리를 편 상태로 일어섭니다. 스티프 레그(무릎 거의 편 채)로 하면 햄스트링, 스모(발 넓게)로 하면 내전근·둔근이 더 쓰입니다.',
-    guideEn: 'Bar against the shins, hips back, spine neutral, stand up. Stiff-leg (knees nearly straight) targets the hamstrings; sumo (wide stance) the adductors and glutes.',
+    guideKo:
+        '바를 정강이 가운데 높이에 걸어 두고 발을 골반 너비로 벌려 바가 발 가운데 위에 오게 섭니다. 엉덩이를 뒤로 빼고 무릎을 굽혀 바를 어깨너비로 잡은 뒤 등을 곧게 폅니다. 숨을 들이쉬어 배에 힘을 주고 손목을 돌려 걸쇠를 풉니다. 숨을 내쉬며 발로 바닥을 밀고 엉덩이(대둔근)를 앞으로 밀어 바를 다리에 붙인 채 똑바로 섭니다. 숨을 들이쉬며 엉덩이를 먼저 뒤로 빼고 바가 무릎을 지나면 무릎을 굽혀 내립니다. 허리가 둥글게 말리거나 위에서 허리를 뒤로 젖히기 쉬우니 가슴을 펴고 몸이 일직선인 곳에서 멈춥니다. 허리가 아프면 바로 멈추고 무게를 줄입니다. 쉽게: 바를 무릎 높이에서 시작해 움직이는 범위를 줄입니다. 어렵게: 무릎을 거의 편 채(스티프 레그) 천천히 내려 허벅지 뒤를 더 늘립니다.',
+    guideEn:
+        'Hook the bar at mid-shin height and stand with feet hip-width apart so the bar is over the middle of your feet. Push your hips back, bend your knees, grip the bar at shoulder width and flatten your back. Breathe in, brace your belly and rotate your wrists to unhook the bar. Breathe out, push the floor away and drive your hips (glutes) forward to stand tall with the bar against your legs. Breathe in, push your hips back first and bend your knees once the bar passes them to lower. It is easy to round the lower back or lean back at the top, so keep your chest up and stop where your body is a straight line. If your lower back hurts, stop at once and reduce the weight. Easier: Start with the bar at knee height to shorten the range. Harder: Keep the knees almost straight (stiff-leg) and lower slowly to stretch the back of the thighs more.',
     difficulty: 3,
     weighted: true,
   ),
@@ -657,8 +737,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.shoulders,
     musclesKo: ['앞쪽·옆쪽 어깨(삼각근)', '삼두', '승모근 상부'],
     musclesEn: ['Front & side delts', 'Triceps', 'Upper traps'],
-    guideKo: '바가 턱 앞에 오게 앉아 머리 위로 밀어 올립니다. 바가 얼굴 앞을 지나야 하니 머리를 살짝 뒤로 뺐다가 바가 지나면 제자리로. 목 뒤로 내리는 비하인드 넥은 어깨에 무리가 가니 피합니다.',
-    guideEn: 'Seated, bar in front of the chin, press overhead — tuck the head back as the bar passes the face. Avoid the behind-the-neck version; it strains the shoulder.',
+    guideKo:
+        '등받이를 거의 수직으로 세운 벤치를 바 아래에 놓고 앉았을 때 바가 턱 앞에 오도록 맞춥니다. 바를 어깨너비보다 조금 넓게 잡고 팔꿈치를 바 바로 아래에 둡니다. 엉덩이와 등을 등받이에 붙이고 손목을 돌려 걸쇠를 풉니다. 숨을 내쉬며 머리를 살짝 뒤로 빼 바가 얼굴 앞을 지나게 하고 팔이 펴질 때까지 밀어 올립니다. 숨을 들이쉬며 바를 턱 높이까지 천천히 내립니다. 허리를 꺾거나 어깨를 으쓱하기 쉬우니 배에 힘을 주고 갈비뼈를 내립니다. 목 뒤로 내리는 방식은 피하고 어깨가 아프면 내리는 범위를 줄입니다. 쉽게: 빈 바로 하고 눈높이까지만 내립니다. 어렵게: 위에서 1초 멈추거나 등받이에 기대지 않고 앉아서 합니다.',
+    guideEn:
+        'Place a bench with the back set almost upright under the bar so the bar sits in front of your chin when seated. Grip the bar a little wider than shoulder-width with your elbows directly under it. Keep your hips and back on the pad and rotate your wrists to unhook the bar. Breathe out, tuck your head back slightly so the bar passes your face and press until your arms are straight. Breathe in and lower the bar slowly to chin height. It is easy to arch the lower back or shrug, so brace your belly and keep your ribs down. Avoid lowering behind the neck, and if your shoulder hurts, lower less far. Easier: Use an empty bar and lower only to eye level. Harder: Pause for 1 second at the top or sit without leaning on the back pad.',
     difficulty: 2,
     weighted: true,
   ),
@@ -672,8 +754,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.shoulders,
     musclesKo: ['승모근 상부'],
     musclesEn: ['Upper traps'],
-    guideKo: '바를 허벅지 앞에서 잡고 어깨를 귀 쪽으로 곧게 들어 올립니다. 어깨를 돌리지 말고 위아래로만, 위에서 1초 멈춥니다.',
-    guideEn: 'Hold the bar in front of the thighs and shrug straight up toward the ears — no rolling. Pause a second at the top.',
+    guideKo:
+        '바를 허벅지 중간 높이에 걸어 두고 그 앞에 발을 골반 너비로 벌려 섭니다. 손등이 앞을 보게 어깨너비보다 조금 넓게 바를 잡고, 바를 돌려 고리를 푼 뒤 팔을 펴고 섭니다. 숨을 내쉬며 어깨를 귀 쪽으로 곧게 끌어올리고(승모근 상부) 위에서 1초 멈춥니다. 숨을 들이쉬며 어깨를 끝까지 천천히 내립니다. 어깨를 앞뒤로 돌리기 쉬우니 위아래로만 움직입니다. 팔꿈치를 굽혀 팔로 당기면 다른 운동이 되니 팔은 편 채 둡니다. 턱을 앞으로 내밀지 않고, 목이나 어깨가 아프면 무게를 줄입니다. 쉽게: 원판 없이 빈 바로 하고 움직이는 범위를 줄입니다. 어렵게: 위에서 2~3초 멈추거나 무게를 조금씩 올립니다.',
+    guideEn:
+        'Set the bar at mid-thigh height and stand in front of it with feet hip-width apart. Grip the bar overhand, slightly wider than your shoulders, rotate it to unhook, and stand with arms straight. Breathe out and shrug your shoulders straight up toward your ears (upper traps), then pause for 1 second. Breathe in and lower your shoulders slowly all the way down. Shoulders tend to roll forward or back, so move them only up and down. Bending the elbows turns this into a different exercise, so keep your arms straight. Do not push your chin forward, and reduce the weight if your neck or shoulders hurt. Easier: Use the empty bar and a smaller range. Harder: Pause 2–3 seconds at the top or add weight little by little.',
     difficulty: 1,
     weighted: true,
   ),
@@ -688,8 +772,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.triceps,
     musclesKo: ['삼두'],
     musclesEn: ['Triceps'],
-    guideKo: '팔꿈치를 패드에 고정하고 손잡이를 아래로 밀어 팔을 폅니다. 팔꿈치가 패드에서 뜨지 않게 하고, 오버헤드 버전은 삼두 긴 갈래를 더 쓰게 됩니다.',
-    guideEn: 'Elbows fixed on the pad, push the handles down to full extension without the elbows lifting. The overhead version hits the long head more.',
+    guideKo:
+        '의자 높이를 맞춰 위팔 전체가 패드에 닿고 팔꿈치가 기구의 회전축 옆에 오게 앉습니다. 핀으로 가벼운 무게를 고르고 팔꿈치를 굽힌 채 손잡이를 잡습니다. 숨을 내쉬며 손잡이를 앞·아래로 밀어 팔을 끝까지 폅니다(삼두). 숨을 들이쉬며 팔꿈치가 직각보다 조금 더 굽을 때까지 천천히 돌아옵니다. 팔꿈치가 패드에서 뜨기 쉬우니 위팔을 패드에 눌러 붙입니다. 상체를 숙여 체중으로 누르지 않고 가슴을 세웁니다. 끝에서 팔꿈치를 세게 튕기지 않고, 팔꿈치가 아프면 무게를 줄입니다. 쉽게: 핀을 한두 칸 가볍게 하고 편한 범위에서만 움직입니다. 어렵게: 다 편 자세에서 1~2초 멈추고 3초에 걸쳐 돌아옵니다.',
+    guideEn:
+        'Adjust the seat so your whole upper arms rest on the pad and your elbows line up with the machine\'s pivot. Pick a light weight with the pin and hold the handles with your elbows bent. Breathe out and push the handles forward and down until your arms are fully straight (triceps). Breathe in and return slowly until your elbows are bent a little past a right angle. Elbows tend to lift off the pad, so press your upper arms into it. Do not lean your body weight onto the handles; keep your chest up. Do not snap your elbows at the end, and reduce the weight if they hurt. Easier: Go one or two pin holes lighter and move only through a comfortable range. Harder: Pause 1–2 seconds at full extension and take 3 seconds to return.',
     difficulty: 1,
     weighted: true,
   ),
@@ -703,8 +789,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.triceps,
     musclesKo: ['삼두', '가슴 아래쪽', '앞쪽 어깨'],
     musclesEn: ['Triceps', 'Lower chest', 'Front delts'],
-    guideKo: '무릎 패드에 무릎을 올리고(보조 중량이 클수록 쉬움) 팔꿈치가 90도가 될 때까지 내려갔다가 밀어 올립니다. 어깨가 귀 쪽으로 솟으면 그만 내려갑니다.',
-    guideEn: 'Knees on the pad (more assist weight = easier), lower until the elbows hit 90°, press up. Stop the descent if the shoulders shrug up.',
+    guideKo:
+        '보조 무게 핀을 꽂습니다(보조 무게가 클수록 쉽습니다). 손잡이를 잡고 무릎을 받침대에 올린 뒤 팔을 펴고 가슴을 세웁니다. 숨을 들이쉬며 팔꿈치를 뒤로 굽혀 팔꿈치가 직각이 될 때까지 천천히 내려갑니다. 숨을 내쉬며 손바닥으로 손잡이를 눌러 팔이 펴질 때까지 올라갑니다(삼두·가슴 아래쪽). 어깨가 귀 쪽으로 솟기 쉬우니 어깨를 아래로 내린 채 움직입니다. 어깨 앞쪽이 당기거나 아프면 그 깊이에서 멈춥니다. 내릴 때는 받침대가 튀어 오르지 않게 한 발씩 디딤판을 밟고 내려옵니다. 쉽게: 보조 무게를 늘리고 내려가는 깊이를 줄입니다. 어렵게: 보조 무게를 줄이거나 3초에 걸쳐 내려갑니다.',
+    guideEn:
+        'Set the assist weight with the pin (more assist weight makes it easier). Grip the handles, place your knees on the pad, straighten your arms and lift your chest. Breathe in and bend your elbows back, lowering slowly until they reach a right angle. Breathe out and press down through your palms until your arms are straight (triceps, lower chest). Shoulders tend to shrug up toward the ears, so keep them pulled down as you move. If the front of your shoulders pulls or hurts, stop at that depth. When you finish, step onto the foot pegs one foot at a time so the pad does not spring up. Easier: Add assist weight and lower less deep. Harder: Reduce the assist weight or take 3 seconds to lower.',
     difficulty: 2,
     weighted: true,
   ),
@@ -719,8 +807,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['허벅지 앞(대퇴사두)', '엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Quads', 'Glutes', 'Hamstrings'],
-    guideKo: '바를 어깨에 얹고 한 발을 앞으로 둔 채 뒤 무릎이 바닥에 닿기 직전까지 내려갑니다. 앞 무릎이 발끝을 넘지 않게. 뒷발을 벤치에 올리면 불가리안 스플릿 스쿼트가 됩니다.',
-    guideEn: 'Bar on the shoulders, one foot forward, lower until the back knee nearly touches. Front knee stays behind the toes. Rear foot on a bench makes it a Bulgarian split squat.',
+    guideKo:
+        '바를 어깨보다 조금 낮게 걸고 그 밑으로 들어가 목 아래 어깨 살(승모근) 위에 얹습니다. 한 발을 앞에, 다른 발을 뒤에 크게 벌려 서고 바를 돌려 고리를 풉니다. 숨을 들이쉬며 두 무릎을 굽혀 뒤 무릎이 바닥에 닿기 직전까지 곧게 내려갑니다. 숨을 내쉬며 앞발 발바닥 전체로 바닥을 밀어 올라옵니다(대퇴사두·대둔근). 앞 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 둡니다. 상체가 앞으로 쏠리면 가슴을 세우고 발 앞뒤 간격을 다시 맞춥니다. 무릎이 아프면 깊이를 줄이고, 한쪽을 마치면 발을 바꿔 같은 횟수로 합니다. 쉽게: 빈 바로 절반 깊이까지만 내려갑니다. 어렵게: 뒷발을 벤치에 올려 불가리안 스플릿 스쿼트로 합니다.',
+    guideEn:
+        'Set the bar slightly below shoulder height, step under it and rest it on the muscle below your neck (traps). Take a long split stance with one foot forward and one back, then rotate the bar to unhook. Breathe in and bend both knees, lowering straight down until the back knee is just above the floor. Breathe out and push the floor away with your whole front foot to rise (quads, glutes). The front knee tends to cave in, so keep it pointing the same way as your toes. If your torso tips forward, lift your chest and reset your stance length. If your knees hurt, lower less deep; when one side is done, switch feet and do the same number. Easier: Use the empty bar and go only halfway down. Harder: Put the rear foot on a bench for a Bulgarian split squat.',
     difficulty: 2,
     lowerBody: true,
     weighted: true,
@@ -735,8 +825,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.legs,
     musclesKo: ['종아리 아래쪽(가자미근)', '종아리 위쪽(비복근)'],
     musclesEn: ['Soleus', 'Gastrocnemius'],
-    guideKo: '무릎 위 패드를 허벅지에 맞추고 앞꿈치만 발판에 둔 채 발뒤꿈치를 최대한 내렸다가 올립니다. 무릎을 굽힌 자세라 서서 하는 것보다 종아리 안쪽(가자미근)이 더 쓰입니다.',
-    guideEn: 'Pad on the thighs, balls of the feet on the platform, lower the heels fully and rise. With bent knees this loads the soleus more than the standing version.',
+    guideKo:
+        '앉아서 앞꿈치(발 앞쪽 볼)만 발판 끝에 올리고 뒤꿈치는 발판 밖에 둡니다. 패드가 무릎 바로 위 허벅지에 꼭 닿게 높이를 맞추고 안전 고리를 풉니다. 숨을 들이쉬며 종아리가 늘어나는 곳까지 뒤꿈치를 천천히 내립니다. 숨을 내쉬며 앞꿈치로 발판을 눌러 뒤꿈치를 최대한 높이 올리고 1초 멈춥니다(가자미근). 튕기듯 반동을 쓰기 쉬우니 올리고 내리는 속도를 일정하게 합니다. 발목이 바깥으로 꺾이지 않게 엄지발가락 쪽으로 눌러 올립니다. 발뒤꿈치 위 힘줄(아킬레스건)이나 발바닥이 아프면 내리는 깊이를 줄입니다. 쉽게: 가벼운 무게로 움직이는 범위를 줄여서 합니다. 어렵게: 맨 아래에서 2초 멈추거나 무게를 올립니다.',
+    guideEn:
+        'Sit with only the balls of your feet on the edge of the platform and your heels hanging off. Set the pad snug on your thighs just above the knees and release the safety catch. Breathe in and lower your heels slowly until your calves stretch. Breathe out, press through the balls of your feet to raise your heels as high as you can, and pause for 1 second (soleus). It is easy to bounce, so keep the same speed going up and down. Press through the big-toe side so your ankles do not roll outward. If the tendon above your heel (Achilles) or the sole of your foot hurts, lower less deep. Easier: Use a light weight and a smaller range. Harder: Pause 2 seconds at the bottom or add weight.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -751,8 +843,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.glutes,
     musclesKo: ['엉덩이(대둔근)', '햄스트링'],
     musclesEn: ['Glutes', 'Hamstrings'],
-    guideKo: '가슴을 패드에 붙이고 한쪽 발로 발판을 뒤·위로 밀어 다리를 폅니다. 허리를 젖히지 말고 엉덩이 힘으로만, 위에서 1초 조입니다. 서서·누워서 하는 형태가 있는데 동작은 같습니다.',
-    guideEn: 'Chest on the pad, drive one foot back and up until the hip is extended, squeeze a second at the top without arching the lower back. Standing and lying versions work the same way.',
+    guideKo:
+        '가슴 패드 높이를 명치쯤에 맞추고 가슴을 붙인 채 손잡이를 잡습니다. 핀으로 가벼운 무게를 고르고 한 발은 디딤판에, 다른 발바닥은 지렛대 발판에 댑니다. 숨을 내쉬며 발판을 뒤·위로 밀어 다리가 거의 펴질 때까지 뻗고 1초 조입니다(대둔근). 숨을 들이쉬며 무릎을 굽혀 천천히 처음 자리로 돌아옵니다. 허리를 젖혀 다리를 더 높이 올리기 쉬우니 배에 힘을 주고 골반을 정면에 둡니다. 디딤 다리 무릎은 살짝 굽혀 잠그지 않습니다. 허리가 아프면 올리는 높이를 줄이고, 한쪽을 마치면 반대쪽도 같은 횟수로 합니다. 쉽게: 가장 가벼운 무게로 올리는 높이를 줄입니다. 어렵게: 위에서 2초 멈추고 3초에 걸쳐 돌아옵니다.',
+    guideEn:
+        'Set the chest pad at about breastbone height, press your chest into it and hold the handles. Pick a light weight with the pin, stand on the platform with one foot and place the sole of the other foot on the lever plate. Breathe out and push the plate back and up until the leg is almost straight, then squeeze for 1 second (glutes). Breathe in, bend the knee and return slowly to the start. It is easy to arch the lower back to lift higher, so tighten your abs and keep your hips square. Keep the standing knee slightly bent, not locked. If your lower back hurts, lift less high; when one side is done, do the same number on the other side. Easier: Use the lightest weight and a lower lift. Harder: Pause 2 seconds at the top and take 3 seconds to return.',
     difficulty: 1,
     lowerBody: true,
     weighted: true,
@@ -767,8 +861,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.glutes,
     musclesKo: ['엉덩이(대둔근)', '햄스트링', '척추기립근(허리)'],
     musclesEn: ['Glutes', 'Hamstrings', 'Spinal erectors'],
-    guideKo: '상체를 패드에 엎드리고 손잡이를 잡은 채 두 다리를 뒤로 들어 올려 몸과 일직선을 만듭니다. 반동으로 차올리지 말고 엉덩이로 천천히, 허리가 과하게 꺾이지 않게.',
-    guideEn: 'Torso on the pad, hold the handles, raise both legs until they line up with the body. Lift with the glutes, no swinging, and do not over-arch the lower back.',
+    guideKo:
+        '골반 앞쪽이 패드 끝에 걸리게 엎드리고 다리는 패드 밖으로 내립니다. 손잡이를 단단히 잡고 발목을 띠나 롤러에 겁니다. 숨을 내쉬며 엉덩이에 힘을 주어 두 다리를 모아 뒤로 들어 올립니다(대둔근·햄스트링). 다리가 몸통과 일직선이 되면 1초 멈춥니다. 숨을 들이쉬며 다리를 천천히 내립니다. 반동으로 차올리기 쉬우니 내려올 때 속도를 줄여 흔들림을 없앱니다. 다리를 몸통보다 높이 올리면 허리가 꺾이니 일직선에서 멈추고, 허리가 아프면 중단합니다. 쉽게: 무게 없이 하거나 무릎을 굽혀서 올립니다. 어렵게: 원판을 더하거나 위에서 2초 멈춥니다.',
+    guideEn:
+        'Lie face down with the front of your hips at the edge of the pad and your legs hanging off. Grip the handles firmly and hook your ankles into the strap or roller. Breathe out, squeeze your glutes and raise both legs together behind you (glutes, hamstrings). Pause for 1 second when your legs line up with your torso. Breathe in and lower your legs slowly. It is easy to swing, so slow the way down to kill the momentum. Lifting higher than your torso arches the lower back, so stop at a straight line, and stop the exercise if your lower back hurts. Easier: Use no weight or lift with your knees bent. Harder: Add plates or pause 2 seconds at the top.',
     difficulty: 2,
     lowerBody: true,
     weighted: true,
@@ -784,8 +880,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.cardio,
     musclesKo: ['유산소', '허벅지', '엉덩이', '팔'],
     musclesEn: ['Cardio', 'Quads', 'Glutes', 'Arms'],
-    guideKo: '발판에 발 전체를 올리고 손잡이를 밀고 당기며 상·하체를 같이 씁니다. 무릎에 충격이 거의 없어 러닝이 부담스러울 때 좋습니다. 상체를 세우고 발뒤꿈치가 뜨지 않게.',
-    guideEn: 'Whole foot on the pedals, push-pull the handles so upper and lower body both work. Nearly no knee impact, so a good stand-in for running. Stay upright, heels down.',
+    guideKo:
+        '발판 가운데에 발 전체를 올리고 움직이는 손잡이를 가볍게 잡습니다. 저항 단계를 낮게 맞추고 상체를 세워 정면을 봅니다. 두 다리로 발판을 번갈아 밀면서 손잡이도 번갈아 밀고 당깁니다. 숨을 참지 않고 짧은 말을 할 수 있을 만큼 고르게 쉽니다. 손잡이에 기대어 상체를 숙이기 쉬우니 가슴을 펴고 체중을 다리에 싣습니다. 발뒤꿈치가 뜨면 발 전체로 발판을 누릅니다. 무릎이나 발목이 아프면 저항을 낮추고, 내릴 때는 발판이 완전히 멈춘 뒤 내려옵니다. 쉽게: 저항을 가장 낮게 두고 5~10분부터 시작합니다. 어렵게: 저항이나 경사를 올리거나 1분 빠르게·2분 천천히를 되풀이합니다.',
+    guideEn:
+        'Place your whole feet in the middle of the pedals and hold the moving handles lightly. Set a low resistance, stand tall and look straight ahead. Drive the pedals with alternating legs while you push and pull the handles in turn. Do not hold your breath; breathe steadily at a pace where you can still say a few words. It is easy to lean on the handles and bend forward, so open your chest and keep your weight on your legs. If your heels lift, press the pedals with your whole foot. If your knees or ankles hurt, lower the resistance, and step off only after the pedals have fully stopped. Easier: Use the lowest resistance and start with 5–10 minutes. Harder: Raise the resistance or incline, or repeat 1 minute fast and 2 minutes easy.',
     difficulty: 1,
     commonGym: true,
   ),
@@ -799,8 +897,10 @@ const List<ExerciseDef> kMachines = [
     part: BodyPart.cardio,
     musclesKo: ['유산소', '엉덩이', '허벅지 앞', '종아리'],
     musclesEn: ['Cardio', 'Glutes', 'Quads', 'Calves'],
-    guideKo: '계단을 오르듯 발 전체로 밟습니다. 손잡이에 체중을 싣지 말고 가볍게 잡기만, 상체를 세운 채 엉덩이 힘으로 올라갑니다.',
-    guideEn: 'Step with the whole foot as if climbing stairs. Rest the hands lightly on the rails without leaning on them; stay upright and drive from the glutes.',
+    guideKo:
+        '발판에 발 전체를 올리고 손잡이를 가볍게 잡습니다. 속도 단계를 낮게 맞추고 상체를 세워 정면을 봅니다. 계단을 오르듯 한 발씩 번갈아 발 전체로 발판을 밟습니다. 밟는 다리의 엉덩이(대둔근)와 허벅지 힘으로 몸을 밀어 올립니다. 숨을 참지 않고 일정한 박자로 고르게 쉽니다. 손잡이에 체중을 싣고 상체를 숙이기 쉬우니 손은 균형만 잡고 가슴을 폅니다. 무릎은 발끝과 같은 방향으로 두고, 무릎이 아프면 속도를 낮춥니다. 쉽게: 가장 느린 단계로 5분부터 시작합니다. 어렵게: 단계를 올리거나 1분 빠르게·2분 천천히를 되풀이합니다.',
+    guideEn:
+        'Place your whole feet on the pedals and hold the rails lightly. Set a low speed level, stand tall and look straight ahead. Step with alternating feet as if climbing stairs, pressing with the whole foot. Push your body up with the glute and thigh of the stepping leg. Do not hold your breath; breathe steadily in rhythm. It is easy to hang your weight on the rails and bend forward, so use your hands only for balance and keep your chest open. Keep your knees pointing the same way as your toes, and slow down if they hurt. Easier: Start with 5 minutes at the slowest level. Harder: Raise the level, or repeat 1 minute fast and 2 minutes easy.',
     difficulty: 1,
   ),
   // ---------- added 2026-11-25 ----------
@@ -815,8 +915,10 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['뒤쪽 어깨', '등 중앙(능형근)', '회전근개'],
     musclesEn: ['Rear delts', 'Mid back (rhomboids)', 'Rotator cuff'],
-    guideKo: '로프를 얼굴 높이에 걸고 팔꿈치를 높이 든 채 얼굴 쪽으로 당깁니다. 끝에서 손이 귀 옆에 오게 벌립니다.',
-    guideEn: 'Set the rope at face height and pull it toward the face with the elbows high, finishing with the hands beside the ears.',
+    guideKo:
+        '도르래를 얼굴 높이에 맞추고 로프를 답니다. 두 손으로 로프 양 끝을 잡고 한두 걸음 물러나 팔을 펴고 섭니다. 숨을 내쉬며 팔꿈치를 어깨높이로 든 채 로프를 얼굴 쪽으로 당깁니다. 끝에서 로프를 양옆으로 벌려 손이 귀 옆에 오게 하고 날개뼈(견갑골)를 모읍니다(뒤쪽 어깨). 숨을 들이쉬며 팔을 천천히 폅니다. 상체를 뒤로 젖혀 당기기 쉬우니 무게를 낮추고 몸통을 세워 둡니다. 어깨가 귀 쪽으로 솟지 않게 하고, 어깨가 집히듯 아프면 당기는 높이를 낮춥니다. 쉽게: 가장 가벼운 무게로 하거나 고무 밴드를 기둥에 걸어 합니다. 어렵게: 끝에서 2초 멈추고 3초에 걸쳐 돌아갑니다.',
+    guideEn:
+        'Set the pulley at face height and attach the rope. Hold both ends of the rope, step back one or two steps and stand with arms straight. Breathe out and pull the rope toward your face with elbows at shoulder height. At the end, spread the rope apart so your hands finish beside your ears and squeeze your shoulder blades together (rear delts). Breathe in and straighten your arms slowly. It is easy to lean back to pull, so lower the weight and keep your torso upright. Do not let your shoulders shrug toward your ears, and pull lower if your shoulder pinches. Easier: Use the lightest weight or a resistance band tied to a post. Harder: Pause 2 seconds at the end and take 3 seconds to return.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -830,8 +932,10 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['광배근', '삼두 긴갈래'],
     musclesEn: ['Lats', 'Long head of triceps'],
-    guideKo: '높은 도르래의 바를 잡고 팔을 편 채 허벅지까지 원을 그리며 내립니다. 팔꿈치를 굽히지 않고 등으로 당깁니다.',
-    guideEn: 'Grip the bar on a high pulley and sweep it down to the thighs with straight arms. Pull with the lats, elbows locked.',
+    guideKo:
+        '도르래를 맨 위에 맞추고 짧은 일자 바를 답니다. 손등이 위를 보게 바를 어깨너비로 잡고 한 걸음 물러나 엉덩이를 살짝 뒤로 빼며 상체를 조금 숙입니다. 팔꿈치는 아주 살짝만 굽혀 그 각도로 고정합니다. 숨을 내쉬며 팔을 편 채 바를 큰 원을 그리듯 허벅지 앞까지 끌어내립니다(광배근). 숨을 들이쉬며 바를 어깨 높이 위까지 천천히 돌려보냅니다. 팔꿈치를 굽혀 팔 힘으로 누르기 쉬우니 팔꿈치 각도를 처음 그대로 둡니다. 허리를 젖히거나 상체를 흔들지 않고, 어깨가 아프면 올리는 높이를 줄입니다. 쉽게: 가벼운 무게로 바를 배 높이까지만 내립니다. 어렵게: 허벅지 앞에서 2초 멈추고 3초에 걸쳐 올립니다.',
+    guideEn:
+        'Set the pulley at the top and attach a short straight bar. Grip the bar overhand at shoulder width, step back one step, push your hips back slightly and lean your torso a little forward. Bend your elbows only very slightly and lock that angle. Breathe out and sweep the bar down in a wide arc to the front of your thighs with straight arms (lats). Breathe in and let the bar return slowly to just above shoulder height. It is easy to bend the elbows and push with the arms, so keep the elbow angle as it started. Do not arch your back or rock your torso, and raise the bar less high if your shoulders hurt. Easier: Use a light weight and bring the bar only to belly height. Harder: Pause 2 seconds at the thighs and take 3 seconds to raise.',
     difficulty: 2,
   ),
   ExerciseDef(
@@ -845,8 +949,10 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['복근'],
     musclesEn: ['Abs'],
-    guideKo: '무릎을 꿇고 로프를 머리 옆에 잡은 뒤, 등을 둥글게 말아 팔꿈치를 허벅지 쪽으로 내립니다. 엉덩이는 뒤로 빼지 않습니다.',
-    guideEn: 'Kneel holding the rope beside the head and curl the spine to bring the elbows toward the thighs. The hips do not move back.',
+    guideKo:
+        '도르래를 맨 위에 맞추고 로프를 단 뒤 기구를 보고 무릎을 꿇습니다. 로프 양 끝을 잡아 머리 옆에 고정하고 엉덩이는 발뒤꿈치에서 띄웁니다. 숨을 내쉬며 등을 둥글게 말아 팔꿈치를 허벅지 쪽으로 내립니다(복근). 배가 가장 많이 조여지는 곳에서 1초 멈춥니다. 숨을 들이쉬며 등을 천천히 펴 처음 자세로 돌아옵니다. 엉덩이를 뒤로 빼거나 팔로 로프를 당기기 쉬우니 엉덩이와 손 위치는 그대로 두고 몸통만 맙니다. 목을 손으로 세게 당기지 않고, 허리가 아프면 무게를 줄입니다. 쉽게: 가벼운 무게로 절반만 말아 내립니다. 어렵게: 무게를 올리거나 아래에서 2초 멈춥니다.',
+    guideEn:
+        'Set the pulley at the top, attach the rope and kneel facing the machine. Hold both ends of the rope fixed beside your head and keep your hips lifted off your heels. Breathe out and round your back, bringing your elbows down toward your thighs (abs). Pause for 1 second where your abs are tightest. Breathe in and uncurl slowly back to the start. It is easy to sit the hips back or pull the rope with the arms, so keep hips and hands where they are and curl only the torso. Do not yank on your neck, and reduce the weight if your lower back hurts. Easier: Use a light weight and curl only halfway. Harder: Add weight or pause 2 seconds at the bottom.',
     difficulty: 2,
     core: true,
   ),
@@ -859,10 +965,12 @@ const List<ExerciseDef> kMachines = [
     nameEn: 'Barbell row',
     equipment: Equipment.machine,
     countMode: CountMode.reps,
-    musclesKo: ['광배근', '등 중앙(능형근·승모근 중부)', '이두'],
-    musclesEn: ['Lats', 'Mid back (rhomboids, mid traps)', 'Biceps'],
-    guideKo: '상체를 숙이고 등을 편 채 바벨을 아랫배 쪽으로 당깁니다. 상체 각도를 유지하고 반동을 쓰지 않습니다.',
-    guideEn: 'Hinge forward with a flat back and pull the bar to the lower ribs. Hold the torso angle and do not use momentum.',
+    musclesKo: ['광배근', '등 중앙(능형근·승모근 중부)', '이두', '허리(기립근)'],
+    musclesEn: ['Lats', 'Mid back (rhomboids, mid traps)', 'Biceps', 'Lower back'],
+    guideKo:
+        '발을 골반 너비로 벌리고 손등이 앞을 보게 바벨을 어깨너비보다 조금 넓게 잡습니다. 무릎을 살짝 굽히고 엉덩이를 뒤로 빼며 등을 편 채 상체를 깊이 숙여 바를 무릎 아래에 늘어뜨립니다. 숨을 내쉬며 팔꿈치를 몸 뒤로 끌어 바를 아래 갈비뼈와 배꼽 사이로 당깁니다. 끝에서 날개뼈(견갑골)를 모읍니다(광배근·등 중앙). 숨을 들이쉬며 팔이 펴질 때까지 바를 천천히 내립니다. 상체를 세웠다 숙였다 하며 반동을 쓰기 쉬우니 상체 각도를 처음 그대로 둡니다. 등이 둥글게 말리거나 허리가 아프면 멈추고 무게를 줄입니다. 쉽게: 가벼운 바로 하거나 상체를 덜 숙입니다. 어렵게: 위에서 1초 멈추고 3초에 걸쳐 내립니다.',
+    guideEn:
+        'Stand with feet hip-width apart and grip the barbell overhand, slightly wider than your shoulders. Bend your knees slightly, push your hips back and lean far forward with a flat back so the bar hangs below your knees. Breathe out and drive your elbows back, pulling the bar to between your lower ribs and navel. Squeeze your shoulder blades together at the top (lats, mid back). Breathe in and lower the bar slowly until your arms are straight. It is easy to rock the torso up and down for momentum, so keep the torso angle as it started. If your back rounds or your lower back hurts, stop and reduce the weight. Easier: Use a light bar or lean forward less. Harder: Pause 1 second at the top and take 3 seconds to lower.',
     difficulty: 3,
   ),
   ExerciseDef(
@@ -876,8 +984,10 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['이두', '전완'],
     musclesEn: ['Biceps', 'Forearms'],
-    guideKo: '팔꿈치를 몸통 옆에 고정하고 바벨을 어깨까지 감아 올렸다가 천천히 내립니다. 허리 반동을 쓰지 않습니다.',
-    guideEn: 'Elbows pinned to the sides, curl the bar to the shoulders and lower slowly. No swinging from the lower back.',
+    guideKo:
+        '발을 골반 너비로 벌리고 서서 손바닥이 앞을 보게 바벨을 어깨너비로 잡습니다. 팔을 펴 바를 허벅지 앞에 두고 팔꿈치를 옆구리에 붙입니다. 숨을 내쉬며 팔꿈치를 굽혀 바를 어깨 앞까지 감아 올립니다(이두). 숨을 들이쉬며 팔이 거의 펴질 때까지 바를 천천히 내립니다. 허리를 젖혀 반동으로 올리기 쉬우니 배에 힘을 주고 몸통을 세워 둡니다. 팔꿈치가 앞으로 나가면 어깨 힘을 쓰게 되니 팔꿈치를 옆구리에 둡니다. 손목이 뒤로 꺾이지 않게 하고, 손목이나 팔꿈치가 아프면 무게를 줄입니다. 쉽게: 빈 바나 가벼운 덤벨로 합니다. 어렵게: 3초에 걸쳐 내리거나 무게를 조금씩 올립니다.',
+    guideEn:
+        'Stand with feet hip-width apart and grip the barbell underhand (palms forward) at shoulder width. Let the bar rest in front of your thighs with arms straight and tuck your elbows to your sides. Breathe out and bend your elbows to curl the bar up to the front of your shoulders (biceps). Breathe in and lower the bar slowly until your arms are almost straight. It is easy to lean back and swing the bar up, so tighten your abs and keep your torso upright. If the elbows drift forward the shoulders take over, so keep them at your sides. Do not let your wrists bend back, and reduce the weight if your wrists or elbows hurt. Easier: Use an empty bar or light dumbbells. Harder: Take 3 seconds to lower or add weight little by little.',
     difficulty: 1,
   ),
   ExerciseDef(
@@ -891,8 +1001,10 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '허리(기립근)'],
     musclesEn: ['Quads', 'Glutes', 'Lower back'],
-    guideKo: '바벨을 등 위쪽에 얹고 허벅지가 바닥과 평행해질 때까지 앉았다가 일어섭니다. 가슴을 세우고 무릎은 발끝 방향으로 둡니다.',
-    guideEn: 'Bar on the upper back, squat until the thighs are parallel and stand up. Chest up, knees tracking over the toes.',
+    guideKo:
+        '바를 가슴 높이 거치대에 걸고 그 밑으로 들어가 목 아래 어깨 살(승모근) 위에 얹습니다. 바를 들어 두세 걸음 물러나 발을 어깨너비로 벌리고 발끝을 살짝 바깥으로 둡니다. 숨을 크게 들이쉬어 배에 힘을 주고 엉덩이를 뒤로 빼며 허벅지가 바닥과 나란해질 때까지 앉습니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어섭니다(대퇴사두·대둔근). 무릎이 안쪽으로 모이기 쉬우니 무릎을 발끝과 같은 방향으로 벌립니다. 상체가 앞으로 무너지면 가슴을 세워 바가 발 가운데 위에 오게 합니다. 허리가 둥글게 말리거나 아프면 그 깊이에서 멈추고 무게를 줄입니다. 쉽게: 빈 바로 하거나 뒤에 벤치를 두고 엉덩이가 닿으면 일어섭니다. 어렵게: 아래에서 2초 멈추거나 무게를 조금씩 올립니다.',
+    guideEn:
+        'Set the bar on a rack at chest height, step under it and rest it on the muscle below your neck (traps). Lift the bar, take two or three steps back, and stand with feet shoulder-width apart, toes turned slightly out. Take a big breath in, tighten your abs, and sit your hips back until your thighs are parallel to the floor. Breathe out and push the floor away with your whole foot to stand (quads, glutes). Knees tend to cave in, so press them out in line with your toes. If your torso collapses forward, lift your chest so the bar stays over the middle of your feet. If your lower back rounds or hurts, stop at that depth and reduce the weight. Easier: Use the empty bar or put a bench behind you and stand up when your hips touch it. Harder: Pause 2 seconds at the bottom or add weight little by little.',
     difficulty: 3,
     lowerBody: true,
   ),
@@ -907,8 +1019,10 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['어깨', '삼두'],
     musclesEn: ['Shoulders', 'Triceps'],
-    guideKo: '바벨을 어깨 앞에 두고 머리 위로 곧게 밀어 올립니다. 허리를 젖히지 말고 배와 엉덩이에 힘을 줍니다.',
-    guideEn: 'From the front of the shoulders, press the bar straight overhead. Brace the abs and glutes; do not lean back.',
+    guideKo:
+        '바를 어깨너비보다 조금 넓게 잡아 어깨 앞쪽(쇄골 위)에 얹고 발을 골반 너비로 벌려 섭니다. 팔꿈치를 바 바로 아래에 두고 손목을 곧게 세웁니다. 숨을 들이쉬어 배와 엉덩이에 힘을 줍니다. 숨을 내쉬며 턱을 살짝 당겨 바가 얼굴 앞을 곧게 지나가도록 머리 위로 밀어 올립니다(삼각근·삼두). 팔이 다 펴지면 바가 귀 옆 위쪽에 오게 합니다. 숨을 들이쉬며 바를 쇄골까지 천천히 내립니다. 허리를 뒤로 젖혀 밀기 쉬우니 갈비뼈를 내리고 엉덩이에 힘을 주며, 어깨나 허리가 아프면 무게를 줄입니다. 쉽게: 빈 바로 하거나 앉아서 덤벨로 합니다. 어렵게: 3초에 걸쳐 내리거나 무게를 조금씩 올립니다.',
+    guideEn:
+        'Grip the bar slightly wider than your shoulders, rest it on the front of your shoulders (on the collarbones) and stand with feet hip-width apart. Keep your elbows directly under the bar and your wrists straight. Breathe in and tighten your abs and glutes. Breathe out, tuck your chin slightly and press the bar straight up past your face to overhead (delts, triceps). At lockout the bar should sit above your ears. Breathe in and lower the bar slowly to your collarbones. It is easy to lean back to press, so keep your ribs down and glutes tight, and reduce the weight if your shoulders or lower back hurt. Easier: Use the empty bar or press dumbbells seated. Harder: Take 3 seconds to lower or add weight little by little.',
     difficulty: 3,
   ),
   // ---------- added 2026-11-25, second batch ----------
@@ -923,9 +1037,11 @@ const List<ExerciseDef> kMachines = [
     countMode: CountMode.reps,
     musclesKo: ['허벅지 앞', '엉덩이', '복근'],
     musclesEn: ['Quads', 'Glutes', 'Abs'],
-    guideKo: '바벨을 어깨 앞쪽에 얹고 팔꿈치를 높이 든 채 허벅지가 바닥과 평행해질 때까지 앉습니다. 상체를 세워 바가 앞으로 굴러가지 않게 합니다.',
-    guideEn: 'Bar on the front of the shoulders with the elbows high; squat until the thighs are parallel. Stay upright so the bar does not roll forward.',
-    difficulty: 3,
+    guideKo:
+        '바를 가슴 위쪽 높이 거치대에 걸고 어깨너비로 잡은 뒤 팔꿈치를 앞으로 높이 들어 바를 어깨 앞쪽(쇄골 위)에 얹습니다. 손은 바를 꽉 쥐지 않고 손가락으로 받치기만 합니다. 뒤로 물러나 발을 어깨너비로 벌리고 발끝을 살짝 바깥으로 둡니다. 숨을 들이쉬어 배에 힘을 주고 상체를 세운 채 허벅지가 바닥과 나란해질 때까지 앉습니다. 숨을 내쉬며 발바닥 전체로 바닥을 밀어 일어섭니다(대퇴사두·대둔근). 팔꿈치가 떨어지면 바가 앞으로 굴러가니 일어설 때 팔꿈치부터 들어 올립니다. 손목이나 허리가 아프면 무게와 깊이를 줄입니다. 쉽게: 빈 바로 하거나 두 팔을 가슴 앞에서 엇갈려 바를 받칩니다. 어렵게: 아래에서 2초 멈추거나 무게를 조금씩 올립니다.',
+    guideEn:
+        'Set the bar on a rack at upper-chest height, grip it at shoulder width, then lift your elbows high in front so the bar rests on the front of your shoulders (on the collarbones). Do not squeeze the bar; just support it with your fingers. Step back and stand with feet shoulder-width apart, toes turned slightly out. Breathe in, tighten your abs and, keeping your torso upright, squat until your thighs are parallel to the floor. Breathe out and push the floor away with your whole foot to stand (quads, glutes). If your elbows drop the bar rolls forward, so lead with your elbows as you rise. If your wrists or lower back hurt, reduce the weight and the depth. Easier: Use the empty bar or cross your arms in front of your chest to hold the bar. Harder: Pause 2 seconds at the bottom or add weight little by little.',
+    difficulty: 4,
     lowerBody: true,
   ),
 ];

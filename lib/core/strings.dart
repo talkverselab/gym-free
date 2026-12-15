@@ -409,6 +409,8 @@ class S {
     'cameraCountable': {'ko': '카메라로 셀 수 있음', 'en': 'Camera can count'},
     'muscles': {'ko': '자극 부위', 'en': 'Muscles'},
     'howTo': {'ko': '동작 방법', 'en': 'How to'},
+    'guideEasier': {'ko': '쉽게', 'en': 'Easier'},
+    'guideHarder': {'ko': '어렵게', 'en': 'Harder'},
     'trackable': {'ko': '자동 카운팅 지원', 'en': 'Auto rep-count'},
     'language': {'ko': '언어', 'en': 'Language'},
     // record review / edit
