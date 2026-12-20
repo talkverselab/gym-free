@@ -8,6 +8,7 @@ import '../logic/schedule_advisor.dart';
 import '../models/models.dart';
 import '../models/schedule.dart';
 import '../widgets/auto_adjust.dart';
+import '../widgets/exercise_illustration.dart';
 import '../widgets/tab_header.dart';
 import '../widgets/week_strip.dart';
 import 'schedule_common.dart';
@@ -199,8 +200,12 @@ class PlanTabState extends State<PlanTab> {
           Text(dayName(s, slot), style: GfType.title2),
           const SizedBox(height: 2),
           Text(meta, style: GfType.tabular(GfType.label)),
+          if (day.items.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _thumbRow(day),
+          ],
           if (names.isNotEmpty) ...[
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               names.join(' · '),
               maxLines: 2,
@@ -212,6 +217,48 @@ class PlanTabState extends State<PlanTab> {
       ),
     );
   }
+
+  /// The session at a glance: one small plate per move, in order.
+  Widget _thumbRow(ScheduleDay day) {
+    const size = 52.0;
+    const max = 5;
+    final ids = [for (final it in day.items) it.exerciseId];
+    final shown = ids.take(max).toList();
+    final more = ids.length - shown.length;
+    return Row(
+      children: [
+        for (final id in shown)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ClipRRect(
+              borderRadius: GfRadius.smAll,
+              child: Container(
+                width: size,
+                height: size,
+                color: ExerciseIllustration.hasArt(id)
+                    ? ExerciseIllustration.paper
+                    : GfColors.surfaceHi,
+                child: ExerciseIllustration.hasArt(id)
+                    ? Image.asset(
+                        ExerciseIllustration.thumbPath(id, 1),
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => _thumbBlank(),
+                      )
+                    : _thumbBlank(),
+              ),
+            ),
+          ),
+        if (more > 0)
+          Text('+$more', style: GfType.tabular(GfType.label)),
+      ],
+    );
+  }
+
+  Widget _thumbBlank() => Container(
+    color: GfColors.surfaceHi,
+    alignment: Alignment.center,
+    child: const Icon(Icons.fitness_center, size: 18, color: GfColors.textDim),
+  );
 
   Widget _adjustLine() {
     final r = _report;

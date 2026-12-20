@@ -228,8 +228,11 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text(S.t('planNext')), findsOneWidget);
     expect(find.text(S.t('planNext1')), findsOneWidget);
-    expect(find.text(S.t('planWeek')), findsOneWidget);
     await shot(t, 'plan');
+    // the cards carry a row of plates now, so this week sits below the fold
+    await t.scrollUntilVisible(find.text(S.t('planWeek')), 200,
+        scrollable: find.byType(Scrollable).last);
+    expect(find.text(S.t('planWeek')), findsOneWidget);
   });
 
   testWidgets('briefing lists the order and offers camera or pocket', (
