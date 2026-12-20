@@ -5,6 +5,7 @@
 // bearer token whose SHA-256 is kept in `tokens`. Every /me/* route reads and
 // writes only the token's user_id — that is what Supabase's "own rows" RLS did.
 
+import { privacyPage } from './privacy.js';
 import { trainers, myTrainer, photo } from './trainers.js';
 
 const PBKDF2_ITER = 100000; // Workers' WebCrypto upper limit
@@ -327,6 +328,7 @@ export default {
     const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
     try {
       if (parts[0] === 'health') return json({ ok: true });
+      if (parts[0] === 'privacy' && req.method === 'GET') return privacyPage();
       if (parts[0] === 'auth' && parts[1] === 'login' && req.method === 'POST')
         return await login(env, req);
       if (parts[0] === 'auth' && (parts[1] === 'apple' || parts[1] === 'google') &&
