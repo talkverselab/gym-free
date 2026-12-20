@@ -56,6 +56,51 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  /// Apple / Google: one tap, no form.
+  Future<void> _social(Future<bool> Function() signIn) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      if (!await signIn()) return; // sheet closed
+      await Storage.syncDown();
+      if (!mounted) return;
+      Navigator.pop(context, true);
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() => _error = '${S.t('loginFailed')} (${e.message})');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = '${S.t('loginFailed')} ($e)');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Widget _socialButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+    required Color background,
+    required Color foreground,
+  }) =>
+      SizedBox(
+        width: double.infinity,
+        height: 52,
+        child: FilledButton.icon(
+          onPressed: _busy ? null : onTap,
+          style: FilledButton.styleFrom(
+            backgroundColor: background,
+            foregroundColor: foreground,
+          ),
+          icon: Icon(icon, size: 22),
+          label: Text(label,
+              style:
+                  const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,6 +115,40 @@ class _LoginScreenState extends State<LoginScreen> {
               style: const TextStyle(
                   color: GfColors.textDim, fontSize: 13, height: 1.5)),
           const SizedBox(height: 24),
+          if (AuthService.appleAvailable) ...[
+            _socialButton(
+              icon: Icons.apple,
+              label: S.t('loginApple'),
+              background: Colors.white,
+              foreground: Colors.black,
+              onTap: () => _social(AuthService.signInWithApple),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (AuthService.googleAvailable) ...[
+            _socialButton(
+              icon: Icons.g_mobiledata,
+              label: S.t('loginGoogle'),
+              background: GfColors.surfaceHi,
+              foreground: Colors.white,
+              onTap: () => _social(AuthService.signInWithGoogle),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (AuthService.appleAvailable || AuthService.googleAvailable) ...[
+            const SizedBox(height: 12),
+            Row(children: [
+              const Expanded(child: Divider(color: GfColors.surfaceHi)),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(S.t('loginOrId'),
+                    style: const TextStyle(
+                        color: GfColors.textDim, fontSize: 12)),
+              ),
+              const Expanded(child: Divider(color: GfColors.surfaceHi)),
+            ]),
+            const SizedBox(height: 16),
+          ],
           TextField(
             controller: _id,
             autocorrect: false,

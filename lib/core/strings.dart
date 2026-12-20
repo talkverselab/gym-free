@@ -846,6 +846,24 @@ class S {
       'ko': '로그인은 선택입니다. 로그인하지 않아도 모든 기능을 쓸 수 있고, 기록은 이 기기에 저장됩니다. 로그인하면 프로필과 운동 기록이 서버에도 저장됩니다.',
       'en': 'Signing in is optional. Every feature works without it, and records are kept on this device. When you sign in, your profile and workout records are also stored on the server.'
     },
+    'loginApple': {'ko': 'Apple로 계속하기', 'en': 'Continue with Apple'},
+    'loginGoogle': {'ko': 'Google로 계속하기', 'en': 'Continue with Google'},
+    'loginOrId': {'ko': '아이디로 로그인', 'en': 'Sign in with an ID'},
+    'accountDelete': {'ko': '계정 삭제', 'en': 'Delete account'},
+    'accountDeleteSub': {
+      'ko': '서버에 저장된 프로필·계획·운동 기록을 모두 지웁니다',
+      'en': 'Removes your profile, plan and workout records from the server'
+    },
+    'accountDeleteBody': {
+      'ko': '계정과 서버에 저장된 프로필·계획·운동 기록이 모두 삭제되고, 되돌릴 수 없습니다. 이 기기에 있는 기록은 그대로 남습니다.',
+      'en': 'Your account and everything stored for it on the server — profile, plan and workout records — will be deleted. This cannot be undone. Records on this device stay.'
+    },
+    'accountDeleteDo': {'ko': '삭제', 'en': 'Delete'},
+    'accountDeleteFailed': {
+      'ko': '삭제하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.',
+      'en': 'Could not delete. Check your connection and try again.'
+    },
+    'accountSynced': {'ko': '기록이 서버에도 저장됩니다', 'en': 'Records are also stored on the server'},
     'loginId': {'ko': '아이디', 'en': 'ID'},
     'loginPassword': {'ko': '비밀번호', 'en': 'Password'},
     'loginButton': {'ko': '로그인', 'en': 'Sign in'},

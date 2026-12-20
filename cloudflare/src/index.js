@@ -64,12 +64,121 @@ async function login(env, req) {
     ]);
     return json({ error: 'Invalid login credentials' }, 401);
   }
+  return issueToken(env, user.id, login);
+}
+
+async function issueToken(env, userId, login) {
   const raw = new Uint8Array(32);
   crypto.getRandomValues(raw);
   const token = hex(raw);
   await env.DB.prepare('insert into tokens (hash, user_id, created_at) values (?, ?, ?)')
-    .bind(await sha256(token), user.id, now()).run();
-  return json({ token, user_id: user.id, login });
+    .bind(await sha256(token), userId, now()).run();
+  return json({ token, user_id: userId, login });
+}
+
+// ---- Sign in with Apple / Google -------------------------------------------
+// The app sends the provider's ID token (a signed JWT). We check the signature
+// against the provider's public keys, the issuer, the audience (our app) and
+// the expiry, then find or create the user `apple:<sub>` / `google:<sub>`.
+// No email or name is stored — the provider's stable subject id is the login.
+const PROVIDERS = {
+  apple: {
+    jwks: 'https://appleid.apple.com/auth/keys',
+    iss: ['https://appleid.apple.com'],
+    aud: (env) => (env.APPLE_AUDIENCES || 'com.gymfree.gymfree').split(','),
+  },
+  google: {
+    jwks: 'https://www.googleapis.com/oauth2/v3/certs',
+    iss: ['https://accounts.google.com', 'accounts.google.com'],
+    aud: (env) => (env.GOOGLE_CLIENT_IDS || '').split(','),
+  },
+};
+const jwksCache = {};
+async function jwksOf(url) {
+  const hit = jwksCache[url];
+  if (hit && Date.now() - hit.at < 3600000) return hit.keys;
+  const r = await fetch(url, { cf: { cacheTtl: 3600 } });
+  if (!r.ok) throw new Error('jwks ' + r.status);
+  const keys = (await r.json()).keys || [];
+  jwksCache[url] = { at: Date.now(), keys };
+  return keys;
+}
+const unb64url = (s) =>
+  unb64(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+
+async function verifyIdToken(env, provider, idToken) {
+  const p = PROVIDERS[provider];
+  const auds = p.aud(env).map((a) => a.trim()).filter(Boolean);
+  if (!auds.length) return { error: 'provider not configured', status: 503 };
+  const parts = String(idToken || '').split('.');
+  if (parts.length !== 3) return { error: 'bad token', status: 400 };
+  let head, body;
+  try {
+    head = JSON.parse(new TextDecoder().decode(unb64url(parts[0])));
+    body = JSON.parse(new TextDecoder().decode(unb64url(parts[1])));
+  } catch {
+    return { error: 'bad token', status: 400 };
+  }
+  if (head.alg !== 'RS256') return { error: 'bad token', status: 400 };
+  const jwk = (await jwksOf(p.jwks)).find((k) => k.kid === head.kid);
+  if (!jwk) return { error: 'unknown key', status: 401 };
+  const key = await crypto.subtle.importKey(
+    'jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify(
+    'RSASSA-PKCS1-v1_5', key, unb64url(parts[2]),
+    new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  if (!ok) return { error: 'bad signature', status: 401 };
+  const audOk = [].concat(body.aud || []).some((a) => auds.includes(a));
+  if (!p.iss.includes(body.iss) || !audOk) return { error: 'wrong app', status: 401 };
+  if (!body.exp || body.exp * 1000 < Date.now() - 60000)
+    return { error: 'expired', status: 401 };
+  if (typeof body.sub !== 'string' || !body.sub) return { error: 'bad token', status: 400 };
+  return { sub: body.sub };
+}
+
+async function socialLogin(env, req, provider) {
+  const { id_token } = await req.json().catch(() => ({}));
+  const v = await verifyIdToken(env, provider, id_token);
+  if (v.error) return json({ error: v.error }, v.status);
+  const login = `${provider}:${v.sub}`;
+  let user = await env.DB.prepare('select id from users where login = ?').bind(login).first();
+  if (!user) {
+    user = { id: crypto.randomUUID() };
+    // pw_hash '' never matches verifyPassword, so there is no password login
+    await env.DB.prepare('insert into users (id, login, pw_hash) values (?, ?, ?)')
+      .bind(user.id, login, '').run();
+  }
+  return issueToken(env, user.id, login);
+}
+
+// Account deletion (both stores require it in-app): every row and file that
+// belongs to the user, then the user itself. Cannot be undone.
+async function deleteAccount(env, uid) {
+  for (const prefix of [`trainer-photos/${uid}/`, `poses/${uid}/`]) {
+    let cursor;
+    do {
+      const page = await env.FILES.list({ prefix, cursor });
+      if (page.objects.length) await env.FILES.delete(page.objects.map((o) => o.key));
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor);
+  }
+  const del = (sql) => env.DB.prepare(sql).bind(uid);
+  await env.DB.batch([
+    del('delete from reviews where customer_id = ? or trainer_id = ?1'),
+    del('delete from contracts where customer_id = ? or trainer_id = ?1'),
+    del('delete from trainer_plans where trainer_id = ?'),
+    del('delete from trainer_photos where trainer_id = ?'),
+    del('delete from trainers where user_id = ?'),
+    del('delete from workout_sessions where user_id = ?'),
+    del('delete from performance_logs where user_id = ?'),
+    del('delete from schedule_changes where user_id = ?'),
+    del('delete from exercise_prefs where user_id = ?'),
+    del('delete from schedules where user_id = ?'),
+    del('delete from profiles where user_id = ?'),
+    del('delete from tokens where user_id = ?'),
+    del('delete from users where id = ?'),
+  ]);
+  return json({ ok: true });
 }
 
 async function userOf(env, req) {
@@ -157,6 +266,7 @@ async function me(env, req, user, parts, url) {
     await env.DB.prepare('delete from tokens where hash = ?').bind(user.tokenHash).run();
     return json({ ok: true });
   }
+  if (!what && m === 'DELETE') return deleteAccount(env, uid);
   if (what === 'whoami' && m === 'GET') return json({ user_id: uid, login: user.login });
 
   if (m === 'DELETE') {
@@ -219,6 +329,9 @@ export default {
       if (parts[0] === 'health') return json({ ok: true });
       if (parts[0] === 'auth' && parts[1] === 'login' && req.method === 'POST')
         return await login(env, req);
+      if (parts[0] === 'auth' && (parts[1] === 'apple' || parts[1] === 'google') &&
+          req.method === 'POST')
+        return await socialLogin(env, req, parts[1]);
       if (parts[0] === 'me') {
         const user = await userOf(env, req);
         if (!user) return json({ error: 'unauthorized' }, 401);

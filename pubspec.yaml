@@ -46,6 +46,8 @@ dependencies:
   # picker, so no gallery permission is declared in the manifest.
   image_picker: ^1.1.2
   flutter_tts: ^4.2.5
+  sign_in_with_apple: ^8.2.0
+  google_sign_in: ^7.2.0
 
 dev_dependencies:
   flutter_test:

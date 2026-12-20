@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/features.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/storage.dart';
@@ -105,7 +106,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           _profileCard(),
           _sectionTitle(S.t('accountTitle')),
-          _group([_accountTile()]),
+          _group([
+            _accountTile(),
+            if (AuthService.signedIn)
+              _tile(
+                icon: Icons.delete_outline,
+                title: S.t('accountDelete'),
+                subtitle: S.t('accountDeleteSub'),
+                onTap: _deleteAccount,
+              ),
+          ]),
           _sectionTitle(S.t('sectionSettings')),
           _group([
             _tile(
@@ -138,7 +148,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             // paid tier: the marketplace list lives here until it opens
             // (it was a fifth bottom tab that showed "coming soon")
-            _tile(
+            if (Features.trainers)
+              _tile(
               icon: Icons.people_alt_outlined,
               title: S.t('trFindTitle'),
               subtitle: S.t('trFindSub'),
@@ -146,7 +157,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   builder: (_) => const TrainersScreen())),
             ),
             // paid tier: the same account can grow a trainer role
-            _tile(
+            if (Features.trainers)
+              _tile(
               icon: Icons.sports_gymnastics,
               title: S.t('trBecomeTitle'),
               subtitle: S.t('trBecomeSub'),
@@ -231,8 +243,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
     return _tile(
       icon: Icons.verified_user_outlined,
-      title: S.t('accountSignedIn').replaceFirst('{id}', id),
-      subtitle: AuthService.currentUser?.email ?? '',
+      title: S.t('accountSignedIn')
+          .replaceFirst('{id}', AuthService.accountLabel ?? id),
+      subtitle: AuthService.isSocial
+          ? S.t('accountSynced')
+          : AuthService.currentUser?.email ?? '',
       trailing: TextButton(
         onPressed: () async {
           await AuthService.signOut();
@@ -242,6 +257,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
             style: const TextStyle(color: GfColors.textDim)),
       ),
     );
+  }
+
+  Future<void> _deleteAccount() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog.adaptive(
+        backgroundColor: GfColors.surface,
+        title: Text(S.t('accountDelete')),
+        content: Text(S.t('accountDeleteBody'),
+            style: const TextStyle(height: 1.6)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(S.t('cancel'))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(S.t('accountDeleteDo'),
+                  style: const TextStyle(color: GfColors.danger))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await AuthService.deleteAccount();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(S.t('accountDeleteFailed'))));
+      return;
+    }
+    if (mounted) setState(() {});
   }
 
   void _showPrivacy() => showDialog<void>(
