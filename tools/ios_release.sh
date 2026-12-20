@@ -17,6 +17,11 @@ if [[ " $* " != *" --no-build "* ]]; then
   flutter build ipa --release --export-method app-store --no-codesign ${BUILD_NUMBER:+--build-number=$BUILD_NUMBER}
 fi
 [ -d "$ARCHIVE" ] || { echo "아카이브 없음: $ARCHIVE" >&2; exit 1; }
+# The archive is unsigned, so it carries no entitlements and the export would
+# drop Sign in with Apple. Stamp them on with an ad-hoc signature; the export
+# re-signs with the App Store profile and keeps what it finds here.
+APPDIR="$ARCHIVE/Products/Applications/Runner.app"
+codesign -f -s - --entitlements ios/Runner/Runner.entitlements "$APPDIR"
 
 plist() {  # $1 = export|upload
   cat <<P
