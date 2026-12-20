@@ -636,7 +636,10 @@ class TodayScreenState extends State<TodayScreen> {
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20)),
             textStyle:
-                const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
+                const TextStyle(
+                    fontFamily: kGfFont,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800),
           ),
           icon: Icon(done ? Icons.event_note : Icons.play_arrow_rounded,
               size: 26),
