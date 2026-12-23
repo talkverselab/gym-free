@@ -112,6 +112,21 @@
   ③ 이동이 작은 기구 종목(펙덱·컬·카프 등)의 광학 흐름 유지 여부 재검토.
 - `widgets/` — skeleton_painter.dart(네온 글로우 스켈레톤)
 
+## 코치 시스템 (2026-12-23) — 매뉴얼·체크리스트·음성 코치·자세 분석
+- **운동 카드**: 204종목 전부 `assets/coach/cards.json` + `sources.json`(근거 160건). 종목마다 주동근·협력근·안정근, 말로 읽는 요약,
+  체크 4항목(자세·힘주는 곳·호흡·자극 근육), 짧은 큐, 카메라가 살필 흐트러짐(`faults`), 폰 위치, 속도. 규격 `docs/coach/SCHEMA.md`.
+  원본은 묶음별 `docs/coach/research/cards_*.json`·`sources_*.json` — 고칠 때는 원본을 고치고
+  `flutter test tools/coach/dump_catalog.dart` → `python tools/coach/build_cards.py`(검사·병합, `DROP` = 카메라가 공정하게 못 보는 항목 제외)
+  → `python tools/coach/build_web.py` → `cd cloudflare && npx wrangler deploy`. 새 종목을 넣으면 카드도 넣어야 `test/coach_cards_test.dart` 가 통과한다.
+- **웹 매뉴얼**: Worker `gymfree-api` 의 `/guide`, `/guide/<id>`, `/guide/data.json`(`?lang=en`) — `cloudflare/src/guide.js` + 생성 파일 `guide_data.js`.
+- **앱**: 운동 화면(`session_screen.dart`) 준비 단계에 「시작 전 체크」 카드, 종목이 끝나면 4항목을 신경 썼다/많이 못 썼다/모르겠다로 돌아보는 화면
+  (+「카메라가 본 것」). 답은 `ExerciseResult.selfCheck`(0·1·2), 카메라 집계는 `ExerciseResult.form` 에 저장되고, 다음에 같은 종목을 할 때
+  놓친 항목부터 코치가 짚는다. 종목 상세 화면에 근육 구분·체크리스트·근거 자료.
+- **음성 코치**: `logic/coach_script.dart`(무슨 말을 언제 — 교정은 7초 간격·세트당 2번까지) + `services/coach_voice.dart`(TTS, 설정 `voice.coach`, 횟수 음성 시트에 스위치).
+- **자세 분석**: `logic/form_analyzer.dart` — 관절 좌표로 14가지(depth·lockout·tempo_fast·range_fade·asymmetry·knee_valgus·torso_lean·torso_swing·
+  hip_sag·hip_pike·shrug·elbow_drift·head_drop·hold_drift)를 판정. 임계값은 파일 위쪽 상수, 테스트 `test/form_analyzer_test.dart`.
+  실기기 튜닝은 아직 안 했다(합성 자세로만 검증). 주머니 모드는 카메라가 없어 큐만 말한다.
+
 ## ACSM 스케줄 (탭 2번)
 `logic/acsm_scheduler.dart` — ACSM 2026 권고를 코드로 옮긴 분할 스케줄 생성기.
 - **3파트 선택**: 맨몸 / 맨몸+소도구(밴드·덤벨·매트·철봉) / 헬스기구.

@@ -1,0 +1,2065 @@
+[
+ {
+  "id": "squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼며 허벅지가 바닥과 나란해질 때까지 앉습니다. 발바닥 전체로 바닥을 밀어 일어납니다.",
+   "en": "Sit your hips back and lower until your thighs are parallel to the floor. Push the floor away with your whole foot to stand."
+  },
+  "check": {
+   "posture": {
+    "ko": "무릎을 발끝과 같은 방향으로 벌립니다.",
+    "en": "Keep your knees pointing the same way as your toes."
+   },
+   "force": {
+    "ko": "발바닥 전체로 바닥을 밀어 일어납니다.",
+    "en": "Push the floor away with your whole foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in going down, out as you stand."
+   },
+   "muscle": {
+    "ko": "허벅지 앞과 엉덩이에 힘이 들어옵니다.",
+    "en": "You feel the front of your thighs and your glutes."
+   }
+  },
+  "cues": [
+   {
+    "ko": "엉덩이 뒤로",
+    "en": "Hips back"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knees over toes"
+   },
+   {
+    "ko": "가슴 펴고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "발바닥 전체로",
+    "en": "Whole foot down"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "무릎이 안으로 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in. Push them out over your toes."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 허벅지가 수평이 되게 앉으세요.",
+    "en": "Too shallow. Sit until your thighs are parallel."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내려갈 때 2초를 쓰세요.",
+    "en": "Too fast. Take two seconds on the way down."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 처음 깊이를 지키세요.",
+    "en": "Your depth is shrinking. Match your first reps."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_bodyweight_squat",
+   "mccaw1999",
+   "coratella2021",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "lunge",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "한 발을 크게 내딛고 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 앞발로 바닥을 밀어 돌아옵니다.",
+   "en": "Take a long step forward and lower until your back knee is just above the floor. Push through your front foot to return."
+  },
+  "check": {
+   "posture": {
+    "ko": "앞무릎을 발끝과 같은 방향으로 둡니다.",
+    "en": "Keep your front knee in line with your toes."
+   },
+   "force": {
+    "ko": "앞발 전체로 바닥을 밀어 돌아옵니다.",
+    "en": "Push back through your whole front foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 밀어 올 때 내쉽니다.",
+    "en": "Breathe in going down, out as you push back."
+   },
+   "muscle": {
+    "ko": "앞다리 허벅지와 엉덩이에 힘이 들어옵니다.",
+    "en": "You feel the thigh and glute of the front leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "크게 내딛고",
+    "en": "Long step"
+   },
+   {
+    "ko": "상체 세우고",
+    "en": "Torso tall"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knee over toes"
+   },
+   {
+    "ko": "앞발로 밀기",
+    "en": "Push front foot"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "앞무릎이 안으로 쏠렸어요. 발끝 쪽으로 두세요.",
+    "en": "Your front knee fell inward. Keep it over your toes."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 뒷무릎을 바닥 가까이 내리세요.",
+    "en": "Too shallow. Lower your back knee close to the floor."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 처음 깊이를 지키세요.",
+    "en": "Your depth is shrinking. Match your first reps."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "muyor2020",
+   "neto2020",
+   "farrokhi2008"
+  ]
+ },
+ {
+  "id": "db_goblet_squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "덤벨을 가슴에 붙이고 엉덩이를 뒤로 빼며 깊이 앉습니다. 발바닥 전체로 바닥을 밀어 일어납니다.",
+   "en": "Hold the dumbbell against your chest and sit your hips back into a deep squat. Push the floor away with your whole foot to stand."
+  },
+  "check": {
+   "posture": {
+    "ko": "덤벨을 가슴에 붙이고 등을 곧게 폅니다.",
+    "en": "Keep the dumbbell on your chest and your back straight."
+   },
+   "force": {
+    "ko": "발바닥 전체로 바닥을 밀어 일어납니다.",
+    "en": "Push the floor away with your whole foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in going down, out as you stand."
+   },
+   "muscle": {
+    "ko": "허벅지 앞과 엉덩이, 배에 힘이 들어옵니다.",
+    "en": "You feel your thighs, glutes and abs working."
+   }
+  },
+  "cues": [
+   {
+    "ko": "덤벨은 가슴에",
+    "en": "Dumbbell on chest"
+   },
+   {
+    "ko": "가슴 펴고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knees over toes"
+   },
+   {
+    "ko": "깊이 앉기",
+    "en": "Sit deep"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_lean",
+    "ko": "상체가 많이 숙여졌어요. 가슴을 세우세요.",
+    "en": "Your torso tipped forward. Lift your chest."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 허벅지가 수평이 되게 앉으세요.",
+    "en": "Too shallow. Sit until your thighs are parallel."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내려갈 때 2초를 쓰세요.",
+    "en": "Too fast. Take two seconds on the way down."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_goblet_squat",
+   "ace_bodyweight_squat",
+   "coratella2021"
+  ]
+ },
+ {
+  "id": "bulgarian_split_squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    },
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "뒷발을 의자에 올리고 앞무릎을 굽혀 엉덩이를 곧게 내립니다. 앞발 전체로 바닥을 밀어 일어섭니다.",
+   "en": "Rest your back foot on a chair and bend the front knee to lower your hips straight down. Push through your whole front foot to stand."
+  },
+  "check": {
+   "posture": {
+    "ko": "앞무릎을 발끝과 같은 방향으로 둡니다.",
+    "en": "Keep your front knee in line with your toes."
+   },
+   "force": {
+    "ko": "앞발 전체로 바닥을 밀어 일어섭니다.",
+    "en": "Push up through your whole front foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in going down, out as you stand."
+   },
+   "muscle": {
+    "ko": "앞다리 허벅지와 엉덩이에 힘이 들어옵니다.",
+    "en": "You feel the thigh and glute of the front leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "엉덩이 곧게 아래로",
+    "en": "Hips straight down"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knee over toes"
+   },
+   {
+    "ko": "앞발로 밀기",
+    "en": "Push front foot"
+   },
+   {
+    "ko": "골반은 정면",
+    "en": "Hips square"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "앞무릎이 안으로 쏠렸어요. 발끝 쪽으로 두세요.",
+    "en": "Your front knee fell inward. Keep it over your toes."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 앞 허벅지가 수평이 되게요.",
+    "en": "Too shallow. Lower until the front thigh is parallel."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 처음 깊이를 지키세요.",
+    "en": "Your depth is shrinking. Match your first reps."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "mccurdy2021",
+   "mausehund2019",
+   "neto2020"
+  ]
+ },
+ {
+  "id": "wall_sit",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "등을 벽에 붙이고 허벅지가 바닥과 나란해질 때까지 내려갑니다. 고르게 숨 쉬며 그대로 버팁니다.",
+   "en": "Slide down the wall with your back flat until your thighs are parallel to the floor. Hold there and keep breathing evenly."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 벽에 붙이고 무릎을 발목 위에 둡니다.",
+    "en": "Keep your back on the wall and knees above your ankles."
+   },
+   "force": {
+    "ko": "발바닥 전체로 바닥을 누르며 버팁니다.",
+    "en": "Press your whole feet into the floor."
+   },
+   "breath": {
+    "ko": "숨을 멈추지 않고 고르게 쉽니다.",
+    "en": "Keep breathing evenly, never holding your breath."
+   },
+   "muscle": {
+    "ko": "허벅지 앞이 뜨겁게 버티는 느낌이 납니다.",
+    "en": "You feel the front of your thighs burning."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 벽에",
+    "en": "Back on wall"
+   },
+   {
+    "ko": "무릎은 직각",
+    "en": "Knees at ninety"
+   },
+   {
+    "ko": "숨 고르게",
+    "en": "Keep breathing"
+   },
+   {
+    "ko": "손은 허벅지 밖",
+    "en": "Hands off thighs"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hold_drift",
+    "ko": "자세가 올라갔어요. 허벅지를 다시 수평으로요.",
+    "en": "You crept up. Bring your thighs back to parallel."
+   },
+   {
+    "check": "knee_valgus",
+    "ko": "무릎이 안으로 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in. Push them out over your toes."
+   }
+  ],
+  "view": "front",
+  "sources": [
+   "escamilla2009",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "calf_raise_bw",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "종아리(비복근)",
+     "en": "Gastrocnemius"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "종아리 안쪽 깊은 근육(가자미근)",
+     "en": "Soleus"
+    }
+   ],
+   "stabilizers": []
+  },
+  "summary": {
+   "ko": "앞꿈치로 바닥을 눌러 뒤꿈치를 높이 들고 잠깐 멈춥니다. 뒤꿈치를 천천히 바닥까지 내립니다.",
+   "en": "Press through the balls of your feet to lift your heels high and pause briefly. Lower your heels slowly back to the floor."
+  },
+  "check": {
+   "posture": {
+    "ko": "무릎을 펴고 엄지발가락 쪽에 체중을 싣습니다.",
+    "en": "Keep knees straight and weight over your big toes."
+   },
+   "force": {
+    "ko": "앞꿈치로 바닥을 눌러 뒤꿈치를 듭니다.",
+    "en": "Press through the balls of your feet."
+   },
+   "breath": {
+    "ko": "올라갈 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out going up, in coming down."
+   },
+   "muscle": {
+    "ko": "종아리가 단단하게 조여집니다.",
+    "en": "You feel your calves squeeze hard."
+   }
+  },
+  "cues": [
+   {
+    "ko": "뒤꿈치 높이",
+    "en": "Heels high"
+   },
+   {
+    "ko": "위에서 멈춤",
+    "en": "Pause on top"
+   },
+   {
+    "ko": "천천히 내리기",
+    "en": "Lower slowly"
+   },
+   {
+    "ko": "무릎 펴고",
+    "en": "Knees straight"
+   }
+  ],
+  "faults": [
+   {
+    "check": "tempo_fast",
+    "ko": "반동으로 튀고 있어요. 천천히 오르내리세요.",
+    "en": "You are bouncing. Rise and lower slowly."
+   },
+   {
+    "check": "range_fade",
+    "ko": "높이가 줄고 있어요. 뒤꿈치를 끝까지 드세요.",
+    "en": "Your height is shrinking. Lift your heels all the way."
+   },
+   {
+    "check": "torso_swing",
+    "ko": "몸이 앞뒤로 흔들려요. 벽을 가볍게 짚으세요.",
+    "en": "Your body is rocking. Touch a wall lightly."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "kinoshita2023",
+   "ace_calf_raise_wall"
+  ]
+ },
+ {
+  "id": "sumo_squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "발을 넓게 벌리고 발끝을 바깥으로 둔 채 엉덩이를 아래로 내립니다. 발바닥 전체로 밀어 일어납니다.",
+   "en": "With a wide stance and toes turned out, lower your hips straight down. Push through your whole foot to stand."
+  },
+  "check": {
+   "posture": {
+    "ko": "무릎을 발끝과 같은 방향으로 벌립니다.",
+    "en": "Press your knees out in line with your toes."
+   },
+   "force": {
+    "ko": "발바닥 전체로 바닥을 밀어 일어납니다.",
+    "en": "Push the floor away with your whole foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in going down, out as you stand."
+   },
+   "muscle": {
+    "ko": "허벅지 안쪽과 엉덩이에 힘이 들어옵니다.",
+    "en": "You feel your inner thighs and glutes."
+   }
+  },
+  "cues": [
+   {
+    "ko": "무릎 바깥으로",
+    "en": "Knees out"
+   },
+   {
+    "ko": "가슴 펴고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "엉덩이 아래로",
+    "en": "Hips straight down"
+   },
+   {
+    "ko": "발바닥 전체로",
+    "en": "Whole foot down"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "무릎이 안으로 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in. Push them out over your toes."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 허벅지가 수평이 되게 앉으세요.",
+    "en": "Too shallow. Sit until your thighs are parallel."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "한쪽으로 기울었어요. 양발에 똑같이 실으세요.",
+    "en": "You are shifting to one side. Load both feet evenly."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내려갈 때 2초를 쓰세요.",
+    "en": "Too fast. Take two seconds on the way down."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "mccaw1999",
+   "paoli2009",
+   "coratella2021"
+  ]
+ },
+ {
+  "id": "jump_squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "종아리(비복근·가자미근)",
+     "en": "Calves (gastrocnemius, soleus)"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼며 앉았다가 바닥을 힘껏 밀어 뛰어오릅니다. 무릎을 굽혀 소리 없이 착지합니다.",
+   "en": "Sit your hips back, then push hard through the floor to jump. Land quietly with your knees bent."
+  },
+  "check": {
+   "posture": {
+    "ko": "착지할 때 무릎을 발끝 방향으로 둡니다.",
+    "en": "Land with your knees in line with your toes."
+   },
+   "force": {
+    "ko": "발바닥으로 바닥을 힘껏 밀어 뜁니다.",
+    "en": "Drive hard through your feet to jump."
+   },
+   "breath": {
+    "ko": "앉을 때 들이쉬고 뛸 때 내쉽니다.",
+    "en": "Breathe in as you sit, out as you jump."
+   },
+   "muscle": {
+    "ko": "허벅지와 엉덩이, 종아리가 함께 터집니다.",
+    "en": "Thighs, glutes and calves fire together."
+   }
+  },
+  "cues": [
+   {
+    "ko": "힘껏 밀기",
+    "en": "Push hard"
+   },
+   {
+    "ko": "조용히 착지",
+    "en": "Land quietly"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knees over toes"
+   },
+   {
+    "ko": "엉덩이로 받기",
+    "en": "Hips absorb landing"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "착지 때 무릎이 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in on landing. Push them out."
+   },
+   {
+    "check": "depth",
+    "ko": "앉는 깊이가 얕아요. 조금 더 앉았다 뛰세요.",
+    "en": "Too shallow. Sit a little deeper before you jump."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 지쳤으면 잠깐 쉬세요.",
+    "en": "Your depth is shrinking. Rest if you are tired."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 1,
+   "up": 1
+  },
+  "sources": [
+   "ace_squat_jumps",
+   "hewett2005",
+   "ikeda2018",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "pistol_squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "한 발로 서서 엉덩이를 뒤로 빼며 천천히 깊이 앉습니다. 발바닥 전체로 바닥을 밀어 일어납니다.",
+   "en": "Stand on one leg, sit your hips back and lower slowly into a deep squat. Push through your whole foot to stand."
+  },
+  "check": {
+   "posture": {
+    "ko": "뒤꿈치를 붙이고 무릎을 발끝 방향으로 둡니다.",
+    "en": "Keep your heel down and knee over your toes."
+   },
+   "force": {
+    "ko": "딛은 발 전체로 바닥을 밀어 일어납니다.",
+    "en": "Push up through the whole standing foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in going down, out as you stand."
+   },
+   "muscle": {
+    "ko": "딛은 다리 허벅지와 엉덩이가 버팁니다.",
+    "en": "The standing thigh and glute do the work."
+   }
+  },
+  "cues": [
+   {
+    "ko": "뒤꿈치 붙이고",
+    "en": "Heel down"
+   },
+   {
+    "ko": "천천히 내려가기",
+    "en": "Lower slowly"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knee over toes"
+   },
+   {
+    "ko": "팔은 앞으로",
+    "en": "Arms forward"
+   }
+  ],
+  "faults": [
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 할 수 있는 만큼 더 앉으세요.",
+    "en": "Too shallow. Sit as low as you can control."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "털썩 떨어졌어요. 천천히 버티며 내려가세요.",
+    "en": "You dropped down. Lower slowly under control."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 처음 깊이를 지키세요.",
+    "en": "Your depth is shrinking. Match your first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 3,
+   "up": 1
+  },
+  "sources": [
+   "muyor2020",
+   "mausehund2019"
+  ]
+ },
+ {
+  "id": "reverse_lunge",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "한 발을 뒤로 크게 딛고 뒷무릎이 바닥에 닿기 직전까지 내려갑니다. 앞발로 바닥을 밀어 돌아옵니다.",
+   "en": "Step one foot far back and lower until the back knee is just above the floor. Push through your front foot to return."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 세우고 앞무릎을 발끝 방향으로 둡니다.",
+    "en": "Chest up, front knee in line with your toes."
+   },
+   "force": {
+    "ko": "앞발 전체로 바닥을 밀어 일어섭니다.",
+    "en": "Push up through your whole front foot."
+   },
+   "breath": {
+    "ko": "뒤로 디딜 때 들이쉬고 설 때 내쉽니다.",
+    "en": "Breathe in stepping back, out as you stand."
+   },
+   "muscle": {
+    "ko": "앞다리 엉덩이와 허벅지에 힘이 들어옵니다.",
+    "en": "You feel the glute and thigh of the front leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "뒤로 크게",
+    "en": "Long step back"
+   },
+   {
+    "ko": "곧게 아래로",
+    "en": "Straight down"
+   },
+   {
+    "ko": "가슴 세우고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "앞발로 밀기",
+    "en": "Push front foot"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_lean",
+    "ko": "상체가 많이 숙여졌어요. 가슴을 세우세요.",
+    "en": "Your torso tipped forward. Lift your chest."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 뒷무릎을 바닥 가까이 내리세요.",
+    "en": "Too shallow. Lower your back knee close to the floor."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내려갈 때 2초를 쓰세요.",
+    "en": "Too fast. Take two seconds on the way down."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "muyor2020",
+   "neto2020",
+   "farrokhi2008"
+  ]
+ },
+ {
+  "id": "side_lunge",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    },
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "한 발을 옆으로 크게 딛고 엉덩이를 뒤로 빼며 그쪽 무릎을 굽힙니다. 굽힌 발로 바닥을 밀어 돌아옵니다.",
+   "en": "Step one foot far out to the side, sit your hips back and bend that knee. Push off the bent leg to return."
+  },
+  "check": {
+   "posture": {
+    "ko": "굽힌 무릎을 발끝과 같은 방향으로 둡니다.",
+    "en": "Keep the bent knee in line with your toes."
+   },
+   "force": {
+    "ko": "굽힌 쪽 발로 바닥을 밀어 돌아옵니다.",
+    "en": "Push off the foot of the bent leg."
+   },
+   "breath": {
+    "ko": "내딛을 때 들이쉬고 밀어 올 때 내쉽니다.",
+    "en": "Breathe in stepping out, out pushing back."
+   },
+   "muscle": {
+    "ko": "굽힌 다리 엉덩이와 허벅지에 힘이 옵니다.",
+    "en": "You feel the glute and thigh of the bent leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "엉덩이 뒤로",
+    "en": "Hips back"
+   },
+   {
+    "ko": "반대 다리 펴고",
+    "en": "Other leg straight"
+   },
+   {
+    "ko": "두 발바닥 붙이고",
+    "en": "Both feet flat"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knee over toes"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "굽힌 무릎이 안으로 쏠렸어요. 보폭을 줄이세요.",
+    "en": "Your bent knee fell inward. Take a shorter step."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 엉덩이를 뒤로 더 빼세요.",
+    "en": "Too shallow. Sit your hips further back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 처음 깊이를 지키세요.",
+    "en": "Your depth is shrinking. Match your first reps."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_side_lunge",
+   "neto2020"
+  ]
+ },
+ {
+  "id": "step_up",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "한 발을 발판에 올리고 그 발로만 밀어 올라섭니다. 같은 발로 버티며 반대 발을 천천히 내립니다.",
+   "en": "Place one foot on the step and drive through that foot only to stand up. Lower the other foot slowly, controlling with the same leg."
+  },
+  "check": {
+   "posture": {
+    "ko": "올린 무릎을 발끝과 같은 방향으로 둡니다.",
+    "en": "Keep the top knee in line with your toes."
+   },
+   "force": {
+    "ko": "올린 발 전체로 눌러 올라섭니다.",
+    "en": "Press through the whole top foot."
+   },
+   "breath": {
+    "ko": "올라설 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out stepping up, in coming down."
+   },
+   "muscle": {
+    "ko": "올린 다리 엉덩이와 허벅지에 힘이 옵니다.",
+    "en": "You feel the glute and thigh of the top leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "올린 발로만",
+    "en": "Top foot only"
+   },
+   {
+    "ko": "끝까지 서기",
+    "en": "Stand all the way"
+   },
+   {
+    "ko": "천천히 내려오기",
+    "en": "Lower slowly"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knee over toes"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "올린 무릎이 안으로 쏠렸어요. 발끝 쪽으로요.",
+    "en": "Your top knee fell inward. Keep it over your toes."
+   },
+   {
+    "check": "lockout",
+    "ko": "끝까지 서지 않았어요. 무릎과 엉덩이를 펴세요.",
+    "en": "You did not stand tall. Straighten your knee and hip."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "털썩 내려왔어요. 버티며 천천히 내려오세요.",
+    "en": "You dropped down. Lower slowly under control."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "neto2020",
+   "muyor2020",
+   "ace_step_up"
+  ]
+ },
+ {
+  "id": "nordic_curl",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "종아리(비복근)",
+     "en": "Gastrocnemius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "무릎 꿇고 발목을 고정한 채 몸을 곧게 펴고 최대한 천천히 앞으로 기울입니다. 허벅지 뒤 힘으로 돌아옵니다.",
+   "en": "Kneel with your ankles anchored and lean forward as slowly as you can with your body straight. Pull back up with the backs of your thighs."
+  },
+  "check": {
+   "posture": {
+    "ko": "무릎부터 머리까지 일직선을 유지합니다.",
+    "en": "Keep a straight line from knees to head."
+   },
+   "force": {
+    "ko": "허벅지 뒤로 버티며 천천히 내려갑니다.",
+    "en": "Resist with the backs of your thighs as you lower."
+   },
+   "breath": {
+    "ko": "기울일 때 들이쉬고 올라올 때 내쉽니다.",
+    "en": "Breathe in as you lean, out as you come up."
+   },
+   "muscle": {
+    "ko": "허벅지 뒤가 길게 늘어나며 버팁니다.",
+    "en": "The backs of your thighs lengthen and hold."
+   }
+  },
+  "cues": [
+   {
+    "ko": "몸은 일직선",
+    "en": "Body straight"
+   },
+   {
+    "ko": "최대한 천천히",
+    "en": "Slow as possible"
+   },
+   {
+    "ko": "엉덩이 조이고",
+    "en": "Squeeze glutes"
+   },
+   {
+    "ko": "손으로 받기",
+    "en": "Catch with hands"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hip_pike",
+    "ko": "엉덩이가 뒤로 빠졌어요. 골반을 앞으로 미세요.",
+    "en": "Your hips folded back. Push your pelvis forward."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨리 떨어졌어요. 더 천천히 버티세요.",
+    "en": "You dropped too fast. Resist more slowly."
+   },
+   {
+    "check": "range_fade",
+    "ko": "기울이는 범위가 줄었어요. 쉬었다 하세요.",
+    "en": "Your range is shrinking. Rest before the next set."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 4,
+   "up": 2
+  },
+  "sources": [
+   "bourne2017",
+   "sarabon2019",
+   "hegyi2019"
+  ]
+ },
+ {
+  "id": "band_squat",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "밴드를 밟고 양 끝을 어깨 앞에 든 채 엉덩이를 뒤로 빼며 앉습니다. 발바닥 전체로 밀어 끝까지 일어납니다.",
+   "en": "Stand on the band with the ends at your shoulders and sit your hips back. Push through your whole foot and stand all the way up."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 세우고 손을 어깨에 붙여 둡니다.",
+    "en": "Chest up, hands pinned to your shoulders."
+   },
+   "force": {
+    "ko": "발바닥 전체로 바닥을 밀어 밴드를 늘입니다.",
+    "en": "Push through your whole foot to stretch the band."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in going down, out as you stand."
+   },
+   "muscle": {
+    "ko": "허벅지 앞과 엉덩이에 힘이 들어옵니다.",
+    "en": "You feel the front of your thighs and your glutes."
+   }
+  },
+  "cues": [
+   {
+    "ko": "가슴 세우고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "손은 어깨에",
+    "en": "Hands on shoulders"
+   },
+   {
+    "ko": "무릎은 발끝 방향",
+    "en": "Knees over toes"
+   },
+   {
+    "ko": "끝까지 서기",
+    "en": "Stand all the way"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_lean",
+    "ko": "상체가 많이 숙여졌어요. 가슴을 세우세요.",
+    "en": "Your torso tipped forward. Lift your chest."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 허벅지가 수평이 되게 앉으세요.",
+    "en": "Too shallow. Sit until your thighs are parallel."
+   },
+   {
+    "check": "lockout",
+    "ko": "끝까지 서지 않았어요. 무릎을 다 펴세요.",
+    "en": "You stopped short. Stand until your knees are straight."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내려갈 때 2초를 쓰세요.",
+    "en": "Too fast. Take two seconds on the way down."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_bodyweight_squat",
+   "mccaw1999",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "db_lunge",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "덤벨을 들고 한 발을 크게 내딛어 뒷무릎이 바닥 바로 위에 올 때까지 내려갑니다. 앞발로 밀어 돌아옵니다.",
+   "en": "Holding dumbbells, take a long step and lower until your back knee is just above the floor. Push through your front foot to return."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 세우고 앞무릎을 발끝 방향으로 둡니다.",
+    "en": "Chest up, front knee in line with your toes."
+   },
+   "force": {
+    "ko": "앞발 전체로 바닥을 밀어 돌아옵니다.",
+    "en": "Push back through your whole front foot."
+   },
+   "breath": {
+    "ko": "내려갈 때 들이쉬고 밀어 올 때 내쉽니다.",
+    "en": "Breathe in going down, out as you push back."
+   },
+   "muscle": {
+    "ko": "앞다리 허벅지와 엉덩이에 힘이 들어옵니다.",
+    "en": "You feel the thigh and glute of the front leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "크게 내딛고",
+    "en": "Long step"
+   },
+   {
+    "ko": "가슴 세우고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "팔은 몸 옆에",
+    "en": "Arms by sides"
+   },
+   {
+    "ko": "앞발로 밀기",
+    "en": "Push front foot"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_lean",
+    "ko": "상체가 앞으로 쏠렸어요. 가슴을 세우세요.",
+    "en": "Your torso tipped forward. Lift your chest."
+   },
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 뒷무릎을 바닥 가까이 내리세요.",
+    "en": "Too shallow. Lower your back knee close to the floor."
+   },
+   {
+    "check": "range_fade",
+    "ko": "깊이가 줄고 있어요. 처음 깊이를 지키세요.",
+    "en": "Your depth is shrinking. Match your first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "muyor2020",
+   "neto2020",
+   "farrokhi2008"
+  ]
+ },
+ {
+  "id": "db_rdl",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 덤벨을 다리 가까이 내립니다. 엉덩이를 조이며 일어섭니다.",
+   "en": "With knees slightly bent, push your hips back and lower the dumbbells close to your legs. Squeeze your glutes to stand."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 펴고 등을 곧게 유지합니다.",
+    "en": "Keep your chest open and your back flat."
+   },
+   "force": {
+    "ko": "엉덩이를 조이며 골반을 앞으로 밉니다.",
+    "en": "Squeeze your glutes and drive your hips forward."
+   },
+   "breath": {
+    "ko": "숙일 때 들이쉬고 일어설 때 내쉽니다.",
+    "en": "Breathe in as you hinge, out as you stand."
+   },
+   "muscle": {
+    "ko": "허벅지 뒤가 늘어나고 엉덩이가 조여집니다.",
+    "en": "Hamstrings stretch, then your glutes squeeze."
+   }
+  },
+  "cues": [
+   {
+    "ko": "엉덩이 뒤로",
+    "en": "Hips back"
+   },
+   {
+    "ko": "등 곧게",
+    "en": "Back flat"
+   },
+   {
+    "ko": "덤벨은 다리 가까이",
+    "en": "Dumbbells close"
+   },
+   {
+    "ko": "엉덩이 조이기",
+    "en": "Squeeze glutes"
+   }
+  ],
+  "faults": [
+   {
+    "check": "lockout",
+    "ko": "끝까지 서지 않았어요. 골반을 앞으로 미세요.",
+    "en": "You stopped short. Drive your hips fully forward."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 목을 등과 일직선으로요.",
+    "en": "Your head dropped. Keep your neck in line with your back."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 3초에 걸쳐 천천히 내리세요.",
+    "en": "Too fast. Take three seconds to lower."
+   },
+   {
+    "check": "range_fade",
+    "ko": "숙이는 범위가 줄고 있어요. 엉덩이를 더 뒤로요.",
+    "en": "Your range is shrinking. Send your hips further back."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 3,
+   "up": 1
+  },
+  "sources": [
+   "martin_fuentes2020",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "db_step_up",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이 옆(중둔근)",
+     "en": "Gluteus medius"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "덤벨을 들고 한 발을 발판에 올려 그 발로만 눌러 올라섭니다. 같은 발로 버티며 천천히 내려옵니다.",
+   "en": "Holding dumbbells, place one foot on the box and press through that foot only to stand. Lower slowly, controlling with the same leg."
+  },
+  "check": {
+   "posture": {
+    "ko": "올린 무릎을 발끝과 같은 방향으로 둡니다.",
+    "en": "Keep the top knee in line with your toes."
+   },
+   "force": {
+    "ko": "올린 발 전체로 발판을 눌러 올라섭니다.",
+    "en": "Press the box down with the whole top foot."
+   },
+   "breath": {
+    "ko": "올라설 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out stepping up, in coming down."
+   },
+   "muscle": {
+    "ko": "올린 다리 엉덩이와 허벅지에 힘이 옵니다.",
+    "en": "You feel the glute and thigh of the top leg."
+   }
+  },
+  "cues": [
+   {
+    "ko": "올린 발로만",
+    "en": "Top foot only"
+   },
+   {
+    "ko": "끝까지 서기",
+    "en": "Stand all the way"
+   },
+   {
+    "ko": "천천히 내려오기",
+    "en": "Lower slowly"
+   },
+   {
+    "ko": "어깨 내리고",
+    "en": "Shoulders down"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "올린 무릎이 안으로 쏠렸어요. 발끝 쪽으로요.",
+    "en": "Your top knee fell inward. Keep it over your toes."
+   },
+   {
+    "check": "lockout",
+    "ko": "끝까지 서지 않았어요. 무릎과 엉덩이를 펴세요.",
+    "en": "You did not stand tall. Straighten your knee and hip."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "털썩 내려왔어요. 버티며 천천히 내려오세요.",
+    "en": "You dropped down. Lower slowly under control."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_step_up",
+   "neto2020",
+   "muyor2020"
+  ]
+ },
+ {
+  "id": "db_thruster",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "어깨(삼각근)",
+     "en": "Deltoids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 뒤(삼두근)",
+     "en": "Triceps"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "덤벨을 어깨 앞에 들고 앉았다가 빠르게 일어섭니다. 그 힘을 이어 덤벨을 머리 위로 밀어 올립니다.",
+   "en": "Squat with the dumbbells at your shoulders and stand up fast. Carry that drive into pressing them overhead."
+  },
+  "check": {
+   "posture": {
+    "ko": "앉을 때 팔꿈치를 앞으로 들고 가슴을 세웁니다.",
+    "en": "Keep your elbows up and chest tall in the squat."
+   },
+   "force": {
+    "ko": "다리로 민 힘을 이어 덤벨을 밀어 올립니다.",
+    "en": "Let your leg drive carry the dumbbells up."
+   },
+   "breath": {
+    "ko": "앉을 때 들이쉬고 밀어 올릴 때 내쉽니다.",
+    "en": "Breathe in as you squat, out as you press."
+   },
+   "muscle": {
+    "ko": "허벅지와 엉덩이, 어깨가 이어서 일합니다.",
+    "en": "Thighs, glutes and shoulders work in sequence."
+   }
+  },
+  "cues": [
+   {
+    "ko": "팔꿈치 앞으로",
+    "en": "Elbows up"
+   },
+   {
+    "ko": "빠르게 일어서기",
+    "en": "Stand up fast"
+   },
+   {
+    "ko": "머리 위로 쭉",
+    "en": "Press straight overhead"
+   },
+   {
+    "ko": "배에 힘",
+    "en": "Brace your abs"
+   }
+  ],
+  "faults": [
+   {
+    "check": "depth",
+    "ko": "깊이가 얕아요. 허벅지가 수평이 되게 앉으세요.",
+    "en": "Too shallow. Sit until your thighs are parallel."
+   },
+   {
+    "check": "torso_lean",
+    "ko": "상체가 숙여졌어요. 팔꿈치를 앞으로 드세요.",
+    "en": "Your torso tipped forward. Lift your elbows."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아지고 있어요. 무게를 줄여 보세요.",
+    "en": "Your range is shrinking. Try a lighter weight."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_bodyweight_squat",
+   "saeterbakken2013",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "squat_hold",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 안쪽(내전근)",
+     "en": "Hip adductors"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼며 허벅지가 바닥과 나란해질 때까지 앉습니다. 고르게 숨 쉬며 그 자세로 버팁니다.",
+   "en": "Sit your hips back until your thighs are parallel to the floor. Hold that position and keep breathing evenly."
+  },
+  "check": {
+   "posture": {
+    "ko": "무릎을 발끝과 같은 방향으로 벌립니다.",
+    "en": "Keep your knees pointing the same way as your toes."
+   },
+   "force": {
+    "ko": "발바닥 전체로 바닥을 누르며 버팁니다.",
+    "en": "Press your whole feet into the floor."
+   },
+   "breath": {
+    "ko": "숨을 멈추지 않고 고르게 쉽니다.",
+    "en": "Keep breathing evenly, never holding your breath."
+   },
+   "muscle": {
+    "ko": "허벅지 앞과 엉덩이가 계속 버팁니다.",
+    "en": "Your thighs and glutes keep holding."
+   }
+  },
+  "cues": [
+   {
+    "ko": "뒤꿈치 붙이고",
+    "en": "Heels down"
+   },
+   {
+    "ko": "무릎 바깥으로",
+    "en": "Knees out"
+   },
+   {
+    "ko": "가슴 펴고",
+    "en": "Chest up"
+   },
+   {
+    "ko": "숨 고르게",
+    "en": "Keep breathing"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hold_drift",
+    "ko": "자세가 올라갔어요. 허벅지를 다시 수평으로요.",
+    "en": "You crept up. Bring your thighs back to parallel."
+   },
+   {
+    "check": "knee_valgus",
+    "ko": "무릎이 안으로 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in. Push them out over your toes."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "한쪽으로 기울었어요. 양발에 똑같이 실으세요.",
+    "en": "You are shifting to one side. Load both feet evenly."
+   }
+  ],
+  "view": "front",
+  "sources": [
+   "ace_bodyweight_squat",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "box_jump",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "종아리(비복근·가자미근)",
+     "en": "Calves (gastrocnemius, soleus)"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "팔을 뒤로 빼며 반쯤 앉았다가 두 발로 힘껏 뛰어 상자에 조용히 착지합니다. 한 발씩 걸어 내려옵니다.",
+   "en": "Swing your arms back into a half squat, then jump with both feet and land quietly on the box. Step down one foot at a time."
+  },
+  "check": {
+   "posture": {
+    "ko": "착지할 때 무릎을 발끝 방향으로 둡니다.",
+    "en": "Land with your knees in line with your toes."
+   },
+   "force": {
+    "ko": "팔을 휘두르며 두 발로 바닥을 세게 밉니다.",
+    "en": "Swing your arms and push hard off both feet."
+   },
+   "breath": {
+    "ko": "앉을 때 들이쉬고 뛸 때 내쉽니다.",
+    "en": "Breathe in as you dip, out as you jump."
+   },
+   "muscle": {
+    "ko": "엉덩이와 허벅지, 종아리가 함께 터집니다.",
+    "en": "Glutes, thighs and calves fire together."
+   }
+  },
+  "cues": [
+   {
+    "ko": "팔 휘두르기",
+    "en": "Swing your arms"
+   },
+   {
+    "ko": "조용히 착지",
+    "en": "Land quietly"
+   },
+   {
+    "ko": "발바닥 전체로",
+    "en": "Whole feet on"
+   },
+   {
+    "ko": "걸어서 내려오기",
+    "en": "Step down"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "착지 때 무릎이 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in on landing. Push them out."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "한쪽으로 착지했어요. 두 발로 똑같이 받으세요.",
+    "en": "You landed unevenly. Land on both feet equally."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 1,
+   "up": 1
+  },
+  "sources": [
+   "ace_squat_jumps",
+   "hewett2005",
+   "ikeda2018",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "broad_jump",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "종아리(비복근·가자미근)",
+     "en": "Calves (gastrocnemius, soleus)"
+    },
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복근)",
+     "en": "Abdominals"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "팔을 뒤로 빼며 반쯤 앉았다가 팔을 휘두르며 앞으로 멀리 뜁니다. 두 발로 무릎을 굽혀 착지합니다.",
+   "en": "Swing your arms back into a half squat, then swing them forward and leap far. Land on both feet with your knees bent."
+  },
+  "check": {
+   "posture": {
+    "ko": "착지할 때 무릎을 발끝 방향으로 둡니다.",
+    "en": "Land with your knees in line with your toes."
+   },
+   "force": {
+    "ko": "엉덩이를 펴며 두 발로 바닥을 뒤로 밉니다.",
+    "en": "Extend your hips and push the floor back with both feet."
+   },
+   "breath": {
+    "ko": "앉을 때 들이쉬고 뛸 때 내쉽니다.",
+    "en": "Breathe in as you dip, out as you jump."
+   },
+   "muscle": {
+    "ko": "엉덩이와 종아리, 허벅지가 함께 터집니다.",
+    "en": "Glutes, calves and thighs fire together."
+   }
+  },
+  "cues": [
+   {
+    "ko": "팔 힘껏 휘두르기",
+    "en": "Swing arms hard"
+   },
+   {
+    "ko": "엉덩이 쭉 펴기",
+    "en": "Extend your hips"
+   },
+   {
+    "ko": "두 발 동시 착지",
+    "en": "Land both feet"
+   },
+   {
+    "ko": "무릎 굽혀 받기",
+    "en": "Bend to absorb"
+   }
+  ],
+  "faults": [
+   {
+    "check": "knee_valgus",
+    "ko": "착지 때 무릎이 모였어요. 발끝 쪽으로 벌리세요.",
+    "en": "Your knees caved in on landing. Push them out."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "한쪽으로 착지했어요. 두 발로 똑같이 받으세요.",
+    "en": "You landed unevenly. Land on both feet equally."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 1,
+   "up": 1
+  },
+  "sources": [
+   "ikeda2018",
+   "hewett2005",
+   "ace_squat_jumps"
+  ]
+ }
+]

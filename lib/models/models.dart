@@ -347,20 +347,44 @@ class ExerciseResult {
   final List<SetRecord> sets;
   final String? poseFile; // relative filename of the gzip motion recording
 
+  /// How the person rated the four check items afterwards: key =
+  /// posture / force / breath / muscle, value = 0 minded, 1 missed, 2 unsure.
+  /// Null when the check was skipped.
+  final Map<String, int>? selfCheck;
+
+  /// What the camera noticed: form check key -> how many times.
+  final Map<String, int>? form;
+
   const ExerciseResult({
     required this.exerciseId,
     required this.targetReps,
     required this.sets,
     this.poseFile,
+    this.selfCheck,
+    this.form,
   });
 
   int get totalReps => sets.fold(0, (a, s) => a + s.reps);
+
+  ExerciseResult withChecks({
+    Map<String, int>? selfCheck,
+    Map<String, int>? form,
+  }) => ExerciseResult(
+    exerciseId: exerciseId,
+    targetReps: targetReps,
+    sets: sets,
+    poseFile: poseFile,
+    selfCheck: selfCheck ?? this.selfCheck,
+    form: form ?? this.form,
+  );
 
   Map<String, dynamic> toJson() => {
     'exerciseId': exerciseId,
     'targetReps': targetReps,
     'sets': sets.map((s) => s.toJson()).toList(),
     'poseFile': poseFile,
+    if (selfCheck != null) 'selfCheck': selfCheck,
+    if (form != null && form!.isNotEmpty) 'form': form,
   };
 
   factory ExerciseResult.fromJson(Map<String, dynamic> j) => ExerciseResult(
@@ -370,6 +394,12 @@ class ExerciseResult {
         .map((s) => SetRecord.fromJson(s as Map<String, dynamic>))
         .toList(),
     poseFile: j['poseFile'] as String?,
+    selfCheck: (j['selfCheck'] as Map?)?.map(
+      (k, v) => MapEntry('$k', (v as num).toInt()),
+    ),
+    form: (j['form'] as Map?)?.map(
+      (k, v) => MapEntry('$k', (v as num).toInt()),
+    ),
   );
 }
 

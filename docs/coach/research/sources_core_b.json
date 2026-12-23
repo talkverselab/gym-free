@@ -1,0 +1,128 @@
+{
+ "acsm2026": {
+  "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+  "authors": "Currier BS, D'Souza AC, Fiatarone Singh MA, Lowisz CV, Rawson ES, Schoenfeld BJ, Smith-Ryan AE, Steen JP, Thomas GA, Triplett NT, Washington TA, Werner TJ, Phillips SM",
+  "year": 2026,
+  "where": "Med Sci Sports Exerc 58(4):851-872",
+  "url": "https://doi.org/10.1249/MSS.0000000000003897"
+ },
+ "escamilla2006": {
+  "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training",
+  "authors": "Escamilla RF, Babb E, DeWitt R, Jew P, Kelleher P, Burnham T, Busch J, D'Anna K, Mowbray R, Imamura RT",
+  "year": 2006,
+  "where": "Phys Ther 86(5):656-671",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/"
+ },
+ "escamilla2006b": {
+  "title": "An electromyographic analysis of commercial and common abdominal exercises: implications for rehabilitation and training",
+  "authors": "Escamilla RF, McTaggart MS, Fricklas EJ, DeWitt R, Kelleher P, Taylor MK, Hreljac A, Moorman CT",
+  "year": 2006,
+  "where": "J Orthop Sports Phys Ther 36(2):45-57",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16494072/"
+ },
+ "escamilla2016": {
+  "title": "Muscle Activation Among Supine, Prone, and Side Position Exercises With and Without a Swiss Ball",
+  "authors": "Escamilla RF, Lewis C, Pecson A, Imamura R, Andrews JR",
+  "year": 2016,
+  "where": "Sports Health 8(4):372-379",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27302152/"
+ },
+ "ekstrom2007": {
+  "title": "Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises",
+  "authors": "Ekstrom RA, Donatelli RA, Carp KC",
+  "year": 2007,
+  "where": "J Orthop Sports Phys Ther 37(12):754-762",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18560185/"
+ },
+ "stonge2019": {
+  "title": "A descriptive analysis of shoulder muscle activities during individual stages of the Turkish Get-Up exercise",
+  "authors": "St-Onge E, Robb A, Beach TAC, Howarth SJ",
+  "year": 2019,
+  "where": "J Bodyw Mov Ther 23(1):23-31",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30691756/"
+ },
+ "mcgill2015": {
+  "title": "Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up",
+  "authors": "McGill S, Andersen J, Cannon J",
+  "year": 2015,
+  "where": "J Sports Sci 33(4):419-426",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25111163/"
+ },
+ "axler1997": {
+  "title": "Low back loads over a variety of abdominal exercises: searching for the safest abdominal challenge",
+  "authors": "Axler CT, McGill SM",
+  "year": 1997,
+  "where": "Med Sci Sports Exerc 29(6):804-811",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/9219209/"
+ },
+ "olivalozano2020": {
+  "title": "Core Muscle Activity During Physical Fitness Exercises: A Systematic Review",
+  "authors": "Oliva-Lozano JM, Muyor JM",
+  "year": 2020,
+  "where": "Int J Environ Res Public Health 17(12):4306",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32560185/"
+ },
+ "kim2021": {
+  "title": "Comparative analysis of core muscle activation according to the use of props and the different knee angle during the modified Pilates Hundred",
+  "authors": "Kim YS, Lee N",
+  "year": 2021,
+  "where": "J Bodyw Mov Ther 27:529-534",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34391282/"
+ },
+ "sundstrup2012": {
+  "title": "Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines",
+  "authors": "Sundstrup E, Jakobsen MD, Andersen CH, Jay K, Andersen LL",
+  "year": 2012,
+  "where": "Int J Sports Phys Ther 7(4):372-380",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22893857/"
+ },
+ "andersen2021": {
+  "title": "Comparison of Muscle Activity in Three Single-Joint, Hip Extension Exercises in Resistance-Trained Women",
+  "authors": "Andersen V, Pedersen H, Fimland MS, Shaw M, Solstad TEJ, Stien N, Cumming KT, Saeterbakken AH",
+  "year": 2021,
+  "where": "J Sports Sci Med 20(2):181-187",
+  "url": "https://www.jssm.org/jssm-20-181.xml%3EFulltext"
+ },
+ "ace_bird_dog": {
+  "title": "Bird-Dog (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "acefitness.org exercise library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/"
+ },
+ "ace_russian_twist": {
+  "title": "Russian Twist (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "acefitness.org exercise library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/65/russian-twist/"
+ },
+ "ace_wood_chop": {
+  "title": "Standing Wood Chop (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "acefitness.org exercise library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/108/standing-wood-chop/"
+ },
+ "ace_turkish_getup": {
+  "title": "Turkish Get-up (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "acefitness.org exercise library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/388/turkish-get-up/"
+ },
+ "ace_high_windmill": {
+  "title": "High Windmill (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "acefitness.org exercise library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/386/high-windmill/"
+ },
+ "ace_inchworms": {
+  "title": "Inchworms (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "acefitness.org exercise library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/254/inchworms/"
+ }
+}

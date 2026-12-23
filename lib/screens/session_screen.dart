@@ -17,12 +17,16 @@ import '../data/exercise_catalog.dart';
 import '../data/motion_fit.dart';
 import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
+import '../logic/coach_script.dart';
+import '../logic/form_analyzer.dart';
 import '../logic/motion_rep_counter.dart';
 import '../logic/pose_math.dart';
 import '../logic/pose_recorder.dart';
 import '../logic/rep_counter.dart';
 import '../logic/rest_detector.dart';
+import '../models/coach_card.dart';
 import '../models/models.dart';
+import '../services/coach_voice.dart';
 import '../services/count_voice.dart';
 import '../services/pose_engine.dart';
 import '../widgets/body_silhouette_painter.dart';
@@ -157,6 +161,125 @@ class _SessionScreenState extends State<SessionScreen> {
   bool get _pocketStill =>
       _pocket && !_isTimeMode && motionFitOf(_exercise) == MotionFit.still;
 
+  // ------------------------------------------------------------ coach
+  /// The move's coach card: check items, cues and the faults to watch.
+  CoachCard? get _card => CoachCards.of(_exercise.id);
+  FormAnalyzer? _form;
+  CoachScript? _script;
+  late final Future<void> _coachReady;
+
+  /// How each move was self-rated the last time it was done.
+  final Map<String, Map<String, int>> _lastSelf = {};
+
+  /// Faults counted when the current set began, to tell a set's own apart.
+  Map<FormCheck, int> _formAtSetStart = const {};
+
+  /// The fault being corrected right now, shown under the guide line.
+  FormCheck? _formNow;
+  DateTime? _formNowAt;
+
+  /// Open while the after-exercise check is on screen; nothing is counted.
+  Completer<void>? _selfCheck;
+  final Map<CheckKey, SelfRating> _selfAnswers = {};
+
+  Future<void> _loadCoach() async {
+    await CoachCards.load();
+    await CoachVoice.load();
+    try {
+      for (final s in await Storage.loadSessions()) {
+        for (final e in s.exercises) {
+          if (e.selfCheck != null) _lastSelf[e.exerciseId] = e.selfCheck!;
+        }
+      }
+    } catch (_) {}
+  }
+
+  void _coachNewSet() {
+    final now = DateTime.now();
+    _form?.startSet(now);
+    _script?.startSet();
+    _formAtSetStart = Map.of(_form?.counts ?? const {});
+    _formNow = null;
+  }
+
+  /// After a counted rep: a correction if the camera saw one, else a cue.
+  void _coachRep(int n) {
+    final now = DateTime.now();
+    final form = _form, script = _script;
+    if (script == null) return;
+    form?.onRep(now);
+    final faults = form?.take() ?? const <FormCheck>[];
+    final fix = script.onFaults(faults, now);
+    if (fix != null) {
+      _formNow = faults.last;
+      _formNowAt = now;
+      CoachVoice.say(fix, interrupt: true);
+      return;
+    }
+    CoachVoice.say(script.onRep(n, form?.cleanStreak ?? 0, now));
+  }
+
+  /// Between reps and during holds: posture that stays wrong, hold cues.
+  void _coachFrame(Pose pose) {
+    final now = DateTime.now();
+    final form = _form, script = _script;
+    if (form == null || script == null) return;
+    form.onFrame(pose, now);
+    if (_isTimeMode || _repCounter == null) {
+      final faults = form.take();
+      final fix = script.onFaults(faults, now);
+      if (fix != null) {
+        _formNow = faults.last;
+        _formNowAt = now;
+        CoachVoice.say(fix, interrupt: true);
+      } else if (_isTimeMode) {
+        CoachVoice.say(script.onHold(now));
+      }
+    }
+    if (_formNowAt != null && now.difference(_formNowAt!).inSeconds >= 5) {
+      _formNow = null;
+    }
+  }
+
+  void _coachSetEnd({required bool lastSet}) {
+    final script = _script;
+    if (script == null) return;
+    final seen = <FormCheck, int>{};
+    (_form?.counts ?? const <FormCheck, int>{}).forEach((c, n) {
+      final d = n - (_formAtSetStart[c] ?? 0);
+      if (d > 0) seen[c] = d;
+    });
+    CoachVoice.say(script.setEnd(seen, lastSet: lastSet), interrupt: true);
+  }
+
+  /// Asks how the four check items went; resolves when answered or skipped.
+  Future<void> _askSelfCheck() async {
+    final card = _card;
+    if (card == null || card.check.isEmpty || !mounted) return;
+    _selfAnswers.clear();
+    _locked = false;
+    final c = _selfCheck = Completer<void>();
+    setState(() {});
+    await c.future;
+  }
+
+  void _closeSelfCheck({required bool save}) {
+    final c = _selfCheck;
+    if (c == null) return;
+    if (_results.isNotEmpty) {
+      final answers = save && _selfAnswers.isNotEmpty
+          ? {for (final e in _selfAnswers.entries) e.key.name: e.value.index}
+          : null;
+      if (answers != null) _lastSelf[_results.last.exerciseId] = answers;
+      _results[_results.length - 1] = _results.last.withChecks(
+        selfCheck: answers,
+        form: _form?.countsByKey,
+      );
+    }
+    _selfCheck = null;
+    c.complete();
+  }
+
   /// Says the count when the voice setting covers this rep.
   void _sayRep(int n) => CountVoice.rep(n, _planned.targetReps);
 
@@ -171,6 +294,7 @@ class _SessionScreenState extends State<SessionScreen> {
       if (mounted) setState(() => _privacy = on);
     });
     CountVoice.load();
+    _coachReady = _loadCoach();
     if (PoseEngine.supported) {
       Storage.loadPoseEngineTrial().then((on) async {
         if (!on) return;
@@ -188,6 +312,7 @@ class _SessionScreenState extends State<SessionScreen> {
       if (!mounted || _phase == _Phase.done) return;
       // pocket holds are timed by the clock, not by the pose
       if (_pocket &&
+          _selfCheck == null &&
           _isTimeMode &&
           _phase == _Phase.working &&
           _pocketHeldSec >= _planned.targetTimeSec) {
@@ -209,6 +334,7 @@ class _SessionScreenState extends State<SessionScreen> {
             : _CountWith.camera;
       }
       await _openCamera(zoomHint: saved);
+      await _coachReady;
       _startExercise();
     } catch (e) {
       if (mounted) setState(() => _error = S.t('cameraDenied'));
@@ -251,8 +377,10 @@ class _SessionScreenState extends State<SessionScreen> {
     _maxZoom = await controller.getMaxZoomLevel();
     // Widest view first (2026-12-13): the whole body has to fit, and stepping
     // back is harder than zooming in. A zoom the user set is kept.
-    _zoom = (zoomHint ?? (_zoomTouched ? _zoom : _minZoom))
-        .clamp(_minZoom, _maxZoom);
+    _zoom = (zoomHint ?? (_zoomTouched ? _zoom : _minZoom)).clamp(
+      _minZoom,
+      _maxZoom,
+    );
     await controller.setZoomLevel(_zoom);
     await controller.startImageStream(_onImage);
     if (!mounted) {
@@ -328,6 +456,26 @@ class _SessionScreenState extends State<SessionScreen> {
     _currentSets.clear();
     _setIdx = 0;
     _recorder = null; // created lazily once we know image dims
+    final card = _card;
+    _form = card == null
+        ? null
+        : FormAnalyzer(
+            checks: card.faults.keys.toSet(),
+            spec: spec,
+            hold: _isTimeMode,
+          );
+    _script = card == null
+        ? null
+        : CoachScript(
+            card: card,
+            ko: S.isKo,
+            lastSelf: _lastSelf[_exercise.id],
+          );
+    _formNow = null;
+    CoachVoice.say(
+      _script?.intro(S.isKo ? _exercise.nameKo : _exercise.nameEn),
+      interrupt: true,
+    );
     _phase = _Phase.ready;
     _countWith = null;
     _pocketTimer?.cancel();
@@ -408,6 +556,7 @@ class _SessionScreenState extends State<SessionScreen> {
   void _beginPocketSet() {
     _phase = _Phase.working;
     _setStartedAt = DateTime.now();
+    _coachNewSet();
     _locked = !_pocketStill;
     _motion.fit = motionFitOf(_exercise);
     _motion.reset();
@@ -436,6 +585,7 @@ class _SessionScreenState extends State<SessionScreen> {
       case _Phase.working:
         HapticFeedback.mediumImpact();
         _sayRep(_motion.reps);
+        _coachRep(_motion.reps);
         if (_motion.reps >= _planned.targetReps) _completeSet();
       case _Phase.resting:
         // moving again after a real pause means the next set has begun —
@@ -604,7 +754,7 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   Future<void> _onImage(CameraImage image) async {
-    if (_busy || _phase == _Phase.done) return;
+    if (_busy || _phase == _Phase.done || _selfCheck != null) return;
     _busy = true;
     try {
       final input = _toInputImage(image);
@@ -662,6 +812,7 @@ class _SessionScreenState extends State<SessionScreen> {
             _phase = _Phase.working;
             _setStartedAt = DateTime.now();
             _steadySince = null;
+            _coachNewSet();
             // whatever happened while getting into place is not a rep
             _repCounter?.reset();
             _holdCounter.reset();
@@ -676,6 +827,7 @@ class _SessionScreenState extends State<SessionScreen> {
               exerciseId: _exercise.id,
             );
             _recorder!.addFrame(pose, resting: false);
+            _coachFrame(pose);
             if (_isTimeMode) {
               _holdCounter.update(pose);
               if (_holdCounter.heldSec >= _planned.targetTimeSec) {
@@ -684,7 +836,10 @@ class _SessionScreenState extends State<SessionScreen> {
             } else if (_repCounter != null) {
               final before = _repCounter!.reps;
               _repCounter!.update(pose);
-              if (_repCounter!.reps > before) _sayRep(_repCounter!.reps);
+              if (_repCounter!.reps > before) {
+                _sayRep(_repCounter!.reps);
+                _coachRep(_repCounter!.reps);
+              }
               if (_repCounter!.reps >= _planned.targetReps) {
                 _completeSet();
               }
@@ -710,7 +865,9 @@ class _SessionScreenState extends State<SessionScreen> {
   }
 
   void _completeSet() {
+    if (_selfCheck != null) return;
     final now = DateTime.now();
+    _coachSetEnd(lastSet: _setIdx + 1 >= _planned.sets);
     final dur = _setStartedAt == null
         ? 0.0
         : now.difference(_setStartedAt!).inMilliseconds / 1000.0;
@@ -763,11 +920,14 @@ class _SessionScreenState extends State<SessionScreen> {
     }
     _phase = _Phase.working;
     _setStartedAt = DateTime.now();
+    _coachNewSet();
     _rest.reset();
   }
 
   Future<void> _finishExercise() async {
     await _recordExercise();
+    await _askSelfCheck();
+    if (!mounted) return;
     if (_exerciseIdx + 1 >= widget.day.items.length) {
       await _finishWorkout();
     } else {
@@ -794,6 +954,7 @@ class _SessionScreenState extends State<SessionScreen> {
         targetReps: _isTimeMode ? _planned.targetTimeSec : _planned.targetReps,
         sets: List.of(_currentSets),
         poseFile: poseFile,
+        form: _form?.countsByKey,
       ),
     );
     _currentSets.clear();
@@ -833,6 +994,7 @@ class _SessionScreenState extends State<SessionScreen> {
     _accel?.cancel();
     _gyro?.cancel();
     CountVoice.stop();
+    CoachVoice.stop();
     WakelockPlus.disable();
     _camera?.dispose();
     _detector.close();
@@ -866,6 +1028,7 @@ class _SessionScreenState extends State<SessionScreen> {
             children: [
               SafeArea(bottom: false, child: _topBar()),
               _guide(),
+              if (_phase == _Phase.ready) _preCheck(),
               const SizedBox(height: 8),
               Expanded(child: _pocket ? _pocketCount() : _cameraArea(_camera)),
               _pocket ? _pocketControls() : _hud(),
@@ -873,6 +1036,7 @@ class _SessionScreenState extends State<SessionScreen> {
           ),
           if (_phase == _Phase.resting) _restOverlay(),
           if (_pocket && _locked) _lockOverlay(),
+          if (_selfCheck != null) _selfCheckOverlay(),
         ],
       ),
     );
@@ -982,6 +1146,11 @@ class _SessionScreenState extends State<SessionScreen> {
     }
     if (_privacy && _overlay.isEmpty) {
       return (S.t('noBodyTitle'), GfColors.warn, Icons.accessibility_new);
+    }
+    final fault = _formNow;
+    if (fault != null && _phase == _Phase.working) {
+      final fix = _card?.faults[fault]?.of(S.isKo);
+      if (fix != null) return (fix, GfColors.warn, Icons.record_voice_over);
     }
     if (_repCounter == null && !_isTimeMode) {
       return (S.t('manualCountHint'), GfColors.textDim, Icons.touch_app);
@@ -1398,6 +1567,212 @@ class _SessionScreenState extends State<SessionScreen> {
 
   /// Rest: a ring that fills toward the three-minute default, what is next,
   /// and one button to go again.
+  static const _checkIcons = {
+    CheckKey.posture: Icons.accessibility_new,
+    CheckKey.force: Icons.bolt,
+    CheckKey.breath: Icons.air,
+    CheckKey.muscle: Icons.fitness_center,
+  };
+
+  /// Before the first rep: the four things to keep in mind for this move.
+  Widget _preCheck() {
+    final card = _card;
+    if (card == null || card.check.isEmpty) return const SizedBox.shrink();
+    final ko = S.isKo;
+    final focus = _script?.focus;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      decoration: const BoxDecoration(
+        color: GfColors.surface,
+        borderRadius: GfRadius.smAll,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            S.t('chkPre'),
+            style: GfType.caption.copyWith(color: GfColors.textDim),
+          ),
+          for (final k in CheckKey.values)
+            if (card.check[k] != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      _checkIcons[k],
+                      size: 16,
+                      color: k == focus ? GfColors.action : GfColors.textDim,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        '${CoachScript.label(k, ko)} · ${card.check[k]!.of(ko)}',
+                        style: GfType.label.copyWith(
+                          color: k == focus ? GfColors.action : GfColors.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+
+  /// After the move: how did each of the four go? Three answers each.
+  Widget _selfCheckOverlay() {
+    final card = _card;
+    if (card == null) return const SizedBox.shrink();
+    final ko = S.isKo;
+    final seen = _form?.ranked ?? const <MapEntry<FormCheck, int>>[];
+    Widget choice(CheckKey k, SelfRating r, String label) {
+      final on = _selfAnswers[k] == r;
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 3),
+          child: Material(
+            color: on ? GfColors.action : GfColors.surfaceHi,
+            borderRadius: GfRadius.smAll,
+            child: InkWell(
+              borderRadius: GfRadius.smAll,
+              onTap: () => setState(() => _selfAnswers[k] = r),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: GfType.label.copyWith(
+                    color: on ? GfColors.onAction : GfColors.text,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return ColoredBox(
+      color: GfColors.bg,
+      child: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                children: [
+                  Text(
+                    S.t('chkTitle').replaceAll('{t}', _exercise.name(ko)),
+                    style: GfType.title1,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    S.t('chkSub'),
+                    style: GfType.label.copyWith(color: GfColors.textDim),
+                  ),
+                  for (final k in CheckKey.values)
+                    if (card.check[k] != null) ...[
+                      const SizedBox(height: 18),
+                      Row(
+                        children: [
+                          Icon(
+                            _checkIcons[k],
+                            size: 18,
+                            color: GfColors.camera,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(CoachScript.label(k, ko), style: GfType.title2),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        card.check[k]!.of(ko),
+                        style: GfType.body.copyWith(color: GfColors.textDim),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          choice(k, SelfRating.minded, S.t('chkMinded')),
+                          choice(k, SelfRating.missed, S.t('chkMissed')),
+                          choice(k, SelfRating.unsure, S.t('chkUnsure')),
+                        ],
+                      ),
+                    ],
+                  if (!_pocket && _form != null) ...[
+                    const SizedBox(height: 22),
+                    Text(S.t('chkSeen'), style: GfType.title2),
+                    const SizedBox(height: 6),
+                    if (seen.isEmpty)
+                      Text(
+                        S.t('chkSeenNone'),
+                        style: GfType.body.copyWith(color: GfColors.textDim),
+                      )
+                    else
+                      for (final e in seen.take(3))
+                        if (card.faults[e.key] != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${e.value}${S.t('chkTimes')}',
+                                  style: GfType.label.copyWith(
+                                    color: GfColors.warn,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    card.faults[e.key]!.of(ko),
+                                    style: GfType.body,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                  ],
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+              child: Row(
+                children: [
+                  TextButton(
+                    onPressed: () => _closeSelfCheck(save: false),
+                    child: Text(
+                      S.t('chkSkip'),
+                      style: GfType.label.copyWith(color: GfColors.textDim),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: SizedBox(
+                      height: 56,
+                      child: FilledButton(
+                        onPressed: _selfAnswers.isEmpty
+                            ? null
+                            : () => _closeSelfCheck(save: true),
+                        child: Text(S.t('chkSave')),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _restOverlay() {
     final restSec = _rest.restStartedAt == null
         ? 0

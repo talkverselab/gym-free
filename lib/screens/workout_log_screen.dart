@@ -391,6 +391,8 @@ class _WorkoutLogScreenState extends State<WorkoutLogScreen> {
               exerciseId: e.exerciseId,
               targetReps: e.targetReps,
               poseFile: e.poseFile,
+              selfCheck: e.selfCheck,
+              form: e.form,
               sets: [
                 for (var k = 0; k < e.sets.length; k++)
                   SetRecord(

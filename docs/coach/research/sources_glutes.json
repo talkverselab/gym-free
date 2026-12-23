@@ -1,0 +1,135 @@
+{
+ "acsm2026": {
+  "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+  "authors": "American College of Sports Medicine",
+  "year": 2026,
+  "where": "Medicine & Science in Sports & Exercise 58(4):851-872",
+  "url": "https://doi.org/10.1249/MSS.0000000000003897"
+ },
+ "neto2020": {
+  "title": "Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic Review",
+  "authors": "Krause Neto W, Soares EG, Vieira TL, Aguiar R, Chola TA, Sampaio VL, Gama EF",
+  "year": 2020,
+  "where": "Journal of Sports Science & Medicine 19(1):195-203",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/"
+ },
+ "contreras2015": {
+  "title": "A Comparison of Gluteus Maximus, Biceps Femoris, and Vastus Lateralis Electromyographic Activity in the Back Squat and Barbell Hip Thrust Exercises",
+  "authors": "Contreras B, Vigotsky AD, Schoenfeld BJ, Beardsley C, Cronin J",
+  "year": 2015,
+  "where": "Journal of Applied Biomechanics 31(6)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26214739/"
+ },
+ "lehecka2017": {
+  "title": "Building a Better Gluteal Bridge: Electromyographic Analysis of Hip Muscle Activity During Modified Single-Leg Bridges",
+  "authors": "Lehecka BJ, Edwards M, Haverkamp R, Martin L, Porter K, Thach K, Sack RJ, Hakansson NA",
+  "year": 2017,
+  "where": "International Journal of Sports Physical Therapy 12(4):543-549",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28900560/"
+ },
+ "distefano2009": {
+  "title": "Gluteal muscle activation during common therapeutic exercises",
+  "authors": "Distefano LJ, Blackburn JT, Marshall SW, Padua DA",
+  "year": 2009,
+  "where": "Journal of Orthopaedic & Sports Physical Therapy 39(7):532-540",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19574661/"
+ },
+ "cambridge2012": {
+  "title": "Progressive hip rehabilitation: the effects of resistance band placement on gluteal activation during two common exercises",
+  "authors": "Cambridge EDJ, Sidorkewicz N, Ikeda DM, McGill SM",
+  "year": 2012,
+  "where": "Clinical Biomechanics 27(7):719-724",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22464817/"
+ },
+ "mcgill2012": {
+  "title": "Kettlebell swing, snatch, and bottoms-up carry: back and hip muscle activation, motion, and low back loads",
+  "authors": "McGill SM, Marshall LW",
+  "year": 2012,
+  "where": "Journal of Strength and Conditioning Research 26(1):16-27",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/21997449/"
+ },
+ "lake2012": {
+  "title": "Mechanical demands of kettlebell swing exercise",
+  "authors": "Lake JP, Lauder MA",
+  "year": 2012,
+  "where": "Journal of Strength and Conditioning Research 26(12)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22207261/"
+ },
+ "lauder2008": {
+  "title": "Biomechanical comparison of unilateral and bilateral power snatch lifts",
+  "authors": "Lauder MA, Lake JP",
+  "year": 2008,
+  "where": "Journal of Strength and Conditioning Research 22(3):653-660",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18438258/"
+ },
+ "martinfuentes2020": {
+  "title": "Electromyographic activity in deadlift exercise and its variants. A systematic review",
+  "authors": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM",
+  "year": 2020,
+  "where": "PLoS One 15(2):e0229507",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/"
+ },
+ "vigotsky2015": {
+  "title": "Effects of load on good morning kinematics and EMG activity",
+  "authors": "Vigotsky AD, Harper EN, Ryan DR, Contreras B",
+  "year": 2015,
+  "where": "PeerJ 3:e708",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25653899/"
+ },
+ "lawrence2019": {
+  "title": "Biomechanical Comparison of the Reverse Hyperextension Machine and the Hyperextension Exercise",
+  "authors": "Lawrence MA, Chin A, Swanson BT",
+  "year": 2019,
+  "where": "Journal of Strength and Conditioning Research 33(8):2053-2056",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30946266/"
+ },
+ "paz2022": {
+  "title": "Hip abduction machine is better than free weights to target the gluteus medius while minimizing tensor fascia latae activation",
+  "authors": "Paz IA, Frigotto MF, Cardoso CA, Rabello R, Rodrigues R",
+  "year": 2022,
+  "where": "Journal of Bodywork and Movement Therapies (April 2022)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/35500965/"
+ },
+ "ace_glutes2006": {
+  "title": "Glutes to the Max: Exclusive ACE research gets to the bottom of the most effective glutes exercises",
+  "authors": "Anders M (study: Ristvedt B, Porcari JP, University of Wisconsin-La Crosse)",
+  "year": 2006,
+  "where": "ACE FitnessMatters, January/February 2006",
+  "url": "https://www.acefitness.org/getfit/GlutesStudy2006.pdf"
+ },
+ "ace_glute_bridge": {
+  "title": "Glute Bridge (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "ACE Exercise Library (accessed 2026-12-23)",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/"
+ },
+ "ace_single_leg_bridge": {
+  "title": "Glute Bridge: Single-Leg Progression (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "ACE Exercise Library (accessed 2026-12-23)",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/145/glute-bridge-single-leg-progression/"
+ },
+ "ace_swing": {
+  "title": "Swing (kettlebell, ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "ACE Exercise Library (accessed 2026-12-23)",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/391/swing/"
+ },
+ "ace_rdl2025": {
+  "title": "The ACE Do It Better Series: The Romanian Deadlift",
+  "authors": "American Council on Exercise",
+  "year": 2025,
+  "where": "ACE Certified, May 2025",
+  "url": "https://www.acefitness.org/continuing-education/certified/may-2025/8865/the-ace-do-it-better-series-the-romanian-deadlift/"
+ },
+ "ace_glute_med": {
+  "title": "6 Glute Medius Exercises for Strength & Stability",
+  "authors": "Graham K",
+  "year": 2018,
+  "where": "ACE expert article",
+  "url": "https://www.acefitness.org/resources/pros/expert-articles/6936/6-glute-med-exercises/"
+ }
+}

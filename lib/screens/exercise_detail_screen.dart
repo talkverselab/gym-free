@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../logic/coach_script.dart';
+import '../models/coach_card.dart';
 import '../core/strings.dart';
 import '../core/text.dart';
 import '../core/theme.dart';
@@ -120,6 +122,7 @@ class ExerciseDetailScreen extends StatelessWidget {
                 ),
             ],
           ),
+          _CoachNotes(id: e.id, ko: ko),
           const SizedBox(height: 20),
           Text(
             S.t('howTo'),
@@ -157,6 +160,101 @@ class ExerciseDetailScreen extends StatelessWidget {
     Equipment.machine => S.t('modeMachine'),
     Equipment.none => S.t('bodyweight'),
   };
+}
+
+/// From the move's coach card: which muscles help and steady, the four
+/// check items, and what the camera watches. Nothing when there is no card.
+class _CoachNotes extends StatelessWidget {
+  final String id;
+  final bool ko;
+  const _CoachNotes({required this.id, required this.ko});
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<void>(
+    future: CoachCards.load(),
+    builder: (context, _) {
+      final c = CoachCards.of(id);
+      if (c == null) return const SizedBox.shrink();
+      String w(String s) => ko ? keepWords(s) : s;
+      const dim = TextStyle(color: GfColors.textDim, fontSize: 13, height: 1.5);
+      const body = TextStyle(fontSize: 15, height: 1.5);
+      Widget head(String key, Color color) => Padding(
+        padding: const EdgeInsets.only(top: 18, bottom: 6),
+        child: Text(
+          S.t(key),
+          style: TextStyle(color: color, fontWeight: FontWeight.w700),
+        ),
+      );
+      Widget group(String key, List<Bi> list) => list.isEmpty
+          ? const SizedBox.shrink()
+          : Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: '${S.t(key)}  ', style: dim),
+                    TextSpan(
+                      text: w(list.map((m) => m.of(ko)).join(' · ')),
+                      style: body,
+                    ),
+                  ],
+                ),
+              ),
+            );
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 10),
+          group('coachPrimary', c.primary),
+          group('coachSecondary', c.secondary),
+          group('coachStabil', c.stabilizers),
+          if (c.summary.of(ko).isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text(w(c.summary.of(ko)), style: body),
+          ],
+          if (c.check.isNotEmpty) head('coachCheck', GfColors.neon),
+          for (final k in CheckKey.values)
+            if (c.check[k] != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${CoachScript.label(k, ko)}  ',
+                        style: dim,
+                      ),
+                      TextSpan(text: w(c.check[k]!.of(ko)), style: body),
+                    ],
+                  ),
+                ),
+              ),
+          if (c.faults.isNotEmpty) head('coachWatch', GfColors.cyan),
+          for (final f in c.faults.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(w(f.of(ko)), style: body),
+            ),
+          if (c.sources.any((s) => CoachCards.source(s) != null))
+            head('coachSources', GfColors.textDim),
+          for (final s in c.sources)
+            if (CoachCards.source(s) case final src?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  [
+                    if (src.authors.isNotEmpty) src.authors,
+                    if (src.year != null) '(${src.year})',
+                    src.title,
+                    if (src.where.isNotEmpty) src.where,
+                  ].join(' '),
+                  style: dim,
+                ),
+              ),
+        ],
+      );
+    },
+  );
 }
 
 /// The how-to text: one sentence per row, then easier / harder variations.

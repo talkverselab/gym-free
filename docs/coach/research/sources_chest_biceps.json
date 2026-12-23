@@ -1,0 +1,121 @@
+{
+ "acsm2026": {
+  "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+  "authors": "Currier BS, D'Souza AC, Fiatarone Singh MA, Lowisz CV, Rawson ES, Schoenfeld BJ, Smith-Ryan AE, Steen JP, Thomas GA, Triplett NT, Washington TA, Werner TJ, Phillips SM",
+  "year": 2026,
+  "where": "Medicine & Science in Sports & Exercise 58(4):851-872",
+  "url": "https://doi.org/10.1249/MSS.0000000000003897"
+ },
+ "ace_pushup": {
+  "title": "Push-up (ACE Exercise Library)",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/"
+ },
+ "ace_chest2012": {
+  "title": "What are the Top 3 Most Effective Chest Exercises? (ACE-sponsored research)",
+  "authors": "Schanke W, Porcari JP, Felix E, Hendrix C, Foster C",
+  "year": 2012,
+  "where": "ACE Certified News, October 2012",
+  "url": "https://acefitness.org/certifiednewsarticle/3003/what-are-the-top-3-most-effective-chest-exercises"
+ },
+ "ace_biceps2015": {
+  "title": "ACE Study Reveals Best Biceps Exercises",
+  "authors": "Young S, Porcari JP, Camic C, Kovacs A, Foster C",
+  "year": 2015,
+  "where": "ACE ProSource, Research Special Issue 2015",
+  "url": "https://www.acefitness.org/continuing-education/prosource/research-special-issue-2015/5319/ace-study-reveals-best-biceps-exercises/"
+ },
+ "cogley2005": {
+  "title": "Comparison of muscle activation using various hand positions during the push-up exercise",
+  "authors": "Cogley RM, Archambault TA, Fibeger JF, Koverman MM, Youdas JW, Hollman JH",
+  "year": 2005,
+  "where": "Journal of Strength and Conditioning Research 19(3):628-633",
+  "url": "https://europepmc.org/article/MED/16095413"
+ },
+ "marcolin2015": {
+  "title": "Selective Activation of Shoulder, Trunk, and Arm Muscles: A Comparative Analysis of Different Push-Up Variants",
+  "authors": "Marcolin G, Petrone N, Moro T, Battaglia G, Bianco A, Paoli A",
+  "year": 2015,
+  "where": "Journal of Athletic Training",
+  "url": "https://europepmc.org/article/MED/26488636"
+ },
+ "gouvali2005": {
+  "title": "Dynamic and electromyographical analysis in variants of push-up exercise",
+  "authors": "Gouvali MK, Boudolos K",
+  "year": 2005,
+  "where": "Journal of Strength and Conditioning Research",
+  "url": "https://europepmc.org/article/MED/15705025"
+ },
+ "wurm2010": {
+  "title": "Kinetic Analysis of Several Variations of Push-Ups",
+  "authors": "Wurm B, VanderZanden T, Spadavecchia M, Durocher J, Bickham C, Petushek E, Ebben W",
+  "year": 2010,
+  "where": "ISBS Conference Proceedings Archive (28th International Conference on Biomechanics in Sports)",
+  "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4457"
+ },
+ "freeman2006": {
+  "title": "Quantifying muscle patterns and spine load during various forms of the push-up",
+  "authors": "Freeman S, Karpowicz A, Gray J, McGill S",
+  "year": 2006,
+  "where": "Medicine & Science in Sports & Exercise",
+  "url": "https://europepmc.org/article/MED/16540847"
+ },
+ "calatayud2015": {
+  "title": "Bench press and push-up at comparable levels of muscle activity results in similar strength gains",
+  "authors": "Calatayud J, Borreani S, Colado JC, Martin F, Tella V, Andersen LL",
+  "year": 2015,
+  "where": "Journal of Strength and Conditioning Research",
+  "url": "https://europepmc.org/article/MED/24983847"
+ },
+ "saeterbakken2017": {
+  "title": "The Effects of Bench Press Variations in Competitive Athletes on Muscle Activity and Performance",
+  "authors": "Saeterbakken AH, Mo DA, Scott S, Andersen V",
+  "year": 2017,
+  "where": "Journal of Human Kinetics 57:61-71",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5504579/"
+ },
+ "rodriguezridao2020": {
+  "title": "Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise",
+  "authors": "Rodríguez-Ridao D, Antequera-Vique JA, Martín-Fuentes I, Muyor JM",
+  "year": 2020,
+  "where": "International Journal of Environmental Research and Public Health 17(19):7339",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505/"
+ },
+ "schick2010": {
+  "title": "A comparison of muscle activation between a Smith machine and free weight bench press",
+  "authors": "Schick EE, Coburn JW, Brown LE, Judelson DA, Khamoui AV, Tran TT, Uribe BP",
+  "year": 2010,
+  "where": "Journal of Strength and Conditioning Research",
+  "url": "https://europepmc.org/article/MED/20093960"
+ },
+ "solstad2020": {
+  "title": "A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males",
+  "authors": "Solstad TE, Andersen V, Shaw M, Hoel EM, Vonheim A, Saeterbakken AH",
+  "year": 2020,
+  "where": "Journal of Sports Science and Medicine 19:645-651",
+  "url": "https://www.jssm.org/jssm-19-645.xml-abst"
+ },
+ "campos2014": {
+  "title": "Comparison of electromyographic activity during the bench press and barbell pullover exercises",
+  "authors": "Campos YAC, da Silva SF",
+  "year": 2014,
+  "where": "Motriz: Revista de Educação Física 20(2)",
+  "url": "https://doi.org/10.1590/S1980-65742014000200010"
+ },
+ "marcolin2018": {
+  "title": "Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl",
+  "authors": "Marcolin G, Panizzolo FA, Petrone N, Moro T, Grigoletto D, Piccolo D, Paoli A",
+  "year": 2018,
+  "where": "PeerJ 6:e5165",
+  "url": "https://europepmc.org/article/MED/30013836"
+ },
+ "youdas2016": {
+  "title": "Activation of Spinal Stabilizers and Shoulder Complex Muscles During an Inverted Row Using a Portable Pull-up Device and Body Weight Resistance",
+  "authors": "Youdas JW, Keith JM, Nonn DE, Squires AC, Hollman JH",
+  "year": 2016,
+  "where": "Journal of Strength and Conditioning Research 30(7):1933-1941",
+  "url": "https://europepmc.org/article/MED/26422610"
+ }
+}

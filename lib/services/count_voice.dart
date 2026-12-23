@@ -4,6 +4,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/strings.dart';
+import 'coach_voice.dart';
 
 /// Which rep numbers are said out loud.
 enum VoiceCount { off, all, lastThree, lastOnly }
@@ -77,6 +78,8 @@ class CountVoice {
   /// without a speech engine simply stays quiet.
   static Future<void> rep(int n, int target) async {
     if (!speaks(mode, n, target)) return;
+    // the coach is mid-sentence: the number is on screen, let it finish
+    if (CoachVoice.busy) return;
     try {
       final t = await _engine();
       await t.setLanguage(S.isKo ? 'ko-KR' : 'en-US');

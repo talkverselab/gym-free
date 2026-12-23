@@ -1,0 +1,156 @@
+{
+ "acsm2026": {
+  "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+  "authors": "Currier BS, D'Souza AC, Fiatarone Singh MA, Lowisz CV, Rawson ES, Schoenfeld BJ, Smith-Ryan AE, Steen JP, Thomas GA, Triplett NT, Washington TA, Werner TJ, Phillips SM",
+  "year": 2026,
+  "where": "Med Sci Sports Exerc 58(4):851-872",
+  "url": "https://doi.org/10.1249/MSS.0000000000003897"
+ },
+ "escamilla2006": {
+  "title": "Electromyographic analysis of traditional and nontraditional abdominal exercises: implications for rehabilitation and training",
+  "authors": "Escamilla RF, Babb E, DeWitt R, Jew P, Kelleher P, Burnham T, Busch J, D'Anna K, Mowbray R, Imamura RT",
+  "year": 2006,
+  "where": "Phys Ther 86(5):656-671",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/16649890/"
+ },
+ "escamilla2010": {
+  "title": "Core muscle activation during Swiss ball and traditional abdominal exercises",
+  "authors": "Escamilla RF, Lewis C, Bell D, Bramblet G, Daffron J, Lambert S, Pecson A, Imamura R, Paulos L, Andrews JR",
+  "year": 2010,
+  "where": "J Orthop Sports Phys Ther 40(5):265-276",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20436242/"
+ },
+ "ekstrom2007": {
+  "title": "Electromyographic analysis of core trunk, hip, and thigh muscles during 9 rehabilitation exercises",
+  "authors": "Ekstrom RA, Donatelli RA, Carp KC",
+  "year": 2007,
+  "where": "J Orthop Sports Phys Ther 37(12):754-762",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18560185/"
+ },
+ "youdas2008": {
+  "title": "An electromyographic analysis of the Ab-Slide exercise, abdominal crunch, supine double leg thrust, and side bridge in healthy young adults: implications for rehabilitation professionals",
+  "authors": "Youdas JW, Guck BR, Hebrink RC, Rugotzke JD, Madson TJ, Hollman JH",
+  "year": 2008,
+  "where": "J Strength Cond Res 22(6):1939-1946",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18978615/"
+ },
+ "juker1998": {
+  "title": "Quantitative intramuscular myoelectric activity of lumbar portions of psoas and the abdominal wall during a wide variety of tasks",
+  "authors": "Juker D, McGill S, Kropf P, Steffen T",
+  "year": 1998,
+  "where": "Med Sci Sports Exerc 30(2):301-310",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/9502361/"
+ },
+ "mcgill2009": {
+  "title": "Exercises for spine stabilization: motion/motor patterns, stability progressions, and clinical technique",
+  "authors": "McGill SM, Karpowicz A",
+  "year": 2009,
+  "where": "Arch Phys Med Rehabil 90(1):118-126",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19154838/"
+ },
+ "mcgill2015": {
+  "title": "Muscle activity and spine load during anterior chain whole body linkage exercises: the body saw, hanging leg raise and walkout from a push-up",
+  "authors": "McGill S, Andersen J, Cannon J",
+  "year": 2015,
+  "where": "J Sports Sci 33(4):419-426",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25111163/"
+ },
+ "callaghan1998": {
+  "title": "The relationship between lumbar spine load and muscle activity during extensor exercises",
+  "authors": "Callaghan JP, Gunning JL, McGill SM",
+  "year": 1998,
+  "where": "Phys Ther 78(1):8-18",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/9442191/"
+ },
+ "kim2016": {
+  "title": "Electromyographic Changes in Trunk Muscles During Graded Lumbar Stabilization Exercises",
+  "authors": "Kim CR, Park DK, Lee ST, Ryu JS",
+  "year": 2016,
+  "where": "PM R 8(10):979-989",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27317910/"
+ },
+ "schoenfeld2014": {
+  "title": "An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise",
+  "authors": "Schoenfeld BJ, Contreras B, Tiryaki-Sonmez G, Willardson JM, Fontana F",
+  "year": 2014,
+  "where": "Sports Biomech 13(3):296-306",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/25325773/"
+ },
+ "calatayud2017": {
+  "title": "Progression of Core Stability Exercises Based on the Extent of Muscle Activity",
+  "authors": "Calatayud J, Casaña J, Martín F, Jakobsen MD, Colado JC, Andersen LL",
+  "year": 2017,
+  "where": "Am J Phys Med Rehabil 96(10):694-699",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28157133/"
+ },
+ "park2019": {
+  "title": "Which trunk exercise most effectively activates abdominal muscles? A comparative study of plank and isometric bilateral leg raise exercises",
+  "authors": "Park DJ, Park SY",
+  "year": 2019,
+  "where": "J Back Musculoskelet Rehabil 32(5):797-802",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30856100/"
+ },
+ "olivalozano2020": {
+  "title": "Core Muscle Activity during Physical Fitness Exercises: A Systematic Review",
+  "authors": "Oliva-Lozano JM, Muyor JM",
+  "year": 2020,
+  "where": "Int J Environ Res Public Health 17(12):4306",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7345922/"
+ },
+ "ace_abs2001": {
+  "title": "American Council on Exercise (ACE)-sponsored Study Reveals Best and Worst Abdominal Exercises",
+  "authors": "American Council on Exercise (study led by Francis P, San Diego State University)",
+  "year": 2001,
+  "where": "ACE press release",
+  "url": "https://www.acefitness.org/about-ace/press-room/press-releases/246/american-council-on-exercise-ace-sponsored-study"
+ },
+ "ace_crunch_time": {
+  "title": "Crunch Time: An Evidence-based Approach to Training the Abs",
+  "authors": "American Council on Exercise",
+  "year": 2025,
+  "where": "ACE expert articles",
+  "url": "https://www.acefitness.org/resources/pros/expert-articles/8989/crunch-time-an-evidence-based-approach-to-training-the-abs/"
+ },
+ "ace_mountain_climbers": {
+  "title": "Mountain Climbers",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/258/mountain-climbers/"
+ },
+ "ace_bird_dog": {
+  "title": "Bird Dog",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/"
+ },
+ "ace_supermans": {
+  "title": "Superman Exercise",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/9/supermans/"
+ },
+ "ace_reverse_crunch": {
+  "title": "How To Do a Reverse Ab Crunch",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/76/reverse-crunch/"
+ },
+ "ace_bear_crawl": {
+  "title": "Bear Crawl",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/150/bear-crawl/"
+ },
+ "ace_rock_hard_abs2014": {
+  "title": "10 Exercises for Rock-hard Abs",
+  "authors": "Freytag C",
+  "year": 2014,
+  "where": "ACE expert articles",
+  "url": "https://www.acefitness.org/resources/pros/expert-articles/4935/10-exercises-for-rock-hard-abs/"
+ }
+}

@@ -82,6 +82,7 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/coach/
     - assets/exercises/archer_pushup/
     - assets/exercises/band_chest_press/
     - assets/exercises/band_curl/

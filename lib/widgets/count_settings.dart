@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
+import '../services/coach_voice.dart';
 import '../services/count_voice.dart';
 
 /// Label for a voice setting, for settings rows.
@@ -17,6 +18,7 @@ String voiceLabel(VoiceCount v) => S.t(switch (v) {
 /// link and from the profile screen. Saves as soon as a row is tapped.
 Future<void> showCountSettings(BuildContext context) async {
   var mode = await CountVoice.load();
+  var coach = await CoachVoice.load();
   if (!context.mounted) return;
   await showModalBottomSheet<void>(
     context: context,
@@ -40,6 +42,19 @@ Future<void> showCountSettings(BuildContext context) async {
                   S.t('brVoiceSub'),
                   style: GfType.label.copyWith(color: GfColors.textDim),
                 ),
+              ),
+              SwitchListTile.adaptive(
+                value: coach,
+                activeThumbColor: GfColors.action,
+                title: Text(S.t('coachVoice'), style: GfType.body),
+                subtitle: Text(
+                  S.t('coachVoiceSub'),
+                  style: GfType.label.copyWith(color: GfColors.textDim),
+                ),
+                onChanged: (v) {
+                  setSheet(() => coach = v);
+                  CoachVoice.save(v);
+                },
               ),
               RadioGroup<VoiceCount>(
                 groupValue: mode,

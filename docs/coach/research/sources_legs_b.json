@@ -1,0 +1,135 @@
+{
+ "acsm2026": {
+  "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+  "authors": "Currier BS, D'Souza AC, Fiatarone Singh MA, Lowisz CV, Rawson ES, Schoenfeld BJ, Smith-Ryan AE, Steen JP, Thomas GA, Triplett NT, Washington TA, Werner TJ, Phillips SM",
+  "year": 2026,
+  "where": "Med Sci Sports Exerc 58(4):851-872",
+  "url": "https://doi.org/10.1249/MSS.0000000000003897"
+ },
+ "escamilla2001": {
+  "title": "Knee biomechanics of the dynamic squat exercise",
+  "authors": "Escamilla RF",
+  "year": 2001,
+  "where": "Med Sci Sports Exerc 33(1):127-141",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/11194098/"
+ },
+ "escamilla2001b": {
+  "title": "Effects of technique variations on knee biomechanics during the squat and leg press",
+  "authors": "Escamilla RF, Fleisig GS, Zheng N, Lander JE, Barrentine SW, Andrews JR, Bergemann BW, Moorman CT 3rd",
+  "year": 2001,
+  "where": "Med Sci Sports Exerc 33(9):1552-1566",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/11528346/"
+ },
+ "escamilla1998": {
+  "title": "Biomechanics of the knee during closed kinetic chain and open kinetic chain exercises",
+  "authors": "Escamilla RF, Fleisig GS, Zheng N, Barrentine SW, Wilk KE, Andrews JR",
+  "year": 1998,
+  "where": "Med Sci Sports Exerc 30(4):556-569",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/9565938/"
+ },
+ "escamilla2002": {
+  "title": "An electromyographic analysis of sumo and conventional style deadlifts",
+  "authors": "Escamilla RF, Francisco AC, Kayes AV, Speer KP, Moorman CT 3rd",
+  "year": 2002,
+  "where": "Med Sci Sports Exerc 34(4):682-688",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/11932579/"
+ },
+ "martinfuentes2020": {
+  "title": "Electromyographic activity in deadlift exercise and its variants. A systematic review",
+  "authors": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM",
+  "year": 2020,
+  "where": "PLoS One 15(2):e0229507",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32107499/"
+ },
+ "muyor2020": {
+  "title": "Electromyographic activity in the gluteus medius, gluteus maximus, biceps femoris, vastus lateralis, vastus medialis and rectus femoris during the Monopodal Squat, Forward Lunge and Lateral Step-Up exercises",
+  "authors": "Muyor JM, Martín-Fuentes I, Rodríguez-Ridao D, Antequera-Vique JA",
+  "year": 2020,
+  "where": "PLoS One 15(4):e0230841",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32236133/"
+ },
+ "farrokhi2008": {
+  "title": "Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise",
+  "authors": "Farrokhi S, Pollard CD, Souza RB, Chen YJ, Reischl S, Powers CM",
+  "year": 2008,
+  "where": "J Orthop Sports Phys Ther 38(7):403-409",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18591759/"
+ },
+ "ace_forward_lunge": {
+  "title": "Exercise Library: Forward Lunge",
+  "authors": "American Council on Exercise",
+  "year": 2026,
+  "where": "ACE Exercise Library (page undated; accessed 2026-12-23)",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/"
+ },
+ "collins2021": {
+  "title": "Differences in Muscle Activity and Kinetics Between the Goblet Squat and Landmine Squat in Men and Women",
+  "authors": "Collins KS, Klawitter LA, Waldera RW, Mahoney SJ, Christensen BK",
+  "year": 2021,
+  "where": "J Strength Cond Res 35(10):2661-2668",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34341315/"
+ },
+ "flanagan2004": {
+  "title": "Biomechanical attributes of lunging activities for older adults",
+  "authors": "Flanagan SP, Wang MY, Greendale GA, Azen SP, Salem GJ",
+  "year": 2004,
+  "where": "J Strength Cond Res 18(3):599-605",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/15320687/"
+ },
+ "bouillon2012": {
+  "title": "Electromyographic assessment of muscle activity between genders during unilateral weight-bearing tasks using adjusted distances",
+  "authors": "Bouillon LE, Wilhelm J, Eisel P, Wiesner J, Rachow M, Hatteberg L",
+  "year": 2012,
+  "where": "Int J Sports Phys Ther 7(6):595-605",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/23316423/"
+ },
+ "kinoshita2023": {
+  "title": "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",
+  "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T",
+  "year": 2023,
+  "where": "Front Physiol 14:1272106",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+ },
+ "mackey2021": {
+  "title": "Biomechanical Differences Between the Bulgarian Split-Squat and Back Squat",
+  "authors": "Mackey ER, Riemann BL",
+  "year": 2021,
+  "where": "Int J Exerc Sci 14(1):533-543",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34055144/"
+ },
+ "mccurdy2010": {
+  "title": "Comparison of lower extremity EMG between the 2-leg squat and modified single-leg squat in female athletes",
+  "authors": "McCurdy K, O'Kelley E, Kutz M, Langford G, Ernest J, Torres M",
+  "year": 2010,
+  "where": "J Sport Rehabil 19(1):57-70",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/20231745/"
+ },
+ "maeo2021": {
+  "title": "Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths",
+  "authors": "Maeo S, Huang M, Wu Y, Sakurai H, Kusagawa Y, Sugiyama T, Kanehisa H, Isaka T",
+  "year": 2021,
+  "where": "Med Sci Sports Exerc 53(4):825-837",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33009197/"
+ },
+ "schwanbeck2009": {
+  "title": "A comparison of free weight squat to Smith machine squat using electromyography",
+  "authors": "Schwanbeck S, Chilibeck PD, Binsted G",
+  "year": 2009,
+  "where": "J Strength Cond Res 23(9):2588-2591",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19855308/"
+ },
+ "clark2019": {
+  "title": "Trunk Muscle Activation in the Back and Hack Squat at the Same Relative Loads",
+  "authors": "Clark DR, Lambert MI, Hunter AM",
+  "year": 2019,
+  "where": "J Strength Cond Res 33 Suppl 1:S60-S69",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28704312/"
+ },
+ "gullett2009": {
+  "title": "A biomechanical comparison of back and front squats in healthy trained individuals",
+  "authors": "Gullett JC, Tillman MD, Gutierrez GM, Chow JW",
+  "year": 2009,
+  "where": "J Strength Cond Res 23(1):284-292",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19002072/"
+ }
+}

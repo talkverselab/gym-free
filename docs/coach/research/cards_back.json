@@ -1,0 +1,2854 @@
+[
+ {
+  "id": "pullup",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "어깨 회전근(극하근)",
+     "en": "Infraspinatus"
+    },
+    {
+     "ko": "가슴(대흉근)",
+     "en": "Pectoralis major"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "옆구리(복사근)",
+     "en": "Obliques"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "철봉에 매달려 팔꿈치를 옆구리로 끌어내려 턱을 봉 위로 올립니다. 팔이 다 펴질 때까지 천천히 내려옵니다.",
+   "en": "Hang from the bar and drive your elbows down to your sides until your chin clears the bar. Lower slowly until your arms are straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "다리를 모으고 몸을 흔들지 않습니다.",
+    "en": "Keep your legs together and your body still."
+   },
+   "force": {
+    "ko": "날개뼈를 내린 뒤 팔꿈치를 옆구리로 당깁니다.",
+    "en": "Set your shoulder blades down, then drive elbows to your sides."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "날개뼈 먼저 내려요",
+    "en": "Shoulder blades down first"
+   },
+   {
+    "ko": "팔꿈치를 옆구리로",
+    "en": "Elbows to your sides"
+   },
+   {
+    "ko": "반동 없이",
+    "en": "No swinging"
+   },
+   {
+    "ko": "끝까지 펴요",
+    "en": "Straighten all the way"
+   }
+  ],
+  "faults": [
+   {
+    "check": "depth",
+    "ko": "턱이 봉에 못 미쳤어요. 팔꿈치를 더 내리세요.",
+    "en": "Your chin stayed below the bar. Drive your elbows lower."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "양팔 높이가 달라요. 양쪽을 같이 당기세요.",
+    "en": "Your arms are uneven. Pull both sides together."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "youdas2010",
+   "dickie2017",
+   "ace_back_study2018",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "band_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "앉아서 허리를 세우고 밴드를 갈비뼈 옆으로 당깁니다. 날개뼈를 모았다가 천천히 팔을 폅니다.",
+   "en": "Sit tall and pull the band to the sides of your ribs. Squeeze your shoulder blades together, then straighten your arms slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "허리를 세우고 상체를 뒤로 젖히지 않습니다.",
+    "en": "Sit tall and do not lean back."
+   },
+   "force": {
+    "ko": "팔꿈치를 몸 옆으로 스치며 뒤로 당깁니다.",
+    "en": "Pull your elbows back along your sides."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 펼 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you straighten."
+   },
+   "muscle": {
+    "ko": "날개뼈 사이 등 가운데가 조여야 합니다.",
+    "en": "You should feel the middle back between the shoulder blades."
+   }
+  },
+  "cues": [
+   {
+    "ko": "허리를 세워요",
+    "en": "Sit tall"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "날개뼈를 모아요",
+    "en": "Squeeze shoulder blades"
+   },
+   {
+    "ko": "천천히 펴요",
+    "en": "Straighten slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "몸이 앞뒤로 흔들려요. 상체를 고정하고 당기세요.",
+    "en": "Your torso is rocking. Hold it still and pull."
+   },
+   {
+    "check": "depth",
+    "ko": "끝까지 당기지 못했어요. 팔꿈치를 더 당기세요.",
+    "en": "You stopped short. Pull your elbows further."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lehman2004",
+   "ace_back_study2018",
+   "ace_seated_row"
+  ]
+ },
+ {
+  "id": "db_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "옆구리(복사근)",
+     "en": "Obliques"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "벤치에 한 손을 짚고 등을 평평하게 숙입니다. 팔꿈치를 뒤로 당겨 덤벨을 골반 옆까지 올리고 천천히 내립니다.",
+   "en": "Put one hand on a bench with a flat back. Drive your elbow back to bring the dumbbell beside your hip, then lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 하고 어깨와 골반을 수평으로 둡니다.",
+    "en": "Keep a flat back with shoulders and hips level."
+   },
+   "force": {
+    "ko": "손이 아니라 팔꿈치를 뒤로 끌어당깁니다.",
+    "en": "Lead with the elbow, not the hand."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "당기는 쪽 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back on the working side."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 평평하게",
+    "en": "Flat back"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbow back"
+   },
+   {
+    "ko": "몸통은 그대로",
+    "en": "Trunk stays square"
+   },
+   {
+    "ko": "끝까지 내려요",
+    "en": "Lower all the way"
+   }
+  ],
+  "faults": [
+   {
+    "check": "depth",
+    "ko": "덜 당겼어요. 팔꿈치를 등 위로 올리세요.",
+    "en": "You stopped short. Bring your elbow above your back."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 귀 쪽으로 올라갔어요. 어깨를 내리세요.",
+    "en": "Your shoulder rose to your ear. Keep it down."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "fenwick2009",
+   "ace_back_study2018",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "inverted_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "어깨 회전근(극하근)",
+     "en": "Infraspinatus"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "봉 아래에서 몸을 일직선으로 만들고 가슴을 봉까지 당깁니다. 팔이 다 펴질 때까지 천천히 내려옵니다.",
+   "en": "Hang under the bar in one straight line and pull your chest to the bar. Lower slowly until your arms are straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "머리부터 발뒤꿈치까지 일직선을 지킵니다.",
+    "en": "Hold one line from head to heels."
+   },
+   "force": {
+    "ko": "날개뼈를 모으며 팔꿈치를 뒤로 당깁니다.",
+    "en": "Squeeze your shoulder blades and pull elbows back."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 가운데와 등 바깥쪽이 함께 조여야 합니다.",
+    "en": "You should feel the middle and outer back together."
+   }
+  },
+  "cues": [
+   {
+    "ko": "몸은 일직선",
+    "en": "Body in one line"
+   },
+   {
+    "ko": "가슴을 봉으로",
+    "en": "Chest to the bar"
+   },
+   {
+    "ko": "엉덩이에 힘",
+    "en": "Squeeze your glutes"
+   },
+   {
+    "ko": "턱을 당겨요",
+    "en": "Tuck your chin"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hip_sag",
+    "ko": "엉덩이가 처졌어요. 엉덩이와 배에 힘을 주세요.",
+    "en": "Your hips sagged. Tighten your glutes and abs."
+   },
+   {
+    "check": "depth",
+    "ko": "가슴이 봉에 못 미쳤어요. 더 당기세요.",
+    "en": "Your chest stayed short of the bar. Pull higher."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "head_drop",
+    "ko": "턱이 앞으로 나왔어요. 턱을 당기세요.",
+    "en": "Your chin poked forward. Tuck it in."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "fenwick2009",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "towel_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "수건을 잡고 몸을 일직선으로 뒤로 기울입니다. 가슴을 손까지 당겼다가 천천히 팔을 폅니다.",
+   "en": "Hold the towel and lean back in one straight line. Pull your chest to your hands, then straighten your arms slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "몸을 널빤지처럼 일직선으로 유지합니다.",
+    "en": "Stay in one line, stiff like a plank."
+   },
+   "force": {
+    "ko": "날개뼈를 모으며 팔꿈치를 뒤로 당깁니다.",
+    "en": "Squeeze your shoulder blades and pull elbows back."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 펼 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you straighten."
+   },
+   "muscle": {
+    "ko": "날개뼈 사이 등 가운데가 조여야 합니다.",
+    "en": "You should feel the middle back between the shoulder blades."
+   }
+  },
+  "cues": [
+   {
+    "ko": "몸은 일직선",
+    "en": "Body in one line"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "어깨는 아래로",
+    "en": "Shoulders down"
+   },
+   {
+    "ko": "천천히 펴요",
+    "en": "Straighten slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hip_sag",
+    "ko": "엉덩이가 뒤로 빠졌어요. 몸을 일직선으로 펴세요.",
+    "en": "Your hips dropped back. Straighten into one line."
+   },
+   {
+    "check": "depth",
+    "ko": "끝까지 당기지 못했어요. 팔꿈치를 더 당기세요.",
+    "en": "You stopped short. Pull your elbows further."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "fenwick2009",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "chin_up",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "가슴(대흉근)",
+     "en": "Pectoralis major"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    },
+    {
+     "ko": "어깨 회전근(극하근)",
+     "en": "Infraspinatus"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "손바닥이 나를 보게 봉을 잡고 가슴을 봉 쪽으로 당겨 올립니다. 팔이 다 펴질 때까지 천천히 내려옵니다.",
+   "en": "Grip the bar with palms facing you and pull your chest toward the bar. Lower slowly until your arms are straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "배에 힘을 주고 몸을 흔들지 않습니다.",
+    "en": "Brace your abs and keep your body still."
+   },
+   "force": {
+    "ko": "어깨를 내린 뒤 팔꿈치를 옆구리로 당깁니다.",
+    "en": "Set your shoulders down, then drive elbows to your sides."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 바깥쪽과 팔 앞쪽이 함께 일해야 합니다.",
+    "en": "You should feel the outer back and the front of your arms."
+   }
+  },
+  "cues": [
+   {
+    "ko": "어깨 먼저 내려요",
+    "en": "Shoulders down first"
+   },
+   {
+    "ko": "가슴을 봉으로",
+    "en": "Chest to the bar"
+   },
+   {
+    "ko": "반동 없이",
+    "en": "No swinging"
+   },
+   {
+    "ko": "끝까지 펴요",
+    "en": "Straighten all the way"
+   }
+  ],
+  "faults": [
+   {
+    "check": "depth",
+    "ko": "턱이 봉에 못 미쳤어요. 가슴을 더 올리세요.",
+    "en": "Your chin stayed below the bar. Lift your chest higher."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "youdas2010",
+   "doma2013",
+   "dickie2017",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "dead_hang",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "아래팔(전완 굴곡근)",
+     "en": "Forearm flexors"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "봉을 감싸 쥐고 팔을 펴서 매달립니다. 어깨를 귀에서 멀리 내리고 숨을 고르게 쉬며 버팁니다.",
+   "en": "Wrap your hands around the bar and hang with straight arms. Pull your shoulders down away from your ears and breathe evenly."
+  },
+  "check": {
+   "posture": {
+    "ko": "어깨를 귀에서 멀리 내려 목을 길게 합니다.",
+    "en": "Pull your shoulders down so your neck is long."
+   },
+   "force": {
+    "ko": "엄지까지 봉을 감싸 쥐고 꽉 잡습니다.",
+    "en": "Wrap your thumbs and squeeze the bar."
+   },
+   "breath": {
+    "ko": "숨을 멈추지 않고 고르게 쉽니다.",
+    "en": "Breathe evenly without holding your breath."
+   },
+   "muscle": {
+    "ko": "아래팔과 날개뼈 아래가 버텨야 합니다.",
+    "en": "You should feel your forearms and below the shoulder blades."
+   }
+  },
+  "cues": [
+   {
+    "ko": "어깨를 내려요",
+    "en": "Shoulders down"
+   },
+   {
+    "ko": "봉을 꽉 쥐어요",
+    "en": "Squeeze the bar"
+   },
+   {
+    "ko": "배에 힘",
+    "en": "Brace your abs"
+   },
+   {
+    "ko": "숨은 고르게",
+    "en": "Breathe evenly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 귀까지 올라갔어요. 날개뼈를 내리세요.",
+    "en": "Your shoulders rose to your ears. Pull your shoulder blades down."
+   },
+   {
+    "check": "hold_drift",
+    "ko": "몸이 흔들려요. 배에 힘을 주고 멈추세요.",
+    "en": "Your body is swinging. Brace your abs and settle."
+   }
+  ],
+  "view": "front",
+  "sources": [
+   "youdas2010",
+   "walker2023"
+  ]
+ },
+ {
+  "id": "band_lat_pulldown",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    },
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "무릎을 꿇고 밴드를 위에서 잡아 팔꿈치를 갈비뼈 쪽으로 끌어내립니다. 팔이 펴질 때까지 천천히 올립니다.",
+   "en": "Kneel under the band and pull your elbows down toward your ribs. Let your arms straighten slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "배에 힘을 주고 갈비뼈를 내려 허리를 지킵니다.",
+    "en": "Brace your abs and keep your ribs down."
+   },
+   "force": {
+    "ko": "날개뼈를 먼저 내린 뒤 팔꿈치를 내립니다.",
+    "en": "Set your shoulder blades down, then drive elbows down."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 올릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you reach up."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "날개뼈 먼저 내려요",
+    "en": "Shoulder blades down first"
+   },
+   {
+    "ko": "팔꿈치를 갈비뼈로",
+    "en": "Elbows to your ribs"
+   },
+   {
+    "ko": "갈비뼈는 아래로",
+    "en": "Ribs down"
+   },
+   {
+    "ko": "천천히 올려요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "depth",
+    "ko": "덜 당겼어요. 손을 어깨 높이까지 내리세요.",
+    "en": "You stopped short. Bring your hands to shoulder height."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 뻗으세요.",
+    "en": "Your arms did not straighten. Reach all the way up."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "양팔 높이가 달라요. 양쪽을 같이 당기세요.",
+    "en": "Your arms are uneven. Pull both sides together."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lusk2010",
+   "signorile2002",
+   "ace_lat_pulldown"
+  ]
+ },
+ {
+  "id": "db_renegade_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "옆구리(복사근)",
+     "en": "Obliques"
+    },
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "덤벨을 쥐고 팔을 편 플랭크를 만듭니다. 골반을 수평으로 둔 채 한쪽씩 갈비뼈 쪽으로 당기고 천천히 내립니다.",
+   "en": "Hold a straight-arm plank on two dumbbells. Keep your hips level, row one dumbbell to your ribs, and set it down slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "발을 넓게 딛고 골반을 바닥과 수평으로 둡니다.",
+    "en": "Set your feet wide and keep your hips level."
+   },
+   "force": {
+    "ko": "짚은 팔로 바닥을 밀며 팔꿈치를 당깁니다.",
+    "en": "Push the floor with one arm and row with the other."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 바깥쪽과 배, 옆구리가 함께 버텨야 합니다.",
+    "en": "You should feel the outer back, abs and sides working."
+   }
+  },
+  "cues": [
+   {
+    "ko": "골반은 수평",
+    "en": "Hips level"
+   },
+   {
+    "ko": "팔꿈치를 갈비뼈로",
+    "en": "Elbow to your ribs"
+   },
+   {
+    "ko": "배와 엉덩이에 힘",
+    "en": "Brace abs and glutes"
+   },
+   {
+    "ko": "천천히 내려요",
+    "en": "Lower slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hip_sag",
+    "ko": "엉덩이가 처졌어요. 엉덩이와 배에 힘을 주세요.",
+    "en": "Your hips sagged. Tighten your glutes and abs."
+   },
+   {
+    "check": "hip_pike",
+    "ko": "엉덩이가 솟았어요. 몸을 일직선으로 낮추세요.",
+    "en": "Your hips rose. Lower them into one line."
+   },
+   {
+    "check": "depth",
+    "ko": "덜 당겼어요. 팔꿈치를 등 위로 올리세요.",
+    "en": "You stopped short. Bring your elbow above your back."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_renegade_row",
+   "fenwick2009"
+  ]
+ },
+ {
+  "id": "muscle_up",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "팔 뒤쪽(상완삼두근)",
+     "en": "Triceps brachii"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "가슴(대흉근)",
+     "en": "Pectoralis major"
+    },
+    {
+     "ko": "아래팔(전완 굴곡근)",
+     "en": "Forearm flexors"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "봉을 힘껏 당겨 가슴을 봉 높이까지 올립니다. 곧바로 두 팔꿈치를 봉 위로 넘겨 팔이 펴질 때까지 밀어 올립니다.",
+   "en": "Pull hard until your chest reaches the bar. Turn both elbows over the bar at once and press until your arms are straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "다리를 모으고 배에 힘을 줘 흔들림을 막습니다.",
+    "en": "Keep legs together and abs tight to stop the swing."
+   },
+   "force": {
+    "ko": "봉을 아래로 끌어내리듯 강하게 당깁니다.",
+    "en": "Pull hard, as if dragging the bar down."
+   },
+   "breath": {
+    "ko": "당기고 밀 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out on the pull and press, in as you lower."
+   },
+   "muscle": {
+    "ko": "당길 때는 등, 밀 때는 팔 뒤쪽과 가슴입니다.",
+    "en": "Back on the pull, triceps and chest on the press."
+   }
+  },
+  "cues": [
+   {
+    "ko": "가슴까지 당겨요",
+    "en": "Pull to your chest"
+   },
+   {
+    "ko": "두 팔꿈치 같이",
+    "en": "Both elbows together"
+   },
+   {
+    "ko": "끝까지 밀어요",
+    "en": "Press to straight arms"
+   },
+   {
+    "ko": "천천히 내려와요",
+    "en": "Lower under control"
+   }
+  ],
+  "faults": [
+   {
+    "check": "asymmetry",
+    "ko": "한쪽 팔꿈치가 먼저 넘어갔어요. 같이 넘기세요.",
+    "en": "One elbow went over first. Turn both over together."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 팔을 끝까지 펴세요.",
+    "en": "Your range is shrinking. Finish with straight arms."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 어깨를 내리고 시작하세요.",
+    "en": "Your shoulders rose. Start with them pulled down."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "walker2023",
+   "youdas2010"
+  ]
+ },
+ {
+  "id": "superman_hold",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엎드려 팔과 다리를 길게 뻗고 손 한 뼘만큼만 함께 들어 올립니다. 바닥을 보며 숨을 고르게 쉬고 버팁니다.",
+   "en": "Lie face down, reach long, and lift your arms, chest and thighs a hand-width. Look at the floor and breathe evenly as you hold."
+  },
+  "check": {
+   "posture": {
+    "ko": "시선은 바닥에 두고 높이보다 길게 뻗습니다.",
+    "en": "Look at the floor and reach long, not high."
+   },
+   "force": {
+    "ko": "엉덩이를 조이며 팔다리를 함께 들어 올립니다.",
+    "en": "Squeeze your glutes and lift arms and legs together."
+   },
+   "breath": {
+    "ko": "숨을 멈추지 않고 고르게 쉽니다.",
+    "en": "Breathe evenly without holding your breath."
+   },
+   "muscle": {
+    "ko": "허리 양옆과 엉덩이가 단단해져야 합니다.",
+    "en": "You should feel both sides of the lower back and the glutes."
+   }
+  },
+  "cues": [
+   {
+    "ko": "길게 뻗어요",
+    "en": "Reach long"
+   },
+   {
+    "ko": "시선은 바닥",
+    "en": "Eyes on the floor"
+   },
+   {
+    "ko": "엉덩이를 조여요",
+    "en": "Squeeze your glutes"
+   },
+   {
+    "ko": "숨은 고르게",
+    "en": "Breathe evenly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "hold_drift",
+    "ko": "팔다리가 내려가요. 처음 높이로 길게 뻗으세요.",
+    "en": "Your limbs are dropping. Reach long to the starting height."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 귀 쪽으로 올라갔어요. 어깨를 내리세요.",
+    "en": "Your shoulders rose to your ears. Draw them down."
+   }
+  ],
+  "view": "side",
+  "sources": [
+   "callaghan1998",
+   "ekstrom2003"
+  ]
+ },
+ {
+  "id": "db_bent_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼고 등을 평평하게 숙입니다. 덤벨을 갈비뼈 쪽으로 당겨 날개뼈를 모으고 천천히 내립니다.",
+   "en": "Push your hips back and lean forward with a flat back. Row the dumbbells to your ribs, squeeze your shoulder blades, and lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 펴고 상체 각도를 고정합니다.",
+    "en": "Keep a flat back and a fixed torso angle."
+   },
+   "force": {
+    "ko": "팔꿈치를 몸 가까이 붙여 뒤로 당깁니다.",
+    "en": "Pull your elbows back close to your body."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 가운데와 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the middle and outer back."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 평평하게",
+    "en": "Flat back"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "날개뼈를 모아요",
+    "en": "Squeeze shoulder blades"
+   },
+   {
+    "ko": "상체는 그대로",
+    "en": "Torso stays still"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체가 들썩여요. 각도를 고정하고 당기세요.",
+    "en": "Your torso is bobbing. Lock the angle and pull."
+   },
+   {
+    "check": "depth",
+    "ko": "끝까지 당기지 못했어요. 팔꿈치를 더 당기세요.",
+    "en": "You stopped short. Pull your elbows further."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_back_study2018",
+   "fenwick2009"
+  ]
+ },
+ {
+  "id": "kb_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "옆구리(복사근)",
+     "en": "Obliques"
+    },
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "벤치에 한 손을 짚고 등을 평평하게 숙입니다. 케틀벨을 갈비뼈 옆으로 당기고 팔이 펴질 때까지 천천히 내립니다.",
+   "en": "Put one hand on a bench with a flat back. Pull the kettlebell beside your ribs, then lower slowly until the arm is straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 하고 두 어깨를 수평으로 둡니다.",
+    "en": "Keep a flat back and both shoulders level."
+   },
+   "force": {
+    "ko": "팔꿈치를 몸 가까이 붙여 뒤로 당깁니다.",
+    "en": "Drive the elbow back close to your body."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "당기는 쪽 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back on the working side."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 평평하게",
+    "en": "Flat back"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbow back"
+   },
+   {
+    "ko": "어깨는 수평",
+    "en": "Shoulders level"
+   },
+   {
+    "ko": "끝까지 내려요",
+    "en": "Lower all the way"
+   }
+  ],
+  "faults": [
+   {
+    "check": "depth",
+    "ko": "덜 당겼어요. 팔꿈치를 등 위로 올리세요.",
+    "en": "You stopped short. Bring your elbow above your back."
+   },
+   {
+    "check": "lockout",
+    "ko": "팔을 다 펴지 않았어요. 끝까지 천천히 펴세요.",
+    "en": "Your arms did not straighten. Extend fully and slowly."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "fenwick2009",
+   "ace_back_study2018",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "prone_y_raise",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "어깨 회전근(극하근)",
+     "en": "Infraspinatus"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엎드려 두 팔을 와이 자로 뻗고 엄지를 위로 둡니다. 날개뼈를 내리며 팔만 조금 들었다가 천천히 내립니다.",
+   "en": "Lie face down with your arms in a Y, thumbs up. Draw your shoulder blades down, lift only your arms a little, then lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴과 이마를 바닥 가까이에 둡니다.",
+    "en": "Keep your chest and forehead near the floor."
+   },
+   "force": {
+    "ko": "날개뼈를 엉덩이 쪽으로 내리며 팔을 듭니다.",
+    "en": "Draw your shoulder blades toward your hips as you lift."
+   },
+   "breath": {
+    "ko": "들 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you lift, in as you lower."
+   },
+   "muscle": {
+    "ko": "날개뼈 아래쪽 등이 조여야 합니다.",
+    "en": "You should feel the back just below the shoulder blades."
+   }
+  },
+  "cues": [
+   {
+    "ko": "엄지는 위로",
+    "en": "Thumbs up"
+   },
+   {
+    "ko": "날개뼈를 내려요",
+    "en": "Shoulder blades down"
+   },
+   {
+    "ko": "팔만 들어요",
+    "en": "Lift only the arms"
+   },
+   {
+    "ko": "위에서 잠깐 멈춰요",
+    "en": "Pause at the top"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 귀 쪽으로 올라갔어요. 날개뼈를 내리세요.",
+    "en": "Your shoulders rose to your ears. Draw your shoulder blades down."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "양팔 높이가 달라요. 같은 높이로 드세요.",
+    "en": "Your arms are uneven. Lift them to the same height."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 위에서 하나를 세고 내리세요.",
+    "en": "Too fast. Count one at the top, then lower."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ekstrom2003",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "band_straight_arm_pulldown",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 뒤쪽(삼두근 긴갈래)",
+     "en": "Triceps brachii, long head"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "가슴(대흉근)",
+     "en": "Pectoralis major"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "밴드를 위에서 잡고 팔을 편 채 큰 원을 그리며 허벅지 옆까지 내립니다. 같은 길로 천천히 올립니다.",
+   "en": "Hold the band overhead and sweep straight arms down in a wide arc to your thighs. Raise them slowly along the same path."
+  },
+  "check": {
+   "posture": {
+    "ko": "배에 힘을 주고 갈비뼈를 내려 허리를 지킵니다.",
+    "en": "Brace your abs and keep your ribs down."
+   },
+   "force": {
+    "ko": "팔꿈치 각도를 고정하고 어깨에서 팔을 내립니다.",
+    "en": "Lock the elbow angle and move from the shoulders."
+   },
+   "breath": {
+    "ko": "내릴 때 내쉬고 올릴 때 들이쉽니다.",
+    "en": "Breathe out as you sweep down, in as you raise."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "팔은 편 채로",
+    "en": "Arms stay straight"
+   },
+   {
+    "ko": "큰 원을 그려요",
+    "en": "Sweep a wide arc"
+   },
+   {
+    "ko": "갈비뼈는 아래로",
+    "en": "Ribs down"
+   },
+   {
+    "ko": "천천히 올려요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체가 흔들려요. 몸을 고정하고 팔만 내리세요.",
+    "en": "Your torso is rocking. Stay still and move only your arms."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 허벅지 옆까지 내리세요.",
+    "en": "Your range is shrinking. Sweep down to your thighs."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "teixeira2022",
+   "signorile2002",
+   "beaudette2014"
+  ]
+ },
+ {
+  "id": "m_lat_pulldown",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    },
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "가슴을 들고 상체를 살짝만 젖힙니다. 팔꿈치를 옆구리로 끌어내려 바를 쇄골 가까이 당기고 천천히 올립니다.",
+   "en": "Lift your chest and lean back only slightly. Drive your elbows down to bring the bar near your collarbone, then let it rise slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 들고 상체를 살짝만 뒤로 기울입니다.",
+    "en": "Lift your chest and lean back only slightly."
+   },
+   "force": {
+    "ko": "날개뼈를 먼저 내린 뒤 팔꿈치를 내립니다.",
+    "en": "Set your shoulder blades down, then drive elbows down."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 올릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as the bar rises."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "날개뼈 먼저 내려요",
+    "en": "Shoulder blades down first"
+   },
+   {
+    "ko": "팔꿈치를 옆구리로",
+    "en": "Elbows to your sides"
+   },
+   {
+    "ko": "바는 쇄골 앞으로",
+    "en": "Bar to your collarbone"
+   },
+   {
+    "ko": "천천히 올려요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체를 너무 젖혔어요. 몸을 세우고 당기세요.",
+    "en": "You leaned back too far. Sit tall and pull."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lusk2010",
+   "signorile2002",
+   "ace_lat_pulldown",
+   "lehman2004"
+  ]
+ },
+ {
+  "id": "m_seated_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "허리를 세우고 앉아 손잡이를 배꼽 쪽으로 당깁니다. 날개뼈를 모았다가 팔이 펴질 때까지 천천히 돌아갑니다.",
+   "en": "Sit tall and pull the handle toward your navel. Squeeze your shoulder blades, then return slowly until your arms are straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "허리를 세우고 상체를 앞뒤로 흔들지 않습니다.",
+    "en": "Sit tall and do not rock your torso."
+   },
+   "force": {
+    "ko": "팔꿈치를 옆구리에 스치며 뒤로 당깁니다.",
+    "en": "Pull your elbows back, brushing your sides."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 돌아갈 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you return."
+   },
+   "muscle": {
+    "ko": "날개뼈 사이 등 가운데가 조여야 합니다.",
+    "en": "You should feel the middle back between the shoulder blades."
+   }
+  },
+  "cues": [
+   {
+    "ko": "허리를 세워요",
+    "en": "Sit tall"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "날개뼈를 모아요",
+    "en": "Squeeze shoulder blades"
+   },
+   {
+    "ko": "천천히 돌아가요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "몸이 앞뒤로 흔들려요. 상체를 고정하고 당기세요.",
+    "en": "Your torso is rocking. Hold it still and pull."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lehman2004",
+   "ace_back_study2018",
+   "ace_seated_row"
+  ]
+ },
+ {
+  "id": "m_assisted_pullup",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "어깨 회전근(극하근)",
+     "en": "Infraspinatus"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "패드에 무릎을 올리고 팔을 펴서 매달립니다. 팔꿈치를 갈비뼈로 끌어내려 턱을 손잡이까지 올리고 천천히 내려옵니다.",
+   "en": "Kneel on the pad and hang with straight arms. Drive your elbows to your ribs until your chin reaches the handles, then lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "몸통을 곧게 세우고 어깨를 귀에서 멀리 둡니다.",
+    "en": "Keep your trunk tall and shoulders away from your ears."
+   },
+   "force": {
+    "ko": "날개뼈를 내린 뒤 팔꿈치를 갈비뼈로 당깁니다.",
+    "en": "Set your shoulder blades down, then drive elbows to your ribs."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내려올 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "날개뼈 먼저 내려요",
+    "en": "Shoulder blades down first"
+   },
+   {
+    "ko": "팔꿈치를 갈비뼈로",
+    "en": "Elbows to your ribs"
+   },
+   {
+    "ko": "천천히 내려와요",
+    "en": "Lower slowly"
+   },
+   {
+    "ko": "손잡이는 꼭 잡아요",
+    "en": "Keep hold of handles"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "asymmetry",
+    "ko": "양팔 높이가 달라요. 양쪽을 같이 당기세요.",
+    "en": "Your arms are uneven. Pull both sides together."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내려올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way down."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "front",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "youdas2010",
+   "dickie2017",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "m_tbar_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼고 등을 평평하게 숙입니다. 손잡이를 배 쪽으로 당겨 날개뼈를 모으고 천천히 내립니다.",
+   "en": "Push your hips back and lean forward with a flat back. Row the handle to your stomach, squeeze your shoulder blades, and lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 펴고 상체 각도를 고정합니다.",
+    "en": "Keep a flat back and a fixed torso angle."
+   },
+   "force": {
+    "ko": "팔꿈치를 뒤로 당기며 날개뼈를 모읍니다.",
+    "en": "Drive your elbows back and squeeze your shoulder blades."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 가운데가 두껍게 조여야 합니다.",
+    "en": "You should feel the middle back squeeze hard."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 평평하게",
+    "en": "Flat back"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "날개뼈를 모아요",
+    "en": "Squeeze shoulder blades"
+   },
+   {
+    "ko": "상체는 그대로",
+    "en": "Torso stays still"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체가 들썩여요. 각도를 고정하고 당기세요.",
+    "en": "Your torso is bobbing. Lock the angle and pull."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내릴 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way down."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_back_study2018",
+   "fenwick2009"
+  ]
+ },
+ {
+  "id": "m_deadlift",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "아래팔(전완 굴곡근)",
+     "en": "Forearm flexors"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "바를 발 가운데 위에 두고 등을 평평하게 폅니다. 바를 다리에 붙인 채 바닥을 밀어 일어서고 엉덩이를 빼며 내립니다.",
+   "en": "Set the bar over mid-foot and flatten your back. Keep the bar on your legs, push the floor to stand, then push your hips back to lower."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 펴고 바를 다리에 붙입니다.",
+    "en": "Keep a flat back and the bar against your legs."
+   },
+   "force": {
+    "ko": "발로 바닥을 밀며 엉덩이를 앞으로 폅니다.",
+    "en": "Push the floor away and drive your hips forward."
+   },
+   "breath": {
+    "ko": "들기 전에 들이쉬어 배에 힘을 주고 서서 내쉽니다.",
+    "en": "Breathe in and brace before the lift, out at the top."
+   },
+   "muscle": {
+    "ko": "엉덩이와 허벅지, 허리 양옆이 함께 일합니다.",
+    "en": "You should feel glutes, thighs and both sides of the lower back."
+   }
+  },
+  "cues": [
+   {
+    "ko": "바는 다리에 붙여요",
+    "en": "Bar against your legs"
+   },
+   {
+    "ko": "바닥을 밀어요",
+    "en": "Push the floor away"
+   },
+   {
+    "ko": "가슴을 들어요",
+    "en": "Chest up"
+   },
+   {
+    "ko": "엉덩이를 뒤로",
+    "en": "Hips back to lower"
+   }
+  ],
+  "faults": [
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 바닥에서 튕기지 말고 멈췄다 드세요.",
+    "en": "Too fast. Do not bounce; reset on the floor."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 끝까지 곧게 일어서세요.",
+    "en": "Your range is shrinking. Stand fully tall each rep."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "martinfuentes2020",
+   "beaudette2014",
+   "acsm2026"
+  ]
+ },
+ {
+  "id": "m_high_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "가슴을 패드에 붙이고 높은 손잡이를 잡습니다. 팔꿈치를 아래 뒤로 당겨 가슴 옆까지 가져오고 천천히 돌아갑니다.",
+   "en": "Keep your chest on the pad and hold the high handles. Pull your elbows down and back to the sides of your chest, then return slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 패드에 붙이고 어깨를 귀에서 멀리 둡니다.",
+    "en": "Keep your chest on the pad and shoulders away from your ears."
+   },
+   "force": {
+    "ko": "날개뼈를 내린 뒤 팔꿈치를 아래 뒤로 당깁니다.",
+    "en": "Set your shoulder blades down, then pull elbows down and back."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 돌아갈 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you return."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "가슴은 패드에",
+    "en": "Chest on the pad"
+   },
+   {
+    "ko": "날개뼈 먼저 내려요",
+    "en": "Shoulder blades down first"
+   },
+   {
+    "ko": "팔꿈치를 아래 뒤로",
+    "en": "Elbows down and back"
+   },
+   {
+    "ko": "천천히 돌아가요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "torso_swing",
+    "ko": "상체가 패드에서 떨어져요. 가슴을 붙이세요.",
+    "en": "Your chest is leaving the pad. Keep it there."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lehman2004",
+   "lusk2010",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "m_low_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "가슴을 패드에 붙이고 낮은 손잡이를 잡습니다. 팔꿈치를 옆구리에 스치며 배꼽 옆까지 당기고 천천히 돌아갑니다.",
+   "en": "Keep your chest on the pad and hold the low handles. Pull your elbows back along your sides to beside your navel, then return slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 패드에 붙이고 어깨를 내립니다.",
+    "en": "Keep your chest on the pad and shoulders down."
+   },
+   "force": {
+    "ko": "팔꿈치를 옆구리에 스치며 뒤로 당깁니다.",
+    "en": "Pull your elbows back, brushing your sides."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 돌아갈 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you return."
+   },
+   "muscle": {
+    "ko": "등 바깥쪽과 등 가운데가 조여야 합니다.",
+    "en": "You should feel the outer and middle back."
+   }
+  },
+  "cues": [
+   {
+    "ko": "가슴은 패드에",
+    "en": "Chest on the pad"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "어깨는 아래로",
+    "en": "Shoulders down"
+   },
+   {
+    "ko": "천천히 돌아가요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "torso_swing",
+    "ko": "상체가 패드에서 떨어져요. 가슴을 붙이세요.",
+    "en": "Your chest is leaving the pad. Keep it there."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lehman2004",
+   "beaudette2014",
+   "ace_back_study2018"
+  ]
+ },
+ {
+  "id": "m_seated_row_machine",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "가슴을 패드에 붙이고 손잡이를 잡습니다. 팔꿈치를 뒤로 당겨 날개뼈를 모으고 팔이 펴질 때까지 천천히 돌아갑니다.",
+   "en": "Keep your chest on the pad and hold the handles. Pull your elbows back, squeeze your shoulder blades, then return slowly until your arms are straight."
+  },
+  "check": {
+   "posture": {
+    "ko": "가슴을 패드에 붙이고 어깨를 내립니다.",
+    "en": "Keep your chest on the pad and shoulders down."
+   },
+   "force": {
+    "ko": "팔꿈치를 뒤로 당기며 날개뼈를 모읍니다.",
+    "en": "Drive your elbows back and squeeze your shoulder blades."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 돌아갈 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you return."
+   },
+   "muscle": {
+    "ko": "날개뼈 사이 등 가운데가 조여야 합니다.",
+    "en": "You should feel the middle back between the shoulder blades."
+   }
+  },
+  "cues": [
+   {
+    "ko": "가슴은 패드에",
+    "en": "Chest on the pad"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "날개뼈를 모아요",
+    "en": "Squeeze shoulder blades"
+   },
+   {
+    "ko": "천천히 돌아가요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "torso_swing",
+    "ko": "상체가 패드에서 떨어져요. 가슴을 붙이세요.",
+    "en": "Your chest is leaving the pad. Keep it there."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "lehman2004",
+   "ace_back_study2018",
+   "ace_seated_row"
+  ]
+ },
+ {
+  "id": "m_smith_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼고 등을 평평하게 숙여 바를 잡습니다. 팔꿈치를 뒤로 당겨 바를 배꼽 쪽으로 올리고 천천히 내립니다.",
+   "en": "Push your hips back, lean forward with a flat back and grip the bar. Row the bar toward your navel, then lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 펴고 상체 각도를 고정합니다.",
+    "en": "Keep a flat back and a fixed torso angle."
+   },
+   "force": {
+    "ko": "팔꿈치를 뒤로 당기며 날개뼈를 모읍니다.",
+    "en": "Drive your elbows back and squeeze your shoulder blades."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 바깥쪽과 등 가운데가 조여야 합니다.",
+    "en": "You should feel the outer and middle back."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 평평하게",
+    "en": "Flat back"
+   },
+   {
+    "ko": "배에 힘",
+    "en": "Brace your belly"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "상체는 그대로",
+    "en": "Torso stays still"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체가 들썩여요. 각도를 고정하고 당기세요.",
+    "en": "Your torso is bobbing. Lock the angle and pull."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내릴 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way down."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_back_study2018",
+   "fenwick2009"
+  ]
+ },
+ {
+  "id": "m_smith_deadlift",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 앞(대퇴사두근)",
+     "en": "Quadriceps"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    },
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    },
+    {
+     "ko": "아래팔(전완 굴곡근)",
+     "en": "Forearm flexors"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "바를 발 가운데 위에 두고 등을 평평하게 폅니다. 바닥을 밀며 엉덩이를 앞으로 펴 일어서고 엉덩이부터 빼며 내립니다.",
+   "en": "Set the bar over mid-foot and flatten your back. Push the floor and drive your hips forward to stand, then lower hips first."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 펴고 바를 다리에 붙입니다.",
+    "en": "Keep a flat back and the bar against your legs."
+   },
+   "force": {
+    "ko": "발로 바닥을 밀며 엉덩이를 앞으로 폅니다.",
+    "en": "Push the floor away and drive your hips forward."
+   },
+   "breath": {
+    "ko": "들기 전에 들이쉬어 배에 힘을 주고 들며 내쉽니다.",
+    "en": "Breathe in and brace before the lift, out as you stand."
+   },
+   "muscle": {
+    "ko": "엉덩이와 허벅지, 허리 양옆이 함께 일합니다.",
+    "en": "You should feel glutes, thighs and both sides of the lower back."
+   }
+  },
+  "cues": [
+   {
+    "ko": "바는 다리에 붙여요",
+    "en": "Bar against your legs"
+   },
+   {
+    "ko": "바닥을 밀어요",
+    "en": "Push the floor away"
+   },
+   {
+    "ko": "엉덩이를 앞으로",
+    "en": "Drive hips forward"
+   },
+   {
+    "ko": "엉덩이부터 뒤로",
+    "en": "Hips back first"
+   }
+  ],
+  "faults": [
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내릴 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way down."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 끝까지 곧게 일어서세요.",
+    "en": "Your range is shrinking. Stand fully tall each rep."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "martinfuentes2020",
+   "beaudette2014"
+  ]
+ },
+ {
+  "id": "m_straight_arm_pulldown",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "팔 뒤쪽(삼두근 긴갈래)",
+     "en": "Triceps brachii, long head"
+    },
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "가슴(대흉근)",
+     "en": "Pectoralis major"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "배(복직근)",
+     "en": "Rectus abdominis"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "상체를 살짝 숙이고 팔꿈치 각도를 고정합니다. 팔을 편 채 바를 큰 원으로 허벅지 앞까지 내리고 천천히 올립니다.",
+   "en": "Lean forward slightly and lock your elbow angle. Sweep the bar down in a wide arc to your thighs, then let it rise slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "상체를 살짝 숙인 채 고정하고 허리를 지킵니다.",
+    "en": "Hold a slight forward lean and keep your back steady."
+   },
+   "force": {
+    "ko": "팔꿈치 각도를 고정하고 어깨에서 팔을 내립니다.",
+    "en": "Lock the elbow angle and move from the shoulders."
+   },
+   "breath": {
+    "ko": "내릴 때 내쉬고 올릴 때 들이쉽니다.",
+    "en": "Breathe out as you sweep down, in as you return."
+   },
+   "muscle": {
+    "ko": "겨드랑이 아래 등 바깥쪽이 조여야 합니다.",
+    "en": "You should feel the outer back under your armpits."
+   }
+  },
+  "cues": [
+   {
+    "ko": "팔은 편 채로",
+    "en": "Arms stay straight"
+   },
+   {
+    "ko": "큰 원을 그려요",
+    "en": "Sweep a wide arc"
+   },
+   {
+    "ko": "상체는 그대로",
+    "en": "Torso stays still"
+   },
+   {
+    "ko": "천천히 올려요",
+    "en": "Return slowly"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체가 흔들려요. 몸을 고정하고 팔만 내리세요.",
+    "en": "Your torso is rocking. Stay still and move only your arms."
+   },
+   {
+    "check": "shrug",
+    "ko": "어깨가 올라갔어요. 날개뼈를 먼저 내리세요.",
+    "en": "Your shoulders rose. Set your shoulder blades down first."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 돌아올 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way back."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 허벅지 앞까지 내리세요.",
+    "en": "Your range is shrinking. Sweep down to your thighs."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "teixeira2022",
+   "signorile2002",
+   "beaudette2014"
+  ]
+ },
+ {
+  "id": "m_barbell_row",
+  "muscles": {
+   "primary": [
+    {
+     "ko": "등 바깥쪽(광배근)",
+     "en": "Latissimus dorsi"
+    },
+    {
+     "ko": "등 가운데(승모근 중부·능형근)",
+     "en": "Middle trapezius and rhomboids"
+    }
+   ],
+   "secondary": [
+    {
+     "ko": "어깨 뒤(후면 삼각근)",
+     "en": "Posterior deltoid"
+    },
+    {
+     "ko": "팔 앞쪽(상완이두근)",
+     "en": "Biceps brachii"
+    },
+    {
+     "ko": "날개뼈 아래(승모근 하부)",
+     "en": "Lower trapezius"
+    }
+   ],
+   "stabilizers": [
+    {
+     "ko": "허리(척추기립근)",
+     "en": "Erector spinae"
+    },
+    {
+     "ko": "엉덩이(대둔근)",
+     "en": "Gluteus maximus"
+    },
+    {
+     "ko": "허벅지 뒤(햄스트링)",
+     "en": "Hamstrings"
+    }
+   ]
+  },
+  "summary": {
+   "ko": "엉덩이를 뒤로 빼고 등을 평평하게 깊이 숙입니다. 바를 아랫갈비뼈와 배꼽 사이로 당기고 팔이 펴질 때까지 천천히 내립니다.",
+   "en": "Push your hips back and lean well forward with a flat back. Row the bar to between your lower ribs and navel, then lower slowly."
+  },
+  "check": {
+   "posture": {
+    "ko": "등을 평평하게 펴고 상체 각도를 고정합니다.",
+    "en": "Keep a flat back and a fixed torso angle."
+   },
+   "force": {
+    "ko": "팔꿈치를 뒤로 당기며 날개뼈를 모읍니다.",
+    "en": "Drive your elbows back and squeeze your shoulder blades."
+   },
+   "breath": {
+    "ko": "당길 때 내쉬고 내릴 때 들이쉽니다.",
+    "en": "Breathe out as you pull, in as you lower."
+   },
+   "muscle": {
+    "ko": "등 바깥쪽과 등 가운데가 조여야 합니다.",
+    "en": "You should feel the outer and middle back."
+   }
+  },
+  "cues": [
+   {
+    "ko": "등은 평평하게",
+    "en": "Flat back"
+   },
+   {
+    "ko": "배에 힘",
+    "en": "Brace your belly"
+   },
+   {
+    "ko": "팔꿈치를 뒤로",
+    "en": "Elbows back"
+   },
+   {
+    "ko": "상체는 그대로",
+    "en": "Torso stays still"
+   }
+  ],
+  "faults": [
+   {
+    "check": "torso_swing",
+    "ko": "상체가 들썩여요. 각도를 고정하고 당기세요.",
+    "en": "Your torso is bobbing. Lock the angle and pull."
+   },
+   {
+    "check": "head_drop",
+    "ko": "고개가 떨어졌어요. 턱을 당겨 목을 길게 하세요.",
+    "en": "Your head dropped. Tuck your chin and lengthen your neck."
+   },
+   {
+    "check": "tempo_fast",
+    "ko": "너무 빨라요. 내릴 때 둘을 세며 천천히 하세요.",
+    "en": "Too fast. Count two on the way down."
+   },
+   {
+    "check": "range_fade",
+    "ko": "동작이 작아졌어요. 처음처럼 끝까지 움직이세요.",
+    "en": "Your range is shrinking. Move fully like the first reps."
+   }
+  ],
+  "view": "side",
+  "tempo": {
+   "down": 2,
+   "up": 1
+  },
+  "sources": [
+   "ace_back_study2018",
+   "fenwick2009"
+  ]
+ }
+]

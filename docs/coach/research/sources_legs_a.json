@@ -1,0 +1,170 @@
+{
+ "ace_bodyweight_squat": {
+  "title": "Bodyweight Squat",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/"
+ },
+ "ace_calf_raise_wall": {
+  "title": "Standing Calf Raises - Wall",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/73/standing-calf-raises-wall/"
+ },
+ "ace_goblet_squat": {
+  "title": "Goblet Squat",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/362/goblet-squat/"
+ },
+ "ace_side_lunge": {
+  "title": "Side Lunge",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/50/side-lunge/"
+ },
+ "ace_squat_jumps": {
+  "title": "Squat Jumps",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/116/squat-jumps/"
+ },
+ "ace_step_up": {
+  "title": "Step-Up",
+  "authors": "American Council on Exercise",
+  "year": null,
+  "where": "ACE Exercise Library",
+  "url": "https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/"
+ },
+ "acsm2026": {
+  "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+  "authors": "Currier BS, D'Souza AC, Fiatarone Singh MA, Lowisz CV, Rawson ES, Schoenfeld BJ, Smith-Ryan AE, Steen JP, Thomas GA, Triplett NT, Washington TA, Werner TJ, Phillips SM",
+  "year": 2026,
+  "where": "Med Sci Sports Exerc 58(4):851-872",
+  "url": "https://doi.org/10.1249/MSS.0000000000003897"
+ },
+ "bourne2017": {
+  "title": "Impact of exercise selection on hamstring muscle activation",
+  "authors": "Bourne MN, Williams MD, Opar DA, Al Najjar A, Kerr GK, Shield AJ",
+  "year": 2017,
+  "where": "Br J Sports Med 51(13):1021-1028",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27467123/"
+ },
+ "coratella2021": {
+  "title": "The Activation of Gluteal, Thigh, and Lower Back Muscles in Different Squat Variations Performed by Competitive Bodybuilders: Implications for Resistance Training",
+  "authors": "Coratella G, Tornatore G, Caccavale F, Longo S, Esposito F, Cè E",
+  "year": 2021,
+  "where": "Int J Environ Res Public Health 18(2):772",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33477561/"
+ },
+ "escamilla2009": {
+  "title": "Patellofemoral joint force and stress during the wall squat and one-leg squat",
+  "authors": "Escamilla RF, Zheng N, Macleod TD, Edwards WB, Imamura R, Hreljac A, Fleisig GS, Wilk KE, Moorman CT 3rd, Andrews JR",
+  "year": 2009,
+  "where": "Med Sci Sports Exerc 41(4):879-888",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19276845/"
+ },
+ "farrokhi2008": {
+  "title": "Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise",
+  "authors": "Farrokhi S, Pollard CD, Souza RB, Chen YJ, Reischl S, Powers CM",
+  "year": 2008,
+  "where": "J Orthop Sports Phys Ther 38(7):403-409",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/18591759/"
+ },
+ "hegyi2019": {
+  "title": "Impact of Hip Flexion Angle on Unilateral and Bilateral Nordic Hamstring Exercise Torque and High-Density Electromyography Activity",
+  "authors": "Hegyi A, Lahti J, Giacomo JP, Gerus P, Cronin NJ, Morin JB",
+  "year": 2019,
+  "where": "J Orthop Sports Phys Ther 49(8):584-592",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/30913969/"
+ },
+ "hewett2005": {
+  "title": "Biomechanical measures of neuromuscular control and valgus loading of the knee predict anterior cruciate ligament injury risk in female athletes: a prospective study",
+  "authors": "Hewett TE, Myer GD, Ford KR, Heidt RS Jr, Colosimo AJ, McLean SG, van den Bogert AJ, Paterno MV, Succop P",
+  "year": 2005,
+  "where": "Am J Sports Med 33(4):492-501",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/15722287/"
+ },
+ "ikeda2018": {
+  "title": "Factors Influencing Spike Jump Height in Female College Volleyball Players",
+  "authors": "Ikeda Y, Sasaki Y, Hamano R",
+  "year": 2018,
+  "where": "J Strength Cond Res 32(1):267-273",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/28902117/"
+ },
+ "kinoshita2023": {
+  "title": "Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",
+  "authors": "Kinoshita M, Maeo S, Kobayashi Y, Eihara Y, Ono M, Sato M, Sugiyama T, Kanehisa H, Isaka T",
+  "year": 2023,
+  "where": "Front Physiol 14:1272106",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+ },
+ "martin_fuentes2020": {
+  "title": "Electromyographic activity in deadlift exercise and its variants. A systematic review",
+  "authors": "Martín-Fuentes I, Oliva-Lozano JM, Muyor JM",
+  "year": 2020,
+  "where": "PLoS One 15(2):e0229507",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7046193/"
+ },
+ "mausehund2019": {
+  "title": "Muscle Activation in Unilateral Barbell Exercises: Implications for Strength Training and Rehabilitation",
+  "authors": "Mausehund L, Skard AE, Krosshaug T",
+  "year": 2019,
+  "where": "J Strength Cond Res 33 Suppl 1:S85-S94",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/29870422/"
+ },
+ "mccaw1999": {
+  "title": "Stance width and bar load effects on leg muscle activity during the parallel squat",
+  "authors": "McCaw ST, Melrose DR",
+  "year": 1999,
+  "where": "Med Sci Sports Exerc 31(3):428-436",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/10188748/"
+ },
+ "mccurdy2021": {
+  "title": "Hip and Knee Extensor Activation During the Hip Thrust and Rear-Foot-Elevated Split Squat in Trained Females",
+  "authors": "McCurdy K, Walker J, Kelly C, Polinski M",
+  "year": 2021,
+  "where": "J Strength Cond Res 35(5):1201-1207",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/33900255/"
+ },
+ "muyor2020": {
+  "title": "Electromyographic activity in the gluteus medius, gluteus maximus, biceps femoris, vastus lateralis, vastus medialis and rectus femoris during the Monopodal Squat, Forward Lunge and Lateral Step-Up exercises",
+  "authors": "Muyor JM, Martín-Fuentes I, Rodríguez-Ridao D, Antequera-Vique JA",
+  "year": 2020,
+  "where": "PLoS One 15(4):e0230841",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32236133/"
+ },
+ "neto2020": {
+  "title": "Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic Review",
+  "authors": "Neto WK, Soares EG, Vieira TL, Aguiar R, Chola TA, Sampaio VL, Gama EF",
+  "year": 2020,
+  "where": "J Sports Sci Med 19(1):195-203",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/"
+ },
+ "paoli2009": {
+  "title": "The effect of stance width on the electromyographical activity of eight superficial thigh muscles during back squat with different bar loads",
+  "authors": "Paoli A, Marcolin G, Petrone N",
+  "year": 2009,
+  "where": "J Strength Cond Res 23(1):246-250",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/19130646/"
+ },
+ "saeterbakken2013": {
+  "title": "Effects of body position and loading modality on muscle activity and strength in shoulder presses",
+  "authors": "Saeterbakken AH, Fimland MS",
+  "year": 2013,
+  "where": "J Strength Cond Res 27(7):1824-1831",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/23096062/"
+ },
+ "sarabon2019": {
+  "title": "Kinematic and electromyographic analysis of variations in Nordic hamstring exercise",
+  "authors": "Šarabon N, Marušič J, Marković G, Kozinc Ž",
+  "year": 2019,
+  "where": "PLoS One 14(10):e0223437",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/31644582/"
+ }
+}
