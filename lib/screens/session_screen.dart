@@ -19,11 +19,13 @@ import '../data/storage.dart';
 import '../logic/acsm_scheduler.dart';
 import '../logic/coach_script.dart';
 import '../logic/form_analyzer.dart';
+import '../logic/pose_stabilizer.dart';
 import '../logic/motion_rep_counter.dart';
 import '../logic/pose_math.dart';
 import '../logic/pose_recorder.dart';
 import '../logic/rep_counter.dart';
 import '../logic/rest_detector.dart';
+import '../models/body_profile.dart';
 import '../models/coach_card.dart';
 import '../models/models.dart';
 import '../services/coach_voice.dart';
@@ -168,6 +170,11 @@ class _SessionScreenState extends State<SessionScreen> {
   CoachScript? _script;
   late final Future<void> _coachReady;
 
+  /// The member's measured body (or the average for their sex) and the
+  /// frame repair that leans on it, so other clothes do not shift the joints.
+  BodyProfile? _body;
+  PoseStabilizer? _poseFix;
+
   /// How each move was self-rated the last time it was done.
   final Map<String, Map<String, int>> _lastSelf = {};
 
@@ -185,6 +192,12 @@ class _SessionScreenState extends State<SessionScreen> {
   Future<void> _loadCoach() async {
     await CoachCards.load();
     await CoachVoice.load();
+    try {
+      _body =
+          await BodyProfile.load() ??
+          BodyProfile.standard((await Storage.loadProfile())?.sex ?? 'm');
+      _poseFix = PoseStabilizer(_body!);
+    } catch (_) {}
     try {
       for (final s in await Storage.loadSessions()) {
         for (final e in s.exercises) {
@@ -224,7 +237,7 @@ class _SessionScreenState extends State<SessionScreen> {
     final now = DateTime.now();
     final form = _form, script = _script;
     if (form == null || script == null) return;
-    form.onFrame(pose, now);
+    form.onFrame(_poseFix?.apply(pose, now) ?? pose, now);
     if (_isTimeMode || _repCounter == null) {
       final faults = form.take();
       final fix = script.onFaults(faults, now);
@@ -463,6 +476,7 @@ class _SessionScreenState extends State<SessionScreen> {
             checks: card.faults.keys.toSet(),
             spec: spec,
             hold: _isTimeMode,
+            kneeNeutral: _body?.kneeRatio,
           );
     _script = card == null
         ? null

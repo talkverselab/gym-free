@@ -19,11 +19,19 @@ import 'pose_math.dart';
 /// never told off for leaning. What a single camera cannot see (a rounded
 /// lower back, grip, foot pressure, breathing) is not guessed at.
 class FormAnalyzer {
-  FormAnalyzer({required Set<FormCheck> checks, this.spec, this.hold = false})
-    : checks = Set.of(checks);
+  FormAnalyzer({
+    required Set<FormCheck> checks,
+    this.spec,
+    this.hold = false,
+    this.kneeNeutral,
+  }) : checks = Set.of(checks);
 
   final Set<FormCheck> checks;
   final RepSpec? spec;
+
+  /// The member's own standing knee gap over ankle gap, from the body check.
+  /// Knees that already sit close together are not judged as caving in.
+  final double? kneeNeutral;
 
   /// A timed hold: there are no reps, only sustained checks.
   final bool hold;
@@ -204,7 +212,8 @@ class FormAnalyzer {
         final bent = angle == null || s == null || angle < s.downAngle + 25;
         if (bent &&
             ankles > 0.15 * torsoLen &&
-            (lk.x - rk.x).abs() / ankles < valgusRatio) {
+            (lk.x - rk.x).abs() / ankles <
+                valgusRatio * (kneeNeutral ?? 1).clamp(0.7, 1.0)) {
           _valgusFrames++;
         }
       }

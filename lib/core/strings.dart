@@ -19,6 +19,146 @@ class S {
 
   static const Map<String, Map<String, String>> _table = {
     'appName': {'ko': 'Gym Free', 'en': 'Gym Free'},
+    // ---- 2026-12-24 body check: guide, three poses, point editor
+    'bodyTitle': {'ko': '몸 확인', 'en': 'Body check'},
+    'bodyTile': {'ko': '몸 확인', 'en': 'Body check'},
+    'bodyTileSub': {
+      'ko': '세 가지 자세로 내 몸의 치수와 좌표를 잡아 둡니다.',
+      'en': 'Three poses to record your own proportions and body points.',
+    },
+    'bodyTileDone': {'ko': '확인함 · 좌표 {n}개', 'en': 'Done · {n} body points'},
+    'bodyLead': {
+      'ko':
+          '세 가지 자세를 차례로 서면 카메라가 관절을 찾고, 그 위에 척추·허리·근육 좌표를 얹습니다. 틀린 점은 직접 끌어서 고칠 수 있습니다. 뼈 길이는 옷이 바뀌어도 그대로라서, 한 번 잡아 두면 다른 옷을 입은 날에도 분석이 흔들리지 않습니다.',
+      'en':
+          'Stand in three poses. The camera finds your joints and lays spine, waist and muscle points over them. Drag any point that is off. Bone lengths do not change with clothes, so once recorded, the analysis stays steady whatever you wear.',
+    },
+    'bodyPrep': {'ko': '준비', 'en': 'Get ready'},
+    'bodyPrep1': {
+      'ko': '몸의 선이 보이는 옷이 가장 정확합니다. 헐렁한 옷이면 찍은 뒤 점을 고쳐 주세요.',
+      'en':
+          'Fitted clothes are the most accurate. In loose clothes, correct the points afterwards.',
+    },
+    'bodyPrep2': {
+      'ko': '폰을 허리 높이에 세우고 2.5~3미터 물러나 머리부터 발끝까지 화면에 들어오게 합니다.',
+      'en':
+          'Stand the phone at waist height and step back 2.5 to 3 metres so you fit from head to toe.',
+    },
+    'bodyPrep3': {
+      'ko': '밝은 곳에서, 뒤에 다른 사람이 보이지 않게 합니다.',
+      'en': 'Use a bright place with nobody else in view.',
+    },
+    'bodyPrep4': {
+      'ko': '자세를 잡고 2초 가만히 있으면 자동으로 찍힙니다.',
+      'en': 'Hold each pose still for 2 seconds and it is taken automatically.',
+    },
+    'bodySteps': {'ko': '세 가지 자세', 'en': 'The three poses'},
+    'bodyStepfront': {'ko': '정면', 'en': 'Front'},
+    'bodySteparms': {'ko': '팔 벌려', 'en': 'Arms out'},
+    'bodyStepside': {'ko': '옆', 'en': 'Side'},
+    'bodyDofront': {
+      'ko': '카메라를 보고 서서 팔을 몸에서 조금 떼고 내립니다.',
+      'en': 'Face the camera, arms down and a little away from your body.',
+    },
+    'bodyDoarms': {
+      'ko': '두 팔을 어깨 높이로 옆으로 곧게 폅니다.',
+      'en': 'Hold both arms straight out to the sides at shoulder height.',
+    },
+    'bodyDoside': {
+      'ko': '몸을 옆으로 돌려 서서 팔을 내리고 정면을 봅니다.',
+      'en': 'Turn sideways to the camera, arms down, looking straight ahead.',
+    },
+    'bodySayfront': {
+      'ko': '첫 번째, 정면입니다. 카메라를 보고 서서 팔을 몸에서 조금 떼고 가만히 있어요.',
+      'en':
+          'First, the front. Face the camera, arms a little away from your body, and hold still.',
+    },
+    'bodySayarms': {
+      'ko': '두 번째, 두 팔을 어깨 높이로 옆으로 펴고 가만히 있어요.',
+      'en':
+          'Second, hold both arms out to the sides at shoulder height and stay still.',
+    },
+    'bodySayside': {
+      'ko': '세 번째, 몸을 옆으로 돌려 서서 가만히 있어요.',
+      'en': 'Third, turn sideways to the camera and hold still.',
+    },
+    'bodySayReview': {
+      'ko': '다 찍었어요. 점이 몸에 맞는지 보고, 틀린 점은 끌어서 고쳐 주세요.',
+      'en':
+          'All taken. Check that the points sit on your body and drag any that are off.',
+    },
+    'bodySex': {'ko': '성별', 'en': 'Sex'},
+    'bodySexSub': {
+      'ko': '허리·골반·가슴 좌표의 기본 위치와 평균 비율이 남녀가 다릅니다.',
+      'en':
+          'The starting place of waist, pelvis and chest points and the average proportions differ between men and women.',
+    },
+    'bodyMale': {'ko': '남성', 'en': 'Male'},
+    'bodyFemale': {'ko': '여성', 'en': 'Female'},
+    'bodyPrivacy': {
+      'ko': '찍은 사진은 점을 고치는 동안만 기기에 두고 저장할 때 지웁니다. 남는 것은 치수와 좌표 숫자뿐입니다.',
+      'en':
+          'The stills stay on the device only while you correct the points and are deleted on save. Only the numbers are kept.',
+    },
+    'bodyLast': {'ko': '지난 확인', 'en': 'Last check'},
+    'bodyListen': {'ko': '설명 듣기', 'en': 'Listen'},
+    'bodyStart': {'ko': '몸 확인 시작', 'en': 'Start body check'},
+    'bodyFlip': {'ko': '카메라 전환', 'en': 'Switch camera'},
+    'bodyCamError': {
+      'ko': '카메라를 열 수 없습니다.',
+      'en': 'The camera could not be opened.',
+    },
+    'bodyHintWhole': {
+      'ko': '머리부터 발끝까지 화면에 들어오게 물러나세요.',
+      'en': 'Step back until you fit from head to toe.',
+    },
+    'bodyHintFront': {
+      'ko': '카메라를 정면으로 보고 서세요.',
+      'en': 'Face the camera squarely.',
+    },
+    'bodyHintArms': {
+      'ko': '두 팔을 어깨 높이로 옆으로 펴세요.',
+      'en': 'Raise both arms out to shoulder height.',
+    },
+    'bodyHintSide': {
+      'ko': '몸을 옆으로 돌려 서세요.',
+      'en': 'Turn sideways to the camera.',
+    },
+    'bodyHintHold': {'ko': '좋아요, 그대로 가만히.', 'en': 'Good, hold still.'},
+    'bodyShootNow': {'ko': '지금 찍기', 'en': 'Take now'},
+    'bodyRetake': {'ko': '다시 찍기', 'en': 'Retake'},
+    'bodyLayerjoint': {'ko': '관절', 'en': 'Joints'},
+    'bodyLayertrunk': {'ko': '척추·몸통', 'en': 'Spine & trunk'},
+    'bodyLayermuscle': {'ko': '근육', 'en': 'Muscles'},
+    'bodyEditHint': {
+      'ko': '점을 눌러 이름을 보고, 끌어서 제자리에 놓으세요.',
+      'en': 'Tap a point to see its name; drag it into place.',
+    },
+    'bodyResetPoints': {
+      'ko': '몸통·근육 점 되돌리기',
+      'en': 'Reset trunk & muscle points',
+    },
+    'bodySave': {'ko': '이대로 저장', 'en': 'Save'},
+    'bodySaved': {
+      'ko': '몸 확인을 저장했습니다. 다음 운동부터 반영됩니다.',
+      'en': 'Body check saved. It applies from your next workout.',
+    },
+    'bodySegshoulderW': {'ko': '어깨 너비', 'en': 'Shoulders'},
+    'bodySeghipW': {'ko': '고관절 너비', 'en': 'Hips'},
+    'bodySegtorso': {'ko': '몸통', 'en': 'Torso'},
+    'bodySegupperArm': {'ko': '위팔', 'en': 'Upper arm'},
+    'bodySegforearm': {'ko': '아래팔', 'en': 'Forearm'},
+    'bodySegthigh': {'ko': '허벅지', 'en': 'Thigh'},
+    'bodySegshin': {'ko': '종아리', 'en': 'Shin'},
+    'bodyPointCount': {
+      'ko': '좌표 {n}개 · 직접 고친 점 {e}개',
+      'en': '{n} body points · {e} corrected by you',
+    },
+    'bodyDoubt': {
+      'ko': '주황색 치수는 평균과 많이 다릅니다. 그 부위 관절 점이 제자리인지 확인해 주세요.',
+      'en':
+          'The orange lengths are far from average. Check that those joints sit in the right place.',
+    },
     // ---- 2026-12-23 coach: checklist before, self-check after, voice coach
     'chkPre': {'ko': '시작 전 체크', 'en': 'Before you start'},
     'chkTitle': {'ko': '{t}, 어땠나요?', 'en': 'How was {t}?'},

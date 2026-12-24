@@ -9,6 +9,9 @@ import '../services/auth_service.dart';
 import '../services/count_voice.dart';
 import '../services/update_service.dart';
 import '../widgets/count_settings.dart';
+import '../logic/body_map.dart';
+import '../models/body_profile.dart';
+import 'body_check_screen.dart';
 import 'developer_screen.dart';
 import 'login_screen.dart';
 import 'onboarding_screen.dart';
@@ -32,11 +35,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   int _logs = 0;
   String _version = '';
   bool _loading = true;
+  bool _bodyChecked = false;
 
   @override
   void initState() {
     super.initState();
     _load();
+    BodyProfile.load().then((b) {
+      if (mounted) setState(() => _bodyChecked = b?.measured ?? false);
+    });
   }
 
   Future<void> _load() async {
@@ -123,6 +130,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
               title: S.t('profileEdit'),
               subtitle: S.t('profileEditSub'),
               onTap: _redoProfile,
+            ),
+            _tile(
+              icon: Icons.accessibility_new,
+              title: S.t('bodyTile'),
+              subtitle: _bodyChecked
+                  ? S.t('bodyTileDone').replaceAll('{n}', '${BodyMap.total}')
+                  : S.t('bodyTileSub'),
+              onTap: () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const BodyCheckScreen()),
+                );
+                final b = await BodyProfile.load();
+                if (mounted) setState(() => _bodyChecked = b?.measured ?? false);
+              },
             ),
             _tile(
               icon: Icons.record_voice_over_outlined,
